@@ -40,12 +40,12 @@ SAFE = (3, 5, 9, 10, 11, 12)
 CAP_EXTRA = {1: 3, 2: 14, 4: 5, 7: 4, 8: 4}
 PHASES = ["standstill", "skirmishes", "open war"]
 CHANCE = [0, 1, 3]     # attack percent per place per tick, by phase
-# FalloutNV.esm quests: completing one moves the war on, or changes a faction's strength (percent)
-PHASE_QUESTS = [("0842DD", 1), ("11345D", 2)]          # They Went That-a-Way, Ring-a-Ding-Ding!
-QUEST_POWER = [(1, "131F08", 120), (1, "136166", 120),  # You'll Know It When It Happens, For the Republic 2
-               (1, "131F09", 80), (2, "129D14", 120),   # Arizona Killer, Render Unto Caesar
-               (7, "104EAE", 50), (7, "15EC5B", 150),   # Ghost Town Gunfight, Run Goodsprings Run
-               (8, "0F81BD", 50)]                       # Three-Card Bounty
+# FalloutNV.esm quests by editor id (GetQuestCompleted did not compile with a ref variable): completing one moves the war on, or changes a faction's strength (percent)
+PHASE_QUESTS = [("VMQ01", 1), ("VMQTops", 2)]          # They Went That-a-Way, Ring-a-Ding-Ding!
+QUEST_POWER = [(1, "VMQ03a", 120), (1, "VMQ05", 120),  # You'll Know It When It Happens, For the Republic 2
+               (1, "VMQ03b", 80), (2, "VMQ02", 120),   # Arizona Killer, Render Unto Caesar
+               (7, "VMS16", 50), (7, "VMS16b", 150),   # Ghost Town Gunfight, Run Goodsprings Run
+               (8, "VMS12", 50)]                       # Three-Card Bounty
 LEADER_DEAD = 60       # percent strength left for each dead leader
 # faction -> (name, NPC base form)
 LEADERS = {1: [("President Kimball", "13002D"), ("General Oliver", "1300A9")],
@@ -190,11 +190,10 @@ def init_chunk(slots) -> str:
 
 def courier() -> str:
     """War phase and faction strength, read from the courier's quests and from dead leaders."""
-    variables = ["float fPhase", "float fForce", "float fPow", "float fDead", "ref rQ", "ref rN"]
+    variables = ["float fPhase", "float fForce", "float fPow", "float fDead", "ref rN"]
     L = ["set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
-        L += [f'set rQ to GetFormFromMod "FalloutNV.esm" "{quest}"',
-              "if GetQuestCompleted rQ", f"  set fPhase to {phase}", "endif"]
+        L += [f"if GetQuestCompleted {quest}", f"  set fPhase to {phase}", "endif"]
     L += ['set fForce to AuxVarGetFlt "*_MF_Force" 0 player',     # F11 test override
           "if fForce > 0", "  set fPhase to fForce - 1", "endif",
           'if fPhase != AuxVarGetFlt "_MF_Phase" 0 player',
@@ -208,8 +207,7 @@ def courier() -> str:
         L.append(f"set fPow to {FACTIONS[f][2]}")
         for owner, quest, percent in QUEST_POWER:
             if owner == f:
-                L += [f'set rQ to GetFormFromMod "FalloutNV.esm" "{quest}"',
-                      "if GetQuestCompleted rQ", f"  set fPow to fPow * {percent} / 100", "endif"]
+                L += [f"if GetQuestCompleted {quest}", f"  set fPow to fPow * {percent} / 100", "endif"]
         L.append("set fDead to 0")
         for _, npc in LEADERS[f]:
             L += [f'set rN to GetFormFromMod "FalloutNV.esm" "{npc}"',
@@ -490,7 +488,32 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
+# shortcut: temporary compile probes, to find which line xNVSE rejects (it only logs the file name).
+# Remove once checkpoint.txt compiles.
+PROBES = {
+    "angle": ["set fA to player.GetAngle Z", "set fA to player.GetPos X"],
+    "trig": ["set fA to dSin fA", "set fA to dCos fA"],
+    "getref": ['set rA to AuxVarGetRef "_MF_Probe" 0 player'],
+    "erase": ['AuxVarErase "_MF_Probe" -1 player'],
+    "object": ["set rA to player", "if rA", "  rA.Disable", "  rA.Enable", "endif"],
+    "delete": ["if rA", "  rA.MarkForDelete", "endif"],
+    "setangle": ["if rA", "  rA.SetAngle Z fA", "endif"],
+}
+
+
+def probe_loader() -> str:
+    L = [HEADER] + [f"ref r{n}" for n in range(len(PROBES))]
+    for n, name in enumerate(PROBES):
+        L += [f'let r{n} := CompileScript "mf\\probe_{name}.txt"', f"if r{n}",
+              f'  WriteStringToFile "mf_probe2.log" 1 "{name} ok%r"', "else",
+              f'  WriteStringToFile "mf_probe2.log" 1 "{name} FAILED%r"', "endif"]
+    return "\n".join(L) + "\n"
+
+
 SCRIPTS = {
+    "plugins/scripts/ln_mf_probe.txt": probe_loader,
+    **{f"user_defined_functions/mf/probe_{name}.txt": (lambda b=body: function(["float fA", "ref rA"], b))
+       for name, body in PROBES.items()},
     "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',

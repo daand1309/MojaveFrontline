@@ -65,3 +65,8 @@ one war tick per step. A vacant or dead officer stalls the order 4 ticks and wea
 ## 2026-12-10 — added officers (NOT yet run in game)
 Plugin with 73 NPCs (Captain Jinx, 6 officers, 33 lieutenants, 33 sergeants); the war scripts place each once.
 Unit tests read the plugin back. Not checked: that the game loads it and that the NPCs appear and behave.
+
+## 2026-12-10 — second war version in game: FAILED to compile
+`courier.txt` and `checkpoint.txt` failed to precompile, so the war (and officer placement) did not start. All
+other function files compiled. Courier now names quests by editor id; probes added for the checkpoint commands.
+Not yet re-run.

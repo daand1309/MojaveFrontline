@@ -3,17 +3,14 @@ float fPhase
 float fForce
 float fPow
 float fDead
-ref rQ
 ref rN
 
 begin function {}
 set fPhase to 0
-set rQ to GetFormFromMod "FalloutNV.esm" "0842DD"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQ01
   set fPhase to 1
 endif
-set rQ to GetFormFromMod "FalloutNV.esm" "11345D"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQTops
   set fPhase to 2
 endif
 set fForce to AuxVarGetFlt "*_MF_Force" 0 player
@@ -42,16 +39,13 @@ if fPhase == 2
   AuxVarSetFlt "*_MF_Chance" 3 0 player
 endif
 set fPow to 34
-set rQ to GetFormFromMod "FalloutNV.esm" "131F08"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQ03a
   set fPow to fPow * 120 / 100
 endif
-set rQ to GetFormFromMod "FalloutNV.esm" "136166"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQ05
   set fPow to fPow * 120 / 100
 endif
-set rQ to GetFormFromMod "FalloutNV.esm" "131F09"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQ03b
   set fPow to fPow * 80 / 100
 endif
 set fDead to 0
@@ -74,8 +68,7 @@ if AuxVarGetFlt "*_MF_C1" 0 player >= 25
 endif
 AuxVarSetFlt "*_MF_P1" fPow 0 player
 set fPow to 42
-set rQ to GetFormFromMod "FalloutNV.esm" "129D14"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMQ02
   set fPow to fPow * 120 / 100
 endif
 set fDead to 0
@@ -118,12 +111,10 @@ if AuxVarGetFlt "*_MF_C4" 0 player >= 7
 endif
 AuxVarSetFlt "*_MF_P4" fPow 0 player
 set fPow to 18
-set rQ to GetFormFromMod "FalloutNV.esm" "104EAE"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMS16
   set fPow to fPow * 50 / 100
 endif
-set rQ to GetFormFromMod "FalloutNV.esm" "15EC5B"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMS16b
   set fPow to fPow * 150 / 100
 endif
 set fDead to 0
@@ -141,8 +132,7 @@ if AuxVarGetFlt "*_MF_C7" 0 player >= 10
 endif
 AuxVarSetFlt "*_MF_P7" fPow 0 player
 set fPow to 24
-set rQ to GetFormFromMod "FalloutNV.esm" "0F81BD"
-if GetQuestCompleted rQ
+if GetQuestCompleted VMS12
   set fPow to fPow * 50 / 100
 endif
 set fDead to 0
