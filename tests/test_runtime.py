@@ -38,6 +38,15 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertIsNotNone(officer, unit)                         # no post is left empty
             self.assertIn("GetDeadCount", block, unit)
 
+    def test_no_variable_is_named_like_a_command(self) -> None:
+        reserved = (g.ROOT / "research/nvse/reserved_names.txt").read_text().lower().split()
+        self.assertIn("fsin", reserved)
+        for name, build in g.SCRIPTS.items():
+            for line in build().splitlines():
+                p = line.split()
+                if len(p) == 2 and p[0] in ("float", "int", "ref", "string_var"):
+                    self.assertNotIn(p[1].lower(), reserved, name)
+
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
 

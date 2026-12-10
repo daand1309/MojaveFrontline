@@ -6,7 +6,6 @@ split into files of CHUNK places: the game needs no arrays, and a compiled scrip
 at 16 KB.
 """
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -191,7 +190,7 @@ def init_chunk(slots) -> str:
 
 def courier() -> str:
     """War phase and faction strength, read from the courier's quests and from dead leaders."""
-    variables = ["float fPhase", "float fForce", "float fPow", "float fDead", "ref rN"]
+    variables = ["float fPhase", "float fForce", "float fPower", "float fDeadCount", "ref rLeader"]
     L = ["set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
         L += [f"if GetQuestCompleted {quest}", f"  set fPhase to {phase}", "endif"]
@@ -205,20 +204,20 @@ def courier() -> str:
     for n, chance in enumerate(CHANCE):
         L += [f"if fPhase == {n}", f'  AuxVarSetFlt "*_MF_Chance" {chance} 0 player', "endif"]
     for f in ATTACKERS:
-        L.append(f"set fPow to {FACTIONS[f][2]}")
+        L.append(f"set fPower to {FACTIONS[f][2]}")
         for owner, quest, percent in QUEST_POWER:
             if owner == f:
-                L += [f"if GetQuestCompleted {quest}", f"  set fPow to fPow * {percent} / 100", "endif"]
-        L.append("set fDead to 0")
+                L += [f"if GetQuestCompleted {quest}", f"  set fPower to fPower * {percent} / 100", "endif"]
+        L.append("set fDeadCount to 0")
         for _, npc in LEADERS[f]:
-            L += [f'set rN to GetFormFromMod "FalloutNV.esm" "{npc}"',
-                  "if GetDeadCount rN > 0", f"  set fPow to fPow * {LEADER_DEAD} / 100",
-                  "  set fDead to fDead + 1", "endif"]
+            L += [f'set rLeader to GetFormFromMod "FalloutNV.esm" "{npc}"',
+                  "if GetDeadCount rLeader > 0", f"  set fPower to fPower * {LEADER_DEAD} / 100",
+                  "  set fDeadCount to fDeadCount + 1", "endif"]
         # broken = every named leader dead (Papa Khan has two forms, one of them in use)
         L += [f'AuxVarSetFlt "*_MF_B{f}" 0 0 player',
-              f"if fDead >= {len({name for name, _ in LEADERS[f]})}", f'  AuxVarSetFlt "*_MF_B{f}" 1 0 player', "endif"]
-        L += [f'if AuxVarGetFlt "*_MF_C{f}" 0 player >= {cap(f)}', "  set fPow to 0", "endif",
-              f'AuxVarSetFlt "*_MF_P{f}" fPow 0 player']
+              f"if fDeadCount >= {len({name for name, _ in LEADERS[f]})}", f'  AuxVarSetFlt "*_MF_B{f}" 1 0 player', "endif"]
+        L += [f'if AuxVarGetFlt "*_MF_C{f}" 0 player >= {cap(f)}', "  set fPower to 0", "endif",
+              f'AuxVarSetFlt "*_MF_P{f}" fPower 0 player']
     return function(variables, L)
 
 
@@ -253,34 +252,34 @@ PROP_SLOTS = max(len(BARRIER) + len(extra) for _, extra in STYLES)
 
 def checkpoint_preview() -> str:
     """F7: build a checkpoint in front of the player, cycling faction styles, then remove it."""
-    variables = ["int iKey", "float fStyle", "float fAng", "float fSin", "float fCos",
-                 "float fX", "float fY", "float fZ", "float fTurn", "ref rP", "ref rBase"]
+    variables = ["int iKey", "float fStyle", "float fAng", "float fHeadingSin", "float fHeadingCos",
+                 "float fX", "float fY", "float fPosZ", "float fTurn", "ref rProp", "ref rBase"]
     L = []
     for n in range(PROP_SLOTS):
-        L += [f'set rP to AuxVarGetRef "_MF_Prop{n}" 0 player', "if rP", "  rP.Disable", "  rP.MarkForDelete",
+        L += [f'set rProp to AuxVarGetRef "_MF_Prop{n}" 0 player', "if rProp", "  rProp.Disable", "  rProp.MarkForDelete",
               f'  AuxVarErase "_MF_Prop{n}" -1 player', "endif"]
     L += ['set fStyle to AuxVarGetFlt "_MF_Style" 0 player + 1',
           f"if fStyle > {len(STYLES)}", "  set fStyle to 0", "endif",
           'AuxVarSetFlt "_MF_Style" fStyle 0 player',
           "if fStyle == 0", '  MessageExAlt 4 "Checkpoint removed"', "endif",
-          "set fAng to player.GetAngle Z", "set fSin to dSin fAng", "set fCos to dCos fAng"]
+          "set fAng to player.GetAngle Z", "set fHeadingSin to dSin fAng", "set fHeadingCos to dCos fAng"]
     for s, (label, extra) in enumerate(STYLES, 1):
         L.append(f"if fStyle == {s}")
         for n, (form, right, forward, turn, lift) in enumerate(BARRIER + extra):
             L += [f'  set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
-                  "  set rP to player.PlaceAtMe rBase 1",
-                  f"  set fX to {right} * fCos + {forward} * fSin",
-                  f"  set fY to {forward} * fCos - {right} * fSin",
-                  f"  set fZ to {lift}",
+                  "  set rProp to player.PlaceAtMe rBase 1",
+                  f"  set fX to {right} * fHeadingCos + {forward} * fHeadingSin",
+                  f"  set fY to {forward} * fHeadingCos - {right} * fHeadingSin",
+                  f"  set fPosZ to {lift}",
                   f"  set fTurn to fAng + {turn}",
-                  "  rP.MoveTo player fX fY fZ",
-                  "  rP.SetAngle Z fTurn",
-                  "  rP.Disable",       # redraw statics at their new place
-                  "  rP.Enable",
-                  f'  AuxVarSetRef "_MF_Prop{n}" rP 0 player']
+                  "  rProp.MoveTo player fX fY fPosZ",
+                  "  rProp.SetAngle Z fTurn",
+                  "  rProp.Disable",       # redraw statics at their new place
+                  "  rProp.Enable",
+                  f'  AuxVarSetRef "_MF_Prop{n}" rProp 0 player']
         L += [f'  MessageExAlt 4 "Checkpoint preview: {label}"',
-              "  set fX to player.GetPos X", "  set fY to player.GetPos Y", "  set fZ to player.GetPos Z",
-              f'  WriteStringToFile "mf_checkpoints.txt" 1 "{label}: x %g y %g z %g angle %g%r" fX fY fZ fAng',
+              "  set fX to player.GetPos X", "  set fY to player.GetPos Y", "  set fPosZ to player.GetPos Z",
+              f'  WriteStringToFile "mf_checkpoints.txt" 1 "{label}: x %g y %g z %g angle %g%r" fX fY fPosZ fAng',
               "endif"]
     return function(variables, L, "iKey")
 
@@ -489,52 +488,8 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
-# shortcut: temporary compile probes, because xNVSE only logs the name of a file it rejects. Each probe is one
-# statement (or short block) of a failing script. Remove once courier.txt and checkpoint.txt compile.
-def units(lines: list[str]) -> list[list[str]]:
-    """Top-level statements; long if-blocks are split into their header and their own statements."""
-    out, depth, block = [], 0, []
-    for line in lines:
-        word = (line.split() or [""])[0]
-        block.append(line.strip())
-        depth += (word == "if") - (word == "endif")
-        if depth == 0:
-            if len(block) > 8:
-                out += [[block[0], "endif"], *units(block[1:-1])]
-            elif word and not word.startswith(";"):
-                out.append(block)
-            block = []
-    return out
-
-
-def probes() -> dict:
-    """{probe file name: text}, one per distinct statement shape."""
-    out, seen = {}, set()
-    for source in (courier, checkpoint_preview):
-        text = source().splitlines()
-        begin = next(i for i, line in enumerate(text) if line.startswith("begin "))
-        variables = [line for line in text[1:begin] if line]
-        for unit in units(text[begin + 1:-1]):
-            shape = re.sub(r"\d+", "0", "\n".join(unit))
-            if shape not in seen:
-                seen.add(shape)
-                out[f"probe_{len(out)}"] = function(variables, unit)
-    return out
-
-
-def probe_loader() -> str:
-    names = list(probes())
-    L = [HEADER] + [f"ref r{n}" for n in range(len(names))]
-    for n, name in enumerate(names):
-        L += [f'let r{n} := CompileScript "mf\\{name}.txt"', f"if r{n} == 0",
-              f'  WriteStringToFile "mf_probe2.log" 1 "{name} FAILED%r"', "endif"]
-    L.append('WriteStringToFile "mf_probe2.log" 1 "probes done%r"')
-    return "\n".join(L) + "\n"
-
-
 SCRIPTS = {
-    "plugins/scripts/ln_mf_probe.txt": probe_loader,
-    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *(p for p in PARTS if p != "courier"), *OFFICER_PARTS], [
+    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
@@ -556,8 +511,6 @@ SCRIPTS = {
 for _n, _slots in enumerate(chunks()):
     for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("ncr", ncr_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
-
-SCRIPTS.update({f"user_defined_functions/mf/{name}.txt": (lambda t=text: t) for name, text in probes().items()})
 
 if __name__ == "__main__":
     for path, build in SCRIPTS.items():

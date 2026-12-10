@@ -1,0 +1,15 @@
+# xNVSE and JIP LN command names shaped like a script variable (f/i/r/s + capital). A variable with one of
+# these names makes the whole script fail to compile. Extracted from their sources.
+fAcos
+fAsin
+fAtan
+fAtan2
+fCos
+fSin
+fTan
+rCos
+rSin
+rTan
+# suspected vanilla console short names (courier.txt failed with rN)
+rN
+rP

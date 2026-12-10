@@ -70,3 +70,7 @@ Unit tests read the plugin back. Not checked: that the game loads it and that th
 `courier.txt` and `checkpoint.txt` failed to precompile, so the war (and officer placement) did not start. All
 other function files compiled. Courier now names quests by editor id; probes added for the checkpoint commands.
 Not yet re-run.
+
+## 2026-12-10 — compile failure cause
+`fSin` and `fCos` are JIP commands: variables with those names stopped `checkpoint.txt` compiling. `courier.txt`
+failed on a declaration too (probably `rN`; not proven). Renamed; a test now rejects reserved names. Not re-run.
