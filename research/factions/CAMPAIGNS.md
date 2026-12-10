@@ -27,3 +27,17 @@ this measures the war's rules, not the game. Each campaign was run after the cha
 
 The game keeps the rules measured in campaign 3. Legion places stay at 8 and its two waves per war always win: with
 100 massed recruits against a small post the odds never matter.
+
+## Third round (2026-12-11): nothing kept
+
+| Campaign | Tweak tried | Result | 
+|---|---|---|
+| 1 | field works make a post harder to storm, for any attacker | no real change |
+| 2 | NCR posts fight gangs at 1.3x | no real change (16.5 places) |
+| 3 | captains build where an enemy is next door first | worse: 16 places |
+| 4 | retake the NCR's own ground first | same places, twice the failed attacks |
+| 5 | a watch post rushes recruits up against a wave | no change; waves still never fail |
+
+What decides the numbers, and was not changed: gangs take NCR ground far more often than the Legion does (77
+losses against 20 over ten wars). Ranger Station Foxtrot, Sloan and Aerotech Office Park fall bare, and some NCR
+posts belong to no company, so nobody looks after them.
