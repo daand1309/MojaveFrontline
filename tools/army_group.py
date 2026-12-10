@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research/factions"
 SQUAD, PLATOON_HQ, COMPANY_HQ, BATTALION_HQ = 5, 2, 4, 6
+# generic characters are named from this list, in a fixed spread so reruns give the same people
+_POOL = [n for n in (OUT / "names.txt").read_text().split("\n") if n and not n.startswith("#")]
+NAMES = [_POOL[(i * 37) % len(_POOL)] for i in range(len(_POOL))]
 # (battalion, commander, HQ, companies); a company is (letter, commander, [places of its 3 platoons])
 BATTALIONS = [
     ("1st Battalion - the Dam", "Colonel Cassandra Moore", "Hoover Dam", [
@@ -16,7 +19,7 @@ BATTALIONS = [
         ("B", "Lieutenant Monroe", ["Boulder City", "Boulder City", "Ranger Station Delta"]),
         ("C", "Captain Gilles, with Lieutenant Markland", ["Bitter Springs", "Bitter Springs", "Camp Golf"])]),
     ("2nd Battalion - McCarran and the Strip road", "Colonel James Hsu", "Camp McCarran", [
-        ("D", "Captain, D Company", ["Camp McCarran", "Camp McCarran", "Camp McCarran"]),
+        ("D", f"Captain {NAMES[0]}", ["Camp McCarran", "Camp McCarran", "Camp McCarran"]),
         ("E", "Lieutenant Romanowski", ["NCR Sharecropper Farms", "Aerotech Office Park", "Crimson Caravan Company"]),
         ("F", "Captain Jinx", ["188 Trading Post", "El Dorado Substation", "Sloan"])]),
     ("3rd Battalion - Colorado front", "Major Polatli", "Camp Forlorn Hope", [
@@ -27,12 +30,12 @@ BATTALIONS = [
         ("J", "Sergeant Kilborn (acting)", ["Mojave Outpost", "Mojave Outpost", "Mojave Outpost"]),
         ("K", "Lieutenant Hayes, with Sergeant McGee", ["Primm", "Primm", "Primm"])]),
 ]
-RANGERS = [("Alpha", "Ranger Lineholm"), ("Bravo", "Ranger Ericsen"), ("Charlie", "Ranger, Charlie Team"),
+RANGERS = [("Alpha", "Ranger Lineholm"), ("Bravo", "Ranger Ericsen"), ("Charlie", f"Ranger {NAMES[1]}"),
            ("Delta", "Ranger Pason"), ("Echo", "Ranger Erasmus"), ("Foxtrot", "Ranger Kudlow")]
 ATTACHED = [("1st Recon (snipers)", "Major Dhatri, Lieutenant Gorobets", "Camp McCarran", 10),
             ("Military Police", "Captain Marie Pappas", "NCR Military Police HQ", 12),
             ("Quartermaster", "Sergeant Daniel Contreras", "Camp McCarran", 5),
-            ("Medical and engineers", "Captain, Medical Corps", "Hoover Dam", 10)]
+            ("Medical and engineers", f"Captain {NAMES[5]}", "Hoover Dam", 10)]
 # actor base forms in FalloutNV.esm
 OFFICERS = {
     "General Lee Oliver": "1300A9", "Colonel Cassandra Moore": "1206FC", "Colonel James Hsu": "0E8992",
@@ -47,9 +50,9 @@ PLUGIN = "MojaveFrontlines.esp"
 # officers the game lacks, added by the plugin: (name, post). Their FormID is 0x800 + position, so only append.
 NEW_OFFICERS = [
     ("Captain Jinx", "188 Trading Post"),                # friend of the mod's author
-    ("Captain, D Company", "Camp McCarran"), ("Ranger, Charlie Team", "Ranger Station Charlie"),
-    ("Colonel, Chief of Staff", "Hoover Dam"), ("Major, Intelligence", "Hoover Dam"),
-    ("Major, Operations", "Hoover Dam"), ("Captain, Medical Corps", "Hoover Dam"),
+    (f"Captain {NAMES[0]}", "Camp McCarran"), (f"Ranger {NAMES[1]}", "Ranger Station Charlie"),
+    (f"Colonel {NAMES[2]}", "Hoover Dam"), (f"Major {NAMES[3]}", "Hoover Dam"),
+    (f"Major {NAMES[4]}", "Hoover Dam"), (f"Captain {NAMES[5]}", "Hoover Dam"),
 ]
 OFFICERS.update({name: f"{PLUGIN}:{0x800 + n:06X}" for n, (name, _) in enumerate(NEW_OFFICERS)})
 DUTY = ["gate", "patrol", "reserve"]
@@ -99,9 +102,9 @@ def build():
          "| Deputy, the Dam | Colonel Cassandra Moore | Hoover Dam |",
          "| Deputy, McCarran | Colonel James Hsu | Camp McCarran |",
          "| Ranger Chief | Chief Hanlon | Camp Golf |",
-         "| Chief of staff | Colonel, Chief of Staff | Hoover Dam |",
-         "| Intelligence | Major, Intelligence | Hoover Dam |",
-         "| Operations | Major, Operations | Hoover Dam |",
+         "| Chief of staff | Colonel " + NAMES[2] + " | Hoover Dam |",
+         "| Intelligence | Major " + NAMES[3] + " | Hoover Dam |",
+         "| Operations | Major " + NAMES[4] + " | Hoover Dam |",
          "", "## Standard units", "",
          "| Unit | Made of | Strength | Led by |", "|---|---|---|---|",
          f"| Squad | 4 troopers + 1 leader | {SQUAD} | Corporal or Sergeant |",
@@ -110,14 +113,16 @@ def build():
          "| Battalion | 2-3 companies + HQ | - | Colonel or Major |",
          "", "Rifle squad: service rifles, grenades. Heavy squad: marksman carbines, sniper rifles. "
          "Ranger team: repeaters, revolvers."]
+    people = iter(NAMES[len(NEW_OFFICERS) - 1:])    # after the named officers
     for name, boss, hq, companies in BATTALIONS:
         d += ["", f"## {name}", "", f"Commander: **{boss}**, HQ {hq}. Strength {len(companies) * company + BATTALION_HQ}."]
         for letter, captain, spots in companies:
             d += ["", f"### {letter} Company - {captain}", "",
-                  "| Platoon | Posted at | Type | 1st squad | 2nd squad | 3rd squad |", "|---|---|---|---|---|---|"]
+                  "| Platoon | Lieutenant | Sergeant | Posted at | Type | 1st squad | 2nd squad | 3rd squad |",
+                  "|---|---|---|---|---|---|---|---|"]
             for n, spot in enumerate(spots, 1):
                 squads = " | ".join(f"{letter}{n}-{s} {DUTY[s - 1]}" for s in (1, 2, 3))
-                d.append(f"| {n}/{letter} | {spot} | {KIND[str(n)]} | {squads} |")
+                d.append(f"| {n}/{letter} | {next(people)} | {next(people)} | {spot} | {KIND[str(n)]} | {squads} |")
     d += ["", "## Ranger Command", "", f"Chief Hanlon, Camp Golf. Strength {ranger}.", "",
           "| Team | Station | Leader |", "|---|---|---|"]
     d += [f"| {n} | Ranger Station {n} | {who} |" for n, who in RANGERS]

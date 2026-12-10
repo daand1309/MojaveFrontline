@@ -44,12 +44,12 @@ if fCo == 2
   endif
 endif
 if fCo == 3
-  MessageExAlt 6 "Colonel James Hsu has drafted the plan and orders Captain, D Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel James Hsu has drafted the plan and orders Captain, D Company%r" fTick
+  MessageExAlt 6 "Colonel James Hsu has drafted the plan and orders Captain Abbott"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel James Hsu has drafted the plan and orders Captain Abbott%r" fTick
   set rOff to GetFormFromMod "MojaveFrontlines.esp" "000801"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Captain, D Company is dead: no squad moves until Colonel James Hsu sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain, D Company is dead: no squad moves until Colonel James Hsu sorts it out%r" fTick
+    MessageExAlt 8 "Captain Abbott is dead: no squad moves until Colonel James Hsu sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott is dead: no squad moves until Colonel James Hsu sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
@@ -164,12 +164,12 @@ if fCo == 12
   endif
 endif
 if fCo == 13
-  MessageExAlt 6 "Chief Hanlon has drafted the plan and orders Ranger, Charlie Team"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Chief Hanlon has drafted the plan and orders Ranger, Charlie Team%r" fTick
+  MessageExAlt 6 "Chief Hanlon has drafted the plan and orders Ranger Bernal"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Chief Hanlon has drafted the plan and orders Ranger Bernal%r" fTick
   set rOff to GetFormFromMod "MojaveFrontlines.esp" "000802"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Ranger, Charlie Team is dead: no squad moves until Chief Hanlon sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger, Charlie Team is dead: no squad moves until Chief Hanlon sorts it out%r" fTick
+    MessageExAlt 8 "Ranger Bernal is dead: no squad moves until Chief Hanlon sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Bernal is dead: no squad moves until Chief Hanlon sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player

@@ -20,8 +20,8 @@ if fCo == 2
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles briefs the platoon leaders of C Company%r" fTick
 endif
 if fCo == 3
-  MessageExAlt 6 "Captain, D Company briefs the platoon leaders of D Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Captain, D Company briefs the platoon leaders of D Company%r" fTick
+  MessageExAlt 6 "Captain Abbott briefs the platoon leaders of D Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott briefs the platoon leaders of D Company%r" fTick
 endif
 if fCo == 4
   MessageExAlt 6 "Lieutenant Romanowski briefs the platoon leaders of E Company"
@@ -60,8 +60,8 @@ if fCo == 12
   WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Ericsen briefs the platoon leaders of Ranger team Bravo%r" fTick
 endif
 if fCo == 13
-  MessageExAlt 6 "Ranger, Charlie Team briefs the platoon leaders of Ranger team Charlie"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger, Charlie Team briefs the platoon leaders of Ranger team Charlie%r" fTick
+  MessageExAlt 6 "Ranger Bernal briefs the platoon leaders of Ranger team Charlie"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Bernal briefs the platoon leaders of Ranger team Charlie%r" fTick
 endif
 if fCo == 14
   MessageExAlt 6 "Ranger Pason briefs the platoon leaders of Ranger team Delta"
