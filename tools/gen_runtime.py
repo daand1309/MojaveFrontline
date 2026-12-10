@@ -830,6 +830,8 @@ def decide(k: int) -> str:
         if faction == LEGION:                   # the recruits waiting at the Fort go in with the wave
             chances += [f'set fD to fD + {aux(f"_MF_Pool{faction}")}']
             chances += when(f'{aux(f"_MF_Pool{faction}")} < {WAVE_MEN}', ["set fD to 0"])
+        else:                                   # half the recruits can be marched up to stiffen an attack
+            chances += [f'set fD to fD + {aux(f"_MF_Pool{faction}")} / 2']
         chances += when(f"fE >= 0 && fD >= fC * {WAVE if faction == LEGION else DOCTRINE[faction]['odds']}",
                         when("fAct == 0 || fD - fC > fBest",
                              ["set fAct to 2", "set fBest to fD - fC", f"set fCo to {c}", "set fPlace to fE"]))
@@ -942,6 +944,10 @@ def act(unit: int) -> str:
         attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = send_all
         pw = attack.index(put("*_MF_Am", aux(f"_MF_Mor{faction}")))
         attack[pw:0] = [put("*_MF_Pw", f'({aux("*_MF_Pw")} * {RECRUIT * TECH:.2f})')]
+    else:                                          # road posts hold their garrisons, so the recruits make the numbers
+        stiffen = [f'set fSent to {aux(pool)} / 2', "set fForce to fForce + fSent", put(pool, f"({aux(pool)} - fSent)"),
+                   ops_line(f"%g recruits march with {captain}", " fSent")]
+        attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = when(road, [], stiffen)
     march = [add(stores, -ATTACK_SUPPLIES), *attack]
     nerve = when("GetRandomPercent < fMor + 25", march,                       # the morale check
                  [ops_line(f"{captain}'s company refuses to move")])

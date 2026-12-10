@@ -108,6 +108,13 @@ if o18 == 1 || o21 == 1 || o4 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
         AuxVarSetFlt "_MF_Pool1" 0 0 player
         WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Berryman to reopen the road%r" fTick fSent
       endif
+      if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
+      else
+        set fSent to AuxVarGetFlt "_MF_Pool1" 0 player / 2
+        set fForce to fForce + fSent
+        AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Berryman%r" fTick fSent
+      endif
       AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
       AuxVarSetFlt "*_MF_Men" fForce 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
@@ -171,6 +178,13 @@ if o18 == 1 || o21 == 1 || o4 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
             AuxVarSetFlt "_MF_Wait1" 0 0 player
             AuxVarSetFlt "_MF_Pool1" 0 0 player
             WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Berryman to reopen the road%r" fTick fSent
+          endif
+          if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
+          else
+            set fSent to AuxVarGetFlt "_MF_Pool1" 0 player / 2
+            set fForce to fForce + fSent
+            AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
+            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Berryman%r" fTick fSent
           endif
           AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
           AuxVarSetFlt "*_MF_Men" fForce 0 player
