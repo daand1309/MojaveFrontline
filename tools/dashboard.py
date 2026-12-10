@@ -108,7 +108,7 @@ def page() -> str:
             f"font:10px sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px}}li b{{color:#ff9a4a}}</style>"
             f'<svg viewBox="0 0 1024 1024" style="flex:3;align-self:flex-start;max-height:96vh">'
             f'{"".join(svg)}</svg><div style="flex:1"><h2>Mojave Frontlines</h2><p>{when}</p>'
-            f"<p>{legend}</p><h3>NCR orders</h3><ul>"
+            f"<p>{legend}</p><h3>Orders</h3><ul>"
             f'{"".join(f"<li>{html.escape(line)}</li>" for line in read_orders() if line.strip())}</ul>'
             f"<h3>Battles</h3><ul>{log}</ul></div>")
 

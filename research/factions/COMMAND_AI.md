@@ -1,6 +1,6 @@
-# Commander AI (prototype, not yet in the game)
+# Commander AI
 
-Code: `sim/command.py`. Watch it fight: `python3 -m sim.command --days 20`. Region map: `python3 tools/region_map.py`.
+Rules: `sim/command.py` (reference). In-game scripts: `tools/gen_runtime.py`. Watch the reference fight: `python3 -m sim.command --days 20`. Region map: `python3 tools/region_map.py`.
 
 ## Chain of command
 
@@ -34,10 +34,19 @@ holds: those are its objectives.
   get the word, the wrong place is reinforced, or nothing gets fortified.
 - Reports are old by the time the leader reads them, so some orders arrive stale.
 
-Over 60 days (seeds 1-6) the NCR goes from 22 places to 18-24 and the Legion from 7 to 9-15.
+## In the game
+
+- A war tick is 6 game hours. Orders are logged to `mf_ops.log`; Oliver's attack and defend orders also pop up.
+- At standstill nobody attacks, but both armies still defend and fortify.
+- A dead officer in the chain adds a day to every message that has to pass through that post.
+- HQs and quest homes stay protected: The Fort cannot be taken while Caesar or Lanius lives.
+- Differences from the reference: garrisons still refill slowly to their starting size, the Legion also sends
+  small raiding parties (8% of the old raid chance), and the Khans, Powder Gangers and Fiends raid as before.
+
+Run headlessly over 60 days of open war (seeds 1-12), the NCR goes from 22 places to 10-19 and the Legion from 7
+to 7-14. These numbers come from `tests/obscript.py`, not from the game.
 
 ## Not done
 
-- Not in the game scripts. The game still runs its older one-operation-at-a-time NCR order chain.
-- The company sectors here differ from the officer postings in `NCR_ARMY_GROUP.md`.
+- Not yet seen compiling or running in the game.
 - The Strip, the Boomers and other neutrals are never targeted. Only the NCR and the Legion have a chain of command.

@@ -121,3 +121,8 @@ for "patrol loaded"). Caesar's HQ is The Fort. The war restarts once (54 places)
 ## 2026-12-10 — seating fix (NOT yet seen in game)
 User: a tent was sunk into the floor. tools/seating.py now measures every prop; forts.py refuses spots where the
 ground rises or drops too far. Known: the El Dorado tent still overlaps the edge of a concrete pad (set aside).
+
+## 2026-12-11 — commander AI ported to the game scripts (NOT yet seen in game)
+46 tests pass, including 60-day runs of the generated scripts in tests/obscript.py (checks the rules, not whether
+the game compiles them). Officers move to the new company sectors; war state restarts once (version 5).
+To check in game: mf_load.log says "war loaded"; mf_ops.log fills with orders after a few game days.

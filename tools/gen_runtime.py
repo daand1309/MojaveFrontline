@@ -12,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from army_group import NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS, companies     # noqa: E402
+from army_group import NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
@@ -31,11 +32,14 @@ FACTIONS = {
     11: ("Remnants", None, 0), 12: ("Bright", None, 0), 13: ("Utobitha", None, 0),
 }
 ATTACKERS = [f for f, v in FACTIONS.items() if v[2]]
-NCR = 1                                   # fights by chain of command, not place by place
-FREE = [f for f in ATTACKERS if f != NCR]
+NCR = 1
+LEGION = 2
+CHAIN = list(ORG)                          # NCR and Legion have a chain of command
+FREE = [f for f in ATTACKERS if f != NCR]  # these also pick on neighbours place by place
+LEGION_RAIDS = 8       # percent of those chances the Legion's raiding parties take; more and it overruns the NCR
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
-VERSION = 4            # a save from another version starts the war over from the map
+VERSION = 5            # a save from another version starts the war over from the map
 # these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
 # leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
 SAFE = (3, 5, 9, 10, 11, 12)
@@ -64,7 +68,17 @@ def chunks():
 
 FORT_CHUNK = 22                # objects per fort script: a compiled script has a size cap
 FORT_PARTS = [f"forts_{n}" for n in range((max(map(len, FORTS.values())) + FORT_CHUNK - 1) // FORT_CHUNK)]
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", *FORT_PARTS, "recall"]
+INDEX = {r["name"]: i for i, r in enumerate(REGIONS)}
+COMMANDS = [(f, colonel, units) for f, (_, commands) in ORG.items() for colonel, units in commands]
+UNITS = [(f, k, c, captain, [INDEX[p] for p in names])          # companies, numbered across all commands
+         for k, (f, _, units) in enumerate(COMMANDS) for c, (captain, names) in enumerate(units)]
+SKILL = War.new(1).s["skill"]                                  # the same officers in every playthrough
+LEGION_OFFICERS = {"Caesar": "121FEF", "Legate Lanius": "1300AA", "Dead Sea": "11F90F",
+                   "Aurelius of Phoenix": "12B512"}
+PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place") for n in range(len(chunks()))]
+         + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
+         + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
+         + ["courier", "cmd_hq", *FORT_PARTS, "recall"])
 
 
 def cap(f: int) -> int:
@@ -77,7 +91,9 @@ def function(variables: list[str], body: list[str], params: str = "") -> str:
 
 def war_main() -> str:
     count = range(len(chunks()))
-    parts = PARTS + OFFICER_PARTS + ["patrol"]      # patrol is optional: the war runs without it
+    # only what this script calls; patrol is optional, the war runs without it
+    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in count]
+    parts += ["courier", "cmd_hq", *FORT_PARTS, "recall", *OFFICER_PARTS, "patrol"]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
@@ -86,6 +102,9 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
           '  AuxVarSetFlt "_MF_Tick" 0 0 player']
     L += [f"  call rinit_{n}" for n in count]
+    L += ['  AuxVarSetFlt "_MF_Day" 0 0 player']
+    L += [f'  AuxVarSetFlt "_MF_{v}{f}" 0 0 player' for f in CHAIN for v in ("Next", "Pool")]
+    L += [f'  AuxVarSetFlt "_MF_S{k}St" 0 0 player' for k in range(len(COMMANDS))]
     L += [f'  AuxVarSetFlt "_MF_Ver" {VERSION} 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player',
           "endif",
@@ -104,7 +123,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
     L += ["  if rcourier", "    call rcourier", "  endif"]
     L += [f"  call rtick_{n}" for n in count]
-    L += ["  call rncr_hq"]
+    L += ["  call rcmd_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
@@ -121,7 +140,7 @@ def war_main() -> str:
 
 def tick_chunk(slots) -> str:
     needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
-    variables = ["float fTick", "float iAtk", "float fAtk", "float fDef", "float fG", "float fLock", "float fChance"]
+    variables = ["float fTick", "float iAtk", "float fAtk", "float fDef", "float fG", "float fLock", "float fChance", "float fZ"]
     variables += [f"float p{f}" for f in ATTACKERS]
     variables += [f"float o{i}" for i in needed]
     L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
@@ -144,10 +163,12 @@ def tick_chunk(slots) -> str:
                 for f in FREE:
                     L += [f"  if o{n} == {f} && o{i} != {f} && p{f} > 0 && (iAtk == 0 || GetRandomPercent < 50)",
                           f"    set iAtk to {f}", "  endif"]
-            L += ["endif", "if iAtk > 0"]
+            L += ["endif", f"if iAtk == {LEGION} && GetRandomPercent >= {LEGION_RAIDS}", "  set iAtk to 0", "endif",
+                  "if iAtk > 0"]
             for f in FREE:
                 L += [f"  if iAtk == {f}", f"    set fAtk to p{f} * (50 + GetRandomPercent) / 100", "  endif"]
-            L += [f"  set fDef to fG * {1 + 0.18 * place['fort']:.2f} * (90 + GetRandomPercent / 5) / 100",
+            L += [f'  set fZ to AuxVarGetFlt "_MF_Z{i}" 0 player',
+                  "  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100",
                   "  if fAtk > fDef",
                   f"    set o{i} to iAtk",
                   f'    AuxVarSetFlt "_MF_O{i}" iAtk 0 player',
@@ -191,7 +212,9 @@ def init_chunk(slots) -> str:
     L = []
     for i in slots:
         L += [f'AuxVarSetFlt "_MF_O{i}" {REGIONS[i]["owner"]} 0 player',
-              f'AuxVarSetFlt "_MF_G{i}" {REGIONS[i]["garrison"]} 0 player']
+              f'AuxVarSetFlt "_MF_G{i}" {REGIONS[i]["garrison"]} 0 player',
+              f'AuxVarSetFlt "_MF_Z{i}" {REGIONS[i]["fort"]} 0 player',
+              f'AuxVarSetFlt "_MF_L{i}" 0 0 player']
     return function([], L)
 
 
@@ -295,160 +318,318 @@ def checkpoint_preview() -> str:
     return function(variables, L, "iKey")
 
 
-COMPANIES = companies()
-MAX_ORDERS = 20        # percent per war tick per attack-chance point that HQ opens a new operation
+def ops_line(text: str, args: str = "") -> str:
+    return f'WriteStringToFile "mf_ops.log" 1 "tick %g: {text}%r" fTick{args}'
 
 
-def company_of(i: int) -> int:
-    """The unit that stages from a place: its own, else that of the nearest place that has one."""
-    here = REGIONS[i]
-    home = {spot: n for n, unit in reversed(list(enumerate(COMPANIES))) for spot in unit[3]}
-    near = min((r for r in REGIONS if r["name"] in home),
-               key=lambda r: (r["u"] - here["u"]) ** 2 + (r["v"] - here["v"]) ** 2)
-    return home[near["name"]]
+STALL = 4              # extra war ticks (a day) a message waits when the officer who should pass it on is dead
+ACTIONS = {1: "defend", 2: "attack", 3: "fortify"}
 
 
-def ops_line(text: str) -> str:
-    return f'WriteStringToFile "mf_ops.log" 1 "tick %g: {text}%r" fTick'
+def aux(name: str) -> str:
+    return f'AuxVarGetFlt "{name}" 0 player'
 
 
-STALL = 4              # war ticks (a day) an order waits at a gap in the chain until someone above sorts it
-STEPS = range(4)       # 0 HQ order, 1 colonel's plan, 2 captain's brief, 3 the unit moves out
+def put(name: str, value) -> str:
+    return f'AuxVarSetFlt "{name}" {value} 0 player'
+
+
+def when(condition: str, body: list[str], other: list[str] | None = None) -> list[str]:
+    tail = ["else", *("  " + line for line in other)] if other else []
+    return [f"if {condition}", *("  " + line for line in body), *tail, "endif"]
 
 
 def officer_form(name: str) -> str:
-    mod, _, formid = OFFICERS[name].rpartition(":")
+    """An officer's record. The war rules use short names ("Colonel Moore"); the army list has full ones."""
+    if name in LEGION_OFFICERS:
+        return f'GetFormFromMod "FalloutNV.esm" "{LEGION_OFFICERS[name]}"'
+    rank, *_, last = name.split()
+    full = name if name in OFFICERS else next(n for n in OFFICERS if n.split()[0] == rank and n.split()[-1] == last)
+    mod, _, formid = OFFICERS[full].rpartition(":")
     return f'GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"'
 
 
-def gap(officer: str | None, strength: int, text: str) -> list[str]:
-    """Stall the order at a missing officer: always if the post is vacant, otherwise if they are dead."""
-    stall = [f'MessageExAlt 8 "{text}"', ops_line(text), f'AuxVarSetFlt "_MF_OpLate" {STALL} 0 player',
-             'set fLead to AuxVarGetFlt "_MF_OpLead" 0 player',
-             f'AuxVarSetFlt "_MF_OpLead" (fLead * {strength} / 100) 0 player']
-    if officer not in OFFICERS:
-        return stall
-    return [f"set rOff to {officer_form(officer)}",
-            "if GetDeadCount rOff > 0", *("  " + line for line in stall), "endif"]
+def delay(faction: int, officer: str, task: str) -> list[str]:
+    """Set fT to the war ticks one link of the chain takes (see War.delay in sim/command.py)."""
+    L = [f"set fT to {DOCTRINE[faction]['hop']}", f'set fHeld to {aux(f"*_MF_C{faction}")}']
+    for step in (12, 24, 36):                                  # overstretch: more places, slower orders
+        L += when(f"fHeld >= {step}", ["set fT to fT + 1"])
+    L += when(f"GetRandomPercent * 7 / 5 > {SKILL.get(officer, 80)}",
+              ["set fT to fT + 2 + GetRandomPercent / 34", ops_line(f"{officer} sits on {task}")])
+    L += [f"set rOff to {officer_form(officer)}"]
+    L += when("GetDeadCount rOff > 0",
+              [f"set fT to fT + {STALL}", ops_line(f"{officer} is dead: {task} waits for a stand-in"),
+               f'MessageExAlt 8 "{officer} is dead: {task} waits for a stand-in"'])
+    return L
 
 
-def ncr_step(step: int) -> str:
-    """What happens when the order passes this step, for each unit it can go to."""
-    variables = ["float fTick", "float fCo", "float fLead", "ref rOff"]
-    L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player', 'set fCo to AuxVarGetFlt "_MF_OpCo" 0 player']
-    for c, (unit, officer, boss, _) in enumerate(COMPANIES):
-        leader = officer or f"the {unit} sergeant"
-        text = [f"General Oliver orders {boss} to attack with {unit}",
-                f"{boss} has drafted the plan and orders {leader}",
-                f"{leader} briefs the platoon leaders of {unit}",
-                f"{unit} moves out"][step]
-        body = [f'MessageExAlt 6 "{text}"', ops_line(text)]
-        if step == 0:      # the colonel has to write the plan
-            body += gap(boss, 80, f"{boss} is dead: the order waits until a replacement takes it up")
-        elif step == 1:    # the company officer has to pass it down
-            why = "is dead" if officer else "is not filled"
-            who = officer or f"The {unit} command post"
-            body += gap(officer, 90, f"{who} {why}: no squad moves until {boss} sorts it out")
-        L += [f"if fCo == {c}", *("  " + line for line in body), "endif"]
+def readings(places: list[int], kinds: str = "og") -> tuple[list[str], list[str]]:
+    keys = {"o": "O", "g": "G", "z": "Z"}
+    return ([f"float {v}{i}" for v in kinds for i in places],
+            [f'set {v}{i} to {aux(f"_MF_{keys[v]}{i}")}' for v in kinds for i in places])
+
+
+def threats(faction: int, own: list[int]) -> list[str]:
+    """h{i}: the biggest enemy garrison next to each of these places."""
+    L = []
+    for i in own:
+        L.append(f"set h{i} to 0")
+        for n in REGIONS[i]["near"]:
+            hostile = " || ".join(f"o{n} == {e}" for e in sorted(ENEMIES[faction] - {0}))
+            L += when(hostile, when(f"g{n} > h{i}", [f"set h{i} to g{n}"]))
+    return L
+
+
+def protected(i: int) -> str | None:
+    """None if no army may ever take this place, else the extra condition for attacking it."""
+    place = REGIONS[i]
+    hq = place["hq"]
+    if hq:
+        return f'{aux(f"*_MF_B{hq}")} == 1' if hq in ATTACKERS else None
+    return None if place["owner"] in SAFE else ""
+
+
+def scout(unit: int) -> str:
+    """A company's share of its colonel's report: spare men, most exposed place, cheapest target."""
+    faction, _, _, _, own = UNITS[unit]
+    around = sorted({n for i in own for n in REGIONS[i]["near"]})
+    wanted = sorted(set(own) | set(around))
+    second = sorted({m for n in wanted for m in REGIONS[n]["near"]} - set(wanted))
+    variables, L = readings(sorted(wanted + second))
+    variables += ["float fTick", "float fSpare", "float fExp", "float fShort", "float fTgt", "float fCost", "float fC",
+                  "float fOk", "float fZ", *(f"float h{i}" for i in own)]
+    L = [f'set fTick to {aux("_MF_Tick")}', *L, "set fSpare to 0", "set fExp to -1", "set fShort to -999",
+         "set fTgt to -1", "set fCost to 99999", *threats(faction, own)]
+    for i in own:
+        L += when(f"o{i} == {faction}",
+                  [*when(f"g{i} > {HOLD}", [f"set fSpare to fSpare + g{i} - {HOLD}"]),
+                   *when(f"h{i} - g{i} > fShort", [f"set fShort to h{i} - g{i}", f"set fExp to {i}"])])
+    for j in wanted:
+        guard = protected(j)
+        if guard is None:
+            continue
+        hostile = " || ".join(f"o{j} == {e}" for e in sorted(ENEMIES[faction]))
+        body = ["set fOk to 1"] if j in own else ["set fOk to 0"]
+        if j not in own:
+            for i in own:
+                if j in REGIONS[i]["near"]:
+                    body += when(f"o{i} == {faction}", ["set fOk to 1"])
+        price = [f'set fZ to {aux(f"_MF_Z{j}")}', f"set fC to g{j} * (1 + fZ * 0.18)",
+                 *when("fC < fCost", ["set fCost to fC", f"set fTgt to {j}"])]
+        ready = f'fOk == 1 && fTick >= {aux(f"_MF_L{j}")}' + (f" && {guard}" if guard else "")
+        L += [f"; {REGIONS[j]['name']}", *when(hostile, [*body, *when(ready, price)])]
+    L += [put(f"*_MF_R{unit}{key}", value) for key, value in
+          (("S", "fSpare"), ("E", "fExp"), ("D", "fShort"), ("T", "fTgt"), ("C", "fCost"))]
     return function(variables, L)
 
 
-def ncr_hq() -> str:
-    """One NCR operation at a time, passed down the chain of command, then the battle."""
-    count = range(len(chunks()))
-    variables = ["float fTick", "float fStage", "float fDue", "float fLate", "float fChance"]
-    variables += [f"ref r{n}" for n in count] + [f"ref rS{n}" for n in STEPS]
-    L = [f'let r{n} := CompileScript "mf\\ncr_{n}.txt"' for n in count]
-    L += [f'let rS{n} := CompileScript "mf\\ncr_step{n}.txt"' for n in STEPS]
-    L += ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
-          'set fStage to AuxVarGetFlt "_MF_OpStage" 0 player',
-          'set fChance to AuxVarGetFlt "*_MF_Chance" 0 player',
-          'set fDue to AuxVarGetFlt "_MF_OpDue" 0 player',
-          f"if fStage == 0 && GetRandomPercent < fChance * {MAX_ORDERS} && AuxVarGetFlt \"*_MF_P{NCR}\" 0 player > 0",
-          '  AuxVarSetFlt "_MF_OpCnt" 0 0 player']
-    L += [f"  call r{n}" for n in count]          # pick a target
-    L += ['  if AuxVarGetFlt "_MF_OpCnt" 0 player > 0',
-          '    AuxVarSetFlt "_MF_OpLate" 0 0 player',
-          "    call rS0",
-          '    set fLate to AuxVarGetFlt "_MF_OpLate" 0 player',
-          '    AuxVarSetFlt "_MF_OpStage" 1 0 player',
-          '    AuxVarSetFlt "_MF_OpDue" (fTick + 1 + fLate) 0 player',
-          "  endif",
-          "else",
-          "  if fStage > 0 && fTick >= fDue",
-          '    AuxVarSetFlt "_MF_OpLate" 0 0 player',
-          "    if fStage == 1",
-          "      call rS1"]
-    L += [f"      call r{n}" for n in count]      # the plan names the objective
-    L += ["    endif",
-          "    if fStage == 2", "      call rS2", "    endif",
-          "    if fStage == 3", "      call rS3", "    endif",
-          "    if fStage < 4",
-          '      set fLate to AuxVarGetFlt "_MF_OpLate" 0 player',
-          '      AuxVarSetFlt "_MF_OpStage" (fStage + 1) 0 player',
-          '      AuxVarSetFlt "_MF_OpDue" (fTick + 1 + fLate) 0 player',
-          "    else"]
-    L += [f"      call r{n}" for n in count]      # fight
-    L += ['      AuxVarSetFlt "_MF_OpStage" 0 0 player',
-          "    endif", "  endif", "endif"]
+def decide(k: int) -> str:
+    """The leader's directive for one region, from the report as it was when it left the colonel."""
+    faction, colonel, _ = COMMANDS[k]
+    mine = [(u, c) for u, (_, kk, c, *_) in enumerate(UNITS) if kk == k]
+    L = [f'set fTick to {aux("_MF_Tick")}', "set fShort to -999", "set fCo to -1", "set fAct to 0"]
+    for u, c in mine:
+        L += [f'set fE to {aux(f"*_MF_R{u}E")}', f'set fD to {aux(f"*_MF_R{u}D")}']
+        L += when("fE >= 0 && fD > fShort", ["set fShort to fD", f"set fCo to {c}", "set fPlace to fE"])
+    L += when("fShort > 0", ["set fAct to 1"])
+    L += [f'set fFree to {aux("_MF_Phase")}', "if fFree > 0", "  set fFree to 1", "endif"]
+    L += when(f'{aux(f"*_MF_P{faction}")} <= 0', ["set fFree to 0"])      # holds all it can, or leaderless
+    for other, (f, *_) in enumerate(COMMANDS):                            # one offensive at a time
+        if f == faction:
+            L += when(f'{aux(f"_MF_S{other}St")} > 0 && {aux(f"_MF_S{other}Act")} == 2', ["set fFree to 0"])
+    chances = []
+    for u, c in mine:
+        chances += [f'set fE to {aux(f"*_MF_R{u}T")}', f'set fD to {aux(f"*_MF_R{u}S")}',
+                    f'set fC to {aux(f"*_MF_R{u}C")}']
+        chances += when(f"fE >= 0 && fD >= fC * {DOCTRINE[faction]['odds']}",
+                        when("fAct == 0 || fD - fC > fBest",
+                             ["set fAct to 2", "set fBest to fD - fC", f"set fCo to {c}", "set fPlace to fE"]))
+    L += when("fAct == 0 && fFree == 1", chances)
+    L += when("fAct == 0 && fCo >= 0", ["set fAct to 3"])
+    send = [put(f"_MF_S{k}Act", "fAct"), put(f"_MF_S{k}Co", "fCo"), put(f"_MF_S{k}Place", "fPlace"),
+            put(f"_MF_S{k}Short", "fShort"), *delay(faction, colonel, "the report"),
+            put(f"_MF_S{k}St", 1), put(f"_MF_S{k}Due", "(fTick + fT)")]
+    L += when("fAct > 0", send)
+    return function([f"float {v}" for v in ("fTick", "fShort", "fCo", "fPlace", "fAct", "fFree", "fBest", "fE", "fD",
+                                            "fC", "fT", "fHeld")] + ["ref rOff"], L)
+
+
+def calls(places: list[int]) -> tuple[list[str], list[str], list[str]]:
+    """(variables, compile lines, call lines) for the place scripts covering these places."""
+    ns = [n for n, slots in enumerate(chunks()) if set(slots) & set(places)]
+    return ([f"ref rP{n}" for n in ns], [f'let rP{n} := CompileScript "mf\\place_{n}.txt"' for n in ns],
+            [f"call rP{n}" for n in ns])
+
+
+def reach(k: int) -> list[int]:
+    """Every place an order from this region can name."""
+    own = [i for _, kk, _, _, places in UNITS if kk == k for i in places]
+    return sorted(set(own) | {n for i in own for n in REGIONS[i]["near"]})
+
+
+def pass_down(k: int) -> str:
+    """Move one region's message along: leader's directive, colonel's order, then the captain acts."""
+    faction, colonel, _ = COMMANDS[k]
+    leader = ORG[faction][0]
+    mine = [(u, c, captain) for u, (_, kk, c, captain, _) in enumerate(UNITS) if kk == k]
+    variables, compiles, say = calls(reach(k))
+    variables += [f"float {v}" for v in ("fTick", "fStage", "fT", "fHeld", "fAct", "fCo", "fPlace")]
+    variables += ["ref rOff", *(f"ref rA{u}" for u, *_ in mine)]
+    L = compiles + [f'let rA{u} := CompileScript "mf\\act_{u}.txt"' for u, *_ in mine]
+    L += [f'set fTick to {aux("_MF_Tick")}', f'set fStage to {aux(f"_MF_S{k}St")}',
+          f'set fAct to {aux(f"_MF_S{k}Act")}', f'set fCo to {aux(f"_MF_S{k}Co")}',
+          f'set fPlace to {aux(f"_MF_S{k}Place")}']
+    directive = []
+    for act, word in ACTIONS.items():
+        text = f"{leader} orders {colonel} to {word}"
+        shout = [f'MessageExAlt 6 "{text}"'] if faction == NCR and act != 3 else []
+        directive += when(f"fAct == {act}", [ops_line(text), *shout])
+    directive += [put("*_MF_Say", "(fPlace + 1)")]
+    directive += when(f"fAct != 3 && {faction} == {NCR}", [put("*_MF_Pop", 1)], [put("*_MF_Pop", 0)])
+    directive += [*say, *delay(faction, colonel, "the directive"), put(f"_MF_S{k}St", 2),
+                  put(f"_MF_S{k}Due", "(fTick + fT)")]
+    order, execute = [], [put(f"_MF_S{k}St", 0)]
+    for u, c, captain in mine:
+        order += when(f"fCo == {c}", [*(line for act, word in ACTIONS.items()
+                                        for line in when(f"fAct == {act}",
+                                                         [ops_line(f"{colonel} tells {captain} to {word}")])),
+                                      *delay(faction, captain, "the order")])
+        execute += when(f"fCo == {c}", [f"call rA{u}"])
+    order += [put(f"_MF_S{k}St", 3), put(f"_MF_S{k}Due", "(fTick + fT)")]
+    L += [f'if fStage > 0 && fTick >= {aux(f"_MF_S{k}Due")}',
+          "if fStage == 1", *directive, "elseif fStage == 2", *order, "else", *execute, "endif", "endif"]
     return function(variables, L)
 
 
-def ncr_chunk(slots) -> str:
-    """For ncr_hq: at stage 0 offer these places as targets, at stage 4 fight if one of them is it."""
-    needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
-    variables = ["float fTick", "float fStage", "float fCnt", "float fG", "float fAtk", "float fDef",
-                 "float fTarget", "float fOk"] + [f"float o{i}" for i in needed]
-    L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
-         'set fStage to AuxVarGetFlt "_MF_OpStage" 0 player',
-         'set fTarget to AuxVarGetFlt "_MF_OpTarget" 0 player']
-    L += [f'set o{i} to AuxVarGetFlt "_MF_O{i}" 0 player' for i in needed]
+def act(unit: int) -> str:
+    """The captain carries out the order with the company's three places."""
+    faction, k, _, captain, own = UNITS[unit]
+    around = sorted({n for i in own for n in REGIONS[i]["near"]} - set(own))
+    variables, reads = readings(sorted(own + around))
+    refs, compiles, apply = calls(reach(k))
+    variables += refs + [f"float h{i}" for i in own]
+    variables += [f"float {v}" for v in ("fTick", "fAct", "fPlace", "fShort", "fMine", "fBotch", "fForce", "fSpare",
+                                         "fBack", "fPool", "fSent", "fBest", "fKeep")]
+    held = " || ".join(f"o{i} == {faction}" for i in own)
+    pool = f"_MF_Pool{faction}"
+    L = compiles + [f'set fTick to {aux("_MF_Tick")}', f'set fAct to {aux(f"_MF_S{k}Act")}',
+                    f'set fPlace to {aux(f"_MF_S{k}Place")}', f'set fShort to {aux(f"_MF_S{k}Short")}', *reads,
+                    "set fBotch to 0", put("*_MF_Bf", faction)]
+    L += when(f"GetRandomPercent * 2 > {100 + SKILL[captain]}",
+              ["set fBotch to 1", ops_line(f"{captain} botches the order")])
+
+    attack = ["set fForce to 0"]
+    for i in own:
+        send = [f"set fSpare to g{i} - {HOLD}", *when("fBotch == 1", ["set fSpare to fSpare / 2"]),
+                "set fForce to fForce + fSpare", put(f"_MF_G{i}", f"(g{i} - fSpare)")]
+        attack += when(f"o{i} == {faction} && g{i} > {HOLD}", send)
+    attack += [put("*_MF_Bt", "(fPlace + 1)"), put("*_MF_Men", "fForce"), put("*_MF_Back", 0),
+               put("*_MF_Pw", f'({aux(f"*_MF_P{faction}")} / {FACTIONS[faction][2]})'), *apply,
+               f'set fBack to {aux("*_MF_Back")}']
+    for i in own:                                            # survivors fall back to the first place still held
+        attack += when(f"fBack > 0 && o{i} == {faction}",
+                       [put(f"_MF_G{i}", f'({aux(f"_MF_G{i}")} + fBack)'), "set fBack to 0"])
+
+    defend = [*threats(faction, own)]
+    quiet = ["set fBest to 99999"]                             # a botched order reinforces the quietest place
+    for i in own:
+        quiet += when(f"o{i} == {faction} && h{i} < fBest", [f"set fBest to h{i}", f"set fPlace to {i}"])
+    defend += when("fBotch == 1", quiet)
+    defend += [f'set fPool to {aux(pool)}', f"set fSent to {HOLD}",
+               *when("fShort > fSent", ["set fSent to fShort"]), *when("fSent > fPool", ["set fSent to fPool"]),
+               put(pool, "(fPool - fSent)")]
+    for i in own:
+        spare = [f"set fKeep to {HOLD}", *when(f"h{i} > fKeep", [f"set fKeep to h{i}"]),
+                 *when(f"g{i} > fKeep", [f"set fSent to fSent + g{i} - fKeep", put(f"_MF_G{i}", "fKeep")])]
+        defend += when(f"o{i} == {faction} && fPlace != {i}", spare)
+    defend += [put("*_MF_Fx", "(fPlace + 1)"), put("*_MF_Add", "fSent"), *apply,
+               ops_line(f"{captain} sends %g men forward", " fSent")]
+
+    fortify = when(f"fBotch == 1 || {aux(pool)} < {FORT_COST}", [ops_line(f"{captain} gets no fortifying done")],
+                   [put("*_MF_Fx", "(fPlace + 1)"), put("*_MF_Add", -1), *apply])
+
+    body = [*when("fAct == 2", attack), *when("fAct == 1", defend), *when("fAct == 3", fortify)]
+    L += when(held, body, [ops_line(f"{captain} has no ground left to act from")])
+    return function(variables, L)
+
+
+def place_chunk(slots) -> str:
+    """What reaches a place: its name in an order, an assault, reinforcements or fortifying."""
+    L = [f'set fTick to {aux("_MF_Tick")}', f'set fSay to {aux("*_MF_Say")}', f'set fBt to {aux("*_MF_Bt")}',
+         f'set fFx to {aux("*_MF_Fx")}', f'set fFac to {aux("*_MF_Bf")}']
     for i in slots:
         place = REGIONS[i]
-        name, hq = place["name"], place["hq"]
-        if hq == NCR or (hq and hq not in ATTACKERS) or (not hq and place["owner"] in SAFE):
-            continue
-        broken = f' && AuxVarGetFlt "*_MF_B{hq}" 0 player == 1' if hq else ""
-        L += [f"; {name}",
-              f'if fStage == 0 && o{i} != {NCR} && fTick >= AuxVarGetFlt "_MF_L{i}" 0 player' + broken,
-              "  set fOk to -1"]
-        for n in place["near"]:
-            L += [f"  if o{n} == {NCR}", f"    set fOk to {company_of(n)}", "  endif"]
-        L += ["  if fOk >= 0",
-              '    set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1',
-              '    AuxVarSetFlt "_MF_OpCnt" fCnt 0 player',
-              "    if GetRandomPercent < 100 / fCnt",          # every candidate equally likely
-              f'      AuxVarSetFlt "_MF_OpTarget" {i} 0 player',
-              '      AuxVarSetFlt "_MF_OpCo" fOk 0 player',
-              '      AuxVarSetFlt "_MF_OpLead" 100 0 player',
-              "    endif", "  endif", "endif",
-              f"if fStage == 4 && fTarget == {i} && o{i} != {NCR}",
-              f'  set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
-              f'  set fAtk to AuxVarGetFlt "*_MF_P{NCR}" 0 player * AuxVarGetFlt "_MF_OpLead" 0 player / 100',
-              "  set fAtk to fAtk * (75 + GetRandomPercent) / 100",   # planned assault: steadier than a raid
-              f"  set fDef to fG * {1 + 0.18 * place['fort']:.2f} * (90 + GetRandomPercent / 5) / 100",
-              "  if fAtk > fDef",
-              f'    AuxVarSetFlt "_MF_O{i}" {NCR} 0 player',
-              f'    AuxVarSetFlt "_MF_L{i}" (fTick + {OCCUPATION_TICKS}) 0 player',
-              f'    AuxVarSetFlt "_MF_G{i}" {place["garrison"]} 0 player',
-              f'    MessageExAlt 6 "{ICON.format("ncr")}|NCR takes {name}"',
-              "    " + ops_line(f"{name} is taken"),
-              f'    WriteStringToFile "mf_war.log" 1 "%g {NCR} {i} 1%r" fTick',
-              "  else",
-              f"    set fG to fG - {FAILED_ATTACK}",
-              "    if fG < 4", "      set fG to 4", "    endif",
-              f'    AuxVarSetFlt "_MF_G{i}" fG 0 player',
-              f'    MessageExAlt 6 "NCR is thrown back at {name}"',
-              "    " + ops_line(f"the assault on {name} failed"),
-              f'    WriteStringToFile "mf_war.log" 1 "%g {NCR} {i} 0%r" fTick',
-              "  endif", "endif",
-              f"if fStage == 1 && fTarget == {i}",              # the colonel's plan names the objective
-              f'  MessageExAlt 6 "NCR objective: {name}"', "  " + ops_line(f"objective {name}"), "endif"]
+        name = place["name"]
+        L += [f"; {name}"]
+        L += when(f"fSay == {i + 1}", [put("*_MF_Say", 0), ops_line(f"objective {name}"),
+                                       *when(f'{aux("*_MF_Pop")} == 1', [f'MessageExAlt 6 "Objective: {name}"'])])
+        taken, held = [], []
+        for f in CHAIN:
+            short, emblem, _ = FACTIONS[f]
+            taken += when(f"fFac == {f}", [f'MessageExAlt 6 "{ICON.format(emblem)}|{short} takes {name}"'])
+            held += when(f"fFac == {f}", [f'MessageExAlt 6 "{short} is thrown back at {name}"'])
+        win = [put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"),
+               "set fG to fMen * (70 + GetRandomPercent / 5) / 100", *when("fG < 1", ["set fG to 1"]),
+               put(f"_MF_G{i}", "fG"), *when("fZ > 0", [put(f"_MF_Z{i}", "(fZ - 1)")]), *taken,
+               ops_line(f"{name} is taken"), f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 1%r" fTick fFac']
+        lose = ["set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100", *when("fG < 4", ["set fG to 4"]),
+                put(f"_MF_G{i}", "fG"), put("*_MF_Back", "(fMen * (50 + GetRandomPercent / 5) / 100)"), *held,
+                ops_line(f"the assault on {name} failed"),
+                f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 0%r" fTick fFac']
+        fight = [f'set fAtk to fMen * {aux("*_MF_Pw")} * (80 + GetRandomPercent * 2 / 5) / 100',
+                 f'set fZ to {aux(f"_MF_Z{i}")}', "set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100",
+                 *when("fAtk > fDef", win, lose)]
+        stale = [put("*_MF_Back", "fMen"), ops_line(f"{name} is already ours, the order is stale")]
+        L += when(f"fBt == {i + 1}",
+                  [put("*_MF_Bt", 0), f'set fMen to {aux("*_MF_Men")}', f'set fO to {aux(f"_MF_O{i}")}',
+                   f'set fG to {aux(f"_MF_G{i}")}',
+                   *when("fO == fFac", stale, when("fMen > 0", fight))])
+        build = [f'set fZ to {aux(f"_MF_Z{i}")}',
+                 *when(f"fZ < {FORT_MAX}",
+                       [put(f"_MF_Z{i}", "(fZ + 1)"),
+                        *(line for f in CHAIN for line in when(
+                            f"fFac == {f}", [put(f"_MF_Pool{f}", f'({aux(f"_MF_Pool{f}")} - {FORT_COST})')])),
+                        ops_line(f"{name} is fortified")])]
+        reinforce = [f'set fG to {aux(f"_MF_G{i}")}', put(f"_MF_G{i}", "(fG + fMen)")]
+        too_late = [line for f in CHAIN for line in when(
+            f"fFac == {f} && fMen > 0", [put(f"_MF_Pool{f}", f'({aux(f"_MF_Pool{f}")} + fMen)')])]
+        L += when(f"fFx == {i + 1}",
+                  [put("*_MF_Fx", 0), f'set fMen to {aux("*_MF_Add")}', f'set fO to {aux(f"_MF_O{i}")}',
+                   *when("fO == fFac", when("fMen < 0", build, reinforce), too_late)])
+    return function([f"float {v}" for v in ("fTick", "fSay", "fBt", "fFx", "fFac", "fMen", "fO", "fG", "fZ", "fAtk",
+                                            "fDef")], L)
+
+
+def cmd_hq() -> str:
+    """Once a war tick: recruits arrive, messages move, and each leader holds council when it is due."""
+    variables = [f"float {v}" for v in ("fTick", "fPool")]
+    variables += [f"ref rS{u}" for u in range(len(UNITS))]
+    variables += [f"ref r{kind}{k}" for kind in ("D", "M") for k in range(len(COMMANDS))]
+    L = [f'let rS{u} := CompileScript "mf\\scout_{u}.txt"' for u in range(len(UNITS))]
+    for k in range(len(COMMANDS)):
+        L += [f'let rD{k} := CompileScript "mf\\decide_{k}.txt"', f'let rM{k} := CompileScript "mf\\pass_{k}.txt"']
+    L.append(f'set fTick to {aux("_MF_Tick")}')
+    day = [put("_MF_Day", "(fTick + 4)")]
+    for f in CHAIN:
+        day += [f'set fPool to {aux(f"_MF_Pool{f}")} + {DOCTRINE[f]["income"]}',
+                *when("fPool > 80", ["set fPool to 80"]), put(f"_MF_Pool{f}", "fPool")]
+    L += when(f'fTick >= {aux("_MF_Day")}', day)
+    L += [f"call rM{k}" for k in range(len(COMMANDS))]
+    for f in CHAIN:
+        council = [put(f"_MF_Next{f}", f"(fTick + {DOCTRINE[f]['council']})")]
+        for k, (faction, *_) in enumerate(COMMANDS):
+            if faction == f:
+                council += when(f'{aux(f"_MF_S{k}St")} == 0',
+                                [*(f"call rS{u}" for u, unit in enumerate(UNITS) if unit[1] == k), f"call rD{k}"])
+        L += when(f'fTick >= {aux(f"_MF_Next{f}")}', council)
     return function(variables, L)
 
 
 OFFICER_CHUNK = 25
 OFFICER_PARTS = [f"officers_{n}" for n in range((len(NEW_OFFICERS) + OFFICER_CHUNK - 1) // OFFICER_CHUNK)]
+
+
+OFFICER_VERSION = 7      # raise when posts change: officers already in a save are moved
 
 
 def place_officers(part: int) -> str:
@@ -469,7 +650,7 @@ def place_officers(part: int) -> str:
             site, *spot, angle = POSTS[name]
             post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 6',     # below 6: re-place (see place version)
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < {OFFICER_VERSION} && GetDeadCount rBase == 0',
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
               "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
@@ -479,7 +660,7 @@ def place_officers(part: int) -> str:
               f"    set fY to {spot[1]}",
               f"    set fPosZ to {spot[2]}",
               "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
-              f'    AuxVarSetFlt "_MF_Npc{n}" 6 0 player',
+              f'    AuxVarSetFlt "_MF_Npc{n}" {OFFICER_VERSION} 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
@@ -590,9 +771,13 @@ def report() -> str:
 def loader(name: str, files: list[str], register: list[str]):
     """A Script Runner file that compiles its function files; registers the first only if all compiled."""
     def build() -> str:
-        L = [HEADER] + [f"ref r{n}" for n in range(len(files))]
+        L = [HEADER, "int iGood"] + [f"ref r{n}" for n in range(len(files))]
         L += [f'let r{n} := CompileScript "mf\\{f}.txt"' for n, f in enumerate(files)]
-        L.append("if " + " && ".join(f"r{n}" for n in range(len(files))))
+        groups = [range(i, min(i + 20, len(files))) for i in range(0, len(files), 20)]    # a line has a length cap
+        L.append("set iGood to 0")
+        for group in groups:
+            L += ["if " + " && ".join(f"r{n}" for n in group), "  set iGood to iGood + 1", "endif"]
+        L.append(f"if iGood == {len(groups)}")
         L += [f"  {line}" for line in register]
         L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else",
               f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
@@ -614,19 +799,22 @@ SCRIPTS = {
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
-    "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
+    "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     "user_defined_functions/mf/recall.txt": recall,
     "user_defined_functions/mf/patrol.txt": patrol,
     "plugins/scripts/ln_mf_patrol.txt": loader("patrol", ["patrol"], []),
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
-    **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
+    **{f"user_defined_functions/mf/{kind}_{n}.txt": (lambda b=build, n=n: b(n))
+       for kind, build, count in (("scout", scout, len(UNITS)), ("act", act, len(UNITS)),
+                                  ("decide", decide, len(COMMANDS)), ("pass", pass_down, len(COMMANDS)))
+       for n in range(count)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
     "plugins/scripts/ln_mf_props.txt": loader("checkpoint", ["checkpoint"], [
         "SetOnKeyDownEventHandler r0 1 65"]),        # 65 = F7
 }
 for _n, _slots in enumerate(chunks()):
-    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("ncr", ncr_chunk)):
+    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("place", place_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
 if __name__ == "__main__":

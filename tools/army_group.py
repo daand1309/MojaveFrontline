@@ -4,33 +4,38 @@ Named officers are actors in FalloutNV.esm, posted where the game places them (n
 The unit structure is mod design. Unfilled posts stay unnamed: no characters are invented.
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from sim.command import NCR, ORG          # noqa: E402  the companies' sectors
 OUT = ROOT / "research/factions"
 SQUAD, PLATOON_HQ, COMPANY_HQ, BATTALION_HQ = 5, 2, 4, 6
 # generic characters are named from this list, in a fixed spread so reruns give the same people
 _POOL = [n for n in (OUT / "names.txt").read_text().split("\n") if n and not n.startswith("#")]
 NAMES = [_POOL[(i * 37) % len(_POOL)] for i in range(len(_POOL))]
+# captain's surname -> the three places of the company's sector, one per platoon
+_SECTOR = {captain.split()[-1]: places for _, units in ORG[NCR][1] for captain, places in units}
 # (battalion, commander, HQ, companies); a company is (letter, commander, [places of its 3 platoons])
 # Colonels run battalions and captains run companies. The game's majors, lieutenants and sergeants who held
 # those posts before serve as seconds; the colonels and captains it lacks are generic (NAMES[80..89]).
 BATTALIONS = [
     ("1st Battalion - the Dam", "Colonel Cassandra Moore", "Hoover Dam", [
-        ("A", f"Captain {NAMES[80]}, with Sergeant Andrews", ["Hoover Dam", "Hoover Dam", "Hoover Dam"]),
-        ("B", f"Captain {NAMES[81]}, with Lieutenant Monroe", ["Boulder City", "Boulder City", "Ranger Station Delta"]),
-        ("C", "Captain Gilles, with Lieutenant Markland", ["Bitter Springs", "Bitter Springs", "Camp Golf"])]),
+        ("A", f"Captain {NAMES[80]}, with Sergeant Andrews", _SECTOR[NAMES[80].split()[-1]]),
+        ("B", f"Captain {NAMES[81]}, with Lieutenant Monroe", _SECTOR[NAMES[81].split()[-1]]),
+        ("C", "Captain Gilles, with Lieutenant Markland", _SECTOR["Gilles"])]),
     ("2nd Battalion - McCarran and the Strip road", "Colonel James Hsu", "Camp McCarran", [
-        ("D", f"Captain {NAMES[0]}", ["Camp McCarran", "Camp McCarran", "Camp McCarran"]),
-        ("E", f"Captain {NAMES[82]}, with Lieutenant Romanowski", ["NCR Sharecropper Farms", "Aerotech Office Park", "Crimson Caravan Company"]),
-        ("F", "Captain Jinx", ["188 Trading Post", "El Dorado Substation", "Sloan"])]),
+        ("D", f"Captain {NAMES[0]}", _SECTOR[NAMES[0].split()[-1]]),
+        ("E", f"Captain {NAMES[82]}, with Lieutenant Romanowski", _SECTOR[NAMES[82].split()[-1]]),
+        ("F", "Captain Jinx", _SECTOR["Jinx"])]),
     ("3rd Battalion - Colorado front (second: Major Polatli)", f"Colonel {NAMES[88]}", "Camp Forlorn Hope", [
-        ("G", f"Captain {NAMES[83]}, with Tech Sergeant Reyes", ["Camp Forlorn Hope", "Camp Forlorn Hope", "Camp Forlorn Hope"]),
-        ("H", f"Captain {NAMES[84]}, with Lieutenant Haggerty", ["HELIOS One", "HELIOS One", "Ranger Station Charlie"]),
-        ("I", f"Captain {NAMES[85]}, with First Sergeant Astor", ["Camp Searchlight", "Camp Searchlight", "Ranger Station Echo"])]),
+        ("G", f"Captain {NAMES[83]}, with Tech Sergeant Reyes", _SECTOR[NAMES[83].split()[-1]]),
+        ("H", f"Captain {NAMES[84]}, with Lieutenant Haggerty", _SECTOR[NAMES[84].split()[-1]]),
+        ("I", f"Captain {NAMES[85]}, with First Sergeant Astor", _SECTOR[NAMES[85].split()[-1]])]),
     ("4th Battalion - southern road (second: Major Knight)", f"Colonel {NAMES[89]}", "Mojave Outpost", [
-        ("J", f"Captain {NAMES[86]}, with Sergeant Kilborn", ["Mojave Outpost", "Mojave Outpost", "Mojave Outpost"]),
-        ("K", f"Captain {NAMES[87]}, with Lieutenant Hayes", ["Primm", "Primm", "Primm"])]),
+        ("J", f"Captain {NAMES[86]}, with Sergeant Kilborn", _SECTOR[NAMES[86].split()[-1]]),
+        ("K", f"Captain {NAMES[87]}, with Lieutenant Hayes", _SECTOR[NAMES[87].split()[-1]])]),
 ]
 RANGERS = [("Alpha", "Ranger Lineholm"), ("Bravo", "Ranger Ericsen"), ("Charlie", f"Ranger {NAMES[1]}"),
            ("Delta", "Ranger Pason"), ("Echo", "Ranger Erasmus"), ("Foxtrot", "Ranger Kudlow")]
@@ -49,6 +54,15 @@ OFFICERS = {
     "Sergeant Andrews": "137121",
 }
 PLUGIN = "MojaveFrontlines.esp"
+def places() -> set:
+    return {r["name"] for r in json.loads((ROOT / "research/geography/regions.json").read_text()) if r["owner"] == 1}
+
+
+def post_of(spot: str, sector: list) -> str:
+    """Where a platoon's officers stand: its own place, or the company's first when the enemy holds it."""
+    return spot if spot in places() else next(s for s in sector if s in places())
+
+
 # officers the game lacks, added by the plugin: (name, post). Their FormID is 0x800 + position, so only append.
 NEW_OFFICERS = [
     ("Captain Jinx", "El Dorado Substation"),            # friend of the mod's author
@@ -58,12 +72,12 @@ NEW_OFFICERS = [
 ]
 _STAFF = len(NEW_OFFICERS)
 # every platoon's lieutenant and sergeant, posted with the platoon
-for _k, _spot in enumerate(spot for *_, units in BATTALIONS for *_, spots in units for spot in spots):
+for _k, _spot in enumerate(post_of(spot, spots) for *_, units in BATTALIONS for *_, spots in units for spot in spots):
     _lt, _sgt = NAMES[_STAFF - 1 + 2 * _k:_STAFF + 1 + 2 * _k]      # NAMES[0..5] name the officers above
     NEW_OFFICERS += [(f"Lieutenant {_lt}", _spot), (f"Sergeant {_sgt}", _spot)]
 # appended last so earlier FormIDs keep their people
 for _n, (_, _boss, _hq, _units) in enumerate(BATTALIONS):
-    NEW_OFFICERS += [(_captain.split(",")[0], _spots[0]) for _, _captain, _spots in _units
+    NEW_OFFICERS += [(_captain.split(",")[0], post_of(_spots[0], _spots)) for _, _captain, _spots in _units
                      if any(_captain.startswith(f"Captain {NAMES[80 + _k]}") for _k in range(8))]
     if _boss in (f"Colonel {NAMES[88]}", f"Colonel {NAMES[89]}"):
         NEW_OFFICERS.append((_boss, _hq))
@@ -94,10 +108,6 @@ def companies() -> list:
     out += [(f"Ranger team {n}", who if who in OFFICERS else None, "Chief Hanlon", [f"Ranger Station {n}"])
             for n, who in RANGERS]
     return out
-
-
-def places() -> set:
-    return {r["name"] for r in json.loads((ROOT / "research/geography/regions.json").read_text()) if r["owner"] == 1}
 
 
 def build():
@@ -147,7 +157,7 @@ def build():
                   "|---|---|---|---|---|---|---|---|"]
             for n, spot in enumerate(spots, 1):
                 squads = " | ".join(f"{letter}{n}-{s} {DUTY[s - 1]}" for s in (1, 2, 3))
-                d.append(f"| {n}/{letter} | {next(people)} | {next(people)} | {spot} | {KIND[str(n)]} | {squads} |")
+                d.append(f"| {n}/{letter} | {next(people)} | {next(people)} | {post_of(spot, spots)} | {KIND[str(n)]} | {squads} |")
     d += ["", "## Ranger Command", "", f"Chief Hanlon, Camp Golf. Strength {ranger}.", "",
           "| Team | Station | Leader |", "|---|---|---|"]
     d += [f"| {n} | Ranger Station {n} | {who} |" for n, who in RANGERS]

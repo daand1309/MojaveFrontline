@@ -6,6 +6,7 @@ float fDef
 float fG
 float fLock
 float fChance
+float fZ
 float p1
 float p2
 float p4
@@ -119,6 +120,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if iAtk == 2 && GetRandomPercent >= 8
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
@@ -132,7 +136,8 @@ if iAtk > 0
   if iAtk == 8
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
-  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  set fZ to AuxVarGetFlt "_MF_Z40" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
     set o40 to iAtk
     AuxVarSetFlt "_MF_O40" iAtk 0 player
@@ -229,6 +234,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if iAtk == 2 && GetRandomPercent >= 8
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
@@ -242,7 +250,8 @@ if iAtk > 0
   if iAtk == 8
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
-  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  set fZ to AuxVarGetFlt "_MF_Z41" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
     set o41 to iAtk
     AuxVarSetFlt "_MF_O41" iAtk 0 player
@@ -315,6 +324,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if iAtk == 2 && GetRandomPercent >= 8
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
@@ -328,7 +340,8 @@ if iAtk > 0
   if iAtk == 8
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
-  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  set fZ to AuxVarGetFlt "_MF_Z42" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
     set o42 to iAtk
     AuxVarSetFlt "_MF_O42" iAtk 0 player
@@ -425,6 +438,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if iAtk == 2 && GetRandomPercent >= 8
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
@@ -438,7 +454,8 @@ if iAtk > 0
   if iAtk == 8
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
-  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  set fZ to AuxVarGetFlt "_MF_Z43" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
     set o43 to iAtk
     AuxVarSetFlt "_MF_O43" iAtk 0 player

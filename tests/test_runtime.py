@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import gen_runtime as g  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from obscript import Game  # noqa: E402
 
 
 class TestGeneratedScripts(unittest.TestCase):
@@ -23,20 +25,19 @@ class TestGeneratedScripts(unittest.TestCase):
                 self.assertLess(len(text), 24000, name)
 
     def test_ncr_fights_only_by_order(self) -> None:
-        for n, slots in enumerate(g.chunks()):
+        for slots in g.chunks():
             self.assertNotIn("set iAtk to 1\n", g.tick_chunk(slots))
-            for i in slots:
-                if g.REGIONS[i]["hq"] == g.NCR:
-                    self.assertNotIn(f'"_MF_OpTarget" {i} ', g.ncr_chunk(slots))
-        self.assertTrue(all(0 <= g.company_of(i) < len(g.COMPANIES) for i in range(len(g.REGIONS))))
 
-    def test_a_gap_in_the_chain_stalls_the_order(self) -> None:
-        briefs = g.ncr_step(1)
-        for c, (unit, officer, *_) in enumerate(g.COMPANIES):
-            block = briefs.split(f"if fCo == {c}\n")[1].split("\nif fCo ==")[0]
-            self.assertIn(f'"_MF_OpLate" {g.STALL}', block, unit)      # every unit can stall
-            self.assertIsNotNone(officer, unit)                         # no post is left empty
-            self.assertIn("GetDeadCount", block, unit)
+    def test_a_dead_officer_stalls_the_order(self) -> None:
+        for k, (faction, colonel, units) in enumerate(g.COMMANDS):
+            text = g.decide(k) + g.pass_down(k)
+            for name in (colonel, *(captain for captain, _ in units)):
+                self.assertIn(g.officer_form(name), text, name)         # every link has a real person
+            self.assertIn(f"set fT to fT + {g.STALL}", text)
+
+    def test_officers_stand_where_the_ncr_does(self) -> None:
+        held = {r["name"] for r in g.REGIONS if r["owner"] == g.NCR}
+        self.assertFalse([(n, p) for n, p in g.NEW_OFFICERS if p not in held])
 
     def test_no_variable_is_named_like_a_command(self) -> None:
         reserved = (g.ROOT / "research/nvse/reserved_names.txt").read_text().lower().split()
@@ -63,11 +64,16 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertFalse([r for r in near if abs(r[1 + across] - (x, y)[across]) < 80], name)
 
     def test_ranks_match_the_commands(self) -> None:
-        line = [c for c in g.COMPANIES if c[0].endswith("Company")]
+        from army_group import companies
+        line = [c for c in companies() if c[0].endswith("Company")]
         self.assertEqual(len(line), 11)
         for unit, captain, colonel, _ in line:
             self.assertTrue(captain and captain.startswith("Captain "), unit)
             self.assertTrue(colonel.startswith("Colonel ") and colonel in g.OFFICERS, unit)
+        # the officers who pass orders in the game are the ones the army list posts
+        for (_, _, _, captain, places), (_, officer, _, spots) in zip(g.UNITS, line):
+            self.assertEqual(officer, captain)
+            self.assertEqual([g.REGIONS[i]["name"] for i in places], spots)
 
     def test_everyone_stationed_can_be_sent_back(self) -> None:
         self.assertEqual(g.recall().count("MoveTo"), len(g.POSTS) + 15)
@@ -114,6 +120,38 @@ class TestGeneratedScripts(unittest.TestCase):
         # every faction that can lose ground has a home that holds while any of its leaders lives
         self.assertTrue(set(g.ATTACKERS) <= {r["hq"] for r in g.REGIONS})
         self.assertTrue(set(g.ATTACKERS) <= set(g.LEADERS))
+
+
+
+class TestTheWarAsTheScriptsPlayIt(unittest.TestCase):
+    """Runs the generated scripts themselves (tests/obscript.py)."""
+
+    def test_standstill_takes_nothing(self) -> None:
+        war = Game(1, phase=0).play(30)
+        self.assertEqual((war.said("is taken"), war.said("to attack")), (0, 0))
+        self.assertTrue(war.said("to fortify") + war.said("to defend"))
+
+    def test_orders_travel_down_the_chain(self) -> None:
+        war = Game(2).play(30)
+        for text in ("General Oliver orders Colonel", "Caesar orders Legate Lanius", "tells Captain",
+                     "sends", "sits on", "botches", "is fortified"):
+            self.assertTrue(war.said(text), text)
+        self.assertFalse(war.said("tick 1: Captain"))          # nothing is done before the order arrives
+
+    def test_neither_army_runs_away_with_it(self) -> None:
+        start = len(Game().held(g.NCR))
+        for seed in range(1, 7):
+            war = Game(seed).play(60)
+            self.assertTrue(start * 0.4 <= len(war.held(g.NCR)) <= start * 1.2, (seed, len(war.held(g.NCR))))
+            self.assertLessEqual(len(war.held(g.LEGION)), g.cap(g.LEGION), seed)
+            self.assertIn("The Fort", war.held(g.LEGION))        # Caesar lives
+            self.assertTrue(all(war.aux[f"_MF_G{i}"] >= 0 for i in range(len(g.REGIONS))), seed)
+
+    def test_a_dead_officer_is_noticed(self) -> None:
+        war = Game(3)
+        war.dead = {g.officer_form("Colonel Moore").split('"')[3]}
+        war.play(20)
+        self.assertTrue(war.said("Colonel Moore is dead"))
 
 
 if __name__ == "__main__":

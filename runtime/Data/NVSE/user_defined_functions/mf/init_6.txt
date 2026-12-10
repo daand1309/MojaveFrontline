@@ -3,12 +3,22 @@
 begin function {}
 AuxVarSetFlt "_MF_O30" 2 0 player
 AuxVarSetFlt "_MF_G30" 16 0 player
+AuxVarSetFlt "_MF_Z30" 0 0 player
+AuxVarSetFlt "_MF_L30" 0 0 player
 AuxVarSetFlt "_MF_O31" 2 0 player
 AuxVarSetFlt "_MF_G31" 16 0 player
+AuxVarSetFlt "_MF_Z31" 0 0 player
+AuxVarSetFlt "_MF_L31" 0 0 player
 AuxVarSetFlt "_MF_O32" 2 0 player
 AuxVarSetFlt "_MF_G32" 16 0 player
+AuxVarSetFlt "_MF_Z32" 0 0 player
+AuxVarSetFlt "_MF_L32" 0 0 player
 AuxVarSetFlt "_MF_O33" 6 0 player
 AuxVarSetFlt "_MF_G33" 16 0 player
+AuxVarSetFlt "_MF_Z33" 0 0 player
+AuxVarSetFlt "_MF_L33" 0 0 player
 AuxVarSetFlt "_MF_O34" 6 0 player
 AuxVarSetFlt "_MF_G34" 16 0 player
+AuxVarSetFlt "_MF_Z34" 0 0 player
+AuxVarSetFlt "_MF_L34" 0 0 player
 end
