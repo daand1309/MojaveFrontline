@@ -1,6 +1,6 @@
 """How every placed object sits on the ground:  python3 tools/seating.py  (needs the game)
 
-For each prop in forts.json it samples the surface under the whole footprint and reports how far the surface
+For each prop in forts.json and works.json it samples the surface under the whole footprint and reports how far the surface
 rises into the model (buried) and how far the model hangs over it (floating). Exit 1 if anything is bad.
 """
 import json
@@ -27,12 +27,17 @@ def measure(ground, form, x, y, angle, floor, shapes, level):
 def main() -> int:
     forts = json.loads(OUT.read_text())
     wanted = {r[0] for rows in forts.values() for r in rows if ":" not in r[0]}
+    wanted |= {r[0] for kinds in json.loads(OUT.with_name("works.json").read_text()).values()
+               for rows in kinds.values() for r in rows}
     names, shapes = {}, {}
     for _, f, s in records(DEFAULT_GAME / "Data/FalloutNV.esm", KINDS):
         if f"{f:06X}" in wanted:
             names[f"{f:06X}"], shapes[f"{f:06X}"] = text(s, "EDID"), model(text(s, "MODL"))
     # how far each model's origin is meant to be above the ground it stands on
     lift = {p[0]: p[4] for unit in layout() + substation_layout() for p in unit[2]}
+    works = json.loads(OUT.with_name("works.json").read_text())       # the captains' works sit by the same rules
+    for site, kinds in works.items():
+        forts[site] = [row for rows in kinds.values() for row in rows]
     bad = 0
     for site, rows in forts.items():
         centre, items = scene(site)

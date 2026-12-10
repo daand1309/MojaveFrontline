@@ -282,6 +282,23 @@ class TestRaids(unittest.TestCase):
         self.assertGreater(off_dug / (off_dug + hit_dug), off_bare / (off_bare + hit_bare))
 
 
+class TestWorksInTheWorld(unittest.TestCase):
+    def test_every_ncr_place_without_forts_has_a_layout(self) -> None:
+        own = {i for f, _, _, _, places in g.UNITS if f == g.NCR for i in places}
+        for i in own:
+            name = g.REGIONS[i]["name"]
+            if name not in g.FORTS and name != "Hoover Dam":
+                self.assertIn("Wp", g.WORKS[name])
+                self.assertEqual("Kp" in g.WORKS[name], i in dict(g.ROUTES[g.NCR]), name)
+
+    def test_scripts_place_each_work_once_and_keep_it_in_a_save(self) -> None:
+        text = "".join(g.works_script(n) for n in range(len(g.WORK_PARTS)))
+        rows = [r for kinds in g.WORKS.values() for work in kinds.values() for r in work]
+        self.assertEqual(text.count("PlaceAtMe"), len(rows))
+        self.assertEqual(text.count("AuxVarSetRef"), len(rows))     # so each can be removed again
+        self.assertEqual(text.count("MarkForDelete"), len(rows))
+
+
 class TestInitiative(unittest.TestCase):
     def test_captains_build_and_the_works_help(self) -> None:
         war = Game(1).play(60)

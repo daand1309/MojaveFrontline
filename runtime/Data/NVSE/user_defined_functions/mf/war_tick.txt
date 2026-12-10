@@ -65,6 +65,16 @@ ref rforts_0
 ref rforts_1
 ref rforts_2
 ref rforts_3
+ref rworks_0
+ref rworks_1
+ref rworks_2
+ref rworks_3
+ref rworks_4
+ref rworks_5
+ref rworks_6
+ref rworks_7
+ref rworks_8
+ref rworks_9
 ref rrecall
 ref rofficers_0
 ref rofficers_1
@@ -143,6 +153,16 @@ let rforts_0 := CompileScript "mf\forts_0.txt"
 let rforts_1 := CompileScript "mf\forts_1.txt"
 let rforts_2 := CompileScript "mf\forts_2.txt"
 let rforts_3 := CompileScript "mf\forts_3.txt"
+let rworks_0 := CompileScript "mf\works_0.txt"
+let rworks_1 := CompileScript "mf\works_1.txt"
+let rworks_2 := CompileScript "mf\works_2.txt"
+let rworks_3 := CompileScript "mf\works_3.txt"
+let rworks_4 := CompileScript "mf\works_4.txt"
+let rworks_5 := CompileScript "mf\works_5.txt"
+let rworks_6 := CompileScript "mf\works_6.txt"
+let rworks_7 := CompileScript "mf\works_7.txt"
+let rworks_8 := CompileScript "mf\works_8.txt"
+let rworks_9 := CompileScript "mf\works_9.txt"
 let rrecall := CompileScript "mf\recall.txt"
 let rofficers_0 := CompileScript "mf\officers_0.txt"
 let rofficers_1 := CompileScript "mf\officers_1.txt"
@@ -284,6 +304,16 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rforts_1
   call rforts_2
   call rforts_3
+  call rworks_0
+  call rworks_1
+  call rworks_2
+  call rworks_3
+  call rworks_4
+  call rworks_5
+  call rworks_6
+  call rworks_7
+  call rworks_8
+  call rworks_9
   set fMan to AuxVarGetFlt "_MF_Man1" 0 player
   set fWait to AuxVarGetFlt "_MF_Wait1" 0 player
   set fPool to AuxVarGetFlt "_MF_Pool1" 0 player

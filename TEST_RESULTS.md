@@ -138,3 +138,7 @@ when approached.
 
 ## 2026-12-11 — war-game campaigns, field works, colonel authority (NOT yet seen in game)
 64 tests pass (headless). Campaign figures: research/factions/CAMPAIGNS.md. Installed; compile and play unchecked.
+
+## 2026-12-11 — captains' works in the world (NOT yet seen in game)
+66 tests pass; `tools/seating.py` reports 0 badly seated pieces against the game's meshes; five checkpoints and a
+watch post checked by render only.

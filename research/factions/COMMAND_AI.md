@@ -44,8 +44,10 @@ chain of command.
   winning back a road post, goes up to the leader. Captains carry out what the colonel passes down.
 - **NCR captains** also put up field works on their own, if stores allow and they get round to it. A *checkpoint*
   (road posts, 10 supplies) protects the wagons and helps beat off raids; a *watch post* (5 supplies) helps beat off
-  raids on that place and its neighbours. Both are lost with the place. They exist in the war's rules only: nothing
-  is built in the game world yet.
+  raids on that place and its neighbours. Both are lost with the place. In the world a
+  checkpoint is sandbags and barriers across the road with the NCR flag, and a watch post a guard tower and fire
+  (`tools/works.py` lays them out; places that already have forts, and Hoover Dam, get none). Nobody is posted
+  there yet.
 - Any raid can be beaten off (20%, more with fortification and works), which costs the raiders their men.
 - At standstill nobody attacks or raids, but both armies still defend and fortify.
 - A dead officer in the chain adds a day to every message that has to pass through that post.

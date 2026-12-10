@@ -6,6 +6,7 @@ figures. Output goes to research/sites/3d/ and is not committed: it is drawn fro
 import json
 import struct
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -43,17 +44,16 @@ FIGURE = np.concatenate([box(-14, -9, 0, -3, 9, 62), box(3, -9, 0, 14, 9, 62), b
                          box(-9, -9, 110, 9, 9, 128)])
 
 
-def scene(name: str):
-    """(marker position, [(kind, label, triangles in world space)])."""
-    marker = next(r for r in json.loads((ROOT / "research/geography/regions.json").read_text())
-                  if r["name"] == name)["marker"]
+@lru_cache(maxsize=1)
+def world():
+    """(base objects, land, placed objects, people, positions by form id) of the Mojave, read once."""
     esm = DEFAULT_GAME / "Data/FalloutNV.esm"
     base = {f: (text(s, "EDID"), text(s, "MODL")) for _, f, s in records(esm, KINDS)}
-    land, refs, people, world, cell, centre = {}, [], [], None, None, None
+    land, refs, people, spots, world_name, cell = {}, [], [], {}, None, None
     for rtype, formid, subs in records(esm, {"WRLD"}):
         if rtype == "WRLD":
-            world = text(subs, "EDID")
-        elif world != "WastelandNV":
+            world_name = text(subs, "EDID")
+        elif world_name != "WastelandNV":
             continue
         elif rtype == "CELL":
             cell = struct.unpack_from("<ii", subs["XCLC"][0]) if "XCLC" in subs else None
@@ -61,13 +61,21 @@ def scene(name: str):
             land[cell] = subs["VHGT"][0]
         elif rtype in ("REFR", "ACHR") and "DATA" in subs:
             data = struct.unpack_from("<6f", subs["DATA"][0])
-            if f"{formid:06X}" == marker:
-                centre = np.array(data[:3])
+            spots[f"{formid:06X}"] = data[:3]
             if rtype == "ACHR":
                 people.append(data)
             elif "NAME" in subs:
                 scale = struct.unpack_from("<f", subs["XSCL"][0])[0] if "XSCL" in subs else 1.0
                 refs.append((struct.unpack_from("<I", subs["NAME"][0])[0], data, scale))
+    return base, land, refs, people, spots
+
+
+def scene(name: str):
+    """(marker position, [(kind, label, triangles in world space)])."""
+    marker = next(r for r in json.loads((ROOT / "research/geography/regions.json").read_text())
+                  if r["name"] == name)["marker"]
+    base, land, refs, people, spots = world()
+    centre = np.array(spots[marker])
 
     near = lambda p: abs(p[0] - centre[0]) < RADIUS and abs(p[1] - centre[1]) < RADIUS
     items = []
@@ -95,6 +103,9 @@ def scene(name: str):
 
     place = lambda dx, dy, dz, deg, tris: tris @ rotation(0, 0, np.radians(deg)).T + centre + (dx, dy, dz)
     forts = json.loads((ROOT / "research/geography/forts.json").read_text()).get(name, [])
+    works = ROOT / "research/geography/works.json"
+    if works.exists():
+        forts = forts + [row for rows in json.loads(works.read_text()).get(name, {}).values() for row in rows]
     for form, dx, dy, dz, deg in forts:
         mod, _, formid = form.rpartition(":")
         if mod:
