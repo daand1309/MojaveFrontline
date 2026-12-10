@@ -53,6 +53,7 @@ ref rncr_step2
 ref rncr_step3
 ref rcourier
 ref rncr_hq
+ref rofficers
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -105,6 +106,10 @@ let rncr_step2 := CompileScript "mf\ncr_step2.txt"
 let rncr_step3 := CompileScript "mf\ncr_step3.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rncr_hq := CompileScript "mf\ncr_hq.txt"
+let rofficers := CompileScript "mf\officers.txt"
+if AuxVarGetFlt "*_MF_Hello" 0 player == 1
+  call rofficers
+endif
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
 if fVer != 3
   AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player

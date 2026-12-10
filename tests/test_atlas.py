@@ -24,6 +24,17 @@ class TestProjection(unittest.TestCase):
                                                               {"STAT", "LIGH", "MSTT"})}
         self.assertEqual(wanted - found, set())
 
+    def test_plugin_reads_back(self) -> None:
+        import tempfile
+        import gen_plugin
+        from esm import records, text
+        with tempfile.NamedTemporaryFile(suffix=".esp") as fh:
+            fh.write(gen_plugin.build())
+            fh.flush()
+            got = [(f, text(s, "FULL"), len(s["ACBS"][0])) for _, f, s in records(fh.name, {"NPC_"})]
+        self.assertEqual(got[0], (0x01000800, "Captain Jinx", 24))
+        self.assertEqual(len(got), len(gen_plugin.NEW_OFFICERS))
+
 
 if __name__ == "__main__":
     unittest.main()

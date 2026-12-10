@@ -50,6 +50,7 @@ ref r47
 ref r48
 ref r49
 ref r50
+ref r51
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -101,7 +102,8 @@ let r47 := CompileScript "mf\ncr_step2.txt"
 let r48 := CompileScript "mf\ncr_step3.txt"
 let r49 := CompileScript "mf\courier.txt"
 let r50 := CompileScript "mf\ncr_hq.txt"
-if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19 && r20 && r21 && r22 && r23 && r24 && r25 && r26 && r27 && r28 && r29 && r30 && r31 && r32 && r33 && r34 && r35 && r36 && r37 && r38 && r39 && r40 && r41 && r42 && r43 && r44 && r45 && r46 && r47 && r48 && r49 && r50
+let r51 := CompileScript "mf\officers.txt"
+if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19 && r20 && r21 && r22 && r23 && r24 && r25 && r26 && r27 && r28 && r29 && r30 && r31 && r32 && r33 && r34 && r35 && r36 && r37 && r38 && r39 && r40 && r41 && r42 && r43 && r44 && r45 && r46 && r47 && r48 && r49 && r50 && r51
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
   AuxVarSetFlt "*_MF_Hello" 1 0 player
   AuxVarSetFlt "_MF_Phase" 0 0 player

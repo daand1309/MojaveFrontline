@@ -34,7 +34,8 @@ class TestGeneratedScripts(unittest.TestCase):
         for c, (unit, officer, *_) in enumerate(g.COMPANIES):
             block = briefs.split(f"if fCo == {c}\n")[1].split("\nif fCo ==")[0]
             self.assertIn(f'"_MF_OpLate" {g.STALL}', block, unit)      # every unit can stall
-            self.assertEqual("GetDeadCount" in block, officer is not None, unit)   # vacant: always stalls
+            self.assertIsNotNone(officer, unit)                         # no post is left empty
+            self.assertIn("GetDeadCount", block, unit)
 
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)

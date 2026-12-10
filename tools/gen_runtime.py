@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from army_group import OFFICERS, companies     # noqa: E402
+from army_group import NEW_OFFICERS, OFFICERS, PLUGIN, companies     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
@@ -59,7 +59,7 @@ def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
 
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq"]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", "officers"]
 
 
 def cap(f: int) -> int:
@@ -74,7 +74,8 @@ def war_main() -> str:
     count = range(len(chunks()))
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in PARTS]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in PARTS]
-    L += ['set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
+    L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', "  call rofficers", "endif",
+          'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
           f"if fVer != {VERSION}",
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
           '  AuxVarSetFlt "_MF_Tick" 0 0 player']
@@ -305,6 +306,11 @@ STALL = 4              # war ticks (a day) an order waits at a gap in the chain 
 STEPS = range(4)       # 0 HQ order, 1 colonel's plan, 2 captain's brief, 3 the unit moves out
 
 
+def officer_form(name: str) -> str:
+    mod, _, formid = OFFICERS[name].rpartition(":")
+    return f'GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"'
+
+
 def gap(officer: str | None, strength: int, text: str) -> list[str]:
     """Stall the order at a missing officer: always if the post is vacant, otherwise if they are dead."""
     stall = [f'MessageExAlt 8 "{text}"', ops_line(text), f'AuxVarSetFlt "_MF_OpLate" {STALL} 0 player',
@@ -312,7 +318,7 @@ def gap(officer: str | None, strength: int, text: str) -> list[str]:
              f'AuxVarSetFlt "_MF_OpLead" (fLead * {strength} / 100) 0 player']
     if officer not in OFFICERS:
         return stall
-    return [f'set rOff to GetFormFromMod "FalloutNV.esm" "{OFFICERS[officer]}"',
+    return [f"set rOff to {officer_form(officer)}",
             "if GetDeadCount rOff > 0", *("  " + line for line in stall), "endif"]
 
 
@@ -431,6 +437,21 @@ def ncr_chunk(slots) -> str:
     return function(variables, L)
 
 
+def place_officers() -> str:
+    """Put each added officer in the world once per save; a dead one is not replaced."""
+    marker = {r["name"]: r["marker"] for r in REGIONS}
+    L = [f'set rBase to GetFormFromMod "{PLUGIN}" "000800"',
+         "if rBase == 0", f'  MessageExAlt 8 "Mojave Frontlines: enable {PLUGIN} for the new officers"', "endif"]
+    for n, (name, post) in enumerate(NEW_OFFICERS):
+        L += [f"set rBase to {officer_form(name)}",
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player == 0',
+              f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
+              "  set rNpc to rMarker.PlaceAtMe rBase 1",
+              "  if rNpc", f'    AuxVarSetFlt "_MF_Npc{n}" 1 0 player',
+              f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
+    return function(["ref rBase", "ref rMarker", "ref rNpc"], L)
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -470,6 +491,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
+    "user_defined_functions/mf/officers.txt": place_officers,
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
     "plugins/scripts/ln_mf_props.txt": loader("checkpoint", ["checkpoint"], [

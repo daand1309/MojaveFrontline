@@ -1,3 +1,4 @@
 checkpoints/*.json
 __pycache__/
 *.pyc
+runtime/Data/MojaveFrontlines.esp

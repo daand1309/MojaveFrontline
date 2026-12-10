@@ -8,8 +8,8 @@ begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fCo to AuxVarGetFlt "_MF_OpCo" 0 player
 if fCo == 0
-  MessageExAlt 6 "the A Company sergeant briefs the platoon leaders of A Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: the A Company sergeant briefs the platoon leaders of A Company%r" fTick
+  MessageExAlt 6 "Sergeant Andrews briefs the platoon leaders of A Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Sergeant Andrews briefs the platoon leaders of A Company%r" fTick
 endif
 if fCo == 1
   MessageExAlt 6 "Lieutenant Monroe briefs the platoon leaders of B Company"
@@ -20,16 +20,16 @@ if fCo == 2
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles briefs the platoon leaders of C Company%r" fTick
 endif
 if fCo == 3
-  MessageExAlt 6 "the D Company sergeant briefs the platoon leaders of D Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: the D Company sergeant briefs the platoon leaders of D Company%r" fTick
+  MessageExAlt 6 "Captain, D Company briefs the platoon leaders of D Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Captain, D Company briefs the platoon leaders of D Company%r" fTick
 endif
 if fCo == 4
   MessageExAlt 6 "Lieutenant Romanowski briefs the platoon leaders of E Company"
   WriteStringToFile "mf_ops.log" 1 "tick %g: Lieutenant Romanowski briefs the platoon leaders of E Company%r" fTick
 endif
 if fCo == 5
-  MessageExAlt 6 "the F Company sergeant briefs the platoon leaders of F Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: the F Company sergeant briefs the platoon leaders of F Company%r" fTick
+  MessageExAlt 6 "Captain Jinx briefs the platoon leaders of F Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Jinx briefs the platoon leaders of F Company%r" fTick
 endif
 if fCo == 6
   MessageExAlt 6 "Tech Sergeant Reyes briefs the platoon leaders of G Company"
@@ -60,8 +60,8 @@ if fCo == 12
   WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Ericsen briefs the platoon leaders of Ranger team Bravo%r" fTick
 endif
 if fCo == 13
-  MessageExAlt 6 "the Ranger team Charlie sergeant briefs the platoon leaders of Ranger team Charlie"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: the Ranger team Charlie sergeant briefs the platoon leaders of Ranger team Charlie%r" fTick
+  MessageExAlt 6 "Ranger, Charlie Team briefs the platoon leaders of Ranger team Charlie"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger, Charlie Team briefs the platoon leaders of Ranger team Charlie%r" fTick
 endif
 if fCo == 14
   MessageExAlt 6 "Ranger Pason briefs the platoon leaders of Ranger team Delta"

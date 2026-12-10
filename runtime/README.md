@@ -11,3 +11,6 @@ JIP LN required).
 - Browser view: `python3 tools/dashboard.py`, then http://127.0.0.1:8765.
 
 This is a simpler rule set than `sim/`: no supply, morale or commanders, and the game's random numbers.
+
+`MojaveFrontlines.esp` (added officers) is built from your own game files with `python3 tools/gen_plugin.py`;
+it is not committed because its records are copied from `FalloutNV.esm`. Enable it in `plugins.txt`.
