@@ -19,4 +19,5 @@ In-game runtime tests: **none run.**
 
 ## 2026-12-10 — runtime probe, part 1 (in game, run by the user)
 xNVSE 6.4.9 + JIP LN 57.30 under GE-Proton: Script Runner compiled `ln_mf_probe.txt` with no errors; new game wrote
-`probe load count 1` to `mf_probe.log`. Persistence across save/load: **not yet run**.
+`probe load count 1` to `mf_probe.log`. Part 2: after save, relaunch and load, the log shows `probe load count 2`, and the `.nvse` co-save holds the
+variable. **Persistence across save/load works.** Not tested: loading an older save, main-loop callback.

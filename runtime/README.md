@@ -1,4 +1,4 @@
-# Runtime probe (UNTESTED in game)
+# Runtime probe (passed in game 2026-12-10)
 
 Proves two assumptions before the kernel is ported: JIP's Script Runner compiles and runs our text scripts, and
 a `_MF` aux variable survives save/load.

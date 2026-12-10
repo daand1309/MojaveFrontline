@@ -8,7 +8,7 @@
 - Runtime path read from xNVSE/JIP source; probe script written.
 
 ## Not done
-- Nothing has run in game. No runtime kernel, world objects or UI.
+- Proven in game: Script Runner and aux-variable persistence. No runtime kernel, world objects or UI yet.
 - Decomp capability audit, route atlas, mod survey, independent review.
 
 ## Known problems
@@ -16,6 +16,5 @@
 - Protected-commander list is provisional (D-012).
 
 ## Next
-1. T-007: run the probe (needs the user).
+1. Prove the main-loop tick callback, then port the state store.
 2. T-008: occupation balance.
-3. Port the state store once the probe passes.

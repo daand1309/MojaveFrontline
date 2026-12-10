@@ -8,7 +8,7 @@
 | T-004 | REVIEW | Sonnet 5.5 (self) | Kernel review; independent review still wanted | `reports/REPOSITORY_RECOVERY.md` |
 | T-005 | BACKLOG | - | Architecture review: save migration, determinism | `reports/REVIEW_ARCH_V01.md` |
 | T-006 | BACKLOG | - | Visual inspection | - |
-| T-007 | BLOCKED (user) | user | Run `runtime/` probe in a game copy with xNVSE + JIP LN | `TEST_RESULTS.md` |
+| T-007 | COMPLETE | user | Run `runtime/` probe in a game copy with xNVSE + JIP LN | `TEST_RESULTS.md` |
 | T-008 | READY | - | Occupation delay/cost so territory stops ping-ponging (R-13) | `sim/` |
 | T-009 | BACKLOG | - | FNV decomp capability audit (actors, cells, navmesh, UI, save) | `research/engine/` |
 | T-010 | BACKLOG | - | Mojave route atlas from ESM cells and navmeshes | `research/geography/` |
