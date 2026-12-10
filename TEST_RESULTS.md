@@ -35,3 +35,7 @@ Dashboard served the starting map and five emblems. `ln_mf_war.txt` and `ln_mf_u
 `Max script expression length inside parenthesis (512 characters) exceeded` for both inline functions. Fixed by
 compiling function files with `CompileScript` (`user_defined_functions/mf/`); `mf_load.log` records the result.
 The fixed version has **not yet run**.
+
+## 2026-12-10 — war slice running in game (user)
+Both function files compiled (`mf_load.log`); the user saw the "is running" message from the war loop.
+Not yet confirmed in game: captures, marker names, F10.
