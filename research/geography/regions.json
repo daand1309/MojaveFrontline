@@ -7,6 +7,7 @@
   "fort": 1,
   "garrison": 24,
   "owner": 1,
+  "hq": 0,
   "near": [
    1,
    23,
@@ -23,6 +24,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 0,
   "near": [
    0,
    23,
@@ -37,6 +39,7 @@
   "fort": 1,
   "garrison": 24,
   "owner": 1,
+  "hq": 0,
   "near": [
    22,
    30,
@@ -51,6 +54,7 @@
   "fort": 2,
   "garrison": 32,
   "owner": 1,
+  "hq": 0,
   "near": [
    16,
    17,
@@ -66,6 +70,7 @@
   "fort": 1,
   "garrison": 24,
   "owner": 0,
+  "hq": 0,
   "near": [
    18,
    21,
@@ -82,6 +87,7 @@
   "fort": 2,
   "garrison": 32,
   "owner": 1,
+  "hq": 0,
   "near": [
    11,
    12,
@@ -94,9 +100,10 @@
   "marker": "13A66A",
   "u": 0.5285,
   "v": 0.2159,
-  "fort": 4,
+  "fort": 5,
   "garrison": 40,
   "owner": 3,
+  "hq": 3,
   "near": [
    11,
    26,
@@ -112,6 +119,7 @@
   "fort": 3,
   "garrison": 24,
   "owner": 4,
+  "hq": 4,
   "near": [
    10,
    36,
@@ -124,8 +132,9 @@
   "u": 0.6681,
   "v": 0.1709,
   "fort": 4,
-  "garrison": 40,
+  "garrison": 24,
   "owner": 5,
+  "hq": 5,
   "near": [
    25,
    26,
@@ -141,6 +150,7 @@
   "fort": 3,
   "garrison": 40,
   "owner": 1,
+  "hq": 1,
   "near": [
    16,
    17,
@@ -156,6 +166,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    7,
    32,
@@ -172,6 +183,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    5,
    6,
@@ -189,6 +201,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    5,
    11,
@@ -204,6 +217,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    14,
    15,
@@ -219,6 +233,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    13,
    15,
@@ -233,6 +248,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    13,
    14,
@@ -249,6 +265,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    3,
    9,
@@ -265,6 +282,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    3,
    9,
@@ -280,6 +298,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    4,
    19,
@@ -294,6 +313,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    15,
    18,
@@ -308,6 +328,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    35,
    37,
@@ -324,6 +345,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    4,
    30,
@@ -338,6 +360,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    2,
    29,
@@ -352,6 +375,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    0,
    1,
@@ -366,6 +390,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    13,
    25,
@@ -381,6 +406,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    8,
    24,
@@ -395,6 +421,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 1,
+  "hq": 0,
   "near": [
    6,
    8,
@@ -412,6 +439,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 0,
   "near": [
    9,
    17,
@@ -426,6 +454,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 0,
   "near": [
    3,
    4,
@@ -440,6 +469,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 0,
   "near": [
    3,
    22,
@@ -455,6 +485,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 0,
   "near": [
    1,
    2,
@@ -470,6 +501,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 2,
+  "hq": 2,
   "near": [
    2,
    22,
@@ -484,6 +516,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 6,
+  "hq": 0,
   "near": [
    10,
    36,
@@ -498,6 +531,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 6,
+  "hq": 0,
   "near": [
    6,
    10,
@@ -513,6 +547,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 6,
+  "hq": 0,
   "near": [
    6,
    11,
@@ -528,6 +563,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 6,
+  "hq": 0,
   "near": [
    20,
    39,
@@ -542,6 +578,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 4,
+  "hq": 0,
   "near": [
    7,
    10,
@@ -557,6 +594,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 0,
   "near": [
    20,
    46,
@@ -571,6 +609,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 7,
   "near": [
    0,
    39,
@@ -588,6 +627,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 0,
   "near": [
    20,
    35,
@@ -604,6 +644,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 0,
   "near": [
    0,
    23,
@@ -620,6 +661,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 0,
   "near": [
    38,
    40,
@@ -634,6 +676,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 7,
+  "hq": 0,
   "near": [
    0,
    35,
@@ -647,9 +690,10 @@
   "marker": "15DA0A",
   "u": 0.6722,
   "v": 0.1082,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 5,
+  "hq": 0,
   "near": [
    8,
    26,
@@ -661,9 +705,10 @@
   "marker": "15DA09",
   "u": 0.7115,
   "v": 0.0968,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 5,
+  "hq": 0,
   "near": [
    8,
    24,
@@ -675,9 +720,10 @@
   "marker": "0CDA74",
   "u": 0.5071,
   "v": 0.5863,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 9,
+  "hq": 9,
   "near": [
    20,
    39,
@@ -692,6 +738,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 8,
+  "hq": 0,
   "near": [
    5,
    11,
@@ -707,6 +754,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 8,
+  "hq": 0,
   "near": [
    5,
    12,
@@ -719,9 +767,10 @@
   "marker": "15E8AA",
   "u": 0.6135,
   "v": 0.4076,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 10,
+  "hq": 10,
   "near": [
    12,
    13,
@@ -733,9 +782,10 @@
   "marker": "15A2E6",
   "u": 0.3137,
   "v": 0.2709,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 11,
+  "hq": 11,
   "near": [
    7,
    10,
@@ -748,9 +798,10 @@
   "marker": "092898",
   "u": 0.5323,
   "v": 0.6654,
-  "fort": 4,
-  "garrison": 40,
+  "fort": 0,
+  "garrison": 16,
   "owner": 12,
+  "hq": 12,
   "near": [
    4,
    21,
@@ -766,6 +817,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 13,
+  "hq": 13,
   "near": [
    18,
    19,
@@ -781,6 +833,7 @@
   "fort": 0,
   "garrison": 16,
   "owner": 0,
+  "hq": 0,
   "near": [
    9,
    24,

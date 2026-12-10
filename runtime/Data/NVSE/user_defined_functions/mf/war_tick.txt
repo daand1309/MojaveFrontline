@@ -36,6 +36,7 @@ ref rinit_7
 ref rinit_8
 ref rinit_9
 ref rinit_10
+ref rcourier
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -71,33 +72,23 @@ let rinit_7 := CompileScript "mf\init_7.txt"
 let rinit_8 := CompileScript "mf\init_8.txt"
 let rinit_9 := CompileScript "mf\init_9.txt"
 let rinit_10 := CompileScript "mf\init_10.txt"
+let rcourier := CompileScript "mf\courier.txt"
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
-if fVer != 2
-  if fVer == 0
-    AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
-    call rinit_0
-    call rinit_1
-    call rinit_2
-    call rinit_3
-    call rinit_4
-    call rinit_5
-    call rinit_6
-    call rinit_7
-    call rinit_8
-    call rinit_9
-    call rinit_10
-  else
-    call rinit_2
-    call rinit_3
-    call rinit_4
-    call rinit_5
-    call rinit_6
-    call rinit_7
-    call rinit_8
-    call rinit_9
-    call rinit_10
-  endif
-  AuxVarSetFlt "_MF_Ver" 2 0 player
+if fVer != 3
+  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
+  AuxVarSetFlt "_MF_Tick" 0 0 player
+  call rinit_0
+  call rinit_1
+  call rinit_2
+  call rinit_3
+  call rinit_4
+  call rinit_5
+  call rinit_6
+  call rinit_7
+  call rinit_8
+  call rinit_9
+  call rinit_10
+  AuxVarSetFlt "_MF_Ver" 3 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
@@ -113,6 +104,7 @@ if fNow >= fNext
   AuxVarSetFlt "_MF_Tick" fTick 0 player
   AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
+  call rcourier
   call rtick_0
   call rtick_1
   call rtick_2
@@ -127,7 +119,9 @@ if fNow >= fNext
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   AuxVarSetFlt "*_MF_Dirty" 0 0 player
-  WriteStringToFile "mf_state.txt" 0 "T %g %g%r" fTick fNow
+  call rcourier
+  set fVer to AuxVarGetFlt "_MF_Phase" 0 player
+  WriteStringToFile "mf_state.txt" 0 "T %g %g %g%r" fTick fNow fVer
   AuxVarSetFlt "*_MF_C1" 0 0 player
   AuxVarSetFlt "*_MF_C2" 0 0 player
   AuxVarSetFlt "*_MF_C3" 0 0 player

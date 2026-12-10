@@ -48,3 +48,8 @@ User confirmed in game (2026-12-10): pop-ups, renamed map markers and the F10 re
 ## 2026-12-10 — war expanded to 53 places (NOT yet run in game)
 Unit tests pass; a Python copy of the tick rule gives about 5 captures in 3 days and 210-270 in 180 days,
 with NCR usually ahead. Saves from the ten-place slice are upgraded (first ten slots unchanged).
+
+## 2026-12-10 — HQs, faction caps, courier war phases (NOT yet run in game)
+Python copy of the rule (open war, 10 seeds): after 180 days NCR ~18, Legion ~15, Khans ~5, Powder Gangers ~4,
+Fiends ~1 places. Quest checks (`GetQuestCompleted`) and leader checks (`GetDeadCount`) are unverified in game.
+Saves restart the war from the map (version 3). F11 forces a war phase for testing.

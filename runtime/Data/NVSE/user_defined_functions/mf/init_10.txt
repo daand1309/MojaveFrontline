@@ -2,7 +2,7 @@
 
 begin function {}
 AuxVarSetFlt "_MF_O50" 12 0 player
-AuxVarSetFlt "_MF_G50" 40 0 player
+AuxVarSetFlt "_MF_G50" 16 0 player
 AuxVarSetFlt "_MF_O51" 13 0 player
 AuxVarSetFlt "_MF_G51" 16 0 player
 AuxVarSetFlt "_MF_O52" 0 0 player

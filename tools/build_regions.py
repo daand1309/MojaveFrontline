@@ -22,8 +22,10 @@ FIRST = [("Primm", 1, 24, 1), ("Nipton", 0, 16, 2), ("Camp Searchlight", 1, 24, 
          ("Freeside's North Gate", 5, 40, 3), ("Red Rock Canyon", 3, 24, 4),
          ("Nellis Air Force Base", 4, 24, 5), ("Hoover Dam", 3, 40, 1)]
 RENAME = {"Freeside's North Gate": "The Strip"}
-# quest factions that never attack: their homes are too strong for any attacker to take
-SAFE = [HOLDER.index(h) for h in ("HOUSE", "BOOMERS", "BOS", "FOLLOWERS", "REMNANTS", "BRIGHT")]
+# faction index -> the place its leader sits (the Fort has no Mojave marker; Cottonwood Cove leads to it)
+HQ = {"Hoover Dam": 1, "Cottonwood Cove": 2, "Freeside's North Gate": 3, "Red Rock Canyon": 4,
+      "Nellis Air Force Base": 5, "NCR Correctional Facility": 7, "Hidden Valley": 9, "Follower's Outpost": 10,
+      "Remnants Bunker": 11, "REPCONN Test Site": 12, "Black Mountain": 13}
 
 
 def marker_ids(game=DEFAULT_GAME) -> dict:
@@ -41,9 +43,8 @@ def build() -> list:
     ids = marker_ids()
     first = {name for name, *_ in FIRST}
     rows = FIRST + [(n, 0, 16, HOLDER.index(h)) for n, (h, _, _) in places.items() if n not in first]
-    rows = [(n, 4, 40, o) if o in SAFE else (n, fort, g, o) for n, fort, g, o in rows]
     out = [{"name": RENAME.get(n, n), "marker": ids[n], "u": round(places[n][1], 4),
-            "v": round(places[n][2], 4), "fort": fort, "garrison": g, "owner": owner}
+            "v": round(places[n][2], 4), "fort": fort, "garrison": g, "owner": HQ.get(n, owner), "hq": HQ.get(n, 0)}
            for n, fort, g, owner in rows]
 
     def dist(a, b):

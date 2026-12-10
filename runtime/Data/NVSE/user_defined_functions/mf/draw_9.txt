@@ -70,7 +70,7 @@ if fO == 8
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Hidden Valley"
+  rM.SetMapMarkerName "[Brotherhood HQ] Hidden Valley"
   set c9 to c9 + 1
 endif
 if fO == 10
@@ -254,7 +254,7 @@ if fO == 9
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Follower's Outpost"
+  rM.SetMapMarkerName "[Followers HQ] Follower's Outpost"
   set c10 to c10 + 1
 endif
 if fO == 11
@@ -318,7 +318,7 @@ if fO == 10
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Remnants Bunker"
+  rM.SetMapMarkerName "[Remnants HQ] Remnants Bunker"
   set c11 to c11 + 1
 endif
 if fO == 12

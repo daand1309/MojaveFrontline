@@ -82,7 +82,7 @@ if fO == 11
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] REPCONN Test Site"
+  rM.SetMapMarkerName "[Bright HQ] REPCONN Test Site"
   set c12 to c12 + 1
 endif
 if fO == 13
@@ -146,7 +146,7 @@ if fO == 12
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Black Mountain"
+  rM.SetMapMarkerName "[Utobitha HQ] Black Mountain"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 51 %g %g%r" fO fG

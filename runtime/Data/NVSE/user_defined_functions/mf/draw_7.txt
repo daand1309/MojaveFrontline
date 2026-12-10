@@ -242,7 +242,7 @@ if fO == 6
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] NCR Correctional Facility"
+  rM.SetMapMarkerName "[Powder Gangers HQ] NCR Correctional Facility"
   set c7 to c7 + 1
 endif
 if fO == 8

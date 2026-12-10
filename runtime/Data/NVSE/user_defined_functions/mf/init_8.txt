@@ -8,7 +8,7 @@ AuxVarSetFlt "_MF_G41" 16 0 player
 AuxVarSetFlt "_MF_O42" 7 0 player
 AuxVarSetFlt "_MF_G42" 16 0 player
 AuxVarSetFlt "_MF_O43" 5 0 player
-AuxVarSetFlt "_MF_G43" 40 0 player
+AuxVarSetFlt "_MF_G43" 16 0 player
 AuxVarSetFlt "_MF_O44" 5 0 player
-AuxVarSetFlt "_MF_G44" 40 0 player
+AuxVarSetFlt "_MF_G44" 16 0 player
 end

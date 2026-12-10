@@ -102,7 +102,7 @@ if fO == 1
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Cottonwood Cove"
+  rM.SetMapMarkerName "[Legion HQ] Cottonwood Cove"
   set c2 to c2 + 1
 endif
 if fO == 3

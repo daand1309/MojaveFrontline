@@ -8,7 +8,7 @@ AuxVarSetFlt "_MF_G6" 40 0 player
 AuxVarSetFlt "_MF_O7" 4 0 player
 AuxVarSetFlt "_MF_G7" 24 0 player
 AuxVarSetFlt "_MF_O8" 5 0 player
-AuxVarSetFlt "_MF_G8" 40 0 player
+AuxVarSetFlt "_MF_G8" 24 0 player
 AuxVarSetFlt "_MF_O9" 1 0 player
 AuxVarSetFlt "_MF_G9" 40 0 player
 end

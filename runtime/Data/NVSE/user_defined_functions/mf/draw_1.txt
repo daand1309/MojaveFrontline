@@ -106,7 +106,7 @@ if fO == 2
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] The Strip"
+  rM.SetMapMarkerName "[House HQ] The Strip"
   set c3 to c3 + 1
 endif
 if fO == 4
@@ -170,7 +170,7 @@ if fO == 3
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Red Rock Canyon"
+  rM.SetMapMarkerName "[Khans HQ] Red Rock Canyon"
   set c4 to c4 + 1
 endif
 if fO == 5
@@ -234,7 +234,7 @@ if fO == 4
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Nellis Air Force Base"
+  rM.SetMapMarkerName "[Boomers HQ] Nellis Air Force Base"
   set c5 to c5 + 1
 endif
 if fO == 6
@@ -278,7 +278,7 @@ if fO == 0
   rM.SetMapMarkerName "[---] Hoover Dam"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Hoover Dam"
+  rM.SetMapMarkerName "[NCR HQ] Hoover Dam"
   set c1 to c1 + 1
 endif
 if fO == 2

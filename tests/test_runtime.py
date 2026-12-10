@@ -32,11 +32,14 @@ class TestGeneratedScripts(unittest.TestCase):
                 todo.append(n)
         self.assertEqual(len(seen), len(g.REGIONS))
 
-    def test_quest_faction_homes_cannot_be_taken(self) -> None:
-        best = max(power for *_, power in g.FACTIONS.values()) * 149 / 100
-        for place in g.REGIONS:
-            if g.FACTIONS.get(place["owner"], ("",))[0] in ("House", "Boomers", "Brotherhood", "Remnants"):
-                self.assertGreater(place["garrison"] * (1 + 0.18 * place["fort"]) * 0.9, best, place["name"])
+    def test_hqs_and_quest_homes_cannot_be_attacked(self) -> None:
+        for n, slots in enumerate(g.chunks()):
+            text = g.tick_chunk(slots)
+            for i in slots:
+                place = g.REGIONS[i]
+                attacked = f'"_MF_O{i}" iAtk' in text
+                self.assertEqual(attacked, not (place["hq"] or place["owner"] in g.SAFE), place["name"])
+        self.assertEqual(len([r for r in g.REGIONS if r["hq"]]), 11)
 
 
 if __name__ == "__main__":

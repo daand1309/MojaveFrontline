@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_runtime import FACTIONS, REGIONS     # noqa: E402
+from gen_runtime import FACTIONS, LEADERS, PHASES, REGIONS     # noqa: E402
 
 GAME = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "games/Fallout - New Vegas")
 COLOR = {0: "#555", 1: "#c8a45a", 2: "#b3261e", 3: "#3b78c2", 4: "#d9822b", 5: "#3f8f8f", 6: "#d46fd4",
@@ -52,7 +52,7 @@ def read_state():
         for line in path.read_text(errors="replace").splitlines():
             p = line.split()
             if p[:1] == ["T"]:
-                tick = (float(p[1]), float(p[2]))
+                tick = (float(p[1]), float(p[2]), int(float(p[3])) if len(p) > 3 else 0)
             elif p[:1] == ["R"]:
                 state[int(p[1])] = (int(float(p[2])), float(p[3]))
     return tick, state
@@ -68,7 +68,7 @@ def read_events(limit=30):
 
 def page() -> str:
     tick, state = read_state()
-    when = f"war tick {tick[0]:g}, game hour {tick[1]:.1f}" if tick else \
+    when = f"war tick {tick[0]:g}, game hour {tick[1]:.1f}, {PHASES[tick[2]]}" if tick else \
         "no state from the game yet - showing the starting map"
     at = [(round(r["u"] * 1024), round(r["v"] * 1024)) for r in REGIONS]
     svg = ['<image href="/map.png" width="1024" height="1024"/>']
@@ -82,6 +82,10 @@ def page() -> str:
         held[owner] = held.get(owner, 0) + 1
         svg.append(f'<circle cx="{x}" cy="{y}" r="11" fill="#111" stroke="{COLOR[owner]}" stroke-width="4">'
                    f'<title>{name}: {label}, garrison {garrison:g}</title></circle>')
+        if place["hq"]:
+            who = ", ".join(sorted({n for n, _ in LEADERS.get(place["hq"], [])})) or "headquarters"
+            svg.append(f'<path d="M{x + 8} {y - 4}v-24h20l-6 7 6 7h-20" fill="{COLOR[place["hq"]]}" stroke="#fff">'
+                       f'<title>{FACTIONS[place["hq"]][0]} HQ: {html.escape(who)}</title></path>')
         if owner and FACTIONS[owner][1]:
             svg.append(f'<image href="/icon/{owner}.png" x="{x - 9}" y="{y - 9}" width="18" height="18"/>')
         svg.append(f'<text x="{x}" y="{y + 22}" fill="{COLOR[owner]}">{name}</text>')
