@@ -219,11 +219,15 @@ class TestSupply(unittest.TestCase):
                     self.assertLessEqual(war.aux[f"_MF_Wait{f}"], g.WAIT_CAP)
 
     def test_no_supplies_no_offensive(self) -> None:
-        war = Game(2)
-        for _ in range(40):
-            war.aux["_MF_Sup1"] = 0
-            war.step()
-        self.assertEqual(war.said("General Oliver orders Colonel Moore to attack"), 0)
+        war = Game(2).play(10)
+        war.aux["_MF_Sup1"] = 0
+        for k, (faction, *_) in enumerate(g.COMMANDS):        # a council held with empty stores
+            if faction == g.NCR:
+                war.aux[f"_MF_S{k}Act"] = 0
+                war.run(f"decide_{k}")
+                road_lost = any(war.aux.get(f"*_MF_R{u}L") == 1 for u, unit in enumerate(g.UNITS) if unit[1] == k)
+                if not road_lost:                              # winning the road back needs no stores
+                    self.assertNotEqual(war.aux[f"_MF_S{k}Act"], 2, k)
 
 
 class TestLegion(unittest.TestCase):
@@ -265,7 +269,7 @@ class TestLegion(unittest.TestCase):
         said = Game(1)
         said.play(60)
         self.assertTrue(said.said("burn NCR supplies"))
-        self.assertTrue(said.said("takes captives"))
+        self.assertTrue(said.said("leaves crosses"))
 
 
 class TestRaids(unittest.TestCase):
@@ -280,6 +284,18 @@ class TestRaids(unittest.TestCase):
         (off_bare, hit_bare), (off_dug, hit_dug) = raided(0), raided(5)
         self.assertGreater(off_bare, 0)
         self.assertGreater(off_dug / (off_dug + hit_dug), off_bare / (off_bare + hit_bare))
+
+
+class TestCovertWar(unittest.TestCase):
+    def test_gangs_rangers_and_terror_bleed_without_taking_ground(self) -> None:
+        war = Game(1).play(60)
+        for text in ("Fiends harass", "NCR rangers hit", "the Legion leaves crosses at"):
+            self.assertTrue(war.said(text), text)
+        self.assertFalse(war.said("NCR rangers hit The Fort"))         # the main host is left alone
+
+    def test_nothing_covert_at_standstill(self) -> None:
+        war = Game(1, phase=0).play(30)
+        self.assertEqual(war.said("harass") + war.said("rangers hit") + war.said("crosses"), 0)
 
 
 class TestWorksInTheWorld(unittest.TestCase):

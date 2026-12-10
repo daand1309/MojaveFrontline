@@ -12,6 +12,7 @@ float fLoss
 float fZ
 float fKp
 float fEye
+float fHorror
 float o5
 float o8
 float o11
@@ -29,6 +30,10 @@ float o47
 float o48
 float o49
 float o52
+float fP1
+float fP8
+float fP4
+float fP7
 ref rOff
 
 begin function {}
@@ -40,6 +45,11 @@ set fRaid to 0
 set fFall to 0
 set fBurn to 0
 set fLoss to 0
+set fHorror to 0
+set fP1 to AuxVarGetFlt "*_MF_P1" 0 player
+set fP8 to AuxVarGetFlt "*_MF_P8" 0 player
+set fP4 to AuxVarGetFlt "*_MF_P4" 0 player
+set fP7 to AuxVarGetFlt "*_MF_P7" 0 player
 set rOff to GetFormFromMod "FalloutNV.esm" "131F77"
 if GetDeadCount rOff > 0
   set fVul to 0
@@ -106,8 +116,26 @@ if o45 == 1 && fP > 0 && fChance > 0
       set fFall to fFall + fHit
       set fRaid to fRaid + 1
       WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Nellis Array%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Nellis Array%r" fTick
+        MessageExAlt 6 "The Legion leaves crosses at Nellis Array"
+      endif
     endif
   endif
+endif
+if o45 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G45" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G45" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Nellis Array%r" fTick
 endif
 ; Hidden Valley
 if o46 == 1 && fP > 0 && fChance > 0
@@ -146,8 +174,26 @@ if o46 == 1 && fP > 0 && fChance > 0
       set fFall to fFall + fHit
       set fRaid to fRaid + 1
       WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Hidden Valley%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Hidden Valley%r" fTick
+        MessageExAlt 6 "The Legion leaves crosses at Hidden Valley"
+      endif
     endif
   endif
+endif
+if o46 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G46" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G46" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Hidden Valley%r" fTick
 endif
 ; South Vegas Ruins East Entrance
 if o47 == 1 && fP > 0 && fChance > 0
@@ -189,8 +235,26 @@ if o47 == 1 && fP > 0 && fChance > 0
       set fFall to fFall + fHit
       set fRaid to fRaid + 1
       WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike South Vegas Ruins East Entrance%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at South Vegas Ruins East Entrance%r" fTick
+        MessageExAlt 6 "The Legion leaves crosses at South Vegas Ruins East Entrance"
+      endif
     endif
   endif
+endif
+if o47 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G47" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G47" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit South Vegas Ruins East Entrance%r" fTick
 endif
 ; Allied Technologies Offices
 if o48 == 1 && fP > 0 && fChance > 0
@@ -232,8 +296,26 @@ if o48 == 1 && fP > 0 && fChance > 0
       set fFall to fFall + fHit
       set fRaid to fRaid + 1
       WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Allied Technologies Offices%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Allied Technologies Offices%r" fTick
+        MessageExAlt 6 "The Legion leaves crosses at Allied Technologies Offices"
+      endif
     endif
   endif
+endif
+if o48 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G48" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G48" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Allied Technologies Offices%r" fTick
 endif
 ; Follower's Outpost
 if o49 == 1 && fP > 0 && fChance > 0
@@ -272,11 +354,30 @@ if o49 == 1 && fP > 0 && fChance > 0
       set fFall to fFall + fHit
       set fRaid to fRaid + 1
       WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Follower's Outpost%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Follower's Outpost%r" fTick
+        MessageExAlt 6 "The Legion leaves crosses at Follower's Outpost"
+      endif
     endif
   endif
+endif
+if o49 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G49" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G49" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Follower's Outpost%r" fTick
 endif
 AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + fRaid) 0 player
 AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall) 0 player
 AuxVarSetFlt "*_MF_Burn" (AuxVarGetFlt "*_MF_Burn" 0 player + fBurn) 0 player
 AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fLoss) 0 player
+AuxVarSetFlt "*_MF_Horror" (AuxVarGetFlt "*_MF_Horror" 0 player + fHorror) 0 player
 end

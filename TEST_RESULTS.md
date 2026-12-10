@@ -142,3 +142,6 @@ when approached.
 ## 2026-12-11 — captains' works in the world (NOT yet seen in game)
 66 tests pass; `tools/seating.py` reports 0 badly seated pieces against the game's meshes; five checkpoints and a
 watch post checked by render only.
+
+## 2026-12-11 — covert war and rebalance (NOT yet seen in game)
+68 tests pass (headless). Figures in research/factions/CAMPAIGNS.md.

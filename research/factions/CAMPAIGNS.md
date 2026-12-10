@@ -41,3 +41,14 @@ The game keeps the rules measured in campaign 3. Legion places stay at 8 and its
 What decides the numbers, and was not changed: gangs take NCR ground far more often than the Legion does (77
 losses against 20 over ten wars). Ranger Station Foxtrot, Sloan and Aerotech Office Park fall bare, and Foxtrot
 belongs to no company, so nobody looks after it.
+
+## Rebalance: NCR holds its ground, Legion turns to terror (2026-12-11)
+
+Changes: Ranger Station Foxtrot has a company; gangs mostly harass; NCR soldiers hold better against gangs; Legion
+terror raids and ranger strikes; waves need 150 men; NCR replacements 10 a day and deliveries 50.
+
+| Open war, medians | NCR places (start 22) | Legion places (start 7) |
+|---|---|---|
+| before, 90 days | 17 | 8 |
+| after, 90 days (20 seeds) | 22 | 7 |
+| after, 270 days (10 seeds) | 18 | 7 |

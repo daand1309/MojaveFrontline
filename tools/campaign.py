@@ -21,7 +21,7 @@ def fight(seed: int, days: int = DAYS) -> dict:
     for f in g.FACTIONS:
         war.aux[f"*_MF_C{f}"] = len(war.held(f))
     out = dict.fromkeys(("ncr_won", "ncr_lost", "leg_won", "leg_lost", "sends", "sent", "big_sends", "built",
-                         "no_build", "works", "own_call", "driven_off", "botch", "refuse", "no_supply", "stale", "no_ground", "raids", "waves",
+                         "no_build", "works", "own_call", "terror", "harassed", "rangers", "driven_off", "botch", "refuse", "no_supply", "stale", "no_ground", "raids", "waves",
                          "morale", "supply"), 0)
     for day in range(days):
         for _ in range(4):
@@ -54,6 +54,12 @@ def fight(seed: int, days: int = DAYS) -> dict:
             out["no_ground"] += 1
         elif " sets up " in line:
             out["works"] += 1
+        elif "leaves crosses" in line:
+            out["terror"] += 1
+        elif " harass " in line:
+            out["harassed"] += 1
+        elif "rangers hit" in line:
+            out["rangers"] += 1
         elif "without waiting" in line:
             out["own_call"] += 1
         elif "is driven off" in line:

@@ -58,7 +58,7 @@ chain of command.
 
 | Store | How it moves |
 |---|---|
-| Manpower at home | NCR 600 (+4 a day), Legion 900 (+12). The NCR calls nobody up until the war starts |
+| Manpower at home | NCR 600 (+10 a day), Legion 900 (+12). The NCR calls nobody up until the war starts |
 | Waiting at the gate | New men arrive here (at most 60). NCR gate: **Mojave Outpost**. Legion gate: The Fort |
 | Recruits | Men at the depot (Camp McCarran / The Fort), ready for a company; 80 NCR, 160 Legion |
 | Supplies | Arrive through the gate, eaten daily; attacking costs 40, fortifying 20 |
@@ -74,10 +74,21 @@ chain of command.
   road posts fully garrisoned and dug in, and retaking one comes first.
 - F10 shows each army's stores; the dashboard draws the roads (orange through enemy hands, red where cut).
 
+## The covert war
+
+Nobody has a big army in the Mojave, so much of the fighting is not about taking ground.
+
+- **Legion terror:** one raid in four that lands leaves crosses behind: NCR morale falls and the Legion drags off
+  recruits. Waves need 150 massed recruits, so there is about one in a 90-day war.
+- **Gangs** harass the NCR's back lines (Fiends around McCarran, Khans in the hills, Powder Gangers on the south road).
+  They storm an NCR post only now and then.
+- **NCR rangers** hit Legion posts outside the main host, so the Legion has to keep every one manned.
+- A raid, a gang strike or a ranger strike bleeds a post and leaves.
+
 ## The Legion
 
 See [LEGION_ARMY.md](LEGION_ARMY.md). Its main host waits at The Fort. The Mojave detachment fights with
-hit-and-run raids that take no ground, assaults only in a giant wave of recruits, sends orders by runner (slow,
+hit-and-run and terror raids that take no ground, assaults only in a giant wave of recruits, sends orders by runner (slow,
 sometimes lost) and has inferior arms.
 
 `python3 tools/campaign.py` fights 20 headless wars of 90 days and reports both commanders; see

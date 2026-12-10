@@ -18,6 +18,7 @@ float fTerror
 float fRaid
 float fChoke
 float fFlow
+float fHorror
 ref rS0
 ref rS1
 ref rS2
@@ -110,6 +111,16 @@ if fRaid > 0
   AuxVarSetFlt "_MF_Man2" fMan 0 player
   AuxVarSetFlt "*_MF_Raid" 0 0 player
 endif
+set fHorror to AuxVarGetFlt "*_MF_Horror" 0 player
+if fHorror > 0
+  set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - fHorror * 3
+  if fMor < 20
+    set fMor to 20
+  endif
+  AuxVarSetFlt "_MF_Mor1" fMor 0 player
+  AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fHorror * 2) 0 player
+  AuxVarSetFlt "*_MF_Horror" 0 0 player
+endif
 if fWon > 0
   set fMan to AuxVarGetFlt "_MF_Man2" 0 player + fWon * 20
   if fMan > 1200
@@ -180,7 +191,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   if fChoke > 0
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR convoys run the gauntlet: %g road posts in enemy hands%r" fTick fChoke
   endif
-  set fMan to fMan + 4
+  set fMan to fMan + 10
   if fMan > 600
     set fMan to 600
   endif
@@ -197,7 +208,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     endif
     set fMan to fMan - fT
     set fWait to fWait + fT
-    set fSup to fSup + 45 * (fHeld - fCut) / fHeld * fFlow / 100
+    set fSup to fSup + 50 * (fHeld - fCut) / fHeld * fFlow / 100
   else
     set fSup to fSup + 5
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR: Mojave Outpost is lost, nothing gets in%r" fTick

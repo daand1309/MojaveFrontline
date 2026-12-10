@@ -11,7 +11,7 @@ ref rProp
 begin function {}
 set fWant to 0
 if AuxVarGetFlt "_MF_O2" 0 player == 1 && AuxVarGetFlt "_MF_Kp2" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work2Kp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work2Kp_0" 0 player
@@ -157,7 +157,7 @@ if AuxVarGetFlt "_MF_Work2Kp" 0 player != fWant
 endif
 set fWant to 0
 if AuxVarGetFlt "_MF_O2" 0 player == 1 && AuxVarGetFlt "_MF_Wp2" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work2Wp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work2Wp_0" 0 player
@@ -201,7 +201,7 @@ if AuxVarGetFlt "_MF_Work2Wp" 0 player != fWant
 endif
 set fWant to 0
 if AuxVarGetFlt "_MF_O3" 0 player == 1 && AuxVarGetFlt "_MF_Kp3" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work3Kp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work3Kp_0" 0 player
@@ -347,7 +347,7 @@ if AuxVarGetFlt "_MF_Work3Kp" 0 player != fWant
 endif
 set fWant to 0
 if AuxVarGetFlt "_MF_O3" 0 player == 1 && AuxVarGetFlt "_MF_Wp3" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work3Wp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work3Wp_0" 0 player

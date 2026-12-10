@@ -59,7 +59,7 @@ if fAct == 0 && fFree == 1
   set fD to AuxVarGetFlt "*_MF_R12S" 0 player
   set fC to AuxVarGetFlt "*_MF_R12C" 0 player
   set fD to fD + AuxVarGetFlt "_MF_Pool2" 0 player
-  if AuxVarGetFlt "_MF_Pool2" 0 player < 100
+  if AuxVarGetFlt "_MF_Pool2" 0 player < 150
     set fD to 0
   endif
   if fE >= 0 && fD >= fC * 2.5

@@ -115,6 +115,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if o35 == 1 && GetRandomPercent >= 30
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
@@ -128,6 +131,9 @@ if iAtk > 0
   set fZ to AuxVarGetFlt "_MF_Z35" 0 player
   set fM to AuxVarGetFlt "*_MF_Q35" 0 player
   set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+  if o35 == 1
+    set fDef to fDef * 1.6
+  endif
   if fAtk > fDef
     if o35 == 1
       set fLost1 to fLost1 + 1
@@ -202,6 +208,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if o36 == 1 && GetRandomPercent >= 30
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
@@ -215,6 +224,9 @@ if iAtk > 0
   set fZ to AuxVarGetFlt "_MF_Z36" 0 player
   set fM to AuxVarGetFlt "*_MF_Q36" 0 player
   set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+  if o36 == 1
+    set fDef to fDef * 1.6
+  endif
   if fAtk > fDef
     if o36 == 1
       set fLost1 to fLost1 + 1
@@ -298,6 +310,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if o37 == 1 && GetRandomPercent >= 30
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
@@ -311,6 +326,9 @@ if iAtk > 0
   set fZ to AuxVarGetFlt "_MF_Z37" 0 player
   set fM to AuxVarGetFlt "*_MF_Q37" 0 player
   set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+  if o37 == 1
+    set fDef to fDef * 1.6
+  endif
   if fAtk > fDef
     if o37 == 1
       set fLost1 to fLost1 + 1
@@ -385,6 +403,9 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
+if o38 == 1 && GetRandomPercent >= 30
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
@@ -398,6 +419,9 @@ if iAtk > 0
   set fZ to AuxVarGetFlt "_MF_Z38" 0 player
   set fM to AuxVarGetFlt "*_MF_Q38" 0 player
   set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+  if o38 == 1
+    set fDef to fDef * 1.6
+  endif
   if fAtk > fDef
     if o38 == 1
       set fLost1 to fLost1 + 1
@@ -499,6 +523,9 @@ if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B7" 0 play
     set iAtk to 8
   endif
 endif
+if o39 == 1 && GetRandomPercent >= 30
+  set iAtk to 0
+endif
 if iAtk > 0
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
@@ -512,6 +539,9 @@ if iAtk > 0
   set fZ to AuxVarGetFlt "_MF_Z39" 0 player
   set fM to AuxVarGetFlt "*_MF_Q39" 0 player
   set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+  if o39 == 1
+    set fDef to fDef * 1.6
+  endif
   if fAtk > fDef
     if o39 == 1
       set fLost1 to fLost1 + 1

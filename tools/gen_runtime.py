@@ -41,13 +41,24 @@ STRIKE = 1             # a hit-and-run on an NCR place next to Legion ground; tw
 INFILTRATE = 25        # percent of each attack chance Vulpes's frumentarii take against the road, while Vulpes lives
 VULPES = ["131F77", "1300E2", "122B99"]
 WAVE = 2.5             # the Legion only assaults to take ground with this many times the defence
-WAVE_MEN = 100         # ...and only once this many recruits have massed
+WAVE_MEN = 150         # ...and only once this many recruits have massed
 RUNNER = 2             # extra ticks per link: the Legion shuns radios, so every order goes on foot
 RUNNER_CAUGHT = 12     # percent of messages whose runner never arrives and has to be replaced
 TECH = 0.85            # Legion arms against the NCR's, in every fight
 # Field works a captain puts up on their own: (supplies, percent better chance of beating off a raid)
 CHECKPOINT = (10, 15)  # on a road place; the wagons there cannot be burned either
 WATCH_POST = (5, 20)   # on a threatened place; it also watches for its neighbours
+TERROR_ODDS = 25       # percent of Legion raids that land which turn into an atrocity
+TERROR_MORALE = 3      # NCR morale each one costs
+TERROR_CAPTIVES = 2    # recruits the Legion drags off from it
+# The covert war around the armies. Gangs live off the NCR's back lines; rangers hit Legion posts. Neither holds ground.
+HARASS = {8: ["Camp McCarran", "Aerotech Office Park", "NCR Sharecropper Farms", "Crimson Caravan Company", "Camp Golf"],
+          4: ["Ranger Station Foxtrot", "Bitter Springs", "Ranger Station Bravo"],
+          7: ["Sloan", "Primm", "Mojave Outpost"]}
+HARASS_ODDS = 1        # times the phase's attack chance, per place per war tick
+RANGER_ODDS = 2        # the same, for each Legion post outside the main host
+GANG_ASSAULT = 30      # percent of a gang's chances to storm an NCR post that it actually takes
+ARMY_EDGE = 1.6        # NCR soldiers holding a post against a gang's assault
 DRIVE_OFF = (20, 15)   # percent chance NCR rifles beat a raid off: bare post, plus this per fortification level
 RECRUIT = 0.75         # how well its masses of recruits fight
 RAID_PARTY = 10        # men in a raiding party
@@ -113,7 +124,7 @@ def work_groups() -> list:
 
 
 WORK_PARTS = [f"works_{n}" for n in range(len(work_groups()))]
-WORKS_VERSION = 1      # raise when a layout changes, so saves rebuild it
+WORKS_VERSION = 2      # raise when a layout changes, so saves rebuild it
 
 
 COMMANDS = [(f, colonel, units) for f, (_, commands) in ORG.items() for colonel, units in commands]
@@ -143,8 +154,8 @@ ROUTES = {f: [(INDEX[p], None if q is None else INDEX[q]) for p, q in route] for
 # gate: where men and stores enter the Mojave. depot: where recruits must get to before they can be used.
 # manpower: men waiting at home; replace: new ones a day there; rest: the morale an army settles back to
 RESOURCES = {
-    NCR: {"cap": 600, "gate": "Mojave Outpost", "depot": "Camp McCarran", "manpower": 600, "replace": 4, "supplies": 150,
-          "delivery": 45, "morale": 55, "rest": 50},
+    NCR: {"cap": 600, "gate": "Mojave Outpost", "depot": "Camp McCarran", "manpower": 600, "replace": 10, "supplies": 150,
+          "delivery": 50, "morale": 55, "rest": 50},
     LEGION: {"cap": 1200, "gate": "The Fort", "depot": "The Fort", "manpower": 900, "replace": 12, "supplies": 150,
              "delivery": 45, "morale": 70, "rest": 70},
 }
@@ -269,12 +280,16 @@ def tick_chunk(slots) -> str:
                 for f in FREE:
                     L += [f"  if o{n} == {f} && o{i} != {f} && p{f} > 0 && (iAtk == 0 || GetRandomPercent < 50)",
                           f"    set iAtk to {f}", "  endif"]
-            L += ["endif", "if iAtk > 0"]
+            L += ["endif",
+                  # gangs mostly harass an army post (see covert); only now and then do they try to take it
+                  f"if o{i} == {NCR} && GetRandomPercent >= {GANG_ASSAULT}", "  set iAtk to 0", "endif",
+                  "if iAtk > 0"]
             for f in FREE:
                 L += [f"  if iAtk == {f}", f"    set fAtk to p{f} * (50 + GetRandomPercent) / 100", "  endif"]
             L += [f'  set fZ to AuxVarGetFlt "_MF_Z{i}" 0 player',
                   f'  set fM to AuxVarGetFlt "*_MF_Q{i}" 0 player',
                   "  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100",
+                  f"  if o{i} == {NCR}", f"    set fDef to fDef * {ARMY_EDGE}", "  endif",
                   "  if fAtk > fDef",
                   *("    " + line for f in CHAIN for line in when(
                       f"o{i} == {f}", [f"set fLost{f} to fLost{f} + 1", f"set fFall{f} to fFall{f} + fG"])),
@@ -362,11 +377,12 @@ def strike_chunk(slots) -> str:
     """Legion hit-and-run: it bleeds a garrison and burns stores but holds nothing."""
     needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
     road = dict(ROUTES[NCR])
-    variables = [f"float {v}" for v in ("fTick", "fChance", "fP", "fVul", "fG", "fHit", "fRaid", "fFall", "fBurn", "fLoss", "fZ", "fKp", "fEye")]
-    variables += [f"float o{i}" for i in needed] + ["ref rOff"]
+    variables = [f"float {v}" for v in ("fTick", "fChance", "fP", "fVul", "fG", "fHit", "fRaid", "fFall", "fBurn", "fLoss", "fZ", "fKp", "fEye", "fHorror")]
+    variables += [f"float o{i}" for i in needed] + [f"float fP{g}" for g in (NCR, *HARASS)] + ["ref rOff"]
     L = [f'set fTick to AuxVarGetFlt "_MF_Tick" 0 player', 'set fChance to AuxVarGetFlt "*_MF_Chance" 0 player',
          f'set fP to AuxVarGetFlt "*_MF_P{LEGION}" 0 player', "set fVul to 1", "set fRaid to 0", "set fFall to 0",
-         "set fBurn to 0", "set fLoss to 0"]
+         "set fBurn to 0", "set fLoss to 0", "set fHorror to 0"]
+    L += [f'set fP{g} to AuxVarGetFlt "*_MF_P{g}" 0 player' for g in (NCR, *HARASS)]
     for form in VULPES:
         L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{form}"', "if GetDeadCount rOff > 0", "  set fVul to 0", "endif"]
     L += [f'set o{i} to AuxVarGetFlt "_MF_O{i}" 0 player' for i in needed]
@@ -387,15 +403,41 @@ def strike_chunk(slots) -> str:
         bled = [f"if fG - fHit < {raid_floor(i)}", f"  set fHit to fG - {raid_floor(i)}", "endif",
                 "if fHit < 0", "  set fHit to 0", "endif",
                 f'AuxVarSetFlt "_MF_G{i}" (fG - fHit) 0 player', "set fFall to fFall + fHit", "set fRaid to fRaid + 1",
-                f'WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike {name}%r" fTick']
+                f'WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike {name}%r" fTick',
+                *when(f"GetRandomPercent < {TERROR_ODDS}",
+                      ["set fHorror to fHorror + 1",
+                       f'WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at {name}%r" fTick',
+                       f'MessageExAlt 6 "The Legion leaves crosses at {name}"'])]
         beaten = ["set fLoss to fLoss + fHit",
                   f'WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on {name} is driven off%r" fTick']
         body += when("fHit == 1", [*hurt, *when(DEFENCE, beaten, bled)])
         L += [f"; {name}", *when(f"o{i} == {NCR} && fP > 0 && fChance > 0", body)]
+        L += covert(i)
     L += [f'AuxVarSetFlt "{key}" (AuxVarGetFlt "{key}" 0 player + {value}) 0 player' for key, value in
           (("*_MF_Raid", "fRaid"), (f"*_MF_Fall{NCR}", "fFall"), ("*_MF_Burn", "fBurn"),
-           (f"*_MF_Fall{LEGION}", "fLoss"))]
+           (f"*_MF_Fall{LEGION}", "fLoss"), ("*_MF_Horror", "fHorror"))]
     return function(variables, L)
+
+
+def covert(i: int) -> list[str]:
+    """Strikes that bleed a post and leave: gangs on the NCR's back lines, NCR rangers on Legion posts."""
+    name = REGIONS[i]["name"]
+
+    def strike(floor: int, fallen: str, text: str) -> list[str]:
+        return [f'set fG to AuxVarGetFlt "_MF_G{i}" 0 player', "set fHit to 3 + GetRandomPercent / 34",
+                *when(f"fG - fHit < {floor}", [f"set fHit to fG - {floor}"]), *when("fHit < 0", ["set fHit to 0"]),
+                f'AuxVarSetFlt "_MF_G{i}" (fG - fHit) 0 player', f"set {fallen} to {fallen} + fHit",
+                f'WriteStringToFile "mf_ops.log" 1 "tick %g: {text} {name}%r" fTick']
+
+    L = []
+    for gang, places in HARASS.items():
+        if name in places:
+            L += when(f"o{i} == {NCR} && fP{gang} > 0 && GetRandomPercent < fChance * {HARASS_ODDS}",
+                      strike(raid_floor(i), "fFall", f"{FACTIONS[gang][0]} harass"))
+    if name not in MAIN_HOST:
+        L += when(f"o{i} == {LEGION} && fP{NCR} > 0 && GetRandomPercent < fChance * {RANGER_ODDS}",
+                  strike(4, "fLoss", "NCR rangers hit"))
+    return L
 
 
 def raid_chunk(slots) -> str:
@@ -732,6 +774,11 @@ def legion_methods() -> list[str]:
               [f'set fMor to {aux(f"_MF_Mor{NCR}")} - fRaid / 4', *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]),
                put(f"_MF_Mor{NCR}", "fMor"), f'set fMan to {aux(f"_MF_Man{LEGION}")} + fRaid * 2',
                *when(f"fMan > {cap}", [f"set fMan to {cap}"]), put(f"_MF_Man{LEGION}", "fMan"), put("*_MF_Raid", 0)])
+    L += [f'set fHorror to {aux("*_MF_Horror")}']
+    L += when("fHorror > 0",
+              [f'set fMor to {aux(f"_MF_Mor{NCR}")} - fHorror * {TERROR_MORALE}',
+               *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), put(f"_MF_Mor{NCR}", "fMor"),
+               add(f"_MF_Pool{LEGION}", f"fHorror * {TERROR_CAPTIVES}"), put("*_MF_Horror", 0)])
     L += when("fWon > 0",
               [f'set fMan to {aux(f"_MF_Man{LEGION}")} + fWon * {CAPTIVES}', *when(f"fMan > {cap}", [f"set fMan to {cap}"]),
                put(f"_MF_Man{LEGION}", "fMan"), add(f"_MF_Pool{LEGION}", f"fWon * {CAPTIVE_RECRUITS}"),
@@ -1069,7 +1116,7 @@ def cmd_hq() -> str:
     """Once a war tick: recruits arrive, messages move, and each leader holds council when it is due."""
     variables = [f"float {v}" for v in ("fTick", "fT", "fMan", "fWait", "fPool", "fSup", "fMor", "fCut", "fHeld",
                                         "fFld", "fWon", "fLost", "fBeat", "fFall", "fBurn", "fTerror",
-                                        "fRaid", "fChoke", "fFlow")]
+                                        "fRaid", "fChoke", "fFlow", "fHorror")]
     variables += [f"ref rS{u}" for u in range(len(UNITS))]
     variables += [f"ref r{kind}{k}" for kind in ("D", "M") for k in range(len(COMMANDS))]
     L = [f'let rS{u} := CompileScript "mf\\scout_{u}.txt"' for u in range(len(UNITS))]
@@ -1098,7 +1145,7 @@ OFFICER_CHUNK = 25
 OFFICER_PARTS = [f"officers_{n}" for n in range((len(NEW_OFFICERS) + OFFICER_CHUNK - 1) // OFFICER_CHUNK)]
 
 
-OFFICER_VERSION = 7      # raise when posts change: officers already in a save are moved
+OFFICER_VERSION = 8      # raise when posts change: officers already in a save are moved
 
 
 def place_officers(part: int) -> str:

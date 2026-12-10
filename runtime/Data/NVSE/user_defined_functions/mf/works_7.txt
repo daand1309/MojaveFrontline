@@ -10,8 +10,198 @@ ref rProp
 
 begin function {}
 set fWant to 0
+if AuxVarGetFlt "_MF_O23" 0 player == 1 && AuxVarGetFlt "_MF_Kp23" 0 player == 1
+  set fWant to 2
+endif
+if AuxVarGetFlt "_MF_Work23Kp" 0 player != fWant
+  set rProp to AuxVarGetRef "_MF_Work23Kp_0" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_0" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_1" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_1" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_2" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_2" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_3" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_3" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_4" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_4" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_5" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_5" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_6" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_6" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Kp_7" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Kp_7" -1 player
+  endif
+  if fWant > 0
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF4F"
+    set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to -229
+    set fY to 203
+    set fPosZ to -7
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 298
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_0" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 229
+    set fY to -123
+    set fPosZ to -9
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 298
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_1" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to -140
+    set fY to 365
+    set fPosZ to -13
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 298
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_2" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 140
+    set fY to -285
+    set fPosZ to -11
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 298
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_3" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "0F21A3"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 405
+    set fY to -277
+    set fPosZ to -13
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 0
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_4" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "13764F"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 405
+    set fY to -277
+    set fPosZ to 507
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 0
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_5" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to -415
+    set fY to 110
+    set fPosZ to 3
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 0
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_6" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 273
+    set fY to -294
+    set fPosZ to 20
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 0
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Kp_7" rProp 0 player
+  endif
+  AuxVarSetFlt "_MF_Work23Kp" fWant 0 player
+endif
+set fWant to 0
+if AuxVarGetFlt "_MF_O23" 0 player == 1 && AuxVarGetFlt "_MF_Wp23" 0 player == 1
+  set fWant to 2
+endif
+if AuxVarGetFlt "_MF_Work23Wp" 0 player != fWant
+  set rProp to AuxVarGetRef "_MF_Work23Wp_0" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Wp_0" -1 player
+  endif
+  set rProp to AuxVarGetRef "_MF_Work23Wp_1" 0 player
+  if rProp
+    rProp.Disable
+    rProp.MarkForDelete
+    AuxVarErase "_MF_Work23Wp_1" -1 player
+  endif
+  if fWant > 0
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF4F"
+    set rBase to GetFormFromMod "FalloutNV.esm" "17B7B4"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 580
+    set fY to 580
+    set fPosZ to -8
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 90
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Wp_0" rProp 0 player
+    set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
+    set rProp to rMarker.PlaceAtMe rBase 1
+    set fX to 440
+    set fY to 700
+    set fPosZ to -13
+    rProp.MoveTo rMarker fX fY fPosZ
+    set fTurn to 0
+    rProp.SetAngle Z fTurn
+    rProp.Disable
+    rProp.Enable
+    AuxVarSetRef "_MF_Work23Wp_1" rProp 0 player
+  endif
+  AuxVarSetFlt "_MF_Work23Wp" fWant 0 player
+endif
+set fWant to 0
 if AuxVarGetFlt "_MF_O24" 0 player == 1 && AuxVarGetFlt "_MF_Kp24" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work24Kp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work24Kp_0" 0 player
@@ -157,7 +347,7 @@ if AuxVarGetFlt "_MF_Work24Kp" 0 player != fWant
 endif
 set fWant to 0
 if AuxVarGetFlt "_MF_O24" 0 player == 1 && AuxVarGetFlt "_MF_Wp24" 0 player == 1
-  set fWant to 1
+  set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work24Wp" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work24Wp_0" 0 player
@@ -198,195 +388,5 @@ if AuxVarGetFlt "_MF_Work24Wp" 0 player != fWant
     AuxVarSetRef "_MF_Work24Wp_1" rProp 0 player
   endif
   AuxVarSetFlt "_MF_Work24Wp" fWant 0 player
-endif
-set fWant to 0
-if AuxVarGetFlt "_MF_O25" 0 player == 1 && AuxVarGetFlt "_MF_Kp25" 0 player == 1
-  set fWant to 1
-endif
-if AuxVarGetFlt "_MF_Work25Kp" 0 player != fWant
-  set rProp to AuxVarGetRef "_MF_Work25Kp_0" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_0" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_1" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_1" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_2" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_2" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_3" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_3" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_4" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_4" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_5" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_5" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_6" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_6" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Kp_7" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Kp_7" -1 player
-  endif
-  if fWant > 0
-    set rMarker to GetFormFromMod "FalloutNV.esm" "110D8A"
-    set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 402
-    set fY to -246
-    set fPosZ to -193
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 161
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_0" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -122
-    set fY to 246
-    set fPosZ to -192
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 161
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_1" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -105
-    set fY to -195
-    set fPosZ to -192
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 161
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_2" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 65
-    set fY to 275
-    set fPosZ to -192
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 161
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_3" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "0F21A3"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -146
-    set fY to 436
-    set fPosZ to -192
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 0
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_4" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "13764F"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -146
-    set fY to 436
-    set fPosZ to 328
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 0
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_5" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 402
-    set fY to -426
-    set fPosZ to -192
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 0
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_6" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 2
-    set fY to 401
-    set fPosZ to -171
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 0
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Kp_7" rProp 0 player
-  endif
-  AuxVarSetFlt "_MF_Work25Kp" fWant 0 player
-endif
-set fWant to 0
-if AuxVarGetFlt "_MF_O25" 0 player == 1 && AuxVarGetFlt "_MF_Wp25" 0 player == 1
-  set fWant to 1
-endif
-if AuxVarGetFlt "_MF_Work25Wp" 0 player != fWant
-  set rProp to AuxVarGetRef "_MF_Work25Wp_0" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Wp_0" -1 player
-  endif
-  set rProp to AuxVarGetRef "_MF_Work25Wp_1" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Work25Wp_1" -1 player
-  endif
-  if fWant > 0
-    set rMarker to GetFormFromMod "FalloutNV.esm" "110D8A"
-    set rBase to GetFormFromMod "FalloutNV.esm" "17B7B4"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 820
-    set fY to 700
-    set fPosZ to -179
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 90
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Wp_0" rProp 0 player
-    set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 400
-    set fY to 900
-    set fPosZ to -208
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 0
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work25Wp_1" rProp 0 player
-  endif
-  AuxVarSetFlt "_MF_Work25Wp" fWant 0 player
 endif
 end
