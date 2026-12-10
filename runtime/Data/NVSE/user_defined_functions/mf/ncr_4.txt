@@ -11,25 +11,25 @@ float o0
 float o1
 float o2
 float o4
-float o13
 float o20
 float o21
 float o22
 float o23
 float o24
 float o25
-float o29
+float o27
 float o30
 float o31
-float o35
-float o37
-float o39
+float o32
+float o36
+float o38
 float o40
-float o44
+float o41
 float o45
-float o50
+float o46
 float o51
 float o52
+float o53
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -39,41 +39,41 @@ set o0 to AuxVarGetFlt "_MF_O0" 0 player
 set o1 to AuxVarGetFlt "_MF_O1" 0 player
 set o2 to AuxVarGetFlt "_MF_O2" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
-set o13 to AuxVarGetFlt "_MF_O13" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
 set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o22 to AuxVarGetFlt "_MF_O22" 0 player
 set o23 to AuxVarGetFlt "_MF_O23" 0 player
 set o24 to AuxVarGetFlt "_MF_O24" 0 player
 set o25 to AuxVarGetFlt "_MF_O25" 0 player
-set o29 to AuxVarGetFlt "_MF_O29" 0 player
+set o27 to AuxVarGetFlt "_MF_O27" 0 player
 set o30 to AuxVarGetFlt "_MF_O30" 0 player
 set o31 to AuxVarGetFlt "_MF_O31" 0 player
-set o35 to AuxVarGetFlt "_MF_O35" 0 player
-set o37 to AuxVarGetFlt "_MF_O37" 0 player
-set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o32 to AuxVarGetFlt "_MF_O32" 0 player
+set o36 to AuxVarGetFlt "_MF_O36" 0 player
+set o38 to AuxVarGetFlt "_MF_O38" 0 player
 set o40 to AuxVarGetFlt "_MF_O40" 0 player
-set o44 to AuxVarGetFlt "_MF_O44" 0 player
+set o41 to AuxVarGetFlt "_MF_O41" 0 player
 set o45 to AuxVarGetFlt "_MF_O45" 0 player
-set o50 to AuxVarGetFlt "_MF_O50" 0 player
+set o46 to AuxVarGetFlt "_MF_O46" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o53 to AuxVarGetFlt "_MF_O53" 0 player
 ; Sloan
 if fStage == 0 && o20 != 1 && fTick >= AuxVarGetFlt "_MF_L20" 0 player
   set fOk to -1
-  if o35 == 1
+  if o36 == 1
     set fOk to 5
   endif
-  if o37 == 1
+  if o38 == 1
     set fOk to 5
   endif
-  if o39 == 1
+  if o40 == 1
     set fOk to 5
   endif
-  if o45 == 1
+  if o46 == 1
     set fOk to 5
   endif
-  if o51 == 1
+  if o52 == 1
     set fOk to 5
   endif
   if fOk >= 0
@@ -119,10 +119,10 @@ if fStage == 0 && o21 != 1 && fTick >= AuxVarGetFlt "_MF_L21" 0 player
   if o4 == 1
     set fOk to 7
   endif
-  if o30 == 1
+  if o31 == 1
     set fOk to 7
   endif
-  if o50 == 1
+  if o51 == 1
     set fOk to 7
   endif
   if fOk >= 0
@@ -168,10 +168,10 @@ if fStage == 0 && o22 != 1 && fTick >= AuxVarGetFlt "_MF_L22" 0 player
   if o2 == 1
     set fOk to 8
   endif
-  if o29 == 1
+  if o30 == 1
     set fOk to 8
   endif
-  if o31 == 1
+  if o32 == 1
     set fOk to 8
   endif
   if fOk >= 0
@@ -220,7 +220,7 @@ if fStage == 0 && o23 != 1 && fTick >= AuxVarGetFlt "_MF_L23" 0 player
   if o1 == 1
     set fOk to 10
   endif
-  if o40 == 1
+  if o41 == 1
     set fOk to 10
   endif
   if fOk >= 0
@@ -263,16 +263,16 @@ endif
 ; Bitter Springs
 if fStage == 0 && o24 != 1 && fTick >= AuxVarGetFlt "_MF_L24" 0 player
   set fOk to -1
-  if o13 == 1
-    set fOk to 2
-  endif
   if o25 == 1
     set fOk to 12
   endif
-  if o44 == 1
+  if o27 == 1
+    set fOk to 0
+  endif
+  if o45 == 1
     set fOk to 2
   endif
-  if o52 == 1
+  if o53 == 1
     set fOk to 12
   endif
   if fOk >= 0

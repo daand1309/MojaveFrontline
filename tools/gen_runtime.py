@@ -14,12 +14,13 @@ sys.path.insert(0, str(ROOT))
 
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from army_group import NEW_OFFICERS, OFFICERS, PLUGIN, companies     # noqa: E402
+from army_group import NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS, companies     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
 FORTS = json.loads((ROOT / "research/geography/forts.json").read_text())     # tools/forts.py
 POSTS = json.loads((ROOT / "research/geography/posts.json").read_text())     # tools/forts.py
+WAYPOINTS = json.loads((ROOT / "research/geography/patrols.json").read_text())   # tools/forts.py
 ICON = r"interface\icons\pipboyimages\reputations\reputations_{}.dds"
 # index -> (short name, reputation emblem or None, attack power; 0 = never attacks)
 FACTIONS = {
@@ -34,7 +35,7 @@ NCR = 1                                   # fights by chain of command, not plac
 FREE = [f for f in ATTACKERS if f != NCR]
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
-VERSION = 3            # a save from another version starts the war over from the map
+VERSION = 4            # a save from another version starts the war over from the map
 # these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
 # leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
 SAFE = (3, 5, 9, 10, 11, 12)
@@ -76,7 +77,7 @@ def function(variables: list[str], body: list[str], params: str = "") -> str:
 
 def war_main() -> str:
     count = range(len(chunks()))
-    parts = PARTS + OFFICER_PARTS
+    parts = PARTS + OFFICER_PARTS + ["patrol"]      # patrol is optional: the war runs without it
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
@@ -113,7 +114,7 @@ def war_main() -> str:
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
     L += [f"  call rdraw_{n}" for n in count]
     L += [f"  call r{p}" for p in FORT_PARTS]
-    L += ["  call rrecall"]
+    L += ["  call rrecall", "  if rpatrol", "    call rpatrol", "  endif"]
     L.append("endif")
     return function(variables, L)
 
@@ -468,7 +469,7 @@ def place_officers(part: int) -> str:
             site, *spot, angle = POSTS[name]
             post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 4',     # below 4: re-place (see place version)
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 5',     # below 5: re-place (see place version)
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
               "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
@@ -478,12 +479,12 @@ def place_officers(part: int) -> str:
               f"    set fY to {spot[1]}",
               f"    set fPosZ to {spot[2]}",
               "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
-              f'    AuxVarSetFlt "_MF_Npc{n}" 4 0 player',
+              f'    AuxVarSetFlt "_MF_Npc{n}" 5 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
-FORT_VERSION = 4       # raise when a layout changes, so saves rebuild it
+FORT_VERSION = 5       # raise when a layout changes, so saves rebuild it
 
 
 def forts(part: int) -> str:
@@ -541,6 +542,40 @@ def recall() -> str:
     return function(["ref rNpc", "ref rMarker", "float fX", "float fY", "float fPosZ"], L)
 
 
+def patrol() -> str:
+    """Link each team to its ring of waypoint markers; the patrol package in their record walks it. Links are
+    not kept in saves, so this runs again after every load."""
+    site = "188 Trading Post"
+    i = next(n for n, r in enumerate(REGIONS) if r["name"] == site)
+    number = {name: n for n, (name, _) in enumerate(NEW_OFFICERS)}
+    row = {form: n for n, (form, *_) in enumerate(FORTS[site])}
+    f = list(FORTS).index(site)
+
+    def key(who):
+        if who in number:
+            return f"_MF_Officer{number[who]}"
+        return f"_MF_Fort{f}_{row[f'{PLUGIN}:{0xA00 + SOLDIERS.index(who):06X}']}"
+
+    L = [f'if AuxVarGetFlt "_MF_O{i}" 0 player == {NCR}',
+         f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
+         '  set rBase to GetFormFromMod "FalloutNV.esm" "00003B"']
+    for team, route in WAYPOINTS.items():
+        for n, (dx, dy, dz) in enumerate(route):
+            L += [f'  set rW{n} to AuxVarGetRef "_MF_Way{team}{n}" 0 player',
+                  f"  if rW{n} == 0", f"    set rW{n} to rMarker.PlaceAtMe rBase 1",
+                  f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
+                  f"    rW{n}.MoveTo rMarker fX fY fPosZ",
+                  f'    AuxVarSetRef "_MF_Way{team}{n}" rW{n} 0 player', "  endif"]
+        L += [f"  rW{n}.SetLinkedReference rW{(n + 1) % len(route)}" for n in range(len(route))]
+        for who in PATROLS[team]:
+            L += [f'  set rNpc to AuxVarGetRef "{key(who)}" 0 player',
+                  "  if rNpc", "    rNpc.SetLinkedReference rW0", "    rNpc.EvaluatePackage", "  endif"]
+    L.append("endif")
+    points = max(map(len, WAYPOINTS.values()))
+    return function(["ref rMarker", "ref rBase", "ref rNpc", *(f"ref rW{n}" for n in range(points)),
+                     "float fX", "float fY", "float fPosZ"], L)
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -582,6 +617,8 @@ SCRIPTS = {
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     "user_defined_functions/mf/recall.txt": recall,
+    "user_defined_functions/mf/patrol.txt": patrol,
+    "plugins/scripts/ln_mf_patrol.txt": loader("patrol", ["patrol"], []),
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,

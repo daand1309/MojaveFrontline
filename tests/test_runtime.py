@@ -62,8 +62,20 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertTrue(near, name)
             self.assertFalse([r for r in near if abs(r[1 + across] - (x, y)[across]) < 80], name)
 
+    def test_ranks_match_the_commands(self) -> None:
+        line = [c for c in g.COMPANIES if c[0].endswith("Company")]
+        self.assertEqual(len(line), 11)
+        for unit, captain, colonel, _ in line:
+            self.assertTrue(captain and captain.startswith("Captain "), unit)
+            self.assertTrue(colonel.startswith("Colonel ") and colonel in g.OFFICERS, unit)
+
     def test_everyone_stationed_can_be_sent_back(self) -> None:
         self.assertEqual(g.recall().count("MoveTo"), len(g.POSTS) + 15)
+
+    def test_sergeants_lead_the_patrols(self) -> None:
+        for team in g.PATROLS.values():
+            self.assertTrue(team[0].startswith("Sergeant ") and len(team) == 3, team)
+        self.assertEqual(g.patrol().count("rNpc.SetLinkedReference"), 6)
 
     def test_every_fortification_is_built(self) -> None:
         built = sum(g.forts(n).count("PlaceAtMe") for n in range(len(g.FORT_PARTS)))

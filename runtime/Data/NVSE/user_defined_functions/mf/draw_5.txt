@@ -152,6 +152,66 @@ endif
 WriteStringToFile "mf_state.txt" 1 "R 26 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O27" 0 player
 set fG to AuxVarGetFlt "_MF_G27" 0 player
+set rM to GetFormFromMod "FalloutNV.esm" "0CDF0D"
+rM.SetMapMarkerVisible 1
+if fO == 0
+  rM.SetMapMarkerName "[---] The Fort"
+endif
+if fO == 1
+  rM.SetMapMarkerName "[NCR] The Fort"
+  set c1 to c1 + 1
+endif
+if fO == 2
+  rM.SetMapMarkerName "[Legion HQ] The Fort"
+  set c2 to c2 + 1
+endif
+if fO == 3
+  rM.SetMapMarkerName "[House] The Fort"
+  set c3 to c3 + 1
+endif
+if fO == 4
+  rM.SetMapMarkerName "[Khans] The Fort"
+  set c4 to c4 + 1
+endif
+if fO == 5
+  rM.SetMapMarkerName "[Boomers] The Fort"
+  set c5 to c5 + 1
+endif
+if fO == 6
+  rM.SetMapMarkerName "[Independent] The Fort"
+  set c6 to c6 + 1
+endif
+if fO == 7
+  rM.SetMapMarkerName "[Powder Gangers] The Fort"
+  set c7 to c7 + 1
+endif
+if fO == 8
+  rM.SetMapMarkerName "[Fiends] The Fort"
+  set c8 to c8 + 1
+endif
+if fO == 9
+  rM.SetMapMarkerName "[Brotherhood] The Fort"
+  set c9 to c9 + 1
+endif
+if fO == 10
+  rM.SetMapMarkerName "[Followers] The Fort"
+  set c10 to c10 + 1
+endif
+if fO == 11
+  rM.SetMapMarkerName "[Remnants] The Fort"
+  set c11 to c11 + 1
+endif
+if fO == 12
+  rM.SetMapMarkerName "[Bright] The Fort"
+  set c12 to c12 + 1
+endif
+if fO == 13
+  rM.SetMapMarkerName "[Utobitha] The Fort"
+  set c13 to c13 + 1
+endif
+WriteStringToFile "mf_state.txt" 1 "R 27 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O28" 0 player
+set fG to AuxVarGetFlt "_MF_G28" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "15E8A9"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -209,9 +269,9 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Legate's Camp"
   set c13 to c13 + 1
 endif
-WriteStringToFile "mf_state.txt" 1 "R 27 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O28" 0 player
-set fG to AuxVarGetFlt "_MF_G28" 0 player
+WriteStringToFile "mf_state.txt" 1 "R 28 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O29" 0 player
+set fG to AuxVarGetFlt "_MF_G29" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0CDF04"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -267,66 +327,6 @@ if fO == 12
 endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] Nelson"
-  set c13 to c13 + 1
-endif
-WriteStringToFile "mf_state.txt" 1 "R 28 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O29" 0 player
-set fG to AuxVarGetFlt "_MF_G29" 0 player
-set rM to GetFormFromMod "FalloutNV.esm" "0CDF03"
-rM.SetMapMarkerVisible 1
-if fO == 0
-  rM.SetMapMarkerName "[---] Techatticup Mine"
-endif
-if fO == 1
-  rM.SetMapMarkerName "[NCR] Techatticup Mine"
-  set c1 to c1 + 1
-endif
-if fO == 2
-  rM.SetMapMarkerName "[Legion] Techatticup Mine"
-  set c2 to c2 + 1
-endif
-if fO == 3
-  rM.SetMapMarkerName "[House] Techatticup Mine"
-  set c3 to c3 + 1
-endif
-if fO == 4
-  rM.SetMapMarkerName "[Khans] Techatticup Mine"
-  set c4 to c4 + 1
-endif
-if fO == 5
-  rM.SetMapMarkerName "[Boomers] Techatticup Mine"
-  set c5 to c5 + 1
-endif
-if fO == 6
-  rM.SetMapMarkerName "[Independent] Techatticup Mine"
-  set c6 to c6 + 1
-endif
-if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Techatticup Mine"
-  set c7 to c7 + 1
-endif
-if fO == 8
-  rM.SetMapMarkerName "[Fiends] Techatticup Mine"
-  set c8 to c8 + 1
-endif
-if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Techatticup Mine"
-  set c9 to c9 + 1
-endif
-if fO == 10
-  rM.SetMapMarkerName "[Followers] Techatticup Mine"
-  set c10 to c10 + 1
-endif
-if fO == 11
-  rM.SetMapMarkerName "[Remnants] Techatticup Mine"
-  set c11 to c11 + 1
-endif
-if fO == 12
-  rM.SetMapMarkerName "[Bright] Techatticup Mine"
-  set c12 to c12 + 1
-endif
-if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Techatticup Mine"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 29 %g %g%r" fO fG

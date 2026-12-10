@@ -18,14 +18,14 @@ float o18
 float o21
 float o22
 float o23
-float o28
 float o29
 float o30
 float o31
-float o38
-float o40
-float o42
-float o50
+float o32
+float o39
+float o41
+float o43
+float o51
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -42,14 +42,14 @@ set o18 to AuxVarGetFlt "_MF_O18" 0 player
 set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o22 to AuxVarGetFlt "_MF_O22" 0 player
 set o23 to AuxVarGetFlt "_MF_O23" 0 player
-set o28 to AuxVarGetFlt "_MF_O28" 0 player
 set o29 to AuxVarGetFlt "_MF_O29" 0 player
 set o30 to AuxVarGetFlt "_MF_O30" 0 player
 set o31 to AuxVarGetFlt "_MF_O31" 0 player
-set o38 to AuxVarGetFlt "_MF_O38" 0 player
-set o40 to AuxVarGetFlt "_MF_O40" 0 player
-set o42 to AuxVarGetFlt "_MF_O42" 0 player
-set o50 to AuxVarGetFlt "_MF_O50" 0 player
+set o32 to AuxVarGetFlt "_MF_O32" 0 player
+set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o41 to AuxVarGetFlt "_MF_O41" 0 player
+set o43 to AuxVarGetFlt "_MF_O43" 0 player
+set o51 to AuxVarGetFlt "_MF_O51" 0 player
 ; Primm
 if fStage == 0 && o0 != 1 && fTick >= AuxVarGetFlt "_MF_L0" 0 player
   set fOk to -1
@@ -59,13 +59,13 @@ if fStage == 0 && o0 != 1 && fTick >= AuxVarGetFlt "_MF_L0" 0 player
   if o23 == 1
     set fOk to 9
   endif
-  if o38 == 1
+  if o39 == 1
     set fOk to 5
   endif
-  if o40 == 1
+  if o41 == 1
     set fOk to 10
   endif
-  if o42 == 1
+  if o43 == 1
     set fOk to 10
   endif
   if fOk >= 0
@@ -114,7 +114,7 @@ if fStage == 0 && o1 != 1 && fTick >= AuxVarGetFlt "_MF_L1" 0 player
   if o23 == 1
     set fOk to 9
   endif
-  if o30 == 1
+  if o31 == 1
     set fOk to 7
   endif
   if fOk >= 0
@@ -160,10 +160,10 @@ if fStage == 0 && o2 != 1 && fTick >= AuxVarGetFlt "_MF_L2" 0 player
   if o22 == 1
     set fOk to 8
   endif
-  if o30 == 1
+  if o31 == 1
     set fOk to 7
   endif
-  if o31 == 1
+  if o32 == 1
     set fOk to 8
   endif
   if fOk >= 0
@@ -212,10 +212,10 @@ if fStage == 0 && o3 != 1 && fTick >= AuxVarGetFlt "_MF_L3" 0 player
   if o17 == 1
     set fOk to 1
   endif
-  if o28 == 1
+  if o29 == 1
     set fOk to 6
   endif
-  if o29 == 1
+  if o30 == 1
     set fOk to 8
   endif
   if fOk >= 0
@@ -264,13 +264,13 @@ if fStage == 0 && o4 != 1 && fTick >= AuxVarGetFlt "_MF_L4" 0 player
   if o21 == 1
     set fOk to 7
   endif
-  if o28 == 1
+  if o29 == 1
     set fOk to 6
   endif
-  if o30 == 1
+  if o31 == 1
     set fOk to 7
   endif
-  if o50 == 1
+  if o51 == 1
     set fOk to 7
   endif
   if fOk >= 0

@@ -8,48 +8,46 @@ float fDef
 float fTarget
 float fOk
 float o5
-float o7
-float o10
+float o8
 float o11
 float o12
 float o13
 float o15
 float o20
-float o32
-float o36
-float o37
-float o39
+float o24
+float o38
+float o40
+float o44
 float o45
 float o46
 float o47
 float o48
 float o49
-float o51
+float o52
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fStage to AuxVarGetFlt "_MF_OpStage" 0 player
 set fTarget to AuxVarGetFlt "_MF_OpTarget" 0 player
 set o5 to AuxVarGetFlt "_MF_O5" 0 player
-set o7 to AuxVarGetFlt "_MF_O7" 0 player
-set o10 to AuxVarGetFlt "_MF_O10" 0 player
+set o8 to AuxVarGetFlt "_MF_O8" 0 player
 set o11 to AuxVarGetFlt "_MF_O11" 0 player
 set o12 to AuxVarGetFlt "_MF_O12" 0 player
 set o13 to AuxVarGetFlt "_MF_O13" 0 player
 set o15 to AuxVarGetFlt "_MF_O15" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
-set o32 to AuxVarGetFlt "_MF_O32" 0 player
-set o36 to AuxVarGetFlt "_MF_O36" 0 player
-set o37 to AuxVarGetFlt "_MF_O37" 0 player
-set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o24 to AuxVarGetFlt "_MF_O24" 0 player
+set o38 to AuxVarGetFlt "_MF_O38" 0 player
+set o40 to AuxVarGetFlt "_MF_O40" 0 player
+set o44 to AuxVarGetFlt "_MF_O44" 0 player
 set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o46 to AuxVarGetFlt "_MF_O46" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o49 to AuxVarGetFlt "_MF_O49" 0 player
-set o51 to AuxVarGetFlt "_MF_O51" 0 player
+set o52 to AuxVarGetFlt "_MF_O52" 0 player
 ; South Vegas Ruins East Entrance
-if fStage == 0 && o46 != 1 && fTick >= AuxVarGetFlt "_MF_L46" 0 player && AuxVarGetFlt "*_MF_B8" 0 player == 1
+if fStage == 0 && o47 != 1 && fTick >= AuxVarGetFlt "_MF_L47" 0 player && AuxVarGetFlt "*_MF_B8" 0 player == 1
   set fOk to -1
   if o5 == 1
     set fOk to 3
@@ -57,62 +55,10 @@ if fStage == 0 && o46 != 1 && fTick >= AuxVarGetFlt "_MF_L46" 0 player && AuxVar
   if o11 == 1
     set fOk to 4
   endif
-  if o37 == 1
+  if o38 == 1
     set fOk to 5
   endif
-  if o47 == 1
-    set fOk to 3
-  endif
-  if fOk >= 0
-    set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1
-    AuxVarSetFlt "_MF_OpCnt" fCnt 0 player
-    if GetRandomPercent < 100 / fCnt
-      AuxVarSetFlt "_MF_OpTarget" 46 0 player
-      AuxVarSetFlt "_MF_OpCo" fOk 0 player
-      AuxVarSetFlt "_MF_OpLead" 100 0 player
-    endif
-  endif
-endif
-if fStage == 4 && fTarget == 46 && o46 != 1
-  set fG to AuxVarGetFlt "_MF_G46" 0 player
-  set fAtk to AuxVarGetFlt "*_MF_P1" 0 player * AuxVarGetFlt "_MF_OpLead" 0 player / 100
-  set fAtk to fAtk * (75 + GetRandomPercent) / 100
-  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
-  if fAtk > fDef
-    AuxVarSetFlt "_MF_O46" 1 0 player
-    AuxVarSetFlt "_MF_L46" (fTick + 28) 0 player
-    AuxVarSetFlt "_MF_G46" 16 0 player
-    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes South Vegas Ruins East Entrance"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: South Vegas Ruins East Entrance is taken%r" fTick
-    WriteStringToFile "mf_war.log" 1 "%g 1 46 1%r" fTick
-  else
-    set fG to fG - 4
-    if fG < 4
-      set fG to 4
-    endif
-    AuxVarSetFlt "_MF_G46" fG 0 player
-    MessageExAlt 6 "NCR is thrown back at South Vegas Ruins East Entrance"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on South Vegas Ruins East Entrance failed%r" fTick
-    WriteStringToFile "mf_war.log" 1 "%g 1 46 0%r" fTick
-  endif
-endif
-if fStage == 1 && fTarget == 46
-  MessageExAlt 6 "NCR objective: South Vegas Ruins East Entrance"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: objective South Vegas Ruins East Entrance%r" fTick
-endif
-; Allied Technologies Offices
-if fStage == 0 && o47 != 1 && fTick >= AuxVarGetFlt "_MF_L47" 0 player
-  set fOk to -1
-  if o5 == 1
-    set fOk to 3
-  endif
-  if o12 == 1
-    set fOk to 4
-  endif
-  if o37 == 1
-    set fOk to 5
-  endif
-  if o46 == 1
+  if o48 == 1
     set fOk to 3
   endif
   if fOk >= 0
@@ -134,8 +80,8 @@ if fStage == 4 && fTarget == 47 && o47 != 1
     AuxVarSetFlt "_MF_O47" 1 0 player
     AuxVarSetFlt "_MF_L47" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_G47" 16 0 player
-    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Allied Technologies Offices"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Allied Technologies Offices is taken%r" fTick
+    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes South Vegas Ruins East Entrance"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: South Vegas Ruins East Entrance is taken%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 47 1%r" fTick
   else
     set fG to fG - 4
@@ -143,12 +89,64 @@ if fStage == 4 && fTarget == 47 && o47 != 1
       set fG to 4
     endif
     AuxVarSetFlt "_MF_G47" fG 0 player
-    MessageExAlt 6 "NCR is thrown back at Allied Technologies Offices"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Allied Technologies Offices failed%r" fTick
+    MessageExAlt 6 "NCR is thrown back at South Vegas Ruins East Entrance"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on South Vegas Ruins East Entrance failed%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 47 0%r" fTick
   endif
 endif
 if fStage == 1 && fTarget == 47
+  MessageExAlt 6 "NCR objective: South Vegas Ruins East Entrance"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: objective South Vegas Ruins East Entrance%r" fTick
+endif
+; Allied Technologies Offices
+if fStage == 0 && o48 != 1 && fTick >= AuxVarGetFlt "_MF_L48" 0 player
+  set fOk to -1
+  if o5 == 1
+    set fOk to 3
+  endif
+  if o12 == 1
+    set fOk to 4
+  endif
+  if o38 == 1
+    set fOk to 5
+  endif
+  if o47 == 1
+    set fOk to 3
+  endif
+  if fOk >= 0
+    set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1
+    AuxVarSetFlt "_MF_OpCnt" fCnt 0 player
+    if GetRandomPercent < 100 / fCnt
+      AuxVarSetFlt "_MF_OpTarget" 48 0 player
+      AuxVarSetFlt "_MF_OpCo" fOk 0 player
+      AuxVarSetFlt "_MF_OpLead" 100 0 player
+    endif
+  endif
+endif
+if fStage == 4 && fTarget == 48 && o48 != 1
+  set fG to AuxVarGetFlt "_MF_G48" 0 player
+  set fAtk to AuxVarGetFlt "*_MF_P1" 0 player * AuxVarGetFlt "_MF_OpLead" 0 player / 100
+  set fAtk to fAtk * (75 + GetRandomPercent) / 100
+  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  if fAtk > fDef
+    AuxVarSetFlt "_MF_O48" 1 0 player
+    AuxVarSetFlt "_MF_L48" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_G48" 16 0 player
+    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Allied Technologies Offices"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Allied Technologies Offices is taken%r" fTick
+    WriteStringToFile "mf_war.log" 1 "%g 1 48 1%r" fTick
+  else
+    set fG to fG - 4
+    if fG < 4
+      set fG to 4
+    endif
+    AuxVarSetFlt "_MF_G48" fG 0 player
+    MessageExAlt 6 "NCR is thrown back at Allied Technologies Offices"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Allied Technologies Offices failed%r" fTick
+    WriteStringToFile "mf_war.log" 1 "%g 1 48 0%r" fTick
+  endif
+endif
+if fStage == 1 && fTarget == 48
   MessageExAlt 6 "NCR objective: Allied Technologies Offices"
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Allied Technologies Offices%r" fTick
 endif

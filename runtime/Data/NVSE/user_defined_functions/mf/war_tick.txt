@@ -61,6 +61,8 @@ ref rrecall
 ref rofficers_0
 ref rofficers_1
 ref rofficers_2
+ref rofficers_3
+ref rpatrol
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -121,13 +123,16 @@ let rrecall := CompileScript "mf\recall.txt"
 let rofficers_0 := CompileScript "mf\officers_0.txt"
 let rofficers_1 := CompileScript "mf\officers_1.txt"
 let rofficers_2 := CompileScript "mf\officers_2.txt"
+let rofficers_3 := CompileScript "mf\officers_3.txt"
+let rpatrol := CompileScript "mf\patrol.txt"
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   call rofficers_0
   call rofficers_1
   call rofficers_2
+  call rofficers_3
 endif
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
-if fVer != 3
+if fVer != 4
   AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
   AuxVarSetFlt "_MF_Tick" 0 0 player
   call rinit_0
@@ -141,12 +146,12 @@ if fVer != 3
   call rinit_8
   call rinit_9
   call rinit_10
-  AuxVarSetFlt "_MF_Ver" 3 0 player
+  AuxVarSetFlt "_MF_Ver" 4 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   AuxVarSetFlt "*_MF_Hello" 0 0 player
-  MessageExAlt 6 "Mojave Frontlines is running: 53 places. F10: war report"
+  MessageExAlt 6 "Mojave Frontlines is running: 54 places. F10: war report"
 endif
 set fNow to GameDaysPassed * 24
 set fNext to AuxVarGetFlt "_MF_Next" 0 player
@@ -209,5 +214,8 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rforts_2
   call rforts_3
   call rrecall
+  if rpatrol
+    call rpatrol
+  endif
 endif
 end

@@ -80,60 +80,60 @@ if fCo == 5
   endif
 endif
 if fCo == 6
-  MessageExAlt 6 "General Oliver orders Major Polatli to attack with G Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Major Polatli to attack with G Company%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "120DCC"
+  MessageExAlt 6 "General Oliver orders Colonel Everett to attack with G Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack with G Company%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Major Polatli is dead: the order waits until a replacement takes it up"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli is dead: the order waits until a replacement takes it up%r" fTick
+    MessageExAlt 8 "Colonel Everett is dead: the order waits until a replacement takes it up"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the order waits until a replacement takes it up%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 80 / 100) 0 player
   endif
 endif
 if fCo == 7
-  MessageExAlt 6 "General Oliver orders Major Polatli to attack with H Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Major Polatli to attack with H Company%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "120DCC"
+  MessageExAlt 6 "General Oliver orders Colonel Everett to attack with H Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack with H Company%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Major Polatli is dead: the order waits until a replacement takes it up"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli is dead: the order waits until a replacement takes it up%r" fTick
+    MessageExAlt 8 "Colonel Everett is dead: the order waits until a replacement takes it up"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the order waits until a replacement takes it up%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 80 / 100) 0 player
   endif
 endif
 if fCo == 8
-  MessageExAlt 6 "General Oliver orders Major Polatli to attack with I Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Major Polatli to attack with I Company%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "120DCC"
+  MessageExAlt 6 "General Oliver orders Colonel Everett to attack with I Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack with I Company%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Major Polatli is dead: the order waits until a replacement takes it up"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli is dead: the order waits until a replacement takes it up%r" fTick
+    MessageExAlt 8 "Colonel Everett is dead: the order waits until a replacement takes it up"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the order waits until a replacement takes it up%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 80 / 100) 0 player
   endif
 endif
 if fCo == 9
-  MessageExAlt 6 "General Oliver orders Major Knight to attack with J Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Major Knight to attack with J Company%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "13D6A4"
+  MessageExAlt 6 "General Oliver orders Colonel Gatlin to attack with J Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to attack with J Company%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "000852"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Major Knight is dead: the order waits until a replacement takes it up"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Major Knight is dead: the order waits until a replacement takes it up%r" fTick
+    MessageExAlt 8 "Colonel Gatlin is dead: the order waits until a replacement takes it up"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Gatlin is dead: the order waits until a replacement takes it up%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 80 / 100) 0 player
   endif
 endif
 if fCo == 10
-  MessageExAlt 6 "General Oliver orders Major Knight to attack with K Company"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Major Knight to attack with K Company%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "13D6A4"
+  MessageExAlt 6 "General Oliver orders Colonel Gatlin to attack with K Company"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to attack with K Company%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "000852"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Major Knight is dead: the order waits until a replacement takes it up"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Major Knight is dead: the order waits until a replacement takes it up%r" fTick
+    MessageExAlt 8 "Colonel Gatlin is dead: the order waits until a replacement takes it up"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Gatlin is dead: the order waits until a replacement takes it up%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 80 / 100) 0 player

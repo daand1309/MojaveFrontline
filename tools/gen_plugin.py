@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from army_group import NEW_OFFICERS, PLUGIN, SOLDIERS    # noqa: E402
+from army_group import NEW_OFFICERS, PATROLS, PLUGIN, SOLDIERS    # noqa: E402
 from atlas import DEFAULT_GAME                 # noqa: E402
 from esm import subrecords                     # noqa: E402
 
@@ -17,6 +17,9 @@ OUT = Path(__file__).resolve().parents[1] / "runtime/Data" / PLUGIN
 BASE = 0x0A46E8                                # NCRTrooperAAMMelee
 # vanilla DefaultSandboxCurrentLocation256NoSleepNoWander: idle animations, sitting, smoking, close to the post
 IDLE_PACKAGE = 0x129114
+# vanilla DefaultPatrolCasualLinkedRef: walks the markers linked from the actor (the war scripts link them)
+PATROL_PACKAGE = 0x17153E
+WALKERS = {name for team in PATROLS.values() for name in team}
 VERSION = 15                                   # record form version used by New Vegas
 
 
@@ -42,7 +45,7 @@ def dress(base: list, name: str) -> list:
     """The base record with the rank's clothing; an unlisted rank keeps the trooper's."""
     base = [(t, d) for t, d in base if t != "PKID"]     # replace the trooper's routines with idling at the post
     after = next(i for i, (t, _) in enumerate(base) if t == "AIDT") + 1
-    base.insert(after, ("PKID", struct.pack("<I", IDLE_PACKAGE)))
+    base.insert(after, ("PKID", struct.pack("<I", PATROL_PACKAGE if name in WALKERS else IDLE_PACKAGE)))
     gear = GEAR.get(name.split()[0])
     if not gear:
         return base

@@ -13,22 +13,24 @@ SQUAD, PLATOON_HQ, COMPANY_HQ, BATTALION_HQ = 5, 2, 4, 6
 _POOL = [n for n in (OUT / "names.txt").read_text().split("\n") if n and not n.startswith("#")]
 NAMES = [_POOL[(i * 37) % len(_POOL)] for i in range(len(_POOL))]
 # (battalion, commander, HQ, companies); a company is (letter, commander, [places of its 3 platoons])
+# Colonels run battalions and captains run companies. The game's majors, lieutenants and sergeants who held
+# those posts before serve as seconds; the colonels and captains it lacks are generic (NAMES[80..89]).
 BATTALIONS = [
     ("1st Battalion - the Dam", "Colonel Cassandra Moore", "Hoover Dam", [
-        ("A", "Sergeant Andrews (acting)", ["Hoover Dam", "Hoover Dam", "Hoover Dam"]),
-        ("B", "Lieutenant Monroe", ["Boulder City", "Boulder City", "Ranger Station Delta"]),
+        ("A", f"Captain {NAMES[80]}, with Sergeant Andrews", ["Hoover Dam", "Hoover Dam", "Hoover Dam"]),
+        ("B", f"Captain {NAMES[81]}, with Lieutenant Monroe", ["Boulder City", "Boulder City", "Ranger Station Delta"]),
         ("C", "Captain Gilles, with Lieutenant Markland", ["Bitter Springs", "Bitter Springs", "Camp Golf"])]),
     ("2nd Battalion - McCarran and the Strip road", "Colonel James Hsu", "Camp McCarran", [
         ("D", f"Captain {NAMES[0]}", ["Camp McCarran", "Camp McCarran", "Camp McCarran"]),
-        ("E", "Lieutenant Romanowski", ["NCR Sharecropper Farms", "Aerotech Office Park", "Crimson Caravan Company"]),
+        ("E", f"Captain {NAMES[82]}, with Lieutenant Romanowski", ["NCR Sharecropper Farms", "Aerotech Office Park", "Crimson Caravan Company"]),
         ("F", "Captain Jinx", ["188 Trading Post", "El Dorado Substation", "Sloan"])]),
-    ("3rd Battalion - Colorado front", "Major Polatli", "Camp Forlorn Hope", [
-        ("G", "Tech Sergeant Reyes (acting)", ["Camp Forlorn Hope", "Camp Forlorn Hope", "Camp Forlorn Hope"]),
-        ("H", "Lieutenant Haggerty", ["HELIOS One", "HELIOS One", "Ranger Station Charlie"]),
-        ("I", "First Sergeant Astor (acting)", ["Camp Searchlight", "Camp Searchlight", "Ranger Station Echo"])]),
-    ("4th Battalion - southern road", "Major Knight", "Mojave Outpost", [
-        ("J", "Sergeant Kilborn (acting)", ["Mojave Outpost", "Mojave Outpost", "Mojave Outpost"]),
-        ("K", "Lieutenant Hayes, with Sergeant McGee", ["Primm", "Primm", "Primm"])]),
+    ("3rd Battalion - Colorado front (second: Major Polatli)", f"Colonel {NAMES[88]}", "Camp Forlorn Hope", [
+        ("G", f"Captain {NAMES[83]}, with Tech Sergeant Reyes", ["Camp Forlorn Hope", "Camp Forlorn Hope", "Camp Forlorn Hope"]),
+        ("H", f"Captain {NAMES[84]}, with Lieutenant Haggerty", ["HELIOS One", "HELIOS One", "Ranger Station Charlie"]),
+        ("I", f"Captain {NAMES[85]}, with First Sergeant Astor", ["Camp Searchlight", "Camp Searchlight", "Ranger Station Echo"])]),
+    ("4th Battalion - southern road (second: Major Knight)", f"Colonel {NAMES[89]}", "Mojave Outpost", [
+        ("J", f"Captain {NAMES[86]}, with Sergeant Kilborn", ["Mojave Outpost", "Mojave Outpost", "Mojave Outpost"]),
+        ("K", f"Captain {NAMES[87]}, with Lieutenant Hayes", ["Primm", "Primm", "Primm"])]),
 ]
 RANGERS = [("Alpha", "Ranger Lineholm"), ("Bravo", "Ranger Ericsen"), ("Charlie", f"Ranger {NAMES[1]}"),
            ("Delta", "Ranger Pason"), ("Echo", "Ranger Erasmus"), ("Foxtrot", "Ranger Kudlow")]
@@ -49,7 +51,7 @@ OFFICERS = {
 PLUGIN = "MojaveFrontlines.esp"
 # officers the game lacks, added by the plugin: (name, post). Their FormID is 0x800 + position, so only append.
 NEW_OFFICERS = [
-    ("Captain Jinx", "188 Trading Post"),                # friend of the mod's author
+    ("Captain Jinx", "El Dorado Substation"),            # friend of the mod's author
     (f"Captain {NAMES[0]}", "Camp McCarran"), (f"Ranger {NAMES[1]}", "Ranger Station Charlie"),
     (f"Colonel {NAMES[2]}", "Hoover Dam"), (f"Major {NAMES[3]}", "Hoover Dam"),
     (f"Major {NAMES[4]}", "Hoover Dam"), (f"Captain {NAMES[5]}", "Hoover Dam"),
@@ -59,13 +61,27 @@ _STAFF = len(NEW_OFFICERS)
 for _k, _spot in enumerate(spot for *_, units in BATTALIONS for *_, spots in units for spot in spots):
     _lt, _sgt = NAMES[_STAFF - 1 + 2 * _k:_STAFF + 1 + 2 * _k]      # NAMES[0..5] name the officers above
     NEW_OFFICERS += [(f"Lieutenant {_lt}", _spot), (f"Sergeant {_sgt}", _spot)]
+# appended last so earlier FormIDs keep their people
+for _n, (_, _boss, _hq, _units) in enumerate(BATTALIONS):
+    NEW_OFFICERS += [(_captain.split(",")[0], _spots[0]) for _, _captain, _spots in _units
+                     if any(_captain.startswith(f"Captain {NAMES[80 + _k]}") for _k in range(8))]
+    if _boss in (f"Colonel {NAMES[88]}", f"Colonel {NAMES[89]}"):
+        NEW_OFFICERS.append((_boss, _hq))
 OFFICERS.update({name: f"{PLUGIN}:{0x800 + n:06X}" for n, (name, _) in enumerate(NEW_OFFICERS)})
 DUTY = ["gate", "patrol", "reserve"]
+# teams that walk the trading post, sergeant first: F1-2 (the patrol squad), and the platoon sergeant with two
+# of the reserve. The names are filled in below.
+PATROLS = {"south": [], "north": []}
 # squad members the plugin defines: a corporal and 4 privates each; FormID is 0xA00 + position, so only append.
 # shortcut: F1 platoon only, until seen in game. Names start at NAMES[100], clear of the officers'.
-SOLDIERS = [f"{'Private' if i else 'Corporal'} {NAMES[100 + 5 * s + i]}, F1-{s + 1}"
+SOLDIERS = [f"{'Private' if i else 'Sergeant' if s == 1 else 'Corporal'} {NAMES[100 + 5 * s + i]}, F1-{s + 1}"
             for s in range(3) for i in range(5)]
 KIND = {"1": "rifle", "2": "rifle", "3": "heavy"}   # 3rd platoon of each company carries the heavy weapons
+
+
+PATROLS["south"] = SOLDIERS[5:8]
+PATROLS["north"] = [next(n for n, p in NEW_OFFICERS if p == "188 Trading Post" and n.startswith("Sergeant"))]
+PATROLS["north"] += SOLDIERS[11:13]
 
 
 def companies() -> list:

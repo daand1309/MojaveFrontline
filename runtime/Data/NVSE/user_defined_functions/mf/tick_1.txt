@@ -21,18 +21,17 @@ float o11
 float o12
 float o16
 float o17
-float o25
 float o26
 float o27
-float o33
+float o28
 float o34
-float o36
-float o43
+float o35
+float o37
 float o44
-float o46
+float o45
 float o47
-float o49
-float o52
+float o48
+float o50
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -52,18 +51,17 @@ set o11 to AuxVarGetFlt "_MF_O11" 0 player
 set o12 to AuxVarGetFlt "_MF_O12" 0 player
 set o16 to AuxVarGetFlt "_MF_O16" 0 player
 set o17 to AuxVarGetFlt "_MF_O17" 0 player
-set o25 to AuxVarGetFlt "_MF_O25" 0 player
 set o26 to AuxVarGetFlt "_MF_O26" 0 player
 set o27 to AuxVarGetFlt "_MF_O27" 0 player
-set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o28 to AuxVarGetFlt "_MF_O28" 0 player
 set o34 to AuxVarGetFlt "_MF_O34" 0 player
-set o36 to AuxVarGetFlt "_MF_O36" 0 player
-set o43 to AuxVarGetFlt "_MF_O43" 0 player
+set o35 to AuxVarGetFlt "_MF_O35" 0 player
+set o37 to AuxVarGetFlt "_MF_O37" 0 player
 set o44 to AuxVarGetFlt "_MF_O44" 0 player
-set o46 to AuxVarGetFlt "_MF_O46" 0 player
+set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
-set o49 to AuxVarGetFlt "_MF_O49" 0 player
-set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o48 to AuxVarGetFlt "_MF_O48" 0 player
+set o50 to AuxVarGetFlt "_MF_O50" 0 player
 ; Camp McCarran
 set fG to AuxVarGetFlt "_MF_G5" 0 player
 if fG < 32
@@ -96,18 +94,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o12 == 8 && o5 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o46 == 2 && o5 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o46 == 4 && o5 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o46 == 7 && o5 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o46 == 8 && o5 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
   if o47 == 2 && o5 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -118,6 +104,18 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 7
   endif
   if o47 == 8 && o5 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o48 == 2 && o5 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o48 == 4 && o5 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o48 == 7 && o5 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o48 == 8 && o5 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -188,28 +186,28 @@ if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B4" 0 play
   if o10 == 8 && o7 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o36 == 2 && o7 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o37 == 2 && o7 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o36 == 4 && o7 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o37 == 4 && o7 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o36 == 7 && o7 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o37 == 7 && o7 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o36 == 8 && o7 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o37 == 8 && o7 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o49 == 2 && o7 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o50 == 2 && o7 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o49 == 4 && o7 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o50 == 4 && o7 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o49 == 7 && o7 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o50 == 7 && o7 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o49 == 8 && o7 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o50 == 8 && o7 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -304,16 +302,16 @@ if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B1" 0 play
   if o27 == 8 && o9 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o52 == 2 && o9 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o28 == 2 && o9 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o52 == 4 && o9 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o28 == 4 && o9 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o52 == 7 && o9 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o28 == 7 && o9 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o52 == 8 && o9 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o28 == 8 && o9 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif

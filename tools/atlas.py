@@ -23,7 +23,7 @@ HOLDERS = {
             "Ranger Station Delta", "Camp Forlorn Hope", "HELIOS One", "El Dorado Substation", "Sloan",
             "Ranger Station Charlie", "Ranger Station Echo", "Mojave Outpost", "Bitter Springs",
             "Ranger Station Bravo", "Crimson Caravan Company"],
-    "LEGION": ["Fortification Hill", "Legate's Camp", "Nelson", "Techatticup Mine", "Legion Raid Camp",
+    "LEGION": ["The Fort", "Legate's Camp", "Nelson", "Techatticup Mine", "Legion Raid Camp",
                "Cottonwood Cove", "Dry Wells"],
     "HOUSE": ["Freeside's North Gate"],
     "INDEPENDENT": ["Jacobstown", "Westside South Entrance", "Freeside's East Gate", "Goodsprings",

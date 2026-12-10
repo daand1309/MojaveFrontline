@@ -23,8 +23,8 @@ FIRST = [("Primm", 1, 24, 1), ("Nipton", 0, 16, 2), ("Camp Searchlight", 1, 24, 
          ("Freeside's North Gate", 5, 40, 3), ("Red Rock Canyon", 3, 24, 4),
          ("Nellis Air Force Base", 4, 24, 5), ("Hoover Dam", 3, 40, 1)]
 RENAME = {"Freeside's North Gate": "The Strip"}
-# faction index -> the place its leader sits (the Fort has no Mojave marker; Cottonwood Cove leads to it)
-HQ = {"Hoover Dam": 1, "Cottonwood Cove": 2, "Freeside's North Gate": 3, "Red Rock Canyon": 4,
+# faction index -> the place its leader sits
+HQ = {"Hoover Dam": 1, "The Fort": 2, "Freeside's North Gate": 3, "Red Rock Canyon": 4,
       "Nellis Air Force Base": 5, "NCR Correctional Facility": 7, "Hidden Valley": 9, "Follower's Outpost": 10,
       "Remnants Bunker": 11, "REPCONN Test Site": 12, "Black Mountain": 13,
       "South Vegas Ruins East Entrance": 8}   # Vault 3 is not on the Mojave map

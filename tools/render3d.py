@@ -72,7 +72,7 @@ def scene(name: str):
     near = lambda p: abs(p[0] - centre[0]) < RADIUS and abs(p[1] - centre[1]) < RADIUS
     items = []
     for form, data, scale in refs:
-        if form in base and base[form][1] and near(data):
+        if form in base and base[form][1] and near(data) and "marker" not in base[form][0].lower():   # invisible
             tris = model(base[form][1])
             if len(tris):
                 items.append(("vanilla", base[form][0], (tris * scale) @ rotation(*data[3:]).T + data[:3]))
@@ -159,7 +159,12 @@ def render(name: str) -> list:
     folder = ROOT / "research/sites/3d"
     folder.mkdir(parents=True, exist_ok=True)
     out = []
-    for view, (offset, half, azimuth, elevation) in VIEWS.items():
+    posts = json.loads((ROOT / "research/geography/posts.json").read_text())
+    views = VIEWS
+    if name != "188 Trading Post":          # whole place, and the command post up close
+        x, y, z = next(p[1:4] for p in posts.values() if p[0] == name)
+        views = {"overview": ((x / 2, y / 2, z), 2600, 200, 45), "command_post": ((x, y, z), 900, 220, 30)}
+    for view, (offset, half, azimuth, elevation) in views.items():
         img = draw(items, centre + offset, half, azimuth, elevation)
         ImageDraw.Draw(img).text((10, 10), f"{name} - {view} - yellow: mod props, blue: officers, green: squads, "
                                            "red: game NPCs, grey: the game's own objects", fill=(0, 0, 0))

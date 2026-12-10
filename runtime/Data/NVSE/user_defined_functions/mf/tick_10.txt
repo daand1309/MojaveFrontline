@@ -12,7 +12,8 @@ float p4
 float p7
 float p8
 float o4
-float o9
+float o7
+float o10
 float o18
 float o19
 float o20
@@ -20,12 +21,15 @@ float o21
 float o24
 float o25
 float o27
-float o38
-float o41
-float o45
+float o33
+float o37
+float o39
+float o42
+float o46
 float o50
 float o51
 float o52
+float o53
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -36,7 +40,8 @@ set p4 to AuxVarGetFlt "*_MF_P4" 0 player
 set p7 to AuxVarGetFlt "*_MF_P7" 0 player
 set p8 to AuxVarGetFlt "*_MF_P8" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
-set o9 to AuxVarGetFlt "_MF_O9" 0 player
+set o7 to AuxVarGetFlt "_MF_O7" 0 player
+set o10 to AuxVarGetFlt "_MF_O10" 0 player
 set o18 to AuxVarGetFlt "_MF_O18" 0 player
 set o19 to AuxVarGetFlt "_MF_O19" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
@@ -44,78 +49,75 @@ set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o24 to AuxVarGetFlt "_MF_O24" 0 player
 set o25 to AuxVarGetFlt "_MF_O25" 0 player
 set o27 to AuxVarGetFlt "_MF_O27" 0 player
-set o38 to AuxVarGetFlt "_MF_O38" 0 player
-set o41 to AuxVarGetFlt "_MF_O41" 0 player
-set o45 to AuxVarGetFlt "_MF_O45" 0 player
+set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o37 to AuxVarGetFlt "_MF_O37" 0 player
+set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o42 to AuxVarGetFlt "_MF_O42" 0 player
+set o46 to AuxVarGetFlt "_MF_O46" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
-; REPCONN Test Site
+set o53 to AuxVarGetFlt "_MF_O53" 0 player
+; Remnants Bunker
 set fG to AuxVarGetFlt "_MF_G50" 0 player
 if fG < 16
   set fG to fG + 1
 endif
 AuxVarSetFlt "_MF_G50" fG 0 player
-; Black Mountain
+; REPCONN Test Site
 set fG to AuxVarGetFlt "_MF_G51" 0 player
 if fG < 16
   set fG to fG + 1
 endif
 AuxVarSetFlt "_MF_G51" fG 0 player
-; Camp Guardian
+; Black Mountain
 set fG to AuxVarGetFlt "_MF_G52" 0 player
 if fG < 16
   set fG to fG + 1
 endif
-set fLock to AuxVarGetFlt "_MF_L52" 0 player
+AuxVarSetFlt "_MF_G52" fG 0 player
+; Camp Guardian
+set fG to AuxVarGetFlt "_MF_G53" 0 player
+if fG < 16
+  set fG to fG + 1
+endif
+set fLock to AuxVarGetFlt "_MF_L53" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o9 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o24 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o9 == 4 && o52 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o24 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o9 == 7 && o52 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o24 == 7 && o53 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o9 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o24 == 8 && o53 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o24 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o25 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o24 == 4 && o52 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o25 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o24 == 7 && o52 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o25 == 7 && o53 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o24 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o25 == 8 && o53 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o25 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o25 == 4 && o52 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o25 == 7 && o52 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 7 && o53 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o25 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
-  if o27 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o27 == 4 && o52 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o27 == 7 && o52 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o27 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 8 && o53 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -134,9 +136,9 @@ if iAtk > 0
   endif
   set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
-    set o52 to iAtk
-    AuxVarSetFlt "_MF_O52" iAtk 0 player
-    AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
+    set o53 to iAtk
+    AuxVarSetFlt "_MF_O53" iAtk 0 player
+    AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Camp Guardian"
@@ -150,14 +152,14 @@ if iAtk > 0
     if iAtk == 8
       MessageExAlt 6 "Fiends takes Camp Guardian"
     endif
-    WriteStringToFile "mf_war.log" 1 "%g %g 52 1%r" fTick iAtk
+    WriteStringToFile "mf_war.log" 1 "%g %g 53 1%r" fTick iAtk
   else
     set fG to fG - 4
     if fG < 4
       set fG to 4
     endif
-    WriteStringToFile "mf_war.log" 1 "%g %g 52 0%r" fTick iAtk
+    WriteStringToFile "mf_war.log" 1 "%g %g 53 0%r" fTick iAtk
   endif
 endif
-AuxVarSetFlt "_MF_G52" fG 0 player
+AuxVarSetFlt "_MF_G53" fG 0 player
 end

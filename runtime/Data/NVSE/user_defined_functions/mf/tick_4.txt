@@ -15,25 +15,25 @@ float o0
 float o1
 float o2
 float o4
-float o13
 float o20
 float o21
 float o22
 float o23
 float o24
 float o25
-float o29
+float o27
 float o30
 float o31
-float o35
-float o37
-float o39
+float o32
+float o36
+float o38
 float o40
-float o44
+float o41
 float o45
-float o50
+float o46
 float o51
 float o52
+float o53
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -47,25 +47,25 @@ set o0 to AuxVarGetFlt "_MF_O0" 0 player
 set o1 to AuxVarGetFlt "_MF_O1" 0 player
 set o2 to AuxVarGetFlt "_MF_O2" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
-set o13 to AuxVarGetFlt "_MF_O13" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
 set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o22 to AuxVarGetFlt "_MF_O22" 0 player
 set o23 to AuxVarGetFlt "_MF_O23" 0 player
 set o24 to AuxVarGetFlt "_MF_O24" 0 player
 set o25 to AuxVarGetFlt "_MF_O25" 0 player
-set o29 to AuxVarGetFlt "_MF_O29" 0 player
+set o27 to AuxVarGetFlt "_MF_O27" 0 player
 set o30 to AuxVarGetFlt "_MF_O30" 0 player
 set o31 to AuxVarGetFlt "_MF_O31" 0 player
-set o35 to AuxVarGetFlt "_MF_O35" 0 player
-set o37 to AuxVarGetFlt "_MF_O37" 0 player
-set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o32 to AuxVarGetFlt "_MF_O32" 0 player
+set o36 to AuxVarGetFlt "_MF_O36" 0 player
+set o38 to AuxVarGetFlt "_MF_O38" 0 player
 set o40 to AuxVarGetFlt "_MF_O40" 0 player
-set o44 to AuxVarGetFlt "_MF_O44" 0 player
+set o41 to AuxVarGetFlt "_MF_O41" 0 player
 set o45 to AuxVarGetFlt "_MF_O45" 0 player
-set o50 to AuxVarGetFlt "_MF_O50" 0 player
+set o46 to AuxVarGetFlt "_MF_O46" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o53 to AuxVarGetFlt "_MF_O53" 0 player
 ; Sloan
 set fG to AuxVarGetFlt "_MF_G20" 0 player
 if fG < 16
@@ -74,64 +74,64 @@ endif
 set fLock to AuxVarGetFlt "_MF_L20" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o35 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o36 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o35 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o36 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o35 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o36 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o35 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o36 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o37 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o38 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o37 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o38 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o37 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o38 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o37 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o38 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o39 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o39 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o39 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o39 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o45 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o46 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o45 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o46 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o45 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o46 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o45 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o46 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o51 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o52 == 2 && o20 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o51 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o52 == 4 && o20 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o51 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o52 == 7 && o20 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o51 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o52 == 8 && o20 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -196,28 +196,28 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o4 == 8 && o21 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o30 == 2 && o21 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o31 == 2 && o21 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o30 == 4 && o21 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o31 == 4 && o21 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o30 == 7 && o21 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o31 == 7 && o21 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o30 == 8 && o21 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o31 == 8 && o21 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o50 == 2 && o21 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o51 == 2 && o21 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o50 == 4 && o21 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o51 == 4 && o21 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o50 == 7 && o21 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o51 == 7 && o21 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o50 == 8 && o21 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o51 == 8 && o21 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -282,28 +282,28 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o2 == 8 && o22 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o29 == 2 && o22 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o30 == 2 && o22 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o29 == 4 && o22 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o30 == 4 && o22 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o29 == 7 && o22 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o30 == 7 && o22 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o29 == 8 && o22 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o30 == 8 && o22 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o31 == 2 && o22 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o32 == 2 && o22 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o31 == 4 && o22 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o32 == 4 && o22 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o31 == 7 && o22 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o32 == 7 && o22 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o31 == 8 && o22 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o32 == 8 && o22 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -380,16 +380,16 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o1 == 8 && o23 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o40 == 2 && o23 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 2 && o23 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o40 == 4 && o23 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 4 && o23 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o40 == 7 && o23 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 7 && o23 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o40 == 8 && o23 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 8 && o23 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -442,18 +442,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L24" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o13 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o13 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o13 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o13 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
   if o25 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -466,28 +454,40 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o25 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o44 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o44 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o44 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o44 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o27 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o52 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o45 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o52 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o45 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o52 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o45 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o52 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o45 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o53 == 2 && o24 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o53 == 4 && o24 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o53 == 7 && o24 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o53 == 8 && o24 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif

@@ -17,18 +17,17 @@ float o11
 float o12
 float o16
 float o17
-float o25
 float o26
 float o27
-float o33
+float o28
 float o34
-float o36
-float o43
+float o35
+float o37
 float o44
-float o46
+float o45
 float o47
-float o49
-float o52
+float o48
+float o50
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -44,18 +43,17 @@ set o11 to AuxVarGetFlt "_MF_O11" 0 player
 set o12 to AuxVarGetFlt "_MF_O12" 0 player
 set o16 to AuxVarGetFlt "_MF_O16" 0 player
 set o17 to AuxVarGetFlt "_MF_O17" 0 player
-set o25 to AuxVarGetFlt "_MF_O25" 0 player
 set o26 to AuxVarGetFlt "_MF_O26" 0 player
 set o27 to AuxVarGetFlt "_MF_O27" 0 player
-set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o28 to AuxVarGetFlt "_MF_O28" 0 player
 set o34 to AuxVarGetFlt "_MF_O34" 0 player
-set o36 to AuxVarGetFlt "_MF_O36" 0 player
-set o43 to AuxVarGetFlt "_MF_O43" 0 player
+set o35 to AuxVarGetFlt "_MF_O35" 0 player
+set o37 to AuxVarGetFlt "_MF_O37" 0 player
 set o44 to AuxVarGetFlt "_MF_O44" 0 player
-set o46 to AuxVarGetFlt "_MF_O46" 0 player
+set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
-set o49 to AuxVarGetFlt "_MF_O49" 0 player
-set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o48 to AuxVarGetFlt "_MF_O48" 0 player
+set o50 to AuxVarGetFlt "_MF_O50" 0 player
 ; Camp McCarran
 if fStage == 0 && o5 != 1 && fTick >= AuxVarGetFlt "_MF_L5" 0 player
   set fOk to -1
@@ -65,10 +63,10 @@ if fStage == 0 && o5 != 1 && fTick >= AuxVarGetFlt "_MF_L5" 0 player
   if o12 == 1
     set fOk to 4
   endif
-  if o46 == 1
+  if o47 == 1
     set fOk to 3
   endif
-  if o47 == 1
+  if o48 == 1
     set fOk to 3
   endif
   if fOk >= 0
@@ -114,10 +112,10 @@ if fStage == 0 && o7 != 1 && fTick >= AuxVarGetFlt "_MF_L7" 0 player && AuxVarGe
   if o10 == 1
     set fOk to 16
   endif
-  if o36 == 1
+  if o37 == 1
     set fOk to 16
   endif
-  if o49 == 1
+  if o50 == 1
     set fOk to 16
   endif
   if fOk >= 0

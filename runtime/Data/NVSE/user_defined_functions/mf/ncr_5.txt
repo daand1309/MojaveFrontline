@@ -14,18 +14,17 @@ float o8
 float o9
 float o11
 float o17
-float o22
 float o24
 float o25
 float o26
 float o27
 float o28
 float o29
-float o31
-float o33
+float o30
 float o34
-float o43
-float o52
+float o35
+float o44
+float o53
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -38,28 +37,27 @@ set o8 to AuxVarGetFlt "_MF_O8" 0 player
 set o9 to AuxVarGetFlt "_MF_O9" 0 player
 set o11 to AuxVarGetFlt "_MF_O11" 0 player
 set o17 to AuxVarGetFlt "_MF_O17" 0 player
-set o22 to AuxVarGetFlt "_MF_O22" 0 player
 set o24 to AuxVarGetFlt "_MF_O24" 0 player
 set o25 to AuxVarGetFlt "_MF_O25" 0 player
 set o26 to AuxVarGetFlt "_MF_O26" 0 player
 set o27 to AuxVarGetFlt "_MF_O27" 0 player
 set o28 to AuxVarGetFlt "_MF_O28" 0 player
 set o29 to AuxVarGetFlt "_MF_O29" 0 player
-set o31 to AuxVarGetFlt "_MF_O31" 0 player
-set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o30 to AuxVarGetFlt "_MF_O30" 0 player
 set o34 to AuxVarGetFlt "_MF_O34" 0 player
-set o43 to AuxVarGetFlt "_MF_O43" 0 player
-set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o35 to AuxVarGetFlt "_MF_O35" 0 player
+set o44 to AuxVarGetFlt "_MF_O44" 0 player
+set o53 to AuxVarGetFlt "_MF_O53" 0 player
 ; Ranger Station Bravo
 if fStage == 0 && o25 != 1 && fTick >= AuxVarGetFlt "_MF_L25" 0 player
   set fOk to -1
-  if o8 == 1
-    set fOk to 4
-  endif
   if o24 == 1
     set fOk to 2
   endif
-  if o52 == 1
+  if o27 == 1
+    set fOk to 0
+  endif
+  if o53 == 1
     set fOk to 12
   endif
   if fOk >= 0
@@ -111,13 +109,13 @@ if fStage == 0 && o26 != 1 && fTick >= AuxVarGetFlt "_MF_L26" 0 player
   if o11 == 1
     set fOk to 4
   endif
-  if o33 == 1
-    set fOk to 4
-  endif
   if o34 == 1
     set fOk to 4
   endif
-  if o43 == 1
+  if o35 == 1
+    set fOk to 4
+  endif
+  if o44 == 1
     set fOk to 4
   endif
   if fOk >= 0
@@ -157,16 +155,22 @@ if fStage == 1 && fTarget == 26
   MessageExAlt 6 "NCR objective: Crimson Caravan Company"
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Crimson Caravan Company%r" fTick
 endif
-; Legate's Camp
-if fStage == 0 && o27 != 1 && fTick >= AuxVarGetFlt "_MF_L27" 0 player
+; The Fort
+if fStage == 0 && o27 != 1 && fTick >= AuxVarGetFlt "_MF_L27" 0 player && AuxVarGetFlt "*_MF_B2" 0 player == 1
   set fOk to -1
   if o9 == 1
     set fOk to 0
   endif
-  if o17 == 1
-    set fOk to 1
+  if o24 == 1
+    set fOk to 2
   endif
-  if o52 == 1
+  if o25 == 1
+    set fOk to 12
+  endif
+  if o28 == 1
+    set fOk to 0
+  endif
+  if o53 == 1
     set fOk to 12
   endif
   if fOk >= 0
@@ -188,8 +192,8 @@ if fStage == 4 && fTarget == 27 && o27 != 1
     AuxVarSetFlt "_MF_O27" 1 0 player
     AuxVarSetFlt "_MF_L27" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_G27" 16 0 player
-    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Legate's Camp"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate's Camp is taken%r" fTick
+    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes The Fort"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: The Fort is taken%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 27 1%r" fTick
   else
     set fG to fG - 4
@@ -197,26 +201,26 @@ if fStage == 4 && fTarget == 27 && o27 != 1
       set fG to 4
     endif
     AuxVarSetFlt "_MF_G27" fG 0 player
-    MessageExAlt 6 "NCR is thrown back at Legate's Camp"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Legate's Camp failed%r" fTick
+    MessageExAlt 6 "NCR is thrown back at The Fort"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on The Fort failed%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 27 0%r" fTick
   endif
 endif
 if fStage == 1 && fTarget == 27
-  MessageExAlt 6 "NCR objective: Legate's Camp"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Legate's Camp%r" fTick
+  MessageExAlt 6 "NCR objective: The Fort"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: objective The Fort%r" fTick
 endif
-; Nelson
+; Legate's Camp
 if fStage == 0 && o28 != 1 && fTick >= AuxVarGetFlt "_MF_L28" 0 player
   set fOk to -1
-  if o3 == 1
-    set fOk to 6
+  if o9 == 1
+    set fOk to 0
   endif
-  if o4 == 1
-    set fOk to 7
+  if o17 == 1
+    set fOk to 1
   endif
-  if o29 == 1
-    set fOk to 8
+  if o27 == 1
+    set fOk to 0
   endif
   if fOk >= 0
     set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1
@@ -237,8 +241,8 @@ if fStage == 4 && fTarget == 28 && o28 != 1
     AuxVarSetFlt "_MF_O28" 1 0 player
     AuxVarSetFlt "_MF_L28" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_G28" 16 0 player
-    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Nelson"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Nelson is taken%r" fTick
+    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Legate's Camp"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate's Camp is taken%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 28 1%r" fTick
   else
     set fG to fG - 4
@@ -246,28 +250,25 @@ if fStage == 4 && fTarget == 28 && o28 != 1
       set fG to 4
     endif
     AuxVarSetFlt "_MF_G28" fG 0 player
-    MessageExAlt 6 "NCR is thrown back at Nelson"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Nelson failed%r" fTick
+    MessageExAlt 6 "NCR is thrown back at Legate's Camp"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Legate's Camp failed%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 28 0%r" fTick
   endif
 endif
 if fStage == 1 && fTarget == 28
-  MessageExAlt 6 "NCR objective: Nelson"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Nelson%r" fTick
+  MessageExAlt 6 "NCR objective: Legate's Camp"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Legate's Camp%r" fTick
 endif
-; Techatticup Mine
+; Nelson
 if fStage == 0 && o29 != 1 && fTick >= AuxVarGetFlt "_MF_L29" 0 player
   set fOk to -1
   if o3 == 1
     set fOk to 6
   endif
-  if o22 == 1
-    set fOk to 8
+  if o4 == 1
+    set fOk to 7
   endif
-  if o28 == 1
-    set fOk to 6
-  endif
-  if o31 == 1
+  if o30 == 1
     set fOk to 8
   endif
   if fOk >= 0
@@ -289,8 +290,8 @@ if fStage == 4 && fTarget == 29 && o29 != 1
     AuxVarSetFlt "_MF_O29" 1 0 player
     AuxVarSetFlt "_MF_L29" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_G29" 16 0 player
-    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Techatticup Mine"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Techatticup Mine is taken%r" fTick
+    MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Nelson"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Nelson is taken%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 29 1%r" fTick
   else
     set fG to fG - 4
@@ -298,13 +299,13 @@ if fStage == 4 && fTarget == 29 && o29 != 1
       set fG to 4
     endif
     AuxVarSetFlt "_MF_G29" fG 0 player
-    MessageExAlt 6 "NCR is thrown back at Techatticup Mine"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Techatticup Mine failed%r" fTick
+    MessageExAlt 6 "NCR is thrown back at Nelson"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Nelson failed%r" fTick
     WriteStringToFile "mf_war.log" 1 "%g 1 29 0%r" fTick
   endif
 endif
 if fStage == 1 && fTarget == 29
-  MessageExAlt 6 "NCR objective: Techatticup Mine"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Techatticup Mine%r" fTick
+  MessageExAlt 6 "NCR objective: Nelson"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Nelson%r" fTick
 endif
 end

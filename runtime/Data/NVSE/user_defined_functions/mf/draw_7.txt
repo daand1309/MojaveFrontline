@@ -32,6 +32,66 @@ set c12 to 0
 set c13 to 0
 set fO to AuxVarGetFlt "_MF_O35" 0 player
 set fG to AuxVarGetFlt "_MF_G35" 0 player
+set rM to GetFormFromMod "FalloutNV.esm" "15E8AC"
+rM.SetMapMarkerVisible 1
+if fO == 0
+  rM.SetMapMarkerName "[---] Freeside's East Gate"
+endif
+if fO == 1
+  rM.SetMapMarkerName "[NCR CP] Freeside's East Gate"
+  set c1 to c1 + 1
+endif
+if fO == 2
+  rM.SetMapMarkerName "[Legion CP] Freeside's East Gate"
+  set c2 to c2 + 1
+endif
+if fO == 3
+  rM.SetMapMarkerName "[House CP] Freeside's East Gate"
+  set c3 to c3 + 1
+endif
+if fO == 4
+  rM.SetMapMarkerName "[Khans CP] Freeside's East Gate"
+  set c4 to c4 + 1
+endif
+if fO == 5
+  rM.SetMapMarkerName "[Boomers CP] Freeside's East Gate"
+  set c5 to c5 + 1
+endif
+if fO == 6
+  rM.SetMapMarkerName "[Independent CP] Freeside's East Gate"
+  set c6 to c6 + 1
+endif
+if fO == 7
+  rM.SetMapMarkerName "[Powder Gangers CP] Freeside's East Gate"
+  set c7 to c7 + 1
+endif
+if fO == 8
+  rM.SetMapMarkerName "[Fiends CP] Freeside's East Gate"
+  set c8 to c8 + 1
+endif
+if fO == 9
+  rM.SetMapMarkerName "[Brotherhood CP] Freeside's East Gate"
+  set c9 to c9 + 1
+endif
+if fO == 10
+  rM.SetMapMarkerName "[Followers CP] Freeside's East Gate"
+  set c10 to c10 + 1
+endif
+if fO == 11
+  rM.SetMapMarkerName "[Remnants CP] Freeside's East Gate"
+  set c11 to c11 + 1
+endif
+if fO == 12
+  rM.SetMapMarkerName "[Bright CP] Freeside's East Gate"
+  set c12 to c12 + 1
+endif
+if fO == 13
+  rM.SetMapMarkerName "[Utobitha CP] Freeside's East Gate"
+  set c13 to c13 + 1
+endif
+WriteStringToFile "mf_state.txt" 1 "R 35 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O36" 0 player
+set fG to AuxVarGetFlt "_MF_G36" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0CDF51"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -89,9 +149,9 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Goodsprings"
   set c13 to c13 + 1
 endif
-WriteStringToFile "mf_state.txt" 1 "R 35 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O36" 0 player
-set fG to AuxVarGetFlt "_MF_G36" 0 player
+WriteStringToFile "mf_state.txt" 1 "R 36 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O37" 0 player
+set fG to AuxVarGetFlt "_MF_G37" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "15E8AF"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -149,9 +209,9 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Red Rock Drug Lab"
   set c13 to c13 + 1
 endif
-WriteStringToFile "mf_state.txt" 1 "R 36 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O37" 0 player
-set fG to AuxVarGetFlt "_MF_G37" 0 player
+WriteStringToFile "mf_state.txt" 1 "R 37 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O38" 0 player
+set fG to AuxVarGetFlt "_MF_G38" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0CDF52"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -209,9 +269,9 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Vault 19"
   set c13 to c13 + 1
 endif
-WriteStringToFile "mf_state.txt" 1 "R 37 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O38" 0 player
-set fG to AuxVarGetFlt "_MF_G38" 0 player
+WriteStringToFile "mf_state.txt" 1 "R 38 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O39" 0 player
+set fG to AuxVarGetFlt "_MF_G39" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0D793D"
 rM.SetMapMarkerVisible 1
 if fO == 0
@@ -267,66 +327,6 @@ if fO == 12
 endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] NCR Correctional Facility"
-  set c13 to c13 + 1
-endif
-WriteStringToFile "mf_state.txt" 1 "R 38 %g %g%r" fO fG
-set fO to AuxVarGetFlt "_MF_O39" 0 player
-set fG to AuxVarGetFlt "_MF_G39" 0 player
-set rM to GetFormFromMod "FalloutNV.esm" "15354F"
-rM.SetMapMarkerVisible 1
-if fO == 0
-  rM.SetMapMarkerName "[---] Powder Ganger Camp North"
-endif
-if fO == 1
-  rM.SetMapMarkerName "[NCR] Powder Ganger Camp North"
-  set c1 to c1 + 1
-endif
-if fO == 2
-  rM.SetMapMarkerName "[Legion] Powder Ganger Camp North"
-  set c2 to c2 + 1
-endif
-if fO == 3
-  rM.SetMapMarkerName "[House] Powder Ganger Camp North"
-  set c3 to c3 + 1
-endif
-if fO == 4
-  rM.SetMapMarkerName "[Khans] Powder Ganger Camp North"
-  set c4 to c4 + 1
-endif
-if fO == 5
-  rM.SetMapMarkerName "[Boomers] Powder Ganger Camp North"
-  set c5 to c5 + 1
-endif
-if fO == 6
-  rM.SetMapMarkerName "[Independent] Powder Ganger Camp North"
-  set c6 to c6 + 1
-endif
-if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Powder Ganger Camp North"
-  set c7 to c7 + 1
-endif
-if fO == 8
-  rM.SetMapMarkerName "[Fiends] Powder Ganger Camp North"
-  set c8 to c8 + 1
-endif
-if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Powder Ganger Camp North"
-  set c9 to c9 + 1
-endif
-if fO == 10
-  rM.SetMapMarkerName "[Followers] Powder Ganger Camp North"
-  set c10 to c10 + 1
-endif
-if fO == 11
-  rM.SetMapMarkerName "[Remnants] Powder Ganger Camp North"
-  set c11 to c11 + 1
-endif
-if fO == 12
-  rM.SetMapMarkerName "[Bright] Powder Ganger Camp North"
-  set c12 to c12 + 1
-endif
-if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Powder Ganger Camp North"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 39 %g %g%r" fO fG

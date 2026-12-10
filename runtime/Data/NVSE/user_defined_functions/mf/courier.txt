@@ -92,7 +92,7 @@ AuxVarSetFlt "*_MF_B2" 0 0 player
 if fCnt >= 2
   AuxVarSetFlt "*_MF_B2" 1 0 player
 endif
-if AuxVarGetFlt "*_MF_C2" 0 player >= 20
+if AuxVarGetFlt "*_MF_C2" 0 player >= 21
   set fLead to 0
 endif
 AuxVarSetFlt "*_MF_P2" fLead 0 player

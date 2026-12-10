@@ -39,8 +39,10 @@ class TestProjection(unittest.TestCase):
             fh.flush()
             # never shoot a neutral player on sight
             self.assertEqual({s["AIDT"][0][0] for _, _, s in records(fh.name, {"NPC_"})}, {1})
-            self.assertEqual({tuple(s["PKID"]) for _, _, s in records(fh.name, {"NPC_"})},
-                             {(gen_plugin.IDLE_PACKAGE.to_bytes(4, "little"),)})
+            for _, _, s in records(fh.name, {"NPC_"}):
+                walks = s["FULL"][0].rstrip(b"\0").decode() in gen_plugin.WALKERS
+                package = gen_plugin.PATROL_PACKAGE if walks else gen_plugin.IDLE_PACKAGE
+                self.assertEqual(s["PKID"], [package.to_bytes(4, "little")])
             jinx = next(s for _, _, s in records(fh.name, {"NPC_"}))
             self.assertIn(gen_plugin.BERET.to_bytes(4, "little"), [c[:4] for c in jinx["CNTO"]])
 

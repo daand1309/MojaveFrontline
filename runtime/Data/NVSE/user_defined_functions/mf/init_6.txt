@@ -5,7 +5,7 @@ AuxVarSetFlt "_MF_O30" 2 0 player
 AuxVarSetFlt "_MF_G30" 16 0 player
 AuxVarSetFlt "_MF_O31" 2 0 player
 AuxVarSetFlt "_MF_G31" 16 0 player
-AuxVarSetFlt "_MF_O32" 6 0 player
+AuxVarSetFlt "_MF_O32" 2 0 player
 AuxVarSetFlt "_MF_G32" 16 0 player
 AuxVarSetFlt "_MF_O33" 6 0 player
 AuxVarSetFlt "_MF_G33" 16 0 player

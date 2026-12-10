@@ -3,9 +3,9 @@
 begin function {}
 AuxVarSetFlt "_MF_O35" 6 0 player
 AuxVarSetFlt "_MF_G35" 16 0 player
-AuxVarSetFlt "_MF_O36" 4 0 player
+AuxVarSetFlt "_MF_O36" 6 0 player
 AuxVarSetFlt "_MF_G36" 16 0 player
-AuxVarSetFlt "_MF_O37" 7 0 player
+AuxVarSetFlt "_MF_O37" 4 0 player
 AuxVarSetFlt "_MF_G37" 16 0 player
 AuxVarSetFlt "_MF_O38" 7 0 player
 AuxVarSetFlt "_MF_G38" 16 0 player

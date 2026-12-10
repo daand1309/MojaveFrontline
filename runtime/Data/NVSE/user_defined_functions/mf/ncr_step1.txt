@@ -8,24 +8,24 @@ begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fCo to AuxVarGetFlt "_MF_OpCo" 0 player
 if fCo == 0
-  MessageExAlt 6 "Colonel Cassandra Moore has drafted the plan and orders Sergeant Andrews"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Cassandra Moore has drafted the plan and orders Sergeant Andrews%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "137121"
+  MessageExAlt 6 "Colonel Cassandra Moore has drafted the plan and orders Captain Finch"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Cassandra Moore has drafted the plan and orders Captain Finch%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "000849"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Sergeant Andrews is dead: no squad moves until Colonel Cassandra Moore sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Sergeant Andrews is dead: no squad moves until Colonel Cassandra Moore sorts it out%r" fTick
+    MessageExAlt 8 "Captain Finch is dead: no squad moves until Colonel Cassandra Moore sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch is dead: no squad moves until Colonel Cassandra Moore sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
   endif
 endif
 if fCo == 1
-  MessageExAlt 6 "Colonel Cassandra Moore has drafted the plan and orders Lieutenant Monroe"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Cassandra Moore has drafted the plan and orders Lieutenant Monroe%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "10C6DD"
+  MessageExAlt 6 "Colonel Cassandra Moore has drafted the plan and orders Captain Gorman"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Cassandra Moore has drafted the plan and orders Captain Gorman%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084A"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Lieutenant Monroe is dead: no squad moves until Colonel Cassandra Moore sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Lieutenant Monroe is dead: no squad moves until Colonel Cassandra Moore sorts it out%r" fTick
+    MessageExAlt 8 "Captain Gorman is dead: no squad moves until Colonel Cassandra Moore sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman is dead: no squad moves until Colonel Cassandra Moore sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
@@ -56,12 +56,12 @@ if fCo == 3
   endif
 endif
 if fCo == 4
-  MessageExAlt 6 "Colonel James Hsu has drafted the plan and orders Lieutenant Romanowski"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel James Hsu has drafted the plan and orders Lieutenant Romanowski%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "0F05E2"
+  MessageExAlt 6 "Colonel James Hsu has drafted the plan and orders Captain Heffernan"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel James Hsu has drafted the plan and orders Captain Heffernan%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084B"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Lieutenant Romanowski is dead: no squad moves until Colonel James Hsu sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Lieutenant Romanowski is dead: no squad moves until Colonel James Hsu sorts it out%r" fTick
+    MessageExAlt 8 "Captain Heffernan is dead: no squad moves until Colonel James Hsu sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan is dead: no squad moves until Colonel James Hsu sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
@@ -80,60 +80,60 @@ if fCo == 5
   endif
 endif
 if fCo == 6
-  MessageExAlt 6 "Major Polatli has drafted the plan and orders Tech Sergeant Reyes"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli has drafted the plan and orders Tech Sergeant Reyes%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "10D23D"
+  MessageExAlt 6 "Colonel Everett has drafted the plan and orders Captain Acosta"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett has drafted the plan and orders Captain Acosta%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084C"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Tech Sergeant Reyes is dead: no squad moves until Major Polatli sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Tech Sergeant Reyes is dead: no squad moves until Major Polatli sorts it out%r" fTick
+    MessageExAlt 8 "Captain Acosta is dead: no squad moves until Colonel Everett sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Acosta is dead: no squad moves until Colonel Everett sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
   endif
 endif
 if fCo == 7
-  MessageExAlt 6 "Major Polatli has drafted the plan and orders Lieutenant Haggerty"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli has drafted the plan and orders Lieutenant Haggerty%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "0E07D5"
+  MessageExAlt 6 "Colonel Everett has drafted the plan and orders Captain Berryman"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett has drafted the plan and orders Captain Berryman%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084D"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Lieutenant Haggerty is dead: no squad moves until Major Polatli sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Lieutenant Haggerty is dead: no squad moves until Major Polatli sorts it out%r" fTick
+    MessageExAlt 8 "Captain Berryman is dead: no squad moves until Colonel Everett sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman is dead: no squad moves until Colonel Everett sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
   endif
 endif
 if fCo == 8
-  MessageExAlt 6 "Major Polatli has drafted the plan and orders First Sergeant Astor"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Major Polatli has drafted the plan and orders First Sergeant Astor%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "13FE78"
+  MessageExAlt 6 "Colonel Everett has drafted the plan and orders Captain Caffrey"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett has drafted the plan and orders Captain Caffrey%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084E"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "First Sergeant Astor is dead: no squad moves until Major Polatli sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: First Sergeant Astor is dead: no squad moves until Major Polatli sorts it out%r" fTick
+    MessageExAlt 8 "Captain Caffrey is dead: no squad moves until Colonel Everett sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey is dead: no squad moves until Colonel Everett sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
   endif
 endif
 if fCo == 9
-  MessageExAlt 6 "Major Knight has drafted the plan and orders Sergeant Kilborn"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Major Knight has drafted the plan and orders Sergeant Kilborn%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "136FD3"
+  MessageExAlt 6 "Colonel Gatlin has drafted the plan and orders Captain Conley"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Gatlin has drafted the plan and orders Captain Conley%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "000850"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Sergeant Kilborn is dead: no squad moves until Major Knight sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Sergeant Kilborn is dead: no squad moves until Major Knight sorts it out%r" fTick
+    MessageExAlt 8 "Captain Conley is dead: no squad moves until Colonel Gatlin sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley is dead: no squad moves until Colonel Gatlin sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player
   endif
 endif
 if fCo == 10
-  MessageExAlt 6 "Major Knight has drafted the plan and orders Lieutenant Hayes"
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Major Knight has drafted the plan and orders Lieutenant Hayes%r" fTick
-  set rOff to GetFormFromMod "FalloutNV.esm" "0E2C94"
+  MessageExAlt 6 "Colonel Gatlin has drafted the plan and orders Captain Devlin"
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Gatlin has drafted the plan and orders Captain Devlin%r" fTick
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "000851"
   if GetDeadCount rOff > 0
-    MessageExAlt 8 "Lieutenant Hayes is dead: no squad moves until Major Knight sorts it out"
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Lieutenant Hayes is dead: no squad moves until Major Knight sorts it out%r" fTick
+    MessageExAlt 8 "Captain Devlin is dead: no squad moves until Colonel Gatlin sorts it out"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin is dead: no squad moves until Colonel Gatlin sorts it out%r" fTick
     AuxVarSetFlt "_MF_OpLate" 4 0 player
     set fLead to AuxVarGetFlt "_MF_OpLead" 0 player
     AuxVarSetFlt "_MF_OpLead" (fLead * 90 / 100) 0 player

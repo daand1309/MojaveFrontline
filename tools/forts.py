@@ -11,16 +11,19 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from army_group import PLUGIN, SOLDIERS       # noqa: E402
+from army_group import NEW_OFFICERS, PLUGIN, SOLDIERS       # noqa: E402
 from atlas import DEFAULT_GAME                # noqa: E402
 from esm import records, text                 # noqa: E402
 from mesh import model                        # noqa: E402
 from render3d import FIGURE, KINDS, rotation, scene   # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "research/geography/forts.json"
-SITE = "188 Trading Post"
+SITE, SUBSTATION = "188 Trading Post", "El Dorado Substation"
 SANDBAG, BARRIER, BANNER, POLE, FLAG = "0213F2", "05F342", "165AC1", "0F21A3", "13764F"
-FIRE, AMMO, TOWER, TENT, TABLE, RADIO, COT = "0E849C", "0F2174", "0AD6C9", "1384B4", "015832", "02942E", "08D33E"
+FIRE, AMMO, TENT, TABLE, RADIO, COT = "0E849C", "0F2174", "1384B4", "015832", "02942E", "08D33E"
+# the stair lookout: the tall guard tower model has loose crates and boards hanging around it
+TOWER = "17B7B4"
+OFFICER_TENT = "128F25"                          # a walled tent with headroom
 # camp life; the benches, bedrolls, campfire and work benches are usable by the player too
 CAMPFIRE, SEAT, BEDROLL, WORKBENCH, RELOADING = "13E3FA", "151502", "1347CA", "075005", "15361F"
 BIG_CRATE, CRATE, ARMS_CRATE, WATER = "085908", "0E2A08", "137BD9", "10AC4B"
@@ -52,7 +55,8 @@ def road_block(name, x, y, level, axis, out):
     open_gap = lambda dx, dy: across(dx, dy) - 155 > LANE
     units = [("wall", at(0, c), [part(SANDBAG, angle=turn)], level, open_gap) for c in (-260, 260)]
     units += [("barrier", at(a, c), [part(BARRIER, angle=turn)], level, None) for a, c in ((150, -240), (-150, 240))]
-    units += [("banner", at(0, c), [part(BANNER, angle=turn + 90)], level, None) for c in (-470, 470)]
+    if level is not None:                       # one banner per highway block, on the outer edge
+        units.append(("banner", at(0, 470 if y > 0 else -470), [part(BANNER, angle=turn + 90)], level, None))
     units += [("fire", at(-170, -330), [part(FIRE)], level, None),
               ("ammo", at(-130, 320), [part(AMMO, lift=21)], level, None)]
     return units
@@ -61,11 +65,10 @@ def road_block(name, x, y, level, axis, out):
 def layout():
     """[(name, spot, [parts], level, rule)] in the order they are placed; rule(x, y) rejects a spot."""
     # the command post is one rigid unit: the tent and what stands inside it
-    units = [("command post", (-2050, -250), [
-        part(TENT), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
-        part(COT, -190, -40, 90, 4, False), part(AMMO, 190, -60, 0, 21, False),
-        part("Captain Jinx", 0, 90, 180, 4, False)], UPPER, None),
-        ("command flag", (-1620, -150), [part(POLE), part(FLAG, lift=520)], UPPER, None),
+    units = [("command post", (-1180, -150), [
+        part(OFFICER_TENT, angle=90), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
+        part(COT, -150, 150, 90, 4, False), part("Lieutenant Cobbett", 120, 0, 180, 4, False)], UPPER, None),
+        ("command flag", (-1500, 150), [part(POLE), part(FLAG, lift=520)], UPPER, None),
         ("watchtower", (2150, -750), [part(TOWER, angle=90)], UPPER, None)]
     for gate in GATES:
         units += road_block(*gate)
@@ -77,10 +80,8 @@ def layout():
             ("work bench", (-1700, -620), [part(WORKBENCH, lift=17)]),
             ("reloading bench", (-1850, -620), [part(RELOADING)]),
             ("supplies", (-2400, -300), [part(BIG_CRATE)]), ("supplies", (-2380, -80), [part(CRATE)]),
-            ("arms crate", (-2420, -520), [part(ARMS_CRATE, lift=60)]),
-            ("trade flag", (1650, 700), [part(POLE), part(FLAG, lift=520)])]
+            ("arms crate", (-2420, -520), [part(ARMS_CRATE, lift=60)])]
     units += [(name, spot, parts, UPPER, None) for name, spot, parts in camp]
-    units.append(("Lieutenant Cobbett", (-1200, 1050), person("Lieutenant Cobbett", 270), UPPER, None))
     units.append(("Sergeant Dawson", (-1200, -950), person("Sergeant Dawson", 270), UPPER, None))
     # F1 Platoon: (spot, level, facing) for each corporal and four privates
     squads = [
@@ -133,7 +134,10 @@ class Ground:
             found = self.hits(near, x, y)
             found = found[np.abs(found - level) <= 90]
             return found.max() if len(found) else None
-        base = self.hits(self.terrain_near, x, y).max()
+        under = self.hits(self.terrain_near, x, y)
+        if not len(under):
+            return None                       # past the edge of the loaded terrain
+        base = under.max()
         found = self.hits(near, x, y)
         return max(base, found[found <= base + 150].max(initial=base))
 
@@ -172,19 +176,19 @@ def fit(ground, centre, shapes, spot, parts, level, rule, taken):
         want = None if level is None else centre[2] + level
         heights = [ground.surface(x, y, ground.tris_near, want)
                    for x in np.linspace(lo[0], hi[0], 3) for y in np.linspace(lo[1], hi[1], 3)]
-        if None in heights or max(heights) - min(heights) > (90 if big else 45):   # off an edge, or too steep
+        if None in heights or max(heights) - min(heights) > (140 if big else 45):   # off an edge, or too steep
             continue
-        floor = float(np.median(heights))
+        floor = float(np.percentile(heights, 30 if big else 50))   # a big wall sinks a little, not floats
         boxes = []
         for form, px, py, angle, lift, solid in parts:
             if not solid:
                 continue
             blo, bhi = bounds(form, shapes)
             lo, hi = corners(centre[0] + dx + px, centre[1] + dy + py, angle, blo, bhi)
-            bottom, top = floor + max(lift + blo[2], 22), floor + lift + bhi[2]
+            bottom, top = floor + max(lift + blo[2], 60 if big else 22), floor + lift + bhi[2]   # tents cover pebbles
             p = ground.points_near
             clash = ((p[:, 0] > lo[0] + 4) & (p[:, 0] < hi[0] - 4) & (p[:, 1] > lo[1] + 4) & (p[:, 1] < hi[1] - 4)
-                     & (p[:, 2] > bottom) & (p[:, 2] < top)).sum() > 2
+                     & (p[:, 2] > bottom) & (p[:, 2] < top)).sum() > (12 if big else 2)
             overlap = any((lo < h - 8).all() and (hi > l + 8).all() and bottom < t and top > b
                           for l, h, b, t in taken)
             if clash or overlap:
@@ -196,10 +200,21 @@ def fit(ground, centre, shapes, spot, parts, level, rule, taken):
     return None
 
 
-def keep_clear(centre, items):
+def substation_layout():
+    """Captain Jinx runs F Company from here; the platoon's officers stand outside the command tent."""
+    return [("command post", (2260, -699), [
+        part(OFFICER_TENT, angle=90), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
+        part(COT, 200, 150, 90, 4, False), part(AMMO, 200, -150, 0, 21, False),
+        part("Captain Jinx", -120, 0, 180, 4, False)], None, None),
+        ("command flag", (1750, -300), [part(POLE), part(FLAG, lift=520)], None, None),
+        ("Lieutenant", (1700, -600), person("F2 lieutenant", 270), None, None),
+        ("Sergeant", (1700, -800), person("F2 sergeant", 270), None, None)]
+
+
+def keep_clear(centre, items, gates=GATES):
     """Boxes (lo, hi, bottom, top) nothing may enter: the lane through each road block and room around NPCs."""
     out = []
-    for _, x, y, level, axis, _ in GATES:
+    for _, x, y, level, axis, _ in gates:
         half = np.array((LANE_ALONG, LANE) if axis == "x" else (LANE, LANE_ALONG))
         mid = centre[:2] + (x, y)
         z = (centre[2] + level - 100, centre[2] + level + 300) if level is not None else (-np.inf, centre[2] - 700)
@@ -212,31 +227,62 @@ def keep_clear(centre, items):
     return out
 
 
+# where each team walks, as rough points; each is moved to the nearest spot of the game's walking mesh
+ROUTES = {"south": [(-1650, -950), (0, -900), (1650, -950), (0, -900)],
+          "north": [(-1500, 250), (-1550, 1050), (0, 950), (1550, 1050), (0, 950)]}
+
+
+def waypoints(centre, rows) -> dict:
+    """{team: [(dx, dy, dz)]} on the highway level, away from anything the mod places."""
+    mesh_points, world = [], None
+    for rtype, _, subs in records(DEFAULT_GAME / "Data/FalloutNV.esm", {"WRLD"}):
+        if rtype == "WRLD":
+            world = text(subs, "EDID")
+        elif rtype == "NAVM" and world == "WastelandNV":
+            v = np.frombuffer(subs["NVVX"][0], "<f4").reshape(-1, 3)
+            t = np.frombuffer(subs["NVTR"][0], "<u2").reshape(-1, 8)[:, :3]
+            mesh_points.append(v[t].mean(1))
+    p = np.concatenate(mesh_points) - centre
+    p = p[(np.abs(p[:, :2]) < 3000).all(1) & (np.abs(p[:, 2] - UPPER) <= 90)]
+    props = np.array([r[1:3] for r in rows if ":" not in r[0]])
+    p = p[(np.linalg.norm(p[:, None, :2] - props[None], axis=2) > 90).all(1)]
+    return {team: [[int(c) for c in p[np.argmin(np.linalg.norm(p[:, :2] - spot, axis=1))]] for spot in route]
+            for team, route in ROUTES.items()}
+
+
 def build():
-    centre, items = scene(SITE)
-    wanted = {SANDBAG, BARRIER, BANNER, POLE, FLAG, FIRE, AMMO, TOWER, TENT, TABLE, RADIO, COT, CAMPFIRE, SEAT,
-              BEDROLL, WORKBENCH, RELOADING, BIG_CRATE, CRATE, ARMS_CRATE, WATER}
+    wanted = {SANDBAG, BARRIER, BANNER, POLE, FLAG, FIRE, AMMO, TOWER, TENT, OFFICER_TENT, TABLE,
+              RADIO, COT, CAMPFIRE, SEAT, BEDROLL, WORKBENCH, RELOADING, BIG_CRATE, CRATE, ARMS_CRATE, WATER}
     shapes = {f"{f:06X}": model(text(s, "MODL"))
               for _, f, s in records(DEFAULT_GAME / "Data/FalloutNV.esm", KINDS) if f"{f:06X}" in wanted}
-    ground = Ground(items)
-    rows, posts, taken = [], {}, keep_clear(centre, items)
-    for name, spot, parts, level, rule in layout():
-        for form, *_ in parts:
-            shapes.setdefault(form, FIGURE)              # people
-        found = fit(ground, centre, shapes, spot, parts, level, rule, taken)
-        if not found:
-            print("no free spot, left out:", name, spot)
-            continue
-        dx, dy, floor = found
-        if (dx, dy) != spot:
-            print(f"moved {name}: {spot} -> {(dx, dy)}")
-        for form, px, py, angle, lift, _ in parts:
-            offset = [int(dx + px), int(dy + py), int(round(floor + lift - centre[2]))]
-            if form.startswith(("Captain", "Lieutenant", "Sergeant")):
-                posts[form] = [SITE, *offset, angle]
-            else:
-                rows.append([form, *offset, angle])
-    return {SITE: rows}, posts
+    # the substation's platoon officers, by the names the army group gives them
+    f2 = [name for name, post in NEW_OFFICERS if post == SUBSTATION and name != "Captain Jinx"]
+    forts, posts = {}, {}
+    for site, units, gates in ((SITE, layout(), GATES), (SUBSTATION, substation_layout(), [])):
+        centre, items = scene(site)
+        ground = Ground(items)
+        rows, taken = [], keep_clear(centre, items, gates)
+        for name, spot, parts, level, rule in units:
+            parts = [(f2[name == "Sergeant"] if p[0].startswith("F2") else p[0], *p[1:]) for p in parts]
+            for form, *_ in parts:
+                shapes.setdefault(form, FIGURE)              # people
+            found = fit(ground, centre, shapes, spot, parts, level, rule, taken)
+            if not found:
+                print("no free spot, left out:", site, name, spot)
+                continue
+            dx, dy, floor = found
+            if (dx, dy) != spot:
+                print(f"{site}: moved {name}: {spot} -> {(dx, dy)}")
+            for form, px, py, angle, lift, _ in parts:
+                offset = [int(dx + px), int(dy + py), int(round(floor + lift - centre[2]))]
+                if form.startswith(("Captain", "Lieutenant", "Sergeant")):
+                    posts[form] = [site, *offset, angle]
+                else:
+                    rows.append([form, *offset, angle])
+        forts[site] = rows
+        if site == SITE:
+            OUT.with_name("patrols.json").write_text(json.dumps(waypoints(centre, rows), indent=1) + "\n")
+    return forts, posts
 
 
 if __name__ == "__main__":

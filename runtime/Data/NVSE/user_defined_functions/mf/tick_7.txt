@@ -12,10 +12,14 @@ float p4
 float p7
 float p8
 float o0
+float o6
 float o7
 float o10
+float o11
 float o20
-float o32
+float o26
+float o33
+float o34
 float o35
 float o36
 float o37
@@ -24,11 +28,11 @@ float o39
 float o40
 float o41
 float o42
-float o45
-float o46
+float o43
 float o47
-float o49
+float o48
 float o50
+float o51
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -39,10 +43,14 @@ set p4 to AuxVarGetFlt "*_MF_P4" 0 player
 set p7 to AuxVarGetFlt "*_MF_P7" 0 player
 set p8 to AuxVarGetFlt "*_MF_P8" 0 player
 set o0 to AuxVarGetFlt "_MF_O0" 0 player
+set o6 to AuxVarGetFlt "_MF_O6" 0 player
 set o7 to AuxVarGetFlt "_MF_O7" 0 player
 set o10 to AuxVarGetFlt "_MF_O10" 0 player
+set o11 to AuxVarGetFlt "_MF_O11" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
-set o32 to AuxVarGetFlt "_MF_O32" 0 player
+set o26 to AuxVarGetFlt "_MF_O26" 0 player
+set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o34 to AuxVarGetFlt "_MF_O34" 0 player
 set o35 to AuxVarGetFlt "_MF_O35" 0 player
 set o36 to AuxVarGetFlt "_MF_O36" 0 player
 set o37 to AuxVarGetFlt "_MF_O37" 0 player
@@ -51,12 +59,12 @@ set o39 to AuxVarGetFlt "_MF_O39" 0 player
 set o40 to AuxVarGetFlt "_MF_O40" 0 player
 set o41 to AuxVarGetFlt "_MF_O41" 0 player
 set o42 to AuxVarGetFlt "_MF_O42" 0 player
-set o45 to AuxVarGetFlt "_MF_O45" 0 player
-set o46 to AuxVarGetFlt "_MF_O46" 0 player
+set o43 to AuxVarGetFlt "_MF_O43" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
-set o49 to AuxVarGetFlt "_MF_O49" 0 player
+set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
-; Goodsprings
+set o51 to AuxVarGetFlt "_MF_O51" 0 player
+; Freeside's East Gate
 set fG to AuxVarGetFlt "_MF_G35" 0 player
 if fG < 16
   set fG to fG + 1
@@ -64,40 +72,52 @@ endif
 set fLock to AuxVarGetFlt "_MF_L35" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o20 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o6 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o20 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o6 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o20 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o6 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o20 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o6 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o39 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o11 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o39 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o11 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o39 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o11 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o39 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o11 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o42 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o26 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o42 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o26 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o42 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o26 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o42 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o26 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o34 == 2 && o35 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o34 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o34 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o34 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -121,16 +141,16 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L35" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Goodsprings"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Freeside's East Gate"
     endif
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Goodsprings"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Freeside's East Gate"
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Goodsprings"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Freeside's East Gate"
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Goodsprings"
+      MessageExAlt 6 "Fiends takes Freeside's East Gate"
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 35 1%r" fTick iAtk
   else
@@ -142,7 +162,7 @@ if iAtk > 0
   endif
 endif
 AuxVarSetFlt "_MF_G35" fG 0 player
-; Red Rock Drug Lab
+; Goodsprings
 set fG to AuxVarGetFlt "_MF_G36" 0 player
 if fG < 16
   set fG to fG + 1
@@ -150,52 +170,40 @@ endif
 set fLock to AuxVarGetFlt "_MF_L36" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o7 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o7 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o7 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o7 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o10 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o10 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o10 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o10 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o32 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o32 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o32 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o32 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
-  if o49 == 2 && o36 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o49 == 4 && o36 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o49 == 7 && o36 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o49 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 8 && o36 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -219,16 +227,16 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L36" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Red Rock Drug Lab"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Goodsprings"
     endif
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Red Rock Drug Lab"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Goodsprings"
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Red Rock Drug Lab"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Goodsprings"
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Red Rock Drug Lab"
+      MessageExAlt 6 "Fiends takes Goodsprings"
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 36 1%r" fTick iAtk
   else
@@ -240,7 +248,7 @@ if iAtk > 0
   endif
 endif
 AuxVarSetFlt "_MF_G36" fG 0 player
-; Vault 19
+; Red Rock Drug Lab
 set fG to AuxVarGetFlt "_MF_G37" 0 player
 if fG < 16
   set fG to fG + 1
@@ -248,40 +256,52 @@ endif
 set fLock to AuxVarGetFlt "_MF_L37" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o20 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o7 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o20 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o7 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o20 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o7 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o20 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o7 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o46 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o10 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o46 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o10 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o46 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o10 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o46 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o10 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o47 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o33 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o47 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o33 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o47 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o33 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o47 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o33 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o50 == 2 && o37 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o50 == 4 && o37 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o50 == 7 && o37 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o50 == 8 && o37 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -305,16 +325,16 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L37" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Vault 19"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Red Rock Drug Lab"
     endif
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Vault 19"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Red Rock Drug Lab"
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Vault 19"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Red Rock Drug Lab"
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Vault 19"
+      MessageExAlt 6 "Fiends takes Red Rock Drug Lab"
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 37 1%r" fTick iAtk
   else
@@ -326,84 +346,48 @@ if iAtk > 0
   endif
 endif
 AuxVarSetFlt "_MF_G37" fG 0 player
-; NCR Correctional Facility
+; Vault 19
 set fG to AuxVarGetFlt "_MF_G38" 0 player
 if fG < 16
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L38" 0 player
 set iAtk to 0
-if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B7" 0 player == 1
-  if o0 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+if fTick >= fLock && GetRandomPercent < fChance
+  if o20 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o0 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o0 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o0 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o20 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o39 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o47 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o39 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o47 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o39 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o47 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o39 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o47 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o40 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o48 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o40 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o48 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o40 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o48 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o40 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
-  if o41 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o41 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o41 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o41 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
-  if o42 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o42 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o42 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o42 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 8
-  endif
-  if o50 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
-  if o50 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 4
-  endif
-  if o50 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 7
-  endif
-  if o50 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o48 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -427,16 +411,16 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L38" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes NCR Correctional Facility"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Vault 19"
     endif
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes NCR Correctional Facility"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Vault 19"
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes NCR Correctional Facility"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Vault 19"
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes NCR Correctional Facility"
+      MessageExAlt 6 "Fiends takes Vault 19"
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 38 1%r" fTick iAtk
   else
@@ -448,48 +432,48 @@ if iAtk > 0
   endif
 endif
 AuxVarSetFlt "_MF_G38" fG 0 player
-; Powder Ganger Camp North
+; NCR Correctional Facility
 set fG to AuxVarGetFlt "_MF_G39" 0 player
 if fG < 16
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L39" 0 player
 set iAtk to 0
-if fTick >= fLock && GetRandomPercent < fChance
-  if o20 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B7" 0 player == 1
+  if o0 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o20 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o0 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o20 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o0 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o20 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o0 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o35 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o35 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o35 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o35 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o40 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o38 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o38 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o38 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o38 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o41 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
   if o42 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
@@ -504,16 +488,28 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o42 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o45 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
-  if o45 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
-  if o45 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 7
   endif
-  if o45 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+  if o43 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o51 == 2 && o39 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o51 == 4 && o39 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o51 == 7 && o39 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o51 == 8 && o39 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif
@@ -537,16 +533,16 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L39" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Powder Ganger Camp North"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes NCR Correctional Facility"
     endif
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp North"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes NCR Correctional Facility"
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp North"
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes NCR Correctional Facility"
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Powder Ganger Camp North"
+      MessageExAlt 6 "Fiends takes NCR Correctional Facility"
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 39 1%r" fTick iAtk
   else

@@ -111,3 +111,9 @@ Added NCR people now carry the vanilla sandbox package 129114 (stay within 256 u
 ## 2026-12-10 — return to post (NOT yet seen in game)
 The idle routine resumes by itself after combat or talk (no conditions or schedule). On each war update, living,
 non-fighting stationed people more than 5000 units from the player are moved back to their posts.
+
+## 2026-12-10 — posts, ranks, patrols, The Fort (NOT yet seen in game)
+Lieutenant Cobbett commands the 188 from a walled tent; Captain Jinx has a command post at El Dorado Substation.
+Stair lookout instead of the tower with loose parts; fewer banners. Colonels run battalions, captains companies
+(10 generic officers added). Two three-man patrols led by sergeants (JIP SetLinkedReference; check mf_load.log
+for "patrol loaded"). Caesar's HQ is The Fort. The war restarts once (54 places).

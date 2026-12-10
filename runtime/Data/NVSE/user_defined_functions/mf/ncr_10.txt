@@ -8,7 +8,8 @@ float fDef
 float fTarget
 float fOk
 float o4
-float o9
+float o7
+float o10
 float o18
 float o19
 float o20
@@ -16,19 +17,23 @@ float o21
 float o24
 float o25
 float o27
-float o38
-float o41
-float o45
+float o33
+float o37
+float o39
+float o42
+float o46
 float o50
 float o51
 float o52
+float o53
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fStage to AuxVarGetFlt "_MF_OpStage" 0 player
 set fTarget to AuxVarGetFlt "_MF_OpTarget" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
-set o9 to AuxVarGetFlt "_MF_O9" 0 player
+set o7 to AuxVarGetFlt "_MF_O7" 0 player
+set o10 to AuxVarGetFlt "_MF_O10" 0 player
 set o18 to AuxVarGetFlt "_MF_O18" 0 player
 set o19 to AuxVarGetFlt "_MF_O19" 0 player
 set o20 to AuxVarGetFlt "_MF_O20" 0 player
@@ -36,18 +41,18 @@ set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o24 to AuxVarGetFlt "_MF_O24" 0 player
 set o25 to AuxVarGetFlt "_MF_O25" 0 player
 set o27 to AuxVarGetFlt "_MF_O27" 0 player
-set o38 to AuxVarGetFlt "_MF_O38" 0 player
-set o41 to AuxVarGetFlt "_MF_O41" 0 player
-set o45 to AuxVarGetFlt "_MF_O45" 0 player
+set o33 to AuxVarGetFlt "_MF_O33" 0 player
+set o37 to AuxVarGetFlt "_MF_O37" 0 player
+set o39 to AuxVarGetFlt "_MF_O39" 0 player
+set o42 to AuxVarGetFlt "_MF_O42" 0 player
+set o46 to AuxVarGetFlt "_MF_O46" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
+set o53 to AuxVarGetFlt "_MF_O53" 0 player
 ; Camp Guardian
-if fStage == 0 && o52 != 1 && fTick >= AuxVarGetFlt "_MF_L52" 0 player
+if fStage == 0 && o53 != 1 && fTick >= AuxVarGetFlt "_MF_L53" 0 player
   set fOk to -1
-  if o9 == 1
-    set fOk to 0
-  endif
   if o24 == 1
     set fOk to 2
   endif
@@ -61,36 +66,36 @@ if fStage == 0 && o52 != 1 && fTick >= AuxVarGetFlt "_MF_L52" 0 player
     set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1
     AuxVarSetFlt "_MF_OpCnt" fCnt 0 player
     if GetRandomPercent < 100 / fCnt
-      AuxVarSetFlt "_MF_OpTarget" 52 0 player
+      AuxVarSetFlt "_MF_OpTarget" 53 0 player
       AuxVarSetFlt "_MF_OpCo" fOk 0 player
       AuxVarSetFlt "_MF_OpLead" 100 0 player
     endif
   endif
 endif
-if fStage == 4 && fTarget == 52 && o52 != 1
-  set fG to AuxVarGetFlt "_MF_G52" 0 player
+if fStage == 4 && fTarget == 53 && o53 != 1
+  set fG to AuxVarGetFlt "_MF_G53" 0 player
   set fAtk to AuxVarGetFlt "*_MF_P1" 0 player * AuxVarGetFlt "_MF_OpLead" 0 player / 100
   set fAtk to fAtk * (75 + GetRandomPercent) / 100
   set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
-    AuxVarSetFlt "_MF_O52" 1 0 player
-    AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
-    AuxVarSetFlt "_MF_G52" 16 0 player
+    AuxVarSetFlt "_MF_O53" 1 0 player
+    AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_G53" 16 0 player
     MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Camp Guardian"
     WriteStringToFile "mf_ops.log" 1 "tick %g: Camp Guardian is taken%r" fTick
-    WriteStringToFile "mf_war.log" 1 "%g 1 52 1%r" fTick
+    WriteStringToFile "mf_war.log" 1 "%g 1 53 1%r" fTick
   else
     set fG to fG - 4
     if fG < 4
       set fG to 4
     endif
-    AuxVarSetFlt "_MF_G52" fG 0 player
+    AuxVarSetFlt "_MF_G53" fG 0 player
     MessageExAlt 6 "NCR is thrown back at Camp Guardian"
     WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Camp Guardian failed%r" fTick
-    WriteStringToFile "mf_war.log" 1 "%g 1 52 0%r" fTick
+    WriteStringToFile "mf_war.log" 1 "%g 1 53 0%r" fTick
   endif
 endif
-if fStage == 1 && fTarget == 52
+if fStage == 1 && fTarget == 53
   MessageExAlt 6 "NCR objective: Camp Guardian"
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Camp Guardian%r" fTick
 endif
