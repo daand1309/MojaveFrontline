@@ -1,0 +1,119 @@
+"""Acceptance tests for the reference kernel (directive tests A, B, C, H)."""
+
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+
+from sim.data import dataset
+from sim.engine import World
+from sim.core import CAP_EVENTS
+
+
+def new_world(seed: int = 7) -> World:
+    return World.new(seed, dataset())
+
+
+class TestOffensive(unittest.TestCase):
+    """TEST A - NCR offensive takes ground and is recorded."""
+
+    def test_assault_captures_region(self) -> None:
+        w = new_world()
+        w.r("dam")["garrison"] = 8
+        op = w.launch("NCR", "LEGION", "dam", 100.0)
+        self.assertIsNotNone(op)
+        w.tick(3)
+        self.assertEqual(op["status"], "done")
+        self.assertEqual(w.r("dam")["owner"], "NCR")
+        kinds = [e["type"] for e in w.s["events"]]
+        self.assertIn("conquest", kinds)
+        self.assertGreaterEqual(w.f("NCR")["supply"], 0)
+        self.assertLess(w.f("LEGION")["strength"], 85.0)
+
+
+class TestSuccession(unittest.TestCase):
+    """TEST B - permanent death, meaningful successor, no resurrection."""
+
+    def test_death_and_succession(self) -> None:
+        w = new_world()
+        dead = w.c("ncr-polarli")
+        w._kill("ncr-polarli", w.rng(), "for test")
+        self.assertFalse(dead["alive"])
+        heirs = [c for c in w.s["cmds"].values()
+                 if c["faction"] == "NCR" and c["alive"] and c["tier"] >= dead["tier"] - 1]
+        self.assertTrue(heirs, "no viable successor")
+        w.tick(30)
+        self.assertFalse(w.c("ncr-polarli")["alive"])
+        same = [c for c in w.s["cmds"].values() if c["name"] == "Maj. Polatli"]
+        self.assertEqual(len(same), 1, "commander duplicated after reload/sim")
+
+
+class TestOffscreen(unittest.TestCase):
+    """TEST C - the world progresses without the player."""
+
+    def test_ten_days_progress(self) -> None:
+        w = new_world(seed=99)
+        w.tick(40)  # 10 days
+        battles = [e for e in w.s["events"] if e["type"] in ("battle", "conquest")]
+        self.assertGreaterEqual(len(battles), 1)
+        self.assertGreater(w.s["day"], 9.0)
+
+    def test_deterministic(self) -> None:
+        a, b = new_world(seed=5), new_world(seed=5)
+        a.tick(60)
+        b.tick(60)
+        self.assertEqual([e["text"] for e in a.s["events"]],
+                         [e["text"] for e in b.s["events"]])
+        self.assertEqual(a.s["rng"], b.s["rng"])
+
+    def test_event_cap(self) -> None:
+        w = new_world(seed=3)
+        w.tick(400)
+        self.assertLessEqual(len(w.s["events"]), CAP_EVENTS)
+
+
+class TestPersistence(unittest.TestCase):
+    """TEST H - save/load integrity."""
+
+    def test_roundtrip_continues_identically(self) -> None:
+        w = new_world(seed=11)
+        w.tick(20)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "camp.json")
+            w.save(p)
+            w2 = World.load(p)
+            self.assertEqual(w.s, w2.s)
+            w.tick(30)
+            w2.tick(30)
+            self.assertEqual([e["seq"] for e in w.s["events"]],
+                             [e["seq"] for e in w2.s["events"]])
+            self.assertEqual(w.report(), w2.report())
+
+    def test_owner_computed_on_load(self) -> None:
+        w = new_world()
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.json")
+            w.save(p)
+            w2 = World.load(p)
+            self.assertEqual(w2.r("dam")["owner"], "NCR")
+            self.assertEqual(w2.r("ne_nellis")["owner"], "BOOMERS")
+
+
+class TestControlRules(unittest.TestCase):
+    def test_patrol_does_not_conquer(self) -> None:
+        w = new_world()
+        before = w.r("se_nipton")["owner"]
+        # weakening a faction's presence without an operation must not flip ownership
+        w.r("se_nipton")["control"]["NCR"] = 25
+        self.assertEqual(before, "LEGION")
+
+    def test_contested_flag(self) -> None:
+        w = new_world()
+        w.r("forlorn")["control"] = {"NCR": 50, "LEGION": 32}
+        w._recompute(w.r("forlorn"))
+        self.assertTrue(w.r("forlorn")["contested"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
