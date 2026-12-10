@@ -26,3 +26,7 @@ variable. **Persistence across save/load works.** Not tested: loading an older s
 `ln_mf_tick.txt` compiled and registered. Ticks logged at hour 152.009, then 176.017/.026/.034/.043 after a
 longer wait: one tick per 6 game hours, four missed ticks caught up one per callback about 1 s apart.
 **Not tested:** tick count across save/restart, cost per step with real work in it.
+
+## 2026-12-10 — war slice and dashboard
+17 tests pass. Occupation lock (28 ticks) in `sim/`: 50 seeds x 180 days went from ~93 to ~65 conquests.
+Dashboard served the starting map and five emblems. `ln_mf_war.txt` and `ln_mf_ui.txt`: **not yet run in game.**

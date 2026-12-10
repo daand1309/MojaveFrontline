@@ -8,7 +8,7 @@ import os
 from typing import Any
 
 from .core import (
-    CAP_EVENTS, CAP_OPS, CONTROL_CONTESTED, CONTROL_OWNER, OP_MARCH_TICKS,
+    CAP_EVENTS, CAP_OPS, CONTROL_CONTESTED, CONTROL_OWNER, OCCUPATION_TICKS, OP_MARCH_TICKS,
     SCHEMA_VERSION, Rng, new_state,
 )
 
@@ -152,7 +152,7 @@ class World:
         if not a["alive"] or not d["alive"]:
             return None
         # the garrison belongs to the owner, so only the owner can be assaulted
-        if attacker == defender or reg["owner"] != defender:
+        if attacker == defender or reg["owner"] != defender or s["tick"] < reg.get("locked_until", 0):
             return None
         if sum(o["status"] == "marching" for o in s["ops"]) >= CAP_OPS:
             return None
@@ -221,6 +221,7 @@ class World:
             if reg["owner"] == op["attacker"]:
                 reg["garrison"] = max(10, reg["value"] * 10)
                 reg["last_change"] = s["day"]
+                reg["locked_until"] = s["tick"] + OCCUPATION_TICKS
                 text = f"{a['name']} takes {reg['name']}."
                 self.emit("conquest", text, reg["id"], (a["id"], d["id"]), 3)
                 if cmd:
@@ -282,7 +283,7 @@ class World:
             for reg in (s["regions"][k] for k in sorted(s["regions"])):
                 if reg["id"] == self.player_region:
                     continue
-                if reg["owner"] == f["id"]:
+                if reg["owner"] == f["id"] or s["tick"] < reg.get("locked_until", 0):
                     continue
                 if not reg["control"].get(f["id"], 0) > 0:
                     # only adjacent pressure

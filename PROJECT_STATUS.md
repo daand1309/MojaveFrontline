@@ -16,5 +16,6 @@
 - Protected-commander list is provisional (D-012).
 
 ## Next
-1. Port the state store and scheduler onto the proven tick.
-2. T-008: occupation balance.
+1. Run the generated war slice in game.
+2. Occupation lock is in; ~65 conquests per 180 days is still high.
+3. Port supply, morale and commanders.

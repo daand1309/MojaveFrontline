@@ -125,6 +125,14 @@ class TestRegressions(unittest.TestCase):
         w.launch("NCR", "LEGION", "se_nipton", 100.0)
         self.assertIsNone(w.launch("NCR", "BOOMERS", "ne_nellis"))
 
+    def test_captured_region_is_not_retaken_at_once(self) -> None:
+        w = new_world()
+        reg = w.r("se_nipton")
+        reg["control"], reg["garrison"] = {"LEGION": 55, "NCR": 40}, 8
+        w.launch("NCR", "LEGION", "se_nipton", 100.0)
+        w.tick(2)
+        self.assertIsNone(w.launch("LEGION", "NCR", "se_nipton"))
+
     def test_watched_battle_waits_even_after_reload(self) -> None:
         w = new_world()
         w.launch("NCR", "LEGION", "se_nipton")

@@ -30,6 +30,7 @@ CONTROL_OWNER = 50
 CONTROL_CONTESTED = 30
 
 OP_MARCH_TICKS = 2         # order issued -> battle resolved
+OCCUPATION_TICKS = 28      # a captured region cannot be re-assaulted for 7 days
 
 
 # --------------------------------------------------------------------------- rng

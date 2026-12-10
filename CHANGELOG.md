@@ -13,3 +13,4 @@
   the chain of command, defender collapse, protected quest characters. Tests 9 -> 14.
 - Added `tools/esm.py`, `runtime/` probe, NVSE audit, script budget, recovery report.
 - Architecture: Papyrus replaced by FNV script + xNVSE + JIP LN (D-010..D-013).
+- War slice generated for the game (markers, pop-ups, F10 report), browser debug dashboard, occupation lock.

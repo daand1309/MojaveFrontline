@@ -22,7 +22,7 @@ def subrecords(data):
 
 
 def records(path, types):
-    """Yield (type, formid, {subtag: [bytes]}) for top-level groups of the given types."""
+    """Yield (type, formid, {subtag: [bytes]}) for every record inside the given top-level groups."""
     with open(path, "rb") as fh:
         while header := fh.read(24):
             tag, size, label = header[:4], *struct.unpack_from("<I4s", header, 4)
@@ -35,10 +35,13 @@ def records(path, types):
             body, i = fh.read(size - 24), 0
             while i < len(body):
                 rtype, rsize, flags, formid = struct.unpack_from("<4sIII", body, i)
+                if rtype == b"GRUP":
+                    i += 24  # nested group: its records follow its header
+                    continue
                 data = body[i + 24:i + 24 + rsize]
                 i += 24 + rsize
                 if flags & 0x40000:
-                    data = zlib.decompress(data[4:])
+                    data = zlib.decompressobj(-15).decompress(data[6:])  # some vanilla checksums are bad
                 subs = {}
                 for k, v in subrecords(data):
                     subs.setdefault(k, []).append(v)
