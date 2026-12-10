@@ -57,3 +57,7 @@ Saves restart the war from the map (version 3). F11 forces a war phase for testi
 ## 2026-12-10 — checkpoint prop preview, F7 (NOT yet run in game)
 Places vanilla props in front of the player, one faction style per press; placed objects persist in the save
 until F7 cycles past the last style. Positions are logged to mf_checkpoints.txt.
+
+## 2026-12-10 — NCR chain of command (NOT yet run in game)
+NCR attacks only by order: HQ -> colonel -> company officer -> unit moves -> battle, one operation at a time,
+one war tick per step. A vacant or dead officer stalls the order 4 ticks and weakens it. Unit tests pass.

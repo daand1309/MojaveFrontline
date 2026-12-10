@@ -34,6 +34,22 @@ ref r31
 ref r32
 ref r33
 ref r34
+ref r35
+ref r36
+ref r37
+ref r38
+ref r39
+ref r40
+ref r41
+ref r42
+ref r43
+ref r44
+ref r45
+ref r46
+ref r47
+ref r48
+ref r49
+ref r50
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -68,8 +84,24 @@ let r30 := CompileScript "mf\init_7.txt"
 let r31 := CompileScript "mf\init_8.txt"
 let r32 := CompileScript "mf\init_9.txt"
 let r33 := CompileScript "mf\init_10.txt"
-let r34 := CompileScript "mf\courier.txt"
-if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19 && r20 && r21 && r22 && r23 && r24 && r25 && r26 && r27 && r28 && r29 && r30 && r31 && r32 && r33 && r34
+let r34 := CompileScript "mf\ncr_0.txt"
+let r35 := CompileScript "mf\ncr_1.txt"
+let r36 := CompileScript "mf\ncr_2.txt"
+let r37 := CompileScript "mf\ncr_3.txt"
+let r38 := CompileScript "mf\ncr_4.txt"
+let r39 := CompileScript "mf\ncr_5.txt"
+let r40 := CompileScript "mf\ncr_6.txt"
+let r41 := CompileScript "mf\ncr_7.txt"
+let r42 := CompileScript "mf\ncr_8.txt"
+let r43 := CompileScript "mf\ncr_9.txt"
+let r44 := CompileScript "mf\ncr_10.txt"
+let r45 := CompileScript "mf\ncr_step0.txt"
+let r46 := CompileScript "mf\ncr_step1.txt"
+let r47 := CompileScript "mf\ncr_step2.txt"
+let r48 := CompileScript "mf\ncr_step3.txt"
+let r49 := CompileScript "mf\courier.txt"
+let r50 := CompileScript "mf\ncr_hq.txt"
+if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19 && r20 && r21 && r22 && r23 && r24 && r25 && r26 && r27 && r28 && r29 && r30 && r31 && r32 && r33 && r34 && r35 && r36 && r37 && r38 && r39 && r40 && r41 && r42 && r43 && r44 && r45 && r46 && r47 && r48 && r49 && r50
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
   AuxVarSetFlt "*_MF_Hello" 1 0 player
   AuxVarSetFlt "_MF_Phase" 0 0 player

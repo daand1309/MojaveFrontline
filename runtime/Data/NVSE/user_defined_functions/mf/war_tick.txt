@@ -36,7 +36,23 @@ ref rinit_7
 ref rinit_8
 ref rinit_9
 ref rinit_10
+ref rncr_0
+ref rncr_1
+ref rncr_2
+ref rncr_3
+ref rncr_4
+ref rncr_5
+ref rncr_6
+ref rncr_7
+ref rncr_8
+ref rncr_9
+ref rncr_10
+ref rncr_step0
+ref rncr_step1
+ref rncr_step2
+ref rncr_step3
 ref rcourier
+ref rncr_hq
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -72,7 +88,23 @@ let rinit_7 := CompileScript "mf\init_7.txt"
 let rinit_8 := CompileScript "mf\init_8.txt"
 let rinit_9 := CompileScript "mf\init_9.txt"
 let rinit_10 := CompileScript "mf\init_10.txt"
+let rncr_0 := CompileScript "mf\ncr_0.txt"
+let rncr_1 := CompileScript "mf\ncr_1.txt"
+let rncr_2 := CompileScript "mf\ncr_2.txt"
+let rncr_3 := CompileScript "mf\ncr_3.txt"
+let rncr_4 := CompileScript "mf\ncr_4.txt"
+let rncr_5 := CompileScript "mf\ncr_5.txt"
+let rncr_6 := CompileScript "mf\ncr_6.txt"
+let rncr_7 := CompileScript "mf\ncr_7.txt"
+let rncr_8 := CompileScript "mf\ncr_8.txt"
+let rncr_9 := CompileScript "mf\ncr_9.txt"
+let rncr_10 := CompileScript "mf\ncr_10.txt"
+let rncr_step0 := CompileScript "mf\ncr_step0.txt"
+let rncr_step1 := CompileScript "mf\ncr_step1.txt"
+let rncr_step2 := CompileScript "mf\ncr_step2.txt"
+let rncr_step3 := CompileScript "mf\ncr_step3.txt"
 let rcourier := CompileScript "mf\courier.txt"
+let rncr_hq := CompileScript "mf\ncr_hq.txt"
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
 if fVer != 3
   AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
@@ -116,6 +148,7 @@ if fNow >= fNext
   call rtick_8
   call rtick_9
   call rtick_10
+  call rncr_hq
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   AuxVarSetFlt "*_MF_Dirty" 0 0 player

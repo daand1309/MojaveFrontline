@@ -21,6 +21,21 @@ class TestGeneratedScripts(unittest.TestCase):
                 # compiled scripts are capped at 16 KB; 24 KB of source stays well below that
                 self.assertLess(len(text), 24000, name)
 
+    def test_ncr_fights_only_by_order(self) -> None:
+        for n, slots in enumerate(g.chunks()):
+            self.assertNotIn("set iAtk to 1\n", g.tick_chunk(slots))
+            for i in slots:
+                if g.REGIONS[i]["hq"] == g.NCR:
+                    self.assertNotIn(f'"_MF_OpTarget" {i} ', g.ncr_chunk(slots))
+        self.assertTrue(all(0 <= g.company_of(i) < len(g.COMPANIES) for i in range(len(g.REGIONS))))
+
+    def test_a_gap_in_the_chain_stalls_the_order(self) -> None:
+        briefs = g.ncr_step(1)
+        for c, (unit, officer, *_) in enumerate(g.COMPANIES):
+            block = briefs.split(f"if fCo == {c}\n")[1].split("\nif fCo ==")[0]
+            self.assertIn(f'"_MF_OpLate" {g.STALL}', block, unit)      # every unit can stall
+            self.assertEqual("GetDeadCount" in block, officer is not None, unit)   # vacant: always stalls
+
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
 

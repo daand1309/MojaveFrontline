@@ -70,9 +70,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L52" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o9 == 1 && o52 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o9 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -84,9 +81,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o9 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o24 == 1 && o52 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o24 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -100,9 +94,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o24 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o25 == 1 && o52 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o25 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -114,9 +105,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o25 == 8 && o52 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o27 == 1 && o52 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o27 == 2 && o52 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -132,9 +120,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -153,9 +138,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O52" iAtk 0 player
     AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
     set fG to 16
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Camp Guardian"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Camp Guardian"
     endif

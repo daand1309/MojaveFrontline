@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from sim.core import OCCUPATION_TICKS          # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from army_group import OFFICERS, companies     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
@@ -26,6 +28,8 @@ FACTIONS = {
     11: ("Remnants", None, 0), 12: ("Bright", None, 0), 13: ("Utobitha", None, 0),
 }
 ATTACKERS = [f for f, v in FACTIONS.items() if v[2]]
+NCR = 1                                   # fights by chain of command, not place by place
+FREE = [f for f in ATTACKERS if f != NCR]
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
 VERSION = 3            # a save from another version starts the war over from the map
@@ -55,7 +59,7 @@ def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
 
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + ["courier"]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq"]
 
 
 def cap(f: int) -> int:
@@ -93,6 +97,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
     L += ["  call rcourier"]
     L += [f"  call rtick_{n}" for n in count]
+    L += ["  call rncr_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
@@ -127,11 +132,11 @@ def tick_chunk(slots) -> str:
                   "set iAtk to 0",
                   "if fTick >= fLock && GetRandomPercent < fChance" + broken]
             for n in place["near"]:
-                for f in ATTACKERS:
+                for f in FREE:
                     L += [f"  if o{n} == {f} && o{i} != {f} && p{f} > 0 && (iAtk == 0 || GetRandomPercent < 50)",
                           f"    set iAtk to {f}", "  endif"]
             L += ["endif", "if iAtk > 0"]
-            for f in ATTACKERS:
+            for f in FREE:
                 L += [f"  if iAtk == {f}", f"    set fAtk to p{f} * (50 + GetRandomPercent) / 100", "  endif"]
             L += [f"  set fDef to fG * {1 + 0.18 * place['fort']:.2f} * (90 + GetRandomPercent / 5) / 100",
                   "  if fAtk > fDef",
@@ -139,7 +144,7 @@ def tick_chunk(slots) -> str:
                   f'    AuxVarSetFlt "_MF_O{i}" iAtk 0 player',
                   f'    AuxVarSetFlt "_MF_L{i}" (fTick + {OCCUPATION_TICKS}) 0 player',
                   f"    set fG to {base}"]
-            for f in ATTACKERS:
+            for f in FREE:
                 short, emblem, _ = FACTIONS[f]
                 prefix = ICON.format(emblem) + "|" if emblem else ""
                 L += [f"    if iAtk == {f}", f'      MessageExAlt 6 "{prefix}{short} takes {name}"', "    endif"]
@@ -279,6 +284,153 @@ def checkpoint_preview() -> str:
     return function(variables, L, "iKey")
 
 
+COMPANIES = companies()
+MAX_ORDERS = 20        # percent per war tick per attack-chance point that HQ opens a new operation
+
+
+def company_of(i: int) -> int:
+    """The unit that stages from a place: its own, else that of the nearest place that has one."""
+    here = REGIONS[i]
+    home = {spot: n for n, unit in reversed(list(enumerate(COMPANIES))) for spot in unit[3]}
+    near = min((r for r in REGIONS if r["name"] in home),
+               key=lambda r: (r["u"] - here["u"]) ** 2 + (r["v"] - here["v"]) ** 2)
+    return home[near["name"]]
+
+
+def ops_line(text: str) -> str:
+    return f'WriteStringToFile "mf_ops.log" 1 "tick %g: {text}%r" fTick'
+
+
+STALL = 4              # war ticks (a day) an order waits at a gap in the chain until someone above sorts it
+STEPS = range(4)       # 0 HQ order, 1 colonel's plan, 2 captain's brief, 3 the unit moves out
+
+
+def gap(officer: str | None, strength: int, text: str) -> list[str]:
+    """Stall the order at a missing officer: always if the post is vacant, otherwise if they are dead."""
+    stall = [f'MessageExAlt 8 "{text}"', ops_line(text), f'AuxVarSetFlt "_MF_OpLate" {STALL} 0 player',
+             'set fLead to AuxVarGetFlt "_MF_OpLead" 0 player',
+             f'AuxVarSetFlt "_MF_OpLead" (fLead * {strength} / 100) 0 player']
+    if officer not in OFFICERS:
+        return stall
+    return [f'set rOff to GetFormFromMod "FalloutNV.esm" "{OFFICERS[officer]}"',
+            "if GetDeadCount rOff > 0", *("  " + line for line in stall), "endif"]
+
+
+def ncr_step(step: int) -> str:
+    """What happens when the order passes this step, for each unit it can go to."""
+    variables = ["float fTick", "float fCo", "float fLead", "ref rOff"]
+    L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player', 'set fCo to AuxVarGetFlt "_MF_OpCo" 0 player']
+    for c, (unit, officer, boss, _) in enumerate(COMPANIES):
+        leader = officer or f"the {unit} sergeant"
+        text = [f"General Oliver orders {boss} to attack with {unit}",
+                f"{boss} has drafted the plan and orders {leader}",
+                f"{leader} briefs the platoon leaders of {unit}",
+                f"{unit} moves out"][step]
+        body = [f'MessageExAlt 6 "{text}"', ops_line(text)]
+        if step == 0:      # the colonel has to write the plan
+            body += gap(boss, 80, f"{boss} is dead: the order waits until a replacement takes it up")
+        elif step == 1:    # the company officer has to pass it down
+            why = "is dead" if officer else "is not filled"
+            who = officer or f"The {unit} command post"
+            body += gap(officer, 90, f"{who} {why}: no squad moves until {boss} sorts it out")
+        L += [f"if fCo == {c}", *("  " + line for line in body), "endif"]
+    return function(variables, L)
+
+
+def ncr_hq() -> str:
+    """One NCR operation at a time, passed down the chain of command, then the battle."""
+    count = range(len(chunks()))
+    variables = ["float fTick", "float fStage", "float fDue", "float fLate", "float fChance"]
+    variables += [f"ref r{n}" for n in count] + [f"ref rS{n}" for n in STEPS]
+    L = [f'let r{n} := CompileScript "mf\\ncr_{n}.txt"' for n in count]
+    L += [f'let rS{n} := CompileScript "mf\\ncr_step{n}.txt"' for n in STEPS]
+    L += ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
+          'set fStage to AuxVarGetFlt "_MF_OpStage" 0 player',
+          'set fChance to AuxVarGetFlt "*_MF_Chance" 0 player',
+          'set fDue to AuxVarGetFlt "_MF_OpDue" 0 player',
+          f"if fStage == 0 && GetRandomPercent < fChance * {MAX_ORDERS} && AuxVarGetFlt \"*_MF_P{NCR}\" 0 player > 0",
+          '  AuxVarSetFlt "_MF_OpCnt" 0 0 player']
+    L += [f"  call r{n}" for n in count]          # pick a target
+    L += ['  if AuxVarGetFlt "_MF_OpCnt" 0 player > 0',
+          '    AuxVarSetFlt "_MF_OpLate" 0 0 player',
+          "    call rS0",
+          '    set fLate to AuxVarGetFlt "_MF_OpLate" 0 player',
+          '    AuxVarSetFlt "_MF_OpStage" 1 0 player',
+          '    AuxVarSetFlt "_MF_OpDue" (fTick + 1 + fLate) 0 player',
+          "  endif",
+          "else",
+          "  if fStage > 0 && fTick >= fDue",
+          '    AuxVarSetFlt "_MF_OpLate" 0 0 player',
+          "    if fStage == 1",
+          "      call rS1"]
+    L += [f"      call r{n}" for n in count]      # the plan names the objective
+    L += ["    endif",
+          "    if fStage == 2", "      call rS2", "    endif",
+          "    if fStage == 3", "      call rS3", "    endif",
+          "    if fStage < 4",
+          '      set fLate to AuxVarGetFlt "_MF_OpLate" 0 player',
+          '      AuxVarSetFlt "_MF_OpStage" (fStage + 1) 0 player',
+          '      AuxVarSetFlt "_MF_OpDue" (fTick + 1 + fLate) 0 player',
+          "    else"]
+    L += [f"      call r{n}" for n in count]      # fight
+    L += ['      AuxVarSetFlt "_MF_OpStage" 0 0 player',
+          "    endif", "  endif", "endif"]
+    return function(variables, L)
+
+
+def ncr_chunk(slots) -> str:
+    """For ncr_hq: at stage 0 offer these places as targets, at stage 4 fight if one of them is it."""
+    needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
+    variables = ["float fTick", "float fStage", "float fCnt", "float fG", "float fAtk", "float fDef",
+                 "float fTarget", "float fOk"] + [f"float o{i}" for i in needed]
+    L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
+         'set fStage to AuxVarGetFlt "_MF_OpStage" 0 player',
+         'set fTarget to AuxVarGetFlt "_MF_OpTarget" 0 player']
+    L += [f'set o{i} to AuxVarGetFlt "_MF_O{i}" 0 player' for i in needed]
+    for i in slots:
+        place = REGIONS[i]
+        name, hq = place["name"], place["hq"]
+        if hq == NCR or (hq and hq not in ATTACKERS) or (not hq and place["owner"] in SAFE):
+            continue
+        broken = f' && AuxVarGetFlt "*_MF_B{hq}" 0 player == 1' if hq else ""
+        L += [f"; {name}",
+              f'if fStage == 0 && o{i} != {NCR} && fTick >= AuxVarGetFlt "_MF_L{i}" 0 player' + broken,
+              "  set fOk to -1"]
+        for n in place["near"]:
+            L += [f"  if o{n} == {NCR}", f"    set fOk to {company_of(n)}", "  endif"]
+        L += ["  if fOk >= 0",
+              '    set fCnt to AuxVarGetFlt "_MF_OpCnt" 0 player + 1',
+              '    AuxVarSetFlt "_MF_OpCnt" fCnt 0 player',
+              "    if GetRandomPercent < 100 / fCnt",          # every candidate equally likely
+              f'      AuxVarSetFlt "_MF_OpTarget" {i} 0 player',
+              '      AuxVarSetFlt "_MF_OpCo" fOk 0 player',
+              '      AuxVarSetFlt "_MF_OpLead" 100 0 player',
+              "    endif", "  endif", "endif",
+              f"if fStage == 4 && fTarget == {i} && o{i} != {NCR}",
+              f'  set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
+              f'  set fAtk to AuxVarGetFlt "*_MF_P{NCR}" 0 player * AuxVarGetFlt "_MF_OpLead" 0 player / 100',
+              "  set fAtk to fAtk * (75 + GetRandomPercent) / 100",   # planned assault: steadier than a raid
+              f"  set fDef to fG * {1 + 0.18 * place['fort']:.2f} * (90 + GetRandomPercent / 5) / 100",
+              "  if fAtk > fDef",
+              f'    AuxVarSetFlt "_MF_O{i}" {NCR} 0 player',
+              f'    AuxVarSetFlt "_MF_L{i}" (fTick + {OCCUPATION_TICKS}) 0 player',
+              f'    AuxVarSetFlt "_MF_G{i}" {place["garrison"]} 0 player',
+              f'    MessageExAlt 6 "{ICON.format("ncr")}|NCR takes {name}"',
+              "    " + ops_line(f"{name} is taken"),
+              f'    WriteStringToFile "mf_war.log" 1 "%g {NCR} {i} 1%r" fTick',
+              "  else",
+              f"    set fG to fG - {FAILED_ATTACK}",
+              "    if fG < 4", "      set fG to 4", "    endif",
+              f'    AuxVarSetFlt "_MF_G{i}" fG 0 player',
+              f'    MessageExAlt 6 "NCR is thrown back at {name}"',
+              "    " + ops_line(f"the assault on {name} failed"),
+              f'    WriteStringToFile "mf_war.log" 1 "%g {NCR} {i} 0%r" fTick',
+              "  endif", "endif",
+              f"if fStage == 1 && fTarget == {i}",              # the colonel's plan names the objective
+              f'  MessageExAlt 6 "NCR objective: {name}"', "  " + ops_line(f"objective {name}"), "endif"]
+    return function(variables, L)
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -317,12 +469,14 @@ SCRIPTS = {
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
+    "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
+    **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
     "plugins/scripts/ln_mf_props.txt": loader("checkpoint", ["checkpoint"], [
         "SetOnKeyDownEventHandler r0 1 65"]),        # 65 = F7
 }
 for _n, _slots in enumerate(chunks()):
-    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk)):
+    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("ncr", ncr_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
 if __name__ == "__main__":

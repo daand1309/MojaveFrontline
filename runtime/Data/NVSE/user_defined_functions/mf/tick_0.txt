@@ -66,9 +66,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L0" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o1 == 1 && o0 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o1 == 2 && o0 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -80,9 +77,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o1 == 8 && o0 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o23 == 1 && o0 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o23 == 2 && o0 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -96,9 +90,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o23 == 8 && o0 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o38 == 1 && o0 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o38 == 2 && o0 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -111,9 +102,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o38 == 8 && o0 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o40 == 1 && o0 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o40 == 2 && o0 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -125,9 +113,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o40 == 8 && o0 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o42 == 1 && o0 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o42 == 2 && o0 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -143,9 +128,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -164,9 +146,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O0" iAtk 0 player
     AuxVarSetFlt "_MF_L0" (fTick + 28) 0 player
     set fG to 24
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Primm"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Primm"
     endif
@@ -197,9 +176,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L1" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o0 == 1 && o1 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o0 == 2 && o1 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -212,9 +188,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o0 == 8 && o1 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o23 == 1 && o1 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o23 == 2 && o1 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -226,9 +199,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o23 == 8 && o1 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o30 == 1 && o1 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o30 == 2 && o1 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -244,9 +214,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -265,9 +232,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O1" iAtk 0 player
     AuxVarSetFlt "_MF_L1" (fTick + 28) 0 player
     set fG to 16
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Nipton"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Nipton"
     endif
@@ -298,9 +262,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L2" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o22 == 1 && o2 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o22 == 2 && o2 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -313,9 +274,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o22 == 8 && o2 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o30 == 1 && o2 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o30 == 2 && o2 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -327,9 +285,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o30 == 8 && o2 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o31 == 1 && o2 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o31 == 2 && o2 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -345,9 +300,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -366,9 +318,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O2" iAtk 0 player
     AuxVarSetFlt "_MF_L2" (fTick + 28) 0 player
     set fG to 24
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Camp Searchlight"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Camp Searchlight"
     endif
@@ -399,9 +348,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L3" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o16 == 1 && o3 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o16 == 2 && o3 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -413,9 +359,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o16 == 8 && o3 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o17 == 1 && o3 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o17 == 2 && o3 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -429,9 +372,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o17 == 8 && o3 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o28 == 1 && o3 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o28 == 2 && o3 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -443,9 +383,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o28 == 8 && o3 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o29 == 1 && o3 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o29 == 2 && o3 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -461,9 +398,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -482,9 +416,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O3" iAtk 0 player
     AuxVarSetFlt "_MF_L3" (fTick + 28) 0 player
     set fG to 32
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Camp Forlorn Hope"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Camp Forlorn Hope"
     endif
@@ -515,9 +446,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L4" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o18 == 1 && o4 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o18 == 2 && o4 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -529,9 +457,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o18 == 8 && o4 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o21 == 1 && o4 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o21 == 2 && o4 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -545,9 +470,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o21 == 8 && o4 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o28 == 1 && o4 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o28 == 2 && o4 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -560,9 +482,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o28 == 8 && o4 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o30 == 1 && o4 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
-  endif
   if o30 == 2 && o4 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
   endif
@@ -574,9 +493,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o30 == 8 && o4 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o50 == 1 && o4 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 1
   endif
   if o50 == 2 && o4 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 2
@@ -592,9 +508,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
 endif
 if iAtk > 0
-  if iAtk == 1
-    set fAtk to p1 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 2
     set fAtk to p2 * (50 + GetRandomPercent) / 100
   endif
@@ -613,9 +526,6 @@ if iAtk > 0
     AuxVarSetFlt "_MF_O4" iAtk 0 player
     AuxVarSetFlt "_MF_L4" (fTick + 28) 0 player
     set fG to 24
-    if iAtk == 1
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Novac"
-    endif
     if iAtk == 2
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Novac"
     endif

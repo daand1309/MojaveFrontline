@@ -66,6 +66,11 @@ def read_events(limit=30):
     return [tuple(int(float(x)) for x in r) for r in rows if len(r) == 4][-limit:][::-1]
 
 
+def read_orders(limit=12):
+    path = GAME / "mf_ops.log"
+    return path.read_text(errors="replace").split("\n")[-limit - 1:][::-1] if path.exists() else []
+
+
 def page() -> str:
     tick, state = read_state()
     when = f"war tick {tick[0]:g}, game hour {tick[1]:.1f}, {PHASES[tick[2]]}" if tick else \
@@ -103,7 +108,9 @@ def page() -> str:
             f"font:10px sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px}}li b{{color:#ff9a4a}}</style>"
             f'<svg viewBox="0 0 1024 1024" style="flex:3;align-self:flex-start;max-height:96vh">'
             f'{"".join(svg)}</svg><div style="flex:1"><h2>Mojave Frontlines</h2><p>{when}</p>'
-            f"<p>{legend}</p><ul>{log}</ul></div>")
+            f"<p>{legend}</p><h3>NCR orders</h3><ul>"
+            f'{"".join(f"<li>{html.escape(line)}</li>" for line in read_orders() if line.strip())}</ul>'
+            f"<h3>Battles</h3><ul>{log}</ul></div>")
 
 
 class Handler(BaseHTTPRequestHandler):

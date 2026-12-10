@@ -33,8 +33,29 @@ ATTACHED = [("1st Recon (snipers)", "Major Dhatri, Lieutenant Gorobets", "Camp M
             ("Military Police", "Captain Marie Pappas", "NCR Military Police HQ", 12),
             ("Quartermaster", "Sergeant Daniel Contreras", "Camp McCarran", 5),
             ("Medical and engineers", "vacant", "Hoover Dam", 10)]
+# actor base forms in FalloutNV.esm
+OFFICERS = {
+    "General Lee Oliver": "1300A9", "Colonel Cassandra Moore": "1206FC", "Colonel James Hsu": "0E8992",
+    "Chief Hanlon": "104310", "Major Polatli": "120DCC", "Major Knight": "13D6A4", "Captain Gilles": "12AC9E",
+    "First Sergeant Astor": "13FE78", "Lieutenant Hayes": "0E2C94", "Lieutenant Monroe": "10C6DD",
+    "Lieutenant Romanowski": "0F05E2", "Lieutenant Haggerty": "0E07D5", "Sergeant Kilborn": "136FD3",
+    "Tech Sergeant Reyes": "10D23D", "Ranger Lineholm": "11BAEE", "Ranger Ericsen": "11E4FC",
+    "Ranger Pason": "11EBDD", "Ranger Erasmus": "11FB7C", "Ranger Kudlow": "120183",
+}
 DUTY = ["gate", "patrol", "reserve"]
 KIND = {"1": "rifle", "2": "rifle", "3": "heavy"}   # 3rd platoon of each company carries the heavy weapons
+
+
+def companies() -> list:
+    """The chain of command per unit: (unit, its officer or None, commander above, [places it holds])."""
+    out = []
+    for _, boss, _, units in BATTALIONS:
+        for letter, captain, spots in units:
+            officer = next((n for n in OFFICERS if captain.startswith(n)), None)
+            out.append((f"{letter} Company", officer, boss, list(dict.fromkeys(spots))))
+    out += [(f"Ranger team {n}", who if who in OFFICERS else None, "Chief Hanlon", [f"Ranger Station {n}"])
+            for n, who in RANGERS]
+    return out
 
 
 def places() -> set:
