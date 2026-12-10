@@ -90,3 +90,7 @@ uniforms by rank. Not re-run.
 
 ## 2026-12-10 — 188 Trading Post fortification (NOT yet seen in game)
 22 props placed while the NCR holds it, set on the terrain heightmap; layout drawn on research/sites/188_Trading_Post.png.
+
+## 2026-12-10 — F Company command post (NOT yet seen in game)
+Tent with table, radio, cot, ammo and flag. Captain Jinx stands in it; Lt Cobbett and Sgt Dawson at the road
+blocks. Added officers no longer carry AI packages. Saves rebuild the 188 fortifications.

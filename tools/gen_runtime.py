@@ -19,6 +19,7 @@ from army_group import NEW_OFFICERS, OFFICERS, PLUGIN, companies     # noqa: E40
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
 FORTS = json.loads((ROOT / "research/geography/forts.json").read_text())     # tools/forts.py
+POSTS = json.loads((ROOT / "research/geography/posts.json").read_text())     # tools/forts.py
 ICON = r"interface\icons\pipboyimages\reputations\reputations_{}.dds"
 # index -> (short name, reputation emblem or None, attack power; 0 = never attacks)
 FACTIONS = {
@@ -457,20 +458,29 @@ def place_officers(part: int) -> str:
     for n in range(part * OFFICER_CHUNK, min((part + 1) * OFFICER_CHUNK, len(NEW_OFFICERS))):
         name, post = NEW_OFFICERS[n]
         slot = sum(p == post for _, p in NEW_OFFICERS[:n])      # rows of four beside the marker
+        spot = [ground[post][0] + (slot % 4) * 110 - 165, ground[post][1] + (slot // 4) * 110,
+                ground[post][2] + 40]          # a little above, so nobody clips in
+        face = []
+        if name in POSTS:                      # stationed by name: command post or road block
+            site, *spot, angle = POSTS[name]
+            post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 2',     # 1 = placed in the air by v1
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 3',     # below 3: re-place (see place version)
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
               "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
               "  set rNpc to rMarker.PlaceAtMe rBase 1",
               "  if rNpc",
-              f"    set fX to {ground[post][0] + (slot % 4) * 110 - 165}",
-              f"    set fY to {ground[post][1] + (slot // 4) * 110}",
-              f"    set fPosZ to {ground[post][2] + 40}",            # a little above, so nobody clips in
-              "    rNpc.MoveTo rMarker fX fY fPosZ",
-              f'    AuxVarSetFlt "_MF_Npc{n}" 2 0 player',
+              f"    set fX to {spot[0]}",
+              f"    set fY to {spot[1]}",
+              f"    set fPosZ to {spot[2]}",
+              "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
+              f'    AuxVarSetFlt "_MF_Npc{n}" 3 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
+
+
+FORT_VERSION = 2       # raise when a layout changes, so saves rebuild it
 
 
 def forts() -> str:
@@ -479,9 +489,13 @@ def forts() -> str:
     L = []
     for f, (name, props) in enumerate(FORTS.items()):
         i = index[name]
+        clear = []
+        for n in range(len(props)):
+            clear += [f'  set rProp to AuxVarGetRef "_MF_Fort{f}_{n}" 0 player',
+                      "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete", "  endif"]
         L += [f'set fOwner to AuxVarGetFlt "_MF_O{i}" 0 player',
-              f'if fOwner == {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player == 0',
-              f'  AuxVarSetFlt "_MF_Fort{f}" 1 0 player',
+              f'if fOwner == {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player < {FORT_VERSION}', *clear,
+              f'  AuxVarSetFlt "_MF_Fort{f}" {FORT_VERSION} 0 player',
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
         for n, (form, dx, dy, dz, angle) in enumerate(props):
             L += [f'  set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
@@ -490,12 +504,9 @@ def forts() -> str:
                   "  rProp.MoveTo rMarker fX fY fPosZ", f"  set fTurn to {angle}", "  rProp.SetAngle Z fTurn",
                   "  rProp.Disable", "  rProp.Enable",
                   f'  AuxVarSetRef "_MF_Fort{f}_{n}" rProp 0 player']
-        L += ["endif", f'if fOwner != {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player == 1',
+        L += ["endif", f'if fOwner != {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player > 0',
               f'  AuxVarSetFlt "_MF_Fort{f}" 0 0 player']
-        for n in range(len(props)):
-            L += [f'  set rProp to AuxVarGetRef "_MF_Fort{f}_{n}" 0 player',
-                  "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete", "  endif"]
-        L.append("endif")
+        L += [*clear, "endif"]
     return function(["float fOwner", "float fX", "float fY", "float fPosZ", "float fTurn",
                      "ref rMarker", "ref rBase", "ref rProp"], L)
 

@@ -38,6 +38,7 @@ GEAR = {"Colonel": [OFFICER_ARMOUR, BERET], "Major": [OFFICER_ARMOUR, BERET], "C
 
 def dress(base: list, name: str) -> list:
     """The base record with the rank's clothing; an unlisted rank keeps the trooper's."""
+    base = [(t, d) for t, d in base if t != "PKID"]     # no AI packages: they stay where they are posted
     gear = GEAR.get(name.split()[0])
     if not gear:
         return base
