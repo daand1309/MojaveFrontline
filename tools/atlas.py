@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from esm import records, text      # noqa: E402
 
 DEFAULT_GAME = Path.home() / "games/Fallout - New Vegas"
+# The world map picture, in exterior cells. Fitted to 8 icons on the in-game map (error under 3 px of 1024);
+# the WRLD MNAM corner cells (-35..25) do not describe the picture and placed everything wrongly.
+MAP_LEFT, MAP_TOP, MAP_SPAN = -43.0, 43.9, 76.9
 
 HOLDERS = {
     "NCR": ["Ranger Station Foxtrot", "Camp McCarran", "NCR Sharecropper Farms", "Aerotech Office Park",
@@ -49,7 +52,7 @@ def markers(game: Path = DEFAULT_GAME) -> dict:
             world = text(subs, "EDID")      # its references follow it
         elif rtype == "REFR" and "XMRK" in subs and world == "WastelandNV":
             x, y = struct.unpack_from("<ff", subs["DATA"][0])
-            u, v = (x / 4096 + 35) / 60, (35 - y / 4096) / 60   # WastelandNV MNAM corner cells
+            u, v = (x / 4096 - MAP_LEFT) / MAP_SPAN, (MAP_TOP - y / 4096) / MAP_SPAN
             if 0 <= u <= 1 and 0 <= v <= 1:
                 out.setdefault(text(subs, "FULL"), (u, v))
     return out
