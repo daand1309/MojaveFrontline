@@ -63,5 +63,5 @@ NCR attacks only by order: HQ -> colonel -> company officer -> unit moves -> bat
 one war tick per step. A vacant or dead officer stalls the order 4 ticks and weakens it. Unit tests pass.
 
 ## 2026-12-10 — added officers (NOT yet run in game)
-Plugin with 7 NPCs, including Captain Jinx (F Company, 188 Trading Post); the war scripts place each once.
+Plugin with 73 NPCs (Captain Jinx, 6 officers, 33 lieutenants, 33 sergeants); the war scripts place each once.
 Unit tests read the plugin back. Not checked: that the game loads it and that the NPCs appear and behave.

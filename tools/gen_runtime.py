@@ -59,7 +59,7 @@ def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
 
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", "officers"]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq"]
 
 
 def cap(f: int) -> int:
@@ -72,9 +72,10 @@ def function(variables: list[str], body: list[str], params: str = "") -> str:
 
 def war_main() -> str:
     count = range(len(chunks()))
-    variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in PARTS]
-    L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in PARTS]
-    L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', "  call rofficers", "endif",
+    parts = PARTS + OFFICER_PARTS
+    variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
+    L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
+    L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
           'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
           f"if fVer != {VERSION}",
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
@@ -437,19 +438,31 @@ def ncr_chunk(slots) -> str:
     return function(variables, L)
 
 
-def place_officers() -> str:
-    """Put each added officer in the world once per save; a dead one is not replaced."""
+OFFICER_CHUNK = 25
+OFFICER_PARTS = [f"officers_{n}" for n in range((len(NEW_OFFICERS) + OFFICER_CHUNK - 1) // OFFICER_CHUNK)]
+
+
+def place_officers(part: int) -> str:
+    """Put these added characters in the world once per save; a dead one is not replaced."""
     marker = {r["name"]: r["marker"] for r in REGIONS}
-    L = [f'set rBase to GetFormFromMod "{PLUGIN}" "000800"',
-         "if rBase == 0", f'  MessageExAlt 8 "Mojave Frontlines: enable {PLUGIN} for the new officers"', "endif"]
-    for n, (name, post) in enumerate(NEW_OFFICERS):
+    L = []
+    if part == 0:
+        L += [f'set rBase to GetFormFromMod "{PLUGIN}" "000800"',
+              "if rBase == 0", f'  MessageExAlt 8 "Mojave Frontlines: enable {PLUGIN} for the new officers"', "endif"]
+    for n in range(part * OFFICER_CHUNK, min((part + 1) * OFFICER_CHUNK, len(NEW_OFFICERS))):
+        name, post = NEW_OFFICERS[n]
+        slot = sum(p == post for _, p in NEW_OFFICERS[:n])      # rows of four beside the marker
         L += [f"set rBase to {officer_form(name)}",
               f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player == 0',
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
               "  set rNpc to rMarker.PlaceAtMe rBase 1",
-              "  if rNpc", f'    AuxVarSetFlt "_MF_Npc{n}" 1 0 player',
+              "  if rNpc",
+              f"    set fX to {(slot % 4) * 110 - 165}",
+              f"    set fY to {(slot // 4) * 110}",
+              "    rNpc.MoveTo rMarker fX fY 0",
+              f'    AuxVarSetFlt "_MF_Npc{n}" 1 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
-    return function(["ref rBase", "ref rMarker", "ref rNpc"], L)
+    return function(["ref rBase", "ref rMarker", "ref rNpc", "float fX", "float fY"], L)
 
 
 def report() -> str:
@@ -478,7 +491,7 @@ def loader(name: str, files: list[str], register: list[str]):
 
 
 SCRIPTS = {
-    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS], [
+    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
@@ -491,7 +504,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
-    "user_defined_functions/mf/officers.txt": place_officers,
+    **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
     "plugins/scripts/ln_mf_props.txt": loader("checkpoint", ["checkpoint"], [

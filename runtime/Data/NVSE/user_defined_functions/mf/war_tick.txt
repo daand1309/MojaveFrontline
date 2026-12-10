@@ -53,7 +53,9 @@ ref rncr_step2
 ref rncr_step3
 ref rcourier
 ref rncr_hq
-ref rofficers
+ref rofficers_0
+ref rofficers_1
+ref rofficers_2
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -106,9 +108,13 @@ let rncr_step2 := CompileScript "mf\ncr_step2.txt"
 let rncr_step3 := CompileScript "mf\ncr_step3.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rncr_hq := CompileScript "mf\ncr_hq.txt"
-let rofficers := CompileScript "mf\officers.txt"
+let rofficers_0 := CompileScript "mf\officers_0.txt"
+let rofficers_1 := CompileScript "mf\officers_1.txt"
+let rofficers_2 := CompileScript "mf\officers_2.txt"
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
-  call rofficers
+  call rofficers_0
+  call rofficers_1
+  call rofficers_2
 endif
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
 if fVer != 3

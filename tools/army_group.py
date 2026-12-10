@@ -54,6 +54,11 @@ NEW_OFFICERS = [
     (f"Colonel {NAMES[2]}", "Hoover Dam"), (f"Major {NAMES[3]}", "Hoover Dam"),
     (f"Major {NAMES[4]}", "Hoover Dam"), (f"Captain {NAMES[5]}", "Hoover Dam"),
 ]
+_STAFF = len(NEW_OFFICERS)
+# every platoon's lieutenant and sergeant, posted with the platoon
+for _k, _spot in enumerate(spot for *_, units in BATTALIONS for *_, spots in units for spot in spots):
+    _lt, _sgt = NAMES[_STAFF - 1 + 2 * _k:_STAFF + 1 + 2 * _k]      # NAMES[0..5] name the officers above
+    NEW_OFFICERS += [(f"Lieutenant {_lt}", _spot), (f"Sergeant {_sgt}", _spot)]
 OFFICERS.update({name: f"{PLUGIN}:{0x800 + n:06X}" for n, (name, _) in enumerate(NEW_OFFICERS)})
 DUTY = ["gate", "patrol", "reserve"]
 KIND = {"1": "rifle", "2": "rifle", "3": "heavy"}   # 3rd platoon of each company carries the heavy weapons
@@ -113,7 +118,7 @@ def build():
          "| Battalion | 2-3 companies + HQ | - | Colonel or Major |",
          "", "Rifle squad: service rifles, grenades. Heavy squad: marksman carbines, sniper rifles. "
          "Ranger team: repeaters, revolvers."]
-    people = iter(NAMES[len(NEW_OFFICERS) - 1:])    # after the named officers
+    people = iter(name for name, _ in NEW_OFFICERS[_STAFF:])
     for name, boss, hq, companies in BATTALIONS:
         d += ["", f"## {name}", "", f"Commander: **{boss}**, HQ {hq}. Strength {len(companies) * company + BATTALION_HQ}."]
         for letter, captain, spots in companies:

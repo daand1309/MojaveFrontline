@@ -16,6 +16,7 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertEqual(words.count("if"), words.count("endif"), name)
             # a parenthesised block is capped at 512 characters in game: no inline functions
             self.assertNotIn("(begin", text, name)
+            self.assertLess(max(map(len, text.splitlines())), 500, name)
             if "user_defined_functions" in name:
                 self.assertEqual((words.count("begin"), words.count("end")), (1, 1), name)
                 # compiled scripts are capped at 16 KB; 24 KB of source stays well below that
