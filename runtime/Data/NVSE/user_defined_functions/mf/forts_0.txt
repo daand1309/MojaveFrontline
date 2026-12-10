@@ -10,7 +10,7 @@ ref rProp
 
 begin function {}
 set fOwner to AuxVarGetFlt "_MF_O15" 0 player
-if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c0" 0 player != 5
+if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c0" 0 player != 6
   set rProp to AuxVarGetRef "_MF_Fort0_0" 0 player
   if rProp
     rProp.Disable
@@ -146,24 +146,24 @@ if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c0" 0 player != 5
   AuxVarSetFlt "_MF_Fort0c0" 0 0 player
 endif
 if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
-  AuxVarSetFlt "_MF_Fort0c0" 5 0 player
+  AuxVarSetFlt "_MF_Fort0c0" 6 0 player
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-  set rBase to GetFormFromMod "FalloutNV.esm" "128F25"
+  set rBase to GetFormFromMod "FalloutNV.esm" "13D25E"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1660
-  set fY to -150
-  set fPosZ to -456
+  set fX to -1180
+  set fY to -200
+  set fPosZ to -452
   rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 90
+  set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_0" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "015832"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1660
-  set fY to -150
-  set fPosZ to -432
+  set fX to -1180
+  set fY to -200
+  set fPosZ to -428
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -172,92 +172,81 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   AuxVarSetRef "_MF_Fort0_1" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "02942E"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1660
-  set fY to -150
-  set fPosZ to -393
+  set fX to -1180
+  set fY to -200
+  set fPosZ to -389
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_2" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "08D33E"
-  set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1810
-  set fY to 0
-  set fPosZ to -452
-  rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 90
-  rProp.SetAngle Z fTurn
-  rProp.Disable
-  rProp.Enable
-  AuxVarSetRef "_MF_Fort0_3" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0F21A3"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1500
   set fY to 150
-  set fPosZ to -429
+  set fPosZ to -411
+  rProp.MoveTo rMarker fX fY fPosZ
+  set fTurn to 0
+  rProp.SetAngle Z fTurn
+  rProp.Disable
+  rProp.Enable
+  AuxVarSetRef "_MF_Fort0_3" rProp 0 player
+  set rBase to GetFormFromMod "FalloutNV.esm" "13764F"
+  set rProp to rMarker.PlaceAtMe rBase 1
+  set fX to -1500
+  set fY to 150
+  set fPosZ to 109
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_4" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "13764F"
-  set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1500
-  set fY to 150
-  set fPosZ to 91
-  rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 0
-  rProp.SetAngle Z fTurn
-  rProp.Disable
-  rProp.Enable
-  AuxVarSetRef "_MF_Fort0_5" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "17B7B4"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 2150
   set fY to -750
-  set fPosZ to -512
+  set fPosZ to -511
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 90
+  rProp.SetAngle Z fTurn
+  rProp.Disable
+  rProp.Enable
+  AuxVarSetRef "_MF_Fort0_5" rProp 0 player
+  set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+  set rProp to rMarker.PlaceAtMe rBase 1
+  set fX to -1470
+  set fY to 590
+  set fPosZ to -444
+  rProp.MoveTo rMarker fX fY fPosZ
+  set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_6" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1390
-  set fY to 550
-  set fPosZ to -426
+  set fX to -1510
+  set fY to 1350
+  set fPosZ to -453
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_7" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+  set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1550
-  set fY to 1310
-  set fPosZ to -477
+  set fX to -1500
+  set fY to 850
+  set fPosZ to -479
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_8" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
-  set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1500
-  set fY to 850
-  set fPosZ to -483
-  rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 0
-  rProp.SetAngle Z fTurn
-  rProp.Disable
-  rProp.Enable
-  AuxVarSetRef "_MF_Fort0_9" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1480
@@ -268,18 +257,18 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_10" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_9" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "165AC1"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1470
-  set fY to 1520
-  set fPosZ to -457
+  set fX to -1350
+  set fY to 1700
+  set fPosZ to -487
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 90
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_11" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_10" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1180
@@ -290,12 +279,23 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_12" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_11" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1060
   set fY to 1490
-  set fPosZ to -453
+  set fPosZ to -454
+  rProp.MoveTo rMarker fX fY fPosZ
+  set fTurn to 0
+  rProp.SetAngle Z fTurn
+  rProp.Disable
+  rProp.Enable
+  AuxVarSetRef "_MF_Fort0_12" rProp 0 player
+  set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+  set rProp to rMarker.PlaceAtMe rBase 1
+  set fX to 1550
+  set fY to 790
+  set fPosZ to -459
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -304,20 +304,20 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   AuxVarSetRef "_MF_Fort0_13" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1550
-  set fY to 790
-  set fPosZ to -458
+  set fX to 1350
+  set fY to 1310
+  set fPosZ to -483
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_14" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+  set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1350
-  set fY to 1310
-  set fPosZ to -482
+  set fX to 1460
+  set fY to 810
+  set fPosZ to -460
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -326,37 +326,26 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   AuxVarSetRef "_MF_Fort0_15" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1460
-  set fY to 810
-  set fPosZ to -462
+  set fX to 1200
+  set fY to 1290
+  set fPosZ to -489
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Fort0_16" rProp 0 player
-  set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
-  set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1200
-  set fY to 1290
-  set fPosZ to -487
-  rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 0
-  rProp.SetAngle Z fTurn
-  rProp.Disable
-  rProp.Enable
-  AuxVarSetRef "_MF_Fort0_17" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "165AC1"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 1290
   set fY to 1520
-  set fPosZ to -485
+  set fPosZ to -483
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 90
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_18" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_17" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 1180
@@ -367,12 +356,23 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_19" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_18" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 1220
   set fY to 1370
-  set fPosZ to -454
+  set fPosZ to -460
+  rProp.MoveTo rMarker fX fY fPosZ
+  set fTurn to 0
+  rProp.SetAngle Z fTurn
+  rProp.Disable
+  rProp.Enable
+  AuxVarSetRef "_MF_Fort0_19" rProp 0 player
+  set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
+  set rProp to rMarker.PlaceAtMe rBase 1
+  set fX to -1350
+  set fY to -1210
+  set fPosZ to -474
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -382,8 +382,8 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1350
-  set fY to -1210
-  set fPosZ to -477
+  set fY to -690
+  set fPosZ to -463
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -392,7 +392,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c0" 0 player == 0
   AuxVarSetRef "_MF_Fort0_21" rProp 0 player
 endif
 set fOwner to AuxVarGetFlt "_MF_O19" 0 player
-if fOwner != 1 || AuxVarGetFlt "_MF_Fort1c0" 0 player != 5
+if fOwner != 1 || AuxVarGetFlt "_MF_Fort1c0" 0 player != 6
   set rProp to AuxVarGetRef "_MF_Fort1_0" 0 player
   if rProp
     rProp.Disable
@@ -438,13 +438,13 @@ if fOwner != 1 || AuxVarGetFlt "_MF_Fort1c0" 0 player != 5
   AuxVarSetFlt "_MF_Fort1c0" 0 0 player
 endif
 if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
-  AuxVarSetFlt "_MF_Fort1c0" 5 0 player
+  AuxVarSetFlt "_MF_Fort1c0" 6 0 player
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7E14"
   set rBase to GetFormFromMod "FalloutNV.esm" "128F25"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 2140
-  set fY to -639
-  set fPosZ to -849
+  set fX to 1120
+  set fY to 2460
+  set fPosZ to -814
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 90
   rProp.SetAngle Z fTurn
@@ -453,9 +453,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_0" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "015832"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 2140
-  set fY to -639
-  set fPosZ to -825
+  set fX to 1120
+  set fY to 2460
+  set fPosZ to -790
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -464,9 +464,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_1" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "02942E"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 2140
-  set fY to -639
-  set fPosZ to -786
+  set fX to 1120
+  set fY to 2460
+  set fPosZ to -751
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -475,9 +475,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_2" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "08D33E"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 2340
-  set fY to -489
-  set fPosZ to -845
+  set fX to 1320
+  set fY to 2610
+  set fPosZ to -810
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 90
   rProp.SetAngle Z fTurn
@@ -486,9 +486,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_3" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 2340
-  set fY to -789
-  set fPosZ to -828
+  set fX to 1320
+  set fY to 2310
+  set fPosZ to -793
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -497,9 +497,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_4" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "0F21A3"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1750
-  set fY to -300
-  set fPosZ to -844
+  set fX to 500
+  set fY to 2100
+  set fPosZ to -818
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn
@@ -508,9 +508,9 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c0" 0 player == 0
   AuxVarSetRef "_MF_Fort1_5" rProp 0 player
   set rBase to GetFormFromMod "FalloutNV.esm" "13764F"
   set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to 1750
-  set fY to -300
-  set fPosZ to -324
+  set fX to 500
+  set fY to 2100
+  set fPosZ to -298
   rProp.MoveTo rMarker fX fY fPosZ
   set fTurn to 0
   rProp.SetAngle Z fTurn

@@ -10,7 +10,7 @@ ref rProp
 
 begin function {}
 set fOwner to AuxVarGetFlt "_MF_O15" 0 player
-if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c3" 0 player != 5
+if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c3" 0 player != 6
   set rProp to AuxVarGetRef "_MF_Fort0_66" 0 player
   if rProp
     rProp.Disable
@@ -59,28 +59,11 @@ if fOwner != 1 || AuxVarGetFlt "_MF_Fort0c3" 0 player != 5
     rProp.MarkForDelete
     AuxVarErase "_MF_Fort0_73" -1 player
   endif
-  set rProp to AuxVarGetRef "_MF_Fort0_74" 0 player
-  if rProp
-    rProp.Disable
-    rProp.MarkForDelete
-    AuxVarErase "_MF_Fort0_74" -1 player
-  endif
   AuxVarSetFlt "_MF_Fort0c3" 0 0 player
 endif
 if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
-  AuxVarSetFlt "_MF_Fort0c3" 5 0 player
+  AuxVarSetFlt "_MF_Fort0c3" 6 0 player
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-  set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A06"
-  set rProp to rMarker.PlaceAtMe rBase 1
-  set fX to -1270
-  set fY to -830
-  set fPosZ to -479
-  rProp.MoveTo rMarker fX fY fPosZ
-  set fTurn to 270
-  rProp.SetAngle Z fTurn
-  rProp.Disable
-  rProp.Enable
-  AuxVarSetRef "_MF_Fort0_66" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A07"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1230
@@ -91,7 +74,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_67" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_66" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A08"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 1230
@@ -102,7 +85,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_68" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_67" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A09"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 1230
@@ -113,7 +96,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_69" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_68" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A0A"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1850
@@ -124,7 +107,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_70" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_69" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A0B"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1750
@@ -135,7 +118,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_71" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_70" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A0C"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -1650
@@ -146,7 +129,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_72" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_71" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A0D"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to 140
@@ -157,7 +140,7 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_73" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_72" rProp 0 player
   set rBase to GetFormFromMod "MojaveFrontlines.esp" "000A0E"
   set rProp to rMarker.PlaceAtMe rBase 1
   set fX to -120
@@ -168,14 +151,14 @@ if fOwner == 1 && AuxVarGetFlt "_MF_Fort0c3" 0 player == 0
   rProp.SetAngle Z fTurn
   rProp.Disable
   rProp.Enable
-  AuxVarSetRef "_MF_Fort0_74" rProp 0 player
+  AuxVarSetRef "_MF_Fort0_73" rProp 0 player
 endif
 set fOwner to AuxVarGetFlt "_MF_O19" 0 player
-if fOwner != 1 || AuxVarGetFlt "_MF_Fort1c3" 0 player != 5
+if fOwner != 1 || AuxVarGetFlt "_MF_Fort1c3" 0 player != 6
   AuxVarSetFlt "_MF_Fort1c3" 0 0 player
 endif
 if fOwner == 1 && AuxVarGetFlt "_MF_Fort1c3" 0 player == 0
-  AuxVarSetFlt "_MF_Fort1c3" 5 0 player
+  AuxVarSetFlt "_MF_Fort1c3" 6 0 player
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7E14"
 endif
 end

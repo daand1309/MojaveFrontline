@@ -24,6 +24,7 @@ FIRE, AMMO, TENT, TABLE, RADIO, COT = "0E849C", "0F2174", "1384B4", "015832", "0
 # the stair lookout: the tall guard tower model has loose crates and boards hanging around it
 TOWER = "17B7B4"
 OFFICER_TENT = "128F25"                          # a walled tent with headroom
+SHELTER = "13D25E"                               # open roof on four posts, for ground too uneven for walls
 # camp life; the benches, bedrolls, campfire and work benches are usable by the player too
 CAMPFIRE, SEAT, BEDROLL, WORKBENCH, RELOADING = "13E3FA", "151502", "1347CA", "075005", "15361F"
 BIG_CRATE, CRATE, ARMS_CRATE, WATER = "085908", "0E2A08", "137BD9", "10AC4B"
@@ -65,9 +66,9 @@ def road_block(name, x, y, level, axis, out):
 def layout():
     """[(name, spot, [parts], level, rule)] in the order they are placed; rule(x, y) rejects a spot."""
     # the command post is one rigid unit: the tent and what stands inside it
-    units = [("command post", (-1180, -150), [
-        part(OFFICER_TENT, angle=90), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
-        part(COT, -150, 150, 90, 4, False), part("Lieutenant Cobbett", 120, 0, 180, 4, False)], UPPER, None),
+    units = [("command post", (-1180, -200), [
+        part(SHELTER), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
+        part("Lieutenant Cobbett", 110, 0, 270, 4, False)], UPPER, None),
         ("command flag", (-1500, 150), [part(POLE), part(FLAG, lift=520)], UPPER, None),
         ("watchtower", (2150, -750), [part(TOWER, angle=90)], UPPER, None)]
     for gate in GATES:
@@ -127,14 +128,14 @@ class Ground:
         inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
         return (u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2])[inside]
 
-    def surface(self, x, y, near, level=None):
+    def surface(self, x, y, near, level=None, terrain=None):
         """The surface at (x, y): the one within 90 of an absolute level (None if there is none), or without a
         level the highest no more than 150 above the terrain (not a deck overhead)."""
         if level is not None:
             found = self.hits(near, x, y)
             found = found[np.abs(found - level) <= 90]
             return found.max() if len(found) else None
-        under = self.hits(self.terrain_near, x, y)
+        under = self.hits(self.terrain_near if terrain is None else terrain, x, y)
         if not len(under):
             return None                       # past the edge of the loaded terrain
         base = under.max()
@@ -146,6 +147,8 @@ class Ground:
             lo, hi = source[:, :, :2].min(1), source[:, :, :2].max(1)
             keep = (lo[:, 0] <= x + reach) & (hi[:, 0] >= x - reach) & (lo[:, 1] <= y + reach) & (hi[:, 1] >= y - reach)
             setattr(self, name, source[keep])
+            setattr(self, "near_boxes" if name == "tris_near" else "terrain_boxes",
+                    (source[keep], lo[keep], hi[keep]))
         p = self.points
         self.points_near = p[(np.abs(p[:, 0] - x) <= reach) & (np.abs(p[:, 1] - y) <= reach)]
 
@@ -161,6 +164,18 @@ def corners(x, y, angle, lo, hi):
     return pts[:, :2].min(0), pts[:, :2].max(0)
 
 
+BURIED, FLOATING = 35, 30     # how far the surface may rise into a model, or a model hang over it (a person is 128)
+
+
+def under(ground, lo, hi, want):
+    """Surface heights sampled all over a footprint; None where there is nothing to stand on."""
+    steps = lambda a, b: np.linspace(a + 5, b - 5, max(3, int((b - a) // 60) + 1))
+    # only the triangles that reach under this footprint, or each sample would scan the whole place
+    local = [boxes[0][(boxes[1][:, 0] <= hi[0]) & (boxes[2][:, 0] >= lo[0]) & (boxes[1][:, 1] <= hi[1])
+                      & (boxes[2][:, 1] >= lo[1])] for boxes in (ground.near_boxes, ground.terrain_boxes)]
+    return [ground.surface(x, y, local[0], want, local[1]) for x in steps(lo[0], hi[0]) for y in steps(lo[1], hi[1])]
+
+
 def fit(ground, centre, shapes, spot, parts, level, rule, taken):
     """The nearest free (dx, dy, floor) to the wanted spot, or None."""
     big = max(bounds(p[0], shapes)[1][0] - bounds(p[0], shapes)[0][0] for p in parts) > 200
@@ -174,17 +189,20 @@ def fit(ground, centre, shapes, spot, parts, level, rule, taken):
         first = parts[0]
         lo, hi = corners(centre[0] + dx, centre[1] + dy, first[3], *bounds(first[0], shapes))
         want = None if level is None else centre[2] + level
-        heights = [ground.surface(x, y, ground.tris_near, want)
-                   for x in np.linspace(lo[0], hi[0], 3) for y in np.linspace(lo[1], hi[1], 3)]
-        if None in heights or max(heights) - min(heights) > (140 if big else 45):   # off an edge, or too steep
+        heights = under(ground, lo, hi, want)
+        if None in heights or max(heights) - min(heights) > BURIED + FLOATING:      # off an edge, or too steep
             continue
-        floor = float(np.percentile(heights, 30 if big else 50))   # a big wall sinks a little, not floats
+        floor = (max(heights) + min(heights)) / 2
         boxes = []
         for form, px, py, angle, lift, solid in parts:
             if not solid:
                 continue
             blo, bhi = bounds(form, shapes)
             lo, hi = corners(centre[0] + dx + px, centre[1] + dy + py, angle, blo, bhi)
+            if lift < 100:                                       # it stands on the ground
+                ground_here = under(ground, lo, hi, want)
+                if None in ground_here or max(ground_here) - floor > BURIED or floor - min(ground_here) > FLOATING:
+                    break
             bottom, top = floor + max(lift + blo[2], 60 if big else 22), floor + lift + bhi[2]   # tents cover pebbles
             p = ground.points_near
             clash = ((p[:, 0] > lo[0] + 4) & (p[:, 0] < hi[0] - 4) & (p[:, 1] > lo[1] + 4) & (p[:, 1] < hi[1] - 4)
@@ -202,13 +220,13 @@ def fit(ground, centre, shapes, spot, parts, level, rule, taken):
 
 def substation_layout():
     """Captain Jinx runs F Company from here; the platoon's officers stand outside the command tent."""
-    return [("command post", (2260, -699), [
+    return [("command post", (1120, 2460), [
         part(OFFICER_TENT, angle=90), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
         part(COT, 200, 150, 90, 4, False), part(AMMO, 200, -150, 0, 21, False),
         part("Captain Jinx", -120, 0, 180, 4, False)], None, None),
-        ("command flag", (1750, -300), [part(POLE), part(FLAG, lift=520)], None, None),
-        ("Lieutenant", (1700, -600), person("F2 lieutenant", 270), None, None),
-        ("Sergeant", (1700, -800), person("F2 sergeant", 270), None, None)]
+        ("command flag", (500, 2100), [part(POLE), part(FLAG, lift=520)], None, None),
+        ("Lieutenant", (500, 2350), person("F2 lieutenant", 270), None, None),
+        ("Sergeant", (500, 2550), person("F2 sergeant", 270), None, None)]
 
 
 def keep_clear(centre, items, gates=GATES):
@@ -251,7 +269,7 @@ def waypoints(centre, rows) -> dict:
 
 
 def build():
-    wanted = {SANDBAG, BARRIER, BANNER, POLE, FLAG, FIRE, AMMO, TOWER, TENT, OFFICER_TENT, TABLE,
+    wanted = {SANDBAG, BARRIER, BANNER, POLE, FLAG, FIRE, AMMO, TOWER, TENT, OFFICER_TENT, SHELTER, TABLE,
               RADIO, COT, CAMPFIRE, SEAT, BEDROLL, WORKBENCH, RELOADING, BIG_CRATE, CRATE, ARMS_CRATE, WATER}
     shapes = {f"{f:06X}": model(text(s, "MODL"))
               for _, f, s in records(DEFAULT_GAME / "Data/FalloutNV.esm", KINDS) if f"{f:06X}" in wanted}

@@ -9,7 +9,7 @@ float fPosZ
 
 begin function {}
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000819"
-if rBase && AuxVarGetFlt "_MF_Npc25" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc25" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer25" 0 player
   if rOld
     rOld.MarkForDelete
@@ -21,12 +21,12 @@ if rBase && AuxVarGetFlt "_MF_Npc25" 0 player < 5
     set fY to -224
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc25" 5 0 player
+    AuxVarSetFlt "_MF_Npc25" 6 0 player
     AuxVarSetRef "_MF_Officer25" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081A"
-if rBase && AuxVarGetFlt "_MF_Npc26" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc26" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer26" 0 player
   if rOld
     rOld.MarkForDelete
@@ -38,12 +38,12 @@ if rBase && AuxVarGetFlt "_MF_Npc26" 0 player < 5
     set fY to -224
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc26" 5 0 player
+    AuxVarSetFlt "_MF_Npc26" 6 0 player
     AuxVarSetRef "_MF_Officer26" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081B"
-if rBase && AuxVarGetFlt "_MF_Npc27" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc27" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer27" 0 player
   if rOld
     rOld.MarkForDelete
@@ -55,12 +55,12 @@ if rBase && AuxVarGetFlt "_MF_Npc27" 0 player < 5
     set fY to -224
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc27" 5 0 player
+    AuxVarSetFlt "_MF_Npc27" 6 0 player
     AuxVarSetRef "_MF_Officer27" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081C"
-if rBase && AuxVarGetFlt "_MF_Npc28" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc28" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer28" 0 player
   if rOld
     rOld.MarkForDelete
@@ -72,12 +72,12 @@ if rBase && AuxVarGetFlt "_MF_Npc28" 0 player < 5
     set fY to -114
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc28" 5 0 player
+    AuxVarSetFlt "_MF_Npc28" 6 0 player
     AuxVarSetRef "_MF_Officer28" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081D"
-if rBase && AuxVarGetFlt "_MF_Npc29" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc29" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer29" 0 player
   if rOld
     rOld.MarkForDelete
@@ -89,12 +89,12 @@ if rBase && AuxVarGetFlt "_MF_Npc29" 0 player < 5
     set fY to -114
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc29" 5 0 player
+    AuxVarSetFlt "_MF_Npc29" 6 0 player
     AuxVarSetRef "_MF_Officer29" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081E"
-if rBase && AuxVarGetFlt "_MF_Npc30" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc30" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer30" 0 player
   if rOld
     rOld.MarkForDelete
@@ -106,12 +106,12 @@ if rBase && AuxVarGetFlt "_MF_Npc30" 0 player < 5
     set fY to -114
     set fPosZ to -64
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc30" 5 0 player
+    AuxVarSetFlt "_MF_Npc30" 6 0 player
     AuxVarSetRef "_MF_Officer30" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00081F"
-if rBase && AuxVarGetFlt "_MF_Npc31" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc31" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer31" 0 player
   if rOld
     rOld.MarkForDelete
@@ -123,12 +123,12 @@ if rBase && AuxVarGetFlt "_MF_Npc31" 0 player < 5
     set fY to 0
     set fPosZ to -456
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc31" 5 0 player
+    AuxVarSetFlt "_MF_Npc31" 6 0 player
     AuxVarSetRef "_MF_Officer31" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000820"
-if rBase && AuxVarGetFlt "_MF_Npc32" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc32" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer32" 0 player
   if rOld
     rOld.MarkForDelete
@@ -140,12 +140,12 @@ if rBase && AuxVarGetFlt "_MF_Npc32" 0 player < 5
     set fY to 0
     set fPosZ to -456
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc32" 5 0 player
+    AuxVarSetFlt "_MF_Npc32" 6 0 player
     AuxVarSetRef "_MF_Officer32" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000821"
-if rBase && AuxVarGetFlt "_MF_Npc33" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc33" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer33" 0 player
   if rOld
     rOld.MarkForDelete
@@ -157,12 +157,12 @@ if rBase && AuxVarGetFlt "_MF_Npc33" 0 player < 5
     set fY to 0
     set fPosZ to -963
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc33" 5 0 player
+    AuxVarSetFlt "_MF_Npc33" 6 0 player
     AuxVarSetRef "_MF_Officer33" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000822"
-if rBase && AuxVarGetFlt "_MF_Npc34" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc34" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer34" 0 player
   if rOld
     rOld.MarkForDelete
@@ -174,12 +174,12 @@ if rBase && AuxVarGetFlt "_MF_Npc34" 0 player < 5
     set fY to 0
     set fPosZ to -963
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc34" 5 0 player
+    AuxVarSetFlt "_MF_Npc34" 6 0 player
     AuxVarSetRef "_MF_Officer34" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000823"
-if rBase && AuxVarGetFlt "_MF_Npc35" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc35" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer35" 0 player
   if rOld
     rOld.MarkForDelete
@@ -191,12 +191,12 @@ if rBase && AuxVarGetFlt "_MF_Npc35" 0 player < 5
     set fY to 0
     set fPosZ to -552
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc35" 5 0 player
+    AuxVarSetFlt "_MF_Npc35" 6 0 player
     AuxVarSetRef "_MF_Officer35" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000824"
-if rBase && AuxVarGetFlt "_MF_Npc36" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc36" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer36" 0 player
   if rOld
     rOld.MarkForDelete
@@ -208,12 +208,12 @@ if rBase && AuxVarGetFlt "_MF_Npc36" 0 player < 5
     set fY to 0
     set fPosZ to -552
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc36" 5 0 player
+    AuxVarSetFlt "_MF_Npc36" 6 0 player
     AuxVarSetRef "_MF_Officer36" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000825"
-if rBase && AuxVarGetFlt "_MF_Npc37" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc37" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer37" 0 player
   if rOld
     rOld.MarkForDelete
@@ -221,18 +221,18 @@ if rBase && AuxVarGetFlt "_MF_Npc37" 0 player < 5
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -1540
-    set fY to -150
-    set fPosZ to -452
+    set fX to -1070
+    set fY to -200
+    set fPosZ to -448
     rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 180
+    set fPosZ to 270
     rNpc.SetAngle Z fPosZ
-    AuxVarSetFlt "_MF_Npc37" 5 0 player
+    AuxVarSetFlt "_MF_Npc37" 6 0 player
     AuxVarSetRef "_MF_Officer37" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000826"
-if rBase && AuxVarGetFlt "_MF_Npc38" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc38" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer38" 0 player
   if rOld
     rOld.MarkForDelete
@@ -246,12 +246,12 @@ if rBase && AuxVarGetFlt "_MF_Npc38" 0 player < 5
     rNpc.MoveTo rMarker fX fY fPosZ
     set fPosZ to 270
     rNpc.SetAngle Z fPosZ
-    AuxVarSetFlt "_MF_Npc38" 5 0 player
+    AuxVarSetFlt "_MF_Npc38" 6 0 player
     AuxVarSetRef "_MF_Officer38" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000827"
-if rBase && AuxVarGetFlt "_MF_Npc39" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc39" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer39" 0 player
   if rOld
     rOld.MarkForDelete
@@ -259,18 +259,18 @@ if rBase && AuxVarGetFlt "_MF_Npc39" 0 player < 5
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7E14"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to 1700
-    set fY to -600
-    set fPosZ to -838
+    set fX to 500
+    set fY to 2350
+    set fPosZ to -814
     rNpc.MoveTo rMarker fX fY fPosZ
     set fPosZ to 270
     rNpc.SetAngle Z fPosZ
-    AuxVarSetFlt "_MF_Npc39" 5 0 player
+    AuxVarSetFlt "_MF_Npc39" 6 0 player
     AuxVarSetRef "_MF_Officer39" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000828"
-if rBase && AuxVarGetFlt "_MF_Npc40" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc40" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer40" 0 player
   if rOld
     rOld.MarkForDelete
@@ -278,18 +278,18 @@ if rBase && AuxVarGetFlt "_MF_Npc40" 0 player < 5
   set rMarker to GetFormFromMod "FalloutNV.esm" "0E7E14"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to 1700
-    set fY to -800
-    set fPosZ to -842
+    set fX to 500
+    set fY to 2550
+    set fPosZ to -814
     rNpc.MoveTo rMarker fX fY fPosZ
     set fPosZ to 270
     rNpc.SetAngle Z fPosZ
-    AuxVarSetFlt "_MF_Npc40" 5 0 player
+    AuxVarSetFlt "_MF_Npc40" 6 0 player
     AuxVarSetRef "_MF_Officer40" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000829"
-if rBase && AuxVarGetFlt "_MF_Npc41" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc41" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer41" 0 player
   if rOld
     rOld.MarkForDelete
@@ -301,12 +301,12 @@ if rBase && AuxVarGetFlt "_MF_Npc41" 0 player < 5
     set fY to -236
     set fPosZ to 22
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc41" 5 0 player
+    AuxVarSetFlt "_MF_Npc41" 6 0 player
     AuxVarSetRef "_MF_Officer41" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082A"
-if rBase && AuxVarGetFlt "_MF_Npc42" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc42" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer42" 0 player
   if rOld
     rOld.MarkForDelete
@@ -318,12 +318,12 @@ if rBase && AuxVarGetFlt "_MF_Npc42" 0 player < 5
     set fY to -236
     set fPosZ to 22
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc42" 5 0 player
+    AuxVarSetFlt "_MF_Npc42" 6 0 player
     AuxVarSetRef "_MF_Officer42" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082B"
-if rBase && AuxVarGetFlt "_MF_Npc43" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc43" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer43" 0 player
   if rOld
     rOld.MarkForDelete
@@ -335,12 +335,12 @@ if rBase && AuxVarGetFlt "_MF_Npc43" 0 player < 5
     set fY to -384
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc43" 5 0 player
+    AuxVarSetFlt "_MF_Npc43" 6 0 player
     AuxVarSetRef "_MF_Officer43" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082C"
-if rBase && AuxVarGetFlt "_MF_Npc44" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc44" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer44" 0 player
   if rOld
     rOld.MarkForDelete
@@ -352,12 +352,12 @@ if rBase && AuxVarGetFlt "_MF_Npc44" 0 player < 5
     set fY to -384
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc44" 5 0 player
+    AuxVarSetFlt "_MF_Npc44" 6 0 player
     AuxVarSetRef "_MF_Officer44" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082D"
-if rBase && AuxVarGetFlt "_MF_Npc45" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc45" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer45" 0 player
   if rOld
     rOld.MarkForDelete
@@ -369,12 +369,12 @@ if rBase && AuxVarGetFlt "_MF_Npc45" 0 player < 5
     set fY to -384
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc45" 5 0 player
+    AuxVarSetFlt "_MF_Npc45" 6 0 player
     AuxVarSetRef "_MF_Officer45" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082E"
-if rBase && AuxVarGetFlt "_MF_Npc46" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc46" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer46" 0 player
   if rOld
     rOld.MarkForDelete
@@ -386,12 +386,12 @@ if rBase && AuxVarGetFlt "_MF_Npc46" 0 player < 5
     set fY to -384
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc46" 5 0 player
+    AuxVarSetFlt "_MF_Npc46" 6 0 player
     AuxVarSetRef "_MF_Officer46" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00082F"
-if rBase && AuxVarGetFlt "_MF_Npc47" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc47" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer47" 0 player
   if rOld
     rOld.MarkForDelete
@@ -403,12 +403,12 @@ if rBase && AuxVarGetFlt "_MF_Npc47" 0 player < 5
     set fY to -274
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc47" 5 0 player
+    AuxVarSetFlt "_MF_Npc47" 6 0 player
     AuxVarSetRef "_MF_Officer47" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000830"
-if rBase && AuxVarGetFlt "_MF_Npc48" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc48" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer48" 0 player
   if rOld
     rOld.MarkForDelete
@@ -420,12 +420,12 @@ if rBase && AuxVarGetFlt "_MF_Npc48" 0 player < 5
     set fY to -274
     set fPosZ to -1801
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc48" 5 0 player
+    AuxVarSetFlt "_MF_Npc48" 6 0 player
     AuxVarSetRef "_MF_Officer48" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000831"
-if rBase && AuxVarGetFlt "_MF_Npc49" 0 player < 5
+if rBase && AuxVarGetFlt "_MF_Npc49" 0 player < 6
   set rOld to AuxVarGetRef "_MF_Officer49" 0 player
   if rOld
     rOld.MarkForDelete
@@ -437,7 +437,7 @@ if rBase && AuxVarGetFlt "_MF_Npc49" 0 player < 5
     set fY to 0
     set fPosZ to -36
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc49" 5 0 player
+    AuxVarSetFlt "_MF_Npc49" 6 0 player
     AuxVarSetRef "_MF_Officer49" rNpc 0 player
   endif
 endif

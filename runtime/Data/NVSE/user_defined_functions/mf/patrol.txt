@@ -55,17 +55,17 @@ if AuxVarGetFlt "_MF_O15" 0 player == 1
   rW1.SetLinkedReference rW2
   rW2.SetLinkedReference rW3
   rW3.SetLinkedReference rW0
+  set rNpc to AuxVarGetRef "_MF_Fort0_64" 0 player
+  if rNpc
+    rNpc.SetLinkedReference rW0
+    rNpc.EvaluatePackage
+  endif
   set rNpc to AuxVarGetRef "_MF_Fort0_65" 0 player
   if rNpc
     rNpc.SetLinkedReference rW0
     rNpc.EvaluatePackage
   endif
   set rNpc to AuxVarGetRef "_MF_Fort0_66" 0 player
-  if rNpc
-    rNpc.SetLinkedReference rW0
-    rNpc.EvaluatePackage
-  endif
-  set rNpc to AuxVarGetRef "_MF_Fort0_67" 0 player
   if rNpc
     rNpc.SetLinkedReference rW0
     rNpc.EvaluatePackage
@@ -125,12 +125,12 @@ if AuxVarGetFlt "_MF_O15" 0 player == 1
     rNpc.SetLinkedReference rW0
     rNpc.EvaluatePackage
   endif
-  set rNpc to AuxVarGetRef "_MF_Fort0_71" 0 player
+  set rNpc to AuxVarGetRef "_MF_Fort0_70" 0 player
   if rNpc
     rNpc.SetLinkedReference rW0
     rNpc.EvaluatePackage
   endif
-  set rNpc to AuxVarGetRef "_MF_Fort0_72" 0 player
+  set rNpc to AuxVarGetRef "_MF_Fort0_71" 0 player
   if rNpc
     rNpc.SetLinkedReference rW0
     rNpc.EvaluatePackage

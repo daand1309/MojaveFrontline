@@ -117,3 +117,7 @@ Lieutenant Cobbett commands the 188 from a walled tent; Captain Jinx has a comma
 Stair lookout instead of the tower with loose parts; fewer banners. Colonels run battalions, captains companies
 (10 generic officers added). Two three-man patrols led by sergeants (JIP SetLinkedReference; check mf_load.log
 for "patrol loaded"). Caesar's HQ is The Fort. The war restarts once (54 places).
+
+## 2026-12-10 — seating fix (NOT yet seen in game)
+User: a tent was sunk into the floor. tools/seating.py now measures every prop; forts.py refuses spots where the
+ground rises or drops too far. Known: the El Dorado tent still overlaps the edge of a concrete pad (set aside).

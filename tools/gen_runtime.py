@@ -469,7 +469,7 @@ def place_officers(part: int) -> str:
             site, *spot, angle = POSTS[name]
             post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 5',     # below 5: re-place (see place version)
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 6',     # below 6: re-place (see place version)
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
               "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
@@ -479,12 +479,12 @@ def place_officers(part: int) -> str:
               f"    set fY to {spot[1]}",
               f"    set fPosZ to {spot[2]}",
               "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
-              f'    AuxVarSetFlt "_MF_Npc{n}" 5 0 player',
+              f'    AuxVarSetFlt "_MF_Npc{n}" 6 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
-FORT_VERSION = 5       # raise when a layout changes, so saves rebuild it
+FORT_VERSION = 6       # raise when a layout changes, so saves rebuild it
 
 
 def forts(part: int) -> str:

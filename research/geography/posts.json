@@ -1,10 +1,10 @@
 {
  "Lieutenant Cobbett": [
   "188 Trading Post",
-  -1540,
-  -150,
-  -452,
-  180
+  -1070,
+  -200,
+  -448,
+  270
  ],
  "Sergeant Dawson": [
   "188 Trading Post",
@@ -15,23 +15,23 @@
  ],
  "Captain Jinx": [
   "El Dorado Substation",
-  2020,
-  -639,
-  -845,
+  1000,
+  2460,
+  -810,
   180
  ],
  "Lieutenant Emery": [
   "El Dorado Substation",
-  1700,
-  -600,
-  -838,
+  500,
+  2350,
+  -814,
   270
  ],
  "Sergeant Galindo": [
   "El Dorado Substation",
-  1700,
-  -800,
-  -842,
+  500,
+  2550,
+  -814,
   270
  ]
 }
