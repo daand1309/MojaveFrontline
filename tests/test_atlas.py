@@ -16,6 +16,14 @@ class TestProjection(unittest.TestCase):
             u, v = m[name]
             self.assertLess(max(abs(u * 1024 - x), abs(v * 1024 - y)), 5, name)
 
+    def test_checkpoint_props_exist(self) -> None:
+        import gen_runtime as g
+        from esm import records
+        wanted = {p[0] for p in g.BARRIER} | {p[0] for _, extra in g.STYLES for p in extra}
+        found = {f"{formid:06X}" for _, formid, _ in records(atlas.DEFAULT_GAME / "Data/FalloutNV.esm",
+                                                              {"STAT", "LIGH", "MSTT"})}
+        self.assertEqual(wanted - found, set())
+
 
 if __name__ == "__main__":
     unittest.main()

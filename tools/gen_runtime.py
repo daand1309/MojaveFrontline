@@ -228,6 +228,57 @@ def force_phase() -> str:
     return function(["int iKey", "float fForce"], L, "iKey")
 
 
+# Checkpoint props, all vanilla forms. (form, right, forward, turn, lift) from the player, across the
+# direction they face. lift raises forms whose origin is not at their base.
+BARRIER = [("0213F2", -260, 500, 90, 0), ("0213F2", 260, 500, 90, 0),        # sandbag walls, gap between
+           ("05F342", -80, 340, 90, 0), ("05F342", 80, 660, 90, 0),          # jersey barriers, staggered
+           ("0E849C", -330, 640, 0, 0), ("0F2174", 300, 580, 0, 0)]          # fire barrel, ammo box
+STYLES = [
+    ("NCR", [("10C949", -460, 500, 180, 329), ("10C949", 460, 500, 180, 329),   # NCR flags
+             ("0213F2", -400, 620, 0, 0), ("1384B4", 750, 720, 90, 0)]),        # side wall, tent
+    ("Legion", [("12A9A8", -460, 500, 180, 4), ("12A9A8", 460, 500, 180, 4),    # Legion banners
+                ("128FF5", -640, 320, 180, 0), ("128F26", 760, 760, 90, 0)]),   # crucifix, soldiers' tent
+    ("Great Khans", [("13F406", -460, 500, 180, 4), ("13F406", 460, 500, 180, 4),
+                     ("0E8688", 800, 760, 0, 0)]),                              # Khan tent
+    ("neutral", []),
+]
+PROP_SLOTS = max(len(BARRIER) + len(extra) for _, extra in STYLES)
+
+
+def checkpoint_preview() -> str:
+    """F7: build a checkpoint in front of the player, cycling faction styles, then remove it."""
+    variables = ["int iKey", "float fStyle", "float fAng", "float fSin", "float fCos",
+                 "float fX", "float fY", "float fZ", "float fTurn", "ref rP", "ref rBase"]
+    L = []
+    for n in range(PROP_SLOTS):
+        L += [f'set rP to AuxVarGetRef "_MF_Prop{n}" 0 player', "if rP", "  rP.Disable", "  rP.MarkForDelete",
+              f'  AuxVarErase "_MF_Prop{n}" -1 player', "endif"]
+    L += ['set fStyle to AuxVarGetFlt "_MF_Style" 0 player + 1',
+          f"if fStyle > {len(STYLES)}", "  set fStyle to 0", "endif",
+          'AuxVarSetFlt "_MF_Style" fStyle 0 player',
+          "if fStyle == 0", '  MessageExAlt 4 "Checkpoint removed"', "endif",
+          "set fAng to player.GetAngle Z", "set fSin to dSin fAng", "set fCos to dCos fAng"]
+    for s, (label, extra) in enumerate(STYLES, 1):
+        L.append(f"if fStyle == {s}")
+        for n, (form, right, forward, turn, lift) in enumerate(BARRIER + extra):
+            L += [f'  set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
+                  "  set rP to player.PlaceAtMe rBase 1",
+                  f"  set fX to {right} * fCos + {forward} * fSin",
+                  f"  set fY to {forward} * fCos - {right} * fSin",
+                  f"  set fZ to {lift}",
+                  f"  set fTurn to fAng + {turn}",
+                  "  rP.MoveTo player fX fY fZ",
+                  "  rP.SetAngle Z fTurn",
+                  "  rP.Disable",       # redraw statics at their new place
+                  "  rP.Enable",
+                  f'  AuxVarSetRef "_MF_Prop{n}" rP 0 player']
+        L += [f'  MessageExAlt 4 "Checkpoint preview: {label}"',
+              "  set fX to player.GetPos X", "  set fY to player.GetPos Y", "  set fZ to player.GetPos Z",
+              f'  WriteStringToFile "mf_checkpoints.txt" 1 "{label}: x %g y %g z %g angle %g%r" fX fY fZ fAng',
+              "endif"]
+    return function(variables, L, "iKey")
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -266,6 +317,9 @@ SCRIPTS = {
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
+    "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
+    "plugins/scripts/ln_mf_props.txt": loader("checkpoint", ["checkpoint"], [
+        "SetOnKeyDownEventHandler r0 1 65"]),        # 65 = F7
 }
 for _n, _slots in enumerate(chunks()):
     for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk)):

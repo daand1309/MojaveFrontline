@@ -53,3 +53,7 @@ with NCR usually ahead. Saves from the ten-place slice are upgraded (first ten s
 Python copy of the rule (open war, 10 seeds): after 180 days NCR ~18, Legion ~15, Khans ~5, Powder Gangers ~4,
 Fiends ~1 places. Quest checks (`GetQuestCompleted`) and leader checks (`GetDeadCount`) are unverified in game.
 Saves restart the war from the map (version 3). F11 forces a war phase for testing.
+
+## 2026-12-10 — checkpoint prop preview, F7 (NOT yet run in game)
+Places vanilla props in front of the player, one faction style per press; placed objects persist in the save
+until F7 cycles past the last style. Positions are logged to mf_checkpoints.txt.
