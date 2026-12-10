@@ -15,6 +15,8 @@ from esm import subrecords                     # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "runtime/Data" / PLUGIN
 BASE = 0x0A46E8                                # NCRTrooperAAMMelee
+# vanilla DefaultSandboxCurrentLocation256NoSleepNoWander: idle animations, sitting, smoking, close to the post
+IDLE_PACKAGE = 0x129114
 VERSION = 15                                   # record form version used by New Vegas
 
 
@@ -38,7 +40,9 @@ GEAR = {"Colonel": [OFFICER_ARMOUR, BERET], "Major": [OFFICER_ARMOUR, BERET], "C
 
 def dress(base: list, name: str) -> list:
     """The base record with the rank's clothing; an unlisted rank keeps the trooper's."""
-    base = [(t, d) for t, d in base if t != "PKID"]     # no AI packages: they stay where they are posted
+    base = [(t, d) for t, d in base if t != "PKID"]     # replace the trooper's routines with idling at the post
+    after = next(i for i, (t, _) in enumerate(base) if t == "AIDT") + 1
+    base.insert(after, ("PKID", struct.pack("<I", IDLE_PACKAGE)))
     gear = GEAR.get(name.split()[0])
     if not gear:
         return base

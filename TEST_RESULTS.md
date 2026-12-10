@@ -104,3 +104,6 @@ User: first layout clipped everywhere. Cause: it used the terrain height, but th
 meshes above it, and the "flag" was a 400-unit hanging model. tools/render3d.py now renders the real models;
 tools/forts.py stands each piece on the surface and moves it off anything it would clip. Whole interchange,
 lanes through the road blocks kept clear, room around the vanilla traders.
+
+## 2026-12-10 — idle routine (NOT yet seen in game)
+Added NCR people now carry the vanilla sandbox package 129114 (stay within 256 units: idles, sitting, smoking).
