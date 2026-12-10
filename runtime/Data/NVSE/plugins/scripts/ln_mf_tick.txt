@@ -1,0 +1,25 @@
+; MOJAVE FRONTLINES timer probe: one war tick per 6 game hours. See runtime/README.md.
+ref rTick
+float fNow
+float fNext
+float fCount
+
+let rTick := (begin function {}
+	set fNow to GameDaysPassed * 24
+	set fNext to AuxVarGetFlt "_MF_NextTick" 0 player
+	if fNext == 0
+		AuxVarSetFlt "_MF_NextTick" (fNow + 6) 0 player
+	elseif fNow >= fNext
+		; one tick per call, so a long wait is caught up over several calls
+		set fCount to AuxVarGetFlt "_MF_Ticks" 0 player
+		set fCount to fCount + 1
+		AuxVarSetFlt "_MF_Ticks" fCount 0 player
+		AuxVarSetFlt "_MF_NextTick" (fNext + 6) 0 player
+		printc "[MF] tick %g at game hour %g" fCount fNow
+		WriteStringToFile "mf_tick.log" 1 "tick %g at hour %g%r" fCount fNow
+	endif
+end)
+
+; every 60 frames, gameplay only (flag 1)
+SetGameMainLoopCallback rTick 1 60 1
+WriteStringToFile "mf_tick.log" 1 "timer registered%r"
