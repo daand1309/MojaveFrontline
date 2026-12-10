@@ -190,7 +190,7 @@ def init_chunk(slots) -> str:
 
 def courier() -> str:
     """War phase and faction strength, read from the courier's quests and from dead leaders."""
-    variables = ["float fPhase", "float fForce", "float fPower", "float fDeadCount", "ref rLeader"]
+    variables = ["float fPhase", "float fForce", "float fLead", "float fCnt", "ref rOff"]
     L = ["set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
         L += [f"if GetQuestCompleted {quest}", f"  set fPhase to {phase}", "endif"]
@@ -204,20 +204,20 @@ def courier() -> str:
     for n, chance in enumerate(CHANCE):
         L += [f"if fPhase == {n}", f'  AuxVarSetFlt "*_MF_Chance" {chance} 0 player', "endif"]
     for f in ATTACKERS:
-        L.append(f"set fPower to {FACTIONS[f][2]}")
+        L.append(f"set fLead to {FACTIONS[f][2]}")
         for owner, quest, percent in QUEST_POWER:
             if owner == f:
-                L += [f"if GetQuestCompleted {quest}", f"  set fPower to fPower * {percent} / 100", "endif"]
-        L.append("set fDeadCount to 0")
+                L += [f"if GetQuestCompleted {quest}", f"  set fLead to fLead * {percent} / 100", "endif"]
+        L.append("set fCnt to 0")
         for _, npc in LEADERS[f]:
-            L += [f'set rLeader to GetFormFromMod "FalloutNV.esm" "{npc}"',
-                  "if GetDeadCount rLeader > 0", f"  set fPower to fPower * {LEADER_DEAD} / 100",
-                  "  set fDeadCount to fDeadCount + 1", "endif"]
+            L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{npc}"',
+                  "if GetDeadCount rOff > 0", f"  set fLead to fLead * {LEADER_DEAD} / 100",
+                  "  set fCnt to fCnt + 1", "endif"]
         # broken = every named leader dead (Papa Khan has two forms, one of them in use)
         L += [f'AuxVarSetFlt "*_MF_B{f}" 0 0 player',
-              f"if fDeadCount >= {len({name for name, _ in LEADERS[f]})}", f'  AuxVarSetFlt "*_MF_B{f}" 1 0 player', "endif"]
-        L += [f'if AuxVarGetFlt "*_MF_C{f}" 0 player >= {cap(f)}', "  set fPower to 0", "endif",
-              f'AuxVarSetFlt "*_MF_P{f}" fPower 0 player']
+              f"if fCnt >= {len({name for name, _ in LEADERS[f]})}", f'  AuxVarSetFlt "*_MF_B{f}" 1 0 player', "endif"]
+        L += [f'if AuxVarGetFlt "*_MF_C{f}" 0 player >= {cap(f)}', "  set fLead to 0", "endif",
+              f'AuxVarSetFlt "*_MF_P{f}" fLead 0 player']
     return function(variables, L)
 
 
@@ -488,8 +488,25 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
+# shortcut: temporary probes to learn why courier.txt failed (a declared name or the quest command); remove after.
+PROBE_NAMES = ["float fPow", "float fDead", "ref rN", "float fPower", "float fDeadCount", "ref rLeader"]
+PROBES = {f"probe_{n.split()[1]}": function([n], []) for n in PROBE_NAMES}
+PROBES["probe_quest"] = function([], ["if GetQuestCompleted VMQ01", "endif"])
+
+
+def probe_loader() -> str:
+    L = [HEADER, "ref rProbe"]
+    for name in PROBES:
+        L += [f'let rProbe := CompileScript "mf\\{name}.txt"', "if rProbe",
+              f'  WriteStringToFile "mf_probe2.log" 1 "{name} ok%r"', "else",
+              f'  WriteStringToFile "mf_probe2.log" 1 "{name} FAILED%r"', "endif"]
+    return "\n".join(L) + "\n"
+
+
 SCRIPTS = {
-    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
+    "plugins/scripts/ln_mf_probe.txt": probe_loader,
+    **{f"user_defined_functions/mf/{name}.txt": (lambda t=text: t) for name, text in PROBES.items()},
+    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *(p for p in PARTS if p != "courier"), *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
