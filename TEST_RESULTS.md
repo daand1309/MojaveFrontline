@@ -39,3 +39,7 @@ The fixed version has **not yet run**.
 ## 2026-12-10 — war slice running in game (user)
 Both function files compiled (`mf_load.log`); the user saw the "is running" message from the war loop.
 Not yet confirmed in game: captures, marker names, F10.
+
+## 2026-12-10 — first war in game (user waited ~3 days)
+12 war ticks, all caught up. Captures: Legion took Searchlight, NCR took Nipton and Red Rock Canyon; 7 attacks
+repelled. Not yet confirmed by the user: pop-ups, marker names, F10.
