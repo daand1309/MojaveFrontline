@@ -52,9 +52,19 @@ class TestGeneratedScripts(unittest.TestCase):
         ground = {r["name"]: r["ground"] for r in g.REGIONS}
         self.assertTrue(all(ground[p][2] != 0 for p in posts))
 
-    def test_forts_leave_the_road_open(self) -> None:
-        walls = [r for r in g.FORTS["188 Trading Post"] if r[0] == "0213F2"]
-        self.assertTrue(walls and min(abs(x) - 309 / 2 for _, x, *_ in walls) > 80)
+    def test_road_blocks_leave_a_way_through(self) -> None:
+        import forts
+        rows = g.FORTS[forts.SITE]
+        for name, x, y, _, axis, _ in forts.GATES:
+            along, across = (0, 1) if axis == "x" else (1, 0)
+            near = [r for r in rows if abs(r[1 + along] - (x, y)[along]) < 250
+                    and abs(r[1 + across] - (x, y)[across]) < 900]
+            self.assertTrue(near, name)
+            self.assertFalse([r for r in near if abs(r[1 + across] - (x, y)[across]) < 80], name)
+
+    def test_every_fortification_is_built(self) -> None:
+        built = sum(g.forts(n).count("PlaceAtMe") for n in range(len(g.FORT_PARTS)))
+        self.assertEqual(built, sum(map(len, g.FORTS.values())))
 
     def test_stationed_people_exist(self) -> None:
         self.assertTrue(set(g.POSTS) <= {name for name, _ in g.NEW_OFFICERS})

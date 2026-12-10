@@ -1,87 +1,245 @@
-"""NCR fortifications for war places:  python3 tools/forts.py  (needs the game)
+"""Fortify war places:  python3 tools/forts.py  (needs the game)
 
-Writes research/geography/forts.json (offsets from the map marker, with each prop set on the terrain) and a
-plan picture in research/sites/. Layouts were drawn against that picture; they are not tested in game.
+Writes research/geography/forts.json and posts.json (offsets from the map marker). Each piece is fitted against
+the game's real meshes: it stands on the surface under it (road, deck or terrain) and is moved off anything it
+would clip into. Check the result with tools/render3d.py. Not the same as having seen it in game.
 """
 import json
-import math
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from army_group import PLUGIN, SOLDIERS       # noqa: E402
-from render_site import render, site          # noqa: E402
+from atlas import DEFAULT_GAME                # noqa: E402
+from esm import records, text                 # noqa: E402
+from mesh import model                        # noqa: E402
+from render3d import FIGURE, KINDS, rotation, scene   # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "research/geography/forts.json"
-# form: (label, width, depth, lift above ground, colour on the plan)
-PROPS = {
-    "0213F2": ("sandbags", 51, 309, 0, (214, 196, 120)), "05F342": ("barrier", 44, 134, 0, (200, 200, 200)),
-    "10C949": ("flag", 120, 120, 329, (230, 60, 50)), "0E849C": ("fire", 63, 61, 0, (255, 150, 30)),
-    "0F2174": ("ammo", 40, 60, 0, (90, 160, 90)), "0AD6C9": ("tower", 716, 707, 0, (120, 170, 255)),
-    "1384B4": ("tent", 635, 382, 0, (150, 110, 220)),
-    "015832": ("table", 92, 64, 24, (150, 100, 60)), "02942E": ("radio", 63, 41, 56, (40, 40, 40)),
-    "08D33E": ("cot", 144, 70, 4, (90, 110, 80)),
-}
-# F Company's command post: the tent, furnished, with a flag beside it
-CP_X, CP_Y = -1400, -950
-COMMAND_POST = [("1384B4", CP_X, CP_Y, 0), ("015832", CP_X, CP_Y, 0), ("02942E", CP_X, CP_Y, 0),
-                ("08D33E", CP_X - 190, CP_Y - 40, 90), ("0F2174", CP_X + 190, CP_Y - 60, 0),
-                ("10C949", CP_X + 400, CP_Y + 120, 0)]
-# squads of F1 Platoon: (corporal + 4 troopers) at the north block, the south block and beside the command post
-SQUAD_SPOTS = [([-480, -360, -240, 240, 360], 590, 0), ([-520, -340, -250, 250, 340], -780, 180),
-               ([CP_X - 160, CP_X - 80, CP_X, CP_X + 80, CP_X + 160], CP_Y + 330, 0)]
-PLATOON = []
-for _s, (_xs, _y, _facing) in enumerate(SQUAD_SPOTS):
-    for _i, _x in enumerate(_xs):
-        _form = f"{PLUGIN}:{0xA00 + 5 * _s + _i:06X}"              # the first is the corporal
-        PROPS[_form] = (SOLDIERS[5 * _s + _i].split()[0][:3], 40, 40, 10, (60, 230, 130))
-        PLATOON.append((_form, _x, _y, _facing))
-# where the captain stations people: name -> (site, x, y, facing)
-POSTS = {"Captain Jinx": ("188 Trading Post", CP_X, CP_Y + 90, 180),          # in the command post
-         "Lieutenant Cobbett": ("188 Trading Post", 150, 560, 0),             # north road block
-         "Sergeant Dawson": ("188 Trading Post", -150, -720, 180)}            # south road block
+SITE = "188 Trading Post"
+SANDBAG, BARRIER, BANNER, POLE, FLAG = "0213F2", "05F342", "165AC1", "0F21A3", "13764F"
+FIRE, AMMO, TOWER, TENT, TABLE, RADIO, COT = "0E849C", "0F2174", "0AD6C9", "1384B4", "015832", "02942E", "08D33E"
+# camp life; the benches, bedrolls, campfire and work benches are usable by the player too
+CAMPFIRE, SEAT, BEDROLL, WORKBENCH, RELOADING = "13E3FA", "151502", "1347CA", "075005", "15361F"
+BIG_CRATE, CRATE, ARMS_CRATE, WATER = "085908", "0E2A08", "137BD9", "10AC4B"
 
 
-def gate(y: int, face: int) -> list:
-    """A road block across the north-south road at offset y; face +1 for the north side, -1 for the south."""
-    return ([("0213F2", x, y, 90) for x in (-590, -280, 280, 590)] +           # walls, gap in the middle
-            [("05F342", -80, y + face * 170, 90), ("05F342", 90, y - face * 150, 90),   # staggered barriers
-             ("10C949", -760, y, 0), ("10C949", 760, y, 0),
-             ("0E849C", -430, y - face * 140, 0), ("0F2174", 420, y - face * 120, 0)])
+def part(form, x=0, y=0, angle=0, lift=0, solid=True):
+    """One object of a unit, relative to the unit's spot. Non-solid parts ride along without a clipping check."""
+    return form, x, y, angle, lift, solid
 
 
-# site -> (form, x east, y north, angle) from the map marker
-SITES = {"188 Trading Post": gate(680, 1) + gate(-850, -1) + [
-    ("0AD6C9", -1500, -150, 90),        # watchtower on the high ground west of the road
-]  + COMMAND_POST + PLATOON}
+def person(form, angle):
+    return [part(form, angle=angle, lift=4)]
 
 
-def build() -> dict:
-    out = {}
-    for name, layout in SITES.items():
-        (cx, cy, cz), _, _, terrain = site(name)
-        rows, plan = [], []
-        for form, dx, dy, angle in layout:
-            label, w, d, lift, colour = PROPS[form]
-            x, y = cx + dx, cy + dy
-            rows.append([form, dx, dy, round(terrain(x, y) + lift - cz), angle])
-            plan.append((label, x, y, math.radians(angle), w, d, colour))
-        out[name] = rows
-        plan += [(who, cx + x, cy + y, 0.0, 50, 50, (60, 200, 255))
-                 for who, (at, x, y, _) in POSTS.items() if at == name]
-        print(render(name, plan))
+LANE, LANE_ALONG = 95, 320      # half width and half length of the way through a road block, kept empty
+UPPER = -480            # the highway deck and the high ground, relative to the marker; None = the road below
+# road blocks: (name, x, y, level, the axis the road runs along, +1 if the enemy comes from +axis)
+GATES = [("north west", -1350, 1050, UPPER, "x", -1), ("north east", 1350, 1050, UPPER, "x", 1),
+         ("south west", -1350, -950, UPPER, "x", -1), ("south east", 1350, -950, UPPER, "x", 1),
+         ("lower north", 260, 2100, None, "y", 1), ("lower south", 0, -2050, None, "y", -1)]
+
+
+def road_block(name, x, y, level, axis, out):
+    """Two sandbag walls with a gap in the middle, a barrier each side of it, banners, a fire and ammunition."""
+    # (along the road towards the enemy, across the road) -> world spot
+    at = (lambda a, c: (x + out * a, y + c)) if axis == "x" else (lambda a, c: (x + c, y + out * a))
+    turn = 0 if axis == "x" else 90
+    across = (lambda dx, dy: abs(dy - y)) if axis == "x" else (lambda dx, dy: abs(dx - x))
+    open_gap = lambda dx, dy: across(dx, dy) - 155 > LANE
+    units = [("wall", at(0, c), [part(SANDBAG, angle=turn)], level, open_gap) for c in (-260, 260)]
+    units += [("barrier", at(a, c), [part(BARRIER, angle=turn)], level, None) for a, c in ((150, -240), (-150, 240))]
+    units += [("banner", at(0, c), [part(BANNER, angle=turn + 90)], level, None) for c in (-470, 470)]
+    units += [("fire", at(-170, -330), [part(FIRE)], level, None),
+              ("ammo", at(-130, 320), [part(AMMO, lift=21)], level, None)]
+    return units
+
+
+def layout():
+    """[(name, spot, [parts], level, rule)] in the order they are placed; rule(x, y) rejects a spot."""
+    # the command post is one rigid unit: the tent and what stands inside it
+    units = [("command post", (-2050, -250), [
+        part(TENT), part(TABLE, lift=24, solid=False), part(RADIO, lift=63, solid=False),
+        part(COT, -190, -40, 90, 4, False), part(AMMO, 190, -60, 0, 21, False),
+        part("Captain Jinx", 0, 90, 180, 4, False)], UPPER, None),
+        ("command flag", (-1620, -150), [part(POLE), part(FLAG, lift=520)], UPPER, None),
+        ("watchtower", (2150, -750), [part(TOWER, angle=90)], UPPER, None)]
+    for gate in GATES:
+        units += road_block(*gate)
+    camp = [("barracks", (-2150, -850), [part(TENT), part(BEDROLL, -150, 0, 0, 0, False),
+                                          part(BEDROLL, 60, 0, 0, 0, False), part(AMMO, 220, -80, 0, 21, False)]),
+            ("mess fire", (-1900, 520), [part(CAMPFIRE, lift=3)]),
+            ("mess bench", (-1900, 650), [part(SEAT)]), ("mess bench", (-1900, 390), [part(SEAT)]),
+            ("water", (-2300, 250), [part(WATER)]),
+            ("work bench", (-1700, -620), [part(WORKBENCH, lift=17)]),
+            ("reloading bench", (-1850, -620), [part(RELOADING)]),
+            ("supplies", (-2400, -300), [part(BIG_CRATE)]), ("supplies", (-2380, -80), [part(CRATE)]),
+            ("arms crate", (-2420, -520), [part(ARMS_CRATE, lift=60)]),
+            ("trade flag", (1650, 700), [part(POLE), part(FLAG, lift=520)])]
+    units += [(name, spot, parts, UPPER, None) for name, spot, parts in camp]
+    units.append(("Lieutenant Cobbett", (-1200, 1050), person("Lieutenant Cobbett", 270), UPPER, None))
+    units.append(("Sergeant Dawson", (-1200, -950), person("Sergeant Dawson", 270), UPPER, None))
+    # F1 Platoon: (spot, level, facing) for each corporal and four privates
+    squads = [
+        # F1-1 holds the north highway
+        [((-1230, 930), UPPER, 270), ((-1230, 1170), UPPER, 270), ((-1230, 860), UPPER, 270),
+         ((1230, 930), UPPER, 90), ((1230, 1170), UPPER, 90)],
+        # F1-2 holds the south highway
+        [((-1230, -1070), UPPER, 270), ((-1230, -830), UPPER, 270), ((-1230, -1140), UPPER, 270),
+         ((1230, -1070), UPPER, 90), ((1230, -830), UPPER, 90)],
+        # F1-3: reserve at the command post, and one watching each lower road
+        [((-1850, 100), UPPER, 90), ((-1750, 100), UPPER, 90), ((-1650, 100), UPPER, 90),
+         ((260, 1950), None, 0), ((0, -1900), None, 180)]]
+    for s, men in enumerate(squads):
+        for i, (spot, level, facing) in enumerate(men):
+            units.append((SOLDIERS[5 * s + i], spot, person(f"{PLUGIN}:{0xA00 + 5 * s + i:06X}", facing), level, None))
+    return units
+
+
+class Ground:
+    """The place's real surfaces and obstacles."""
+
+    def __init__(self, items):
+        self.tris = np.concatenate([t for kind, _, t in items if kind in ("terrain", "vanilla")])
+        self.terrain = next(t for kind, _, t in items if kind == "terrain")
+        solid = np.concatenate([t for kind, _, t in items if kind in ("vanilla", "local")])
+        a, b, c = solid[:, 0], solid[:, 1], solid[:, 2]
+        area = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+        which = np.repeat(np.arange(len(solid)), np.minimum(np.ceil(area / 150).astype(int), 4000))
+        r = np.random.default_rng(0).random((len(which), 2))
+        r[r.sum(1) > 1] = 1 - r[r.sum(1) > 1]
+        inside = a[which] + r[:, :1] * (b - a)[which] + r[:, 1:] * (c - a)[which]
+        self.points = np.concatenate([inside, a, b, c, (a + b) / 2, (b + c) / 2, (c + a) / 2])
+
+    @staticmethod
+    def hits(tris, x, y):
+        """Heights at which a vertical line through (x, y) crosses the triangles."""
+        a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+        det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+        ok = np.abs(det) > 1e-6
+        a, b, c, det = a[ok], b[ok], c[ok], det[ok]
+        u = ((b[:, 1] - c[:, 1]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (y - c[:, 1])) / det
+        v = ((c[:, 1] - a[:, 1]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (y - c[:, 1])) / det
+        inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        return (u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2])[inside]
+
+    def surface(self, x, y, near, level=None):
+        """The surface at (x, y): the one within 90 of an absolute level (None if there is none), or without a
+        level the highest no more than 150 above the terrain (not a deck overhead)."""
+        if level is not None:
+            found = self.hits(near, x, y)
+            found = found[np.abs(found - level) <= 90]
+            return found.max() if len(found) else None
+        base = self.hits(self.terrain_near, x, y).max()
+        found = self.hits(near, x, y)
+        return max(base, found[found <= base + 150].max(initial=base))
+
+    def window(self, x, y, reach):
+        for name, source in (("tris_near", self.tris), ("terrain_near", self.terrain)):
+            lo, hi = source[:, :, :2].min(1), source[:, :, :2].max(1)
+            keep = (lo[:, 0] <= x + reach) & (hi[:, 0] >= x - reach) & (lo[:, 1] <= y + reach) & (hi[:, 1] >= y - reach)
+            setattr(self, name, source[keep])
+        p = self.points
+        self.points_near = p[(np.abs(p[:, 0] - x) <= reach) & (np.abs(p[:, 1] - y) <= reach)]
+
+
+def bounds(form, shapes):
+    v = shapes[form].reshape(-1, 3)
+    return v.min(0), v.max(0)
+
+
+def corners(x, y, angle, lo, hi):
+    pts = np.array([(px, py, 0) for px in (lo[0], hi[0]) for py in (lo[1], hi[1])], float)
+    pts = pts @ rotation(0, 0, np.radians(angle)).T + (x, y, 0)
+    return pts[:, :2].min(0), pts[:, :2].max(0)
+
+
+def fit(ground, centre, shapes, spot, parts, level, rule, taken):
+    """The nearest free (dx, dy, floor) to the wanted spot, or None."""
+    big = max(bounds(p[0], shapes)[1][0] - bounds(p[0], shapes)[0][0] for p in parts) > 200
+    reach, step = (900, 60) if big else (400, 40)
+    steps = range(-reach // step * step, reach + 1, step)
+    ground.window(centre[0] + spot[0], centre[1] + spot[1], reach + 500)
+    for ox, oy in sorted(((i, j) for i in steps for j in steps), key=lambda o: o[0] ** 2 + o[1] ** 2):
+        dx, dy = spot[0] + ox, spot[1] + oy
+        if rule and not rule(dx, dy):
+            continue
+        first = parts[0]
+        lo, hi = corners(centre[0] + dx, centre[1] + dy, first[3], *bounds(first[0], shapes))
+        want = None if level is None else centre[2] + level
+        heights = [ground.surface(x, y, ground.tris_near, want)
+                   for x in np.linspace(lo[0], hi[0], 3) for y in np.linspace(lo[1], hi[1], 3)]
+        if None in heights or max(heights) - min(heights) > (90 if big else 45):   # off an edge, or too steep
+            continue
+        floor = float(np.median(heights))
+        boxes = []
+        for form, px, py, angle, lift, solid in parts:
+            if not solid:
+                continue
+            blo, bhi = bounds(form, shapes)
+            lo, hi = corners(centre[0] + dx + px, centre[1] + dy + py, angle, blo, bhi)
+            bottom, top = floor + max(lift + blo[2], 22), floor + lift + bhi[2]
+            p = ground.points_near
+            clash = ((p[:, 0] > lo[0] + 4) & (p[:, 0] < hi[0] - 4) & (p[:, 1] > lo[1] + 4) & (p[:, 1] < hi[1] - 4)
+                     & (p[:, 2] > bottom) & (p[:, 2] < top)).sum() > 2
+            overlap = any((lo < h - 8).all() and (hi > l + 8).all() and bottom < t and top > b
+                          for l, h, b, t in taken)
+            if clash or overlap:
+                break
+            boxes.append((lo, hi, bottom, top))
+        else:
+            taken += boxes
+            return dx, dy, floor
+    return None
+
+
+def keep_clear(centre, items):
+    """Boxes (lo, hi, bottom, top) nothing may enter: the lane through each road block and room around NPCs."""
+    out = []
+    for _, x, y, level, axis, _ in GATES:
+        half = np.array((LANE_ALONG, LANE) if axis == "x" else (LANE, LANE_ALONG))
+        mid = centre[:2] + (x, y)
+        z = (centre[2] + level - 100, centre[2] + level + 300) if level is not None else (-np.inf, centre[2] - 700)
+        out.append((mid - half, mid + half, *z))
+    for kind, _, tris in items:
+        if kind == "local":
+            v = tris.reshape(-1, 3)
+            mid = (v.min(0) + v.max(0))[:2] / 2
+            out.append((mid - 180, mid + 180, v[:, 2].min() - 50, v[:, 2].max() + 50))
     return out
 
 
-def posts() -> dict:
-    """name -> [site, dx, dy, dz, facing], standing on the terrain."""
-    out = {}
-    for who, (name, dx, dy, facing) in POSTS.items():
-        (cx, cy, cz), _, _, terrain = site(name)
-        out[who] = [name, dx, dy, round(terrain(cx + dx, cy + dy) - cz) + 10, facing]
-    return out
+def build():
+    centre, items = scene(SITE)
+    wanted = {SANDBAG, BARRIER, BANNER, POLE, FLAG, FIRE, AMMO, TOWER, TENT, TABLE, RADIO, COT, CAMPFIRE, SEAT,
+              BEDROLL, WORKBENCH, RELOADING, BIG_CRATE, CRATE, ARMS_CRATE, WATER}
+    shapes = {f"{f:06X}": model(text(s, "MODL"))
+              for _, f, s in records(DEFAULT_GAME / "Data/FalloutNV.esm", KINDS) if f"{f:06X}" in wanted}
+    ground = Ground(items)
+    rows, posts, taken = [], {}, keep_clear(centre, items)
+    for name, spot, parts, level, rule in layout():
+        for form, *_ in parts:
+            shapes.setdefault(form, FIGURE)              # people
+        found = fit(ground, centre, shapes, spot, parts, level, rule, taken)
+        if not found:
+            print("no free spot, left out:", name, spot)
+            continue
+        dx, dy, floor = found
+        if (dx, dy) != spot:
+            print(f"moved {name}: {spot} -> {(dx, dy)}")
+        for form, px, py, angle, lift, _ in parts:
+            offset = [int(dx + px), int(dy + py), int(round(floor + lift - centre[2]))]
+            if form.startswith(("Captain", "Lieutenant", "Sergeant")):
+                posts[form] = [SITE, *offset, angle]
+            else:
+                rows.append([form, *offset, angle])
+    return {SITE: rows}, posts
 
 
 if __name__ == "__main__":
-    OUT.write_text(json.dumps(build(), indent=1) + "\n")
-    OUT.with_name("posts.json").write_text(json.dumps(posts(), indent=1) + "\n")
+    forts, posts = build()
+    OUT.write_text(json.dumps(forts, indent=1) + "\n")
+    OUT.with_name("posts.json").write_text(json.dumps(posts, indent=1) + "\n")

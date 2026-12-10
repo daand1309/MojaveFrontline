@@ -53,7 +53,10 @@ ref rncr_step2
 ref rncr_step3
 ref rcourier
 ref rncr_hq
-ref rforts
+ref rforts_0
+ref rforts_1
+ref rforts_2
+ref rforts_3
 ref rofficers_0
 ref rofficers_1
 ref rofficers_2
@@ -109,7 +112,10 @@ let rncr_step2 := CompileScript "mf\ncr_step2.txt"
 let rncr_step3 := CompileScript "mf\ncr_step3.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rncr_hq := CompileScript "mf\ncr_hq.txt"
-let rforts := CompileScript "mf\forts.txt"
+let rforts_0 := CompileScript "mf\forts_0.txt"
+let rforts_1 := CompileScript "mf\forts_1.txt"
+let rforts_2 := CompileScript "mf\forts_2.txt"
+let rforts_3 := CompileScript "mf\forts_3.txt"
 let rofficers_0 := CompileScript "mf\officers_0.txt"
 let rofficers_1 := CompileScript "mf\officers_1.txt"
 let rofficers_2 := CompileScript "mf\officers_2.txt"
@@ -196,6 +202,9 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rdraw_8
   call rdraw_9
   call rdraw_10
-  call rforts
+  call rforts_0
+  call rforts_1
+  call rforts_2
+  call rforts_3
 endif
 end

@@ -61,7 +61,9 @@ def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
 
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", "forts"]
+FORT_CHUNK = 22                # objects per fort script: a compiled script has a size cap
+FORT_PARTS = [f"forts_{n}" for n in range((max(map(len, FORTS.values())) + FORT_CHUNK - 1) // FORT_CHUNK)]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", *FORT_PARTS]
 
 
 def cap(f: int) -> int:
@@ -110,7 +112,7 @@ def war_main() -> str:
           '  WriteStringToFile "mf_state.txt" 0 "T %g %g %g%r" fTick fNow fVer']
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
     L += [f"  call rdraw_{n}" for n in count]
-    L += ["  call rforts"]
+    L += [f"  call r{p}" for p in FORT_PARTS]
     L.append("endif")
     return function(variables, L)
 
@@ -465,7 +467,7 @@ def place_officers(part: int) -> str:
             site, *spot, angle = POSTS[name]
             post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 3',     # below 3: re-place (see place version)
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 4',     # below 4: re-place (see place version)
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
               "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
@@ -475,29 +477,36 @@ def place_officers(part: int) -> str:
               f"    set fY to {spot[1]}",
               f"    set fPosZ to {spot[2]}",
               "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
-              f'    AuxVarSetFlt "_MF_Npc{n}" 3 0 player',
+              f'    AuxVarSetFlt "_MF_Npc{n}" 4 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
-FORT_VERSION = 3       # raise when a layout changes, so saves rebuild it
+FORT_VERSION = 4       # raise when a layout changes, so saves rebuild it
 
 
-def forts() -> str:
-    """Build a place's fortifications while the NCR holds it, and clear them when it does not."""
+def forts(part: int) -> str:
+    """Build a share of each place's fortifications while the NCR holds it, and clear them when it does not.
+
+    shortcut: objects past the end of a shortened layout are not cleared from old saves.
+    """
     index = {r["name"]: i for i, r in enumerate(REGIONS)}
     L = []
     for f, (name, props) in enumerate(FORTS.items()):
         i = index[name]
-        clear = []
-        for n in range(len(props)):
-            clear += [f'  set rProp to AuxVarGetRef "_MF_Fort{f}_{n}" 0 player',
-                      "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete", "  endif"]
+        rows = list(enumerate(props))[part * FORT_CHUNK:(part + 1) * FORT_CHUNK]
+        built = f'AuxVarGetFlt "_MF_Fort{f}c{part}" 0 player'
         L += [f'set fOwner to AuxVarGetFlt "_MF_O{i}" 0 player',
-              f'if fOwner == {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player < {FORT_VERSION}', *clear,
-              f'  AuxVarSetFlt "_MF_Fort{f}" {FORT_VERSION} 0 player',
+              f'if fOwner != {NCR} || {built} != {FORT_VERSION}']      # lost the place, or an old layout
+        for n, _ in rows:
+            L += [f'  set rProp to AuxVarGetRef "_MF_Fort{f}_{n}" 0 player',
+                  "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete",
+                  f'    AuxVarErase "_MF_Fort{f}_{n}" -1 player', "  endif"]
+        L += [f'  AuxVarSetFlt "_MF_Fort{f}c{part}" 0 0 player', "endif",
+              f'if fOwner == {NCR} && {built} == 0',
+              f'  AuxVarSetFlt "_MF_Fort{f}c{part}" {FORT_VERSION} 0 player',
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
-        for n, (form, dx, dy, dz, angle) in enumerate(props):
+        for n, (form, dx, dy, dz, angle) in rows:
             mod, _, formid = form.rpartition(":")           # squad members come from our plugin
             L += [f'  set rBase to GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"',
                   "  set rProp to rMarker.PlaceAtMe rBase 1",
@@ -505,9 +514,7 @@ def forts() -> str:
                   "  rProp.MoveTo rMarker fX fY fPosZ", f"  set fTurn to {angle}", "  rProp.SetAngle Z fTurn",
                   "  rProp.Disable", "  rProp.Enable",
                   f'  AuxVarSetRef "_MF_Fort{f}_{n}" rProp 0 player']
-        L += ["endif", f'if fOwner != {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player > 0',
-              f'  AuxVarSetFlt "_MF_Fort{f}" 0 0 player']
-        L += [*clear, "endif"]
+        L.append("endif")
     return function(["float fOwner", "float fX", "float fY", "float fPosZ", "float fTurn",
                      "ref rMarker", "ref rBase", "ref rProp"], L)
 
@@ -551,7 +558,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
-    "user_defined_functions/mf/forts.txt": forts,
+    **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,

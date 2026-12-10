@@ -98,3 +98,9 @@ blocks. Added officers no longer carry AI packages. Saves rebuild the 188 fortif
 ## 2026-12-10 — F1 Platoon squads (NOT yet seen in game)
 15 named soldiers (3 squads: corporal + 4 privates) placed with the 188 fortifications while the NCR holds it.
 Same calm AI and trooper gear. Dead ones return only if the fortifications are rebuilt.
+
+## 2026-12-10 — 188 Trading Post refitted against the real meshes (NOT yet seen in game)
+User: first layout clipped everywhere. Cause: it used the terrain height, but the highway decks and road are
+meshes above it, and the "flag" was a 400-unit hanging model. tools/render3d.py now renders the real models;
+tools/forts.py stands each piece on the surface and moves it off anything it would clip. Whole interchange,
+lanes through the road blocks kept clear, room around the vanilla traders.
