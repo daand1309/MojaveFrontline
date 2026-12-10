@@ -278,7 +278,9 @@ def checkpoint_preview() -> str:
                   "  rProp.SetAngle Z fTurn",
                   "  rProp.Disable",       # redraw statics at their new place
                   "  rProp.Enable",
-                  f'  AuxVarSetRef "_MF_Prop{n}" rProp 0 player']
+                  f'  AuxVarSetRef "_MF_Prop{n}" rProp 0 player',
+                  "  set fX to rProp.GetPos X", "  set fY to rProp.GetPos Y", "  set fPosZ to rProp.GetPos Z",
+                  f'  WriteStringToFile "mf_checkpoints.txt" 1 "  prop {form} {right} {forward}: %g %g %g%r" fX fY fPosZ']
         L += [f'  MessageExAlt 4 "Checkpoint preview: {label}"',
               "  set fX to player.GetPos X", "  set fY to player.GetPos Y", "  set fPosZ to player.GetPos Z",
               f'  WriteStringToFile "mf_checkpoints.txt" 1 "{label}: x %g y %g z %g angle %g%r" fX fY fPosZ fAng',

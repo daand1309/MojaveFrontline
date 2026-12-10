@@ -74,3 +74,7 @@ Not yet re-run.
 ## 2026-12-10 — compile failure cause
 `fSin` and `fCos` are JIP commands: variables with those names stopped `checkpoint.txt` compiling. `courier.txt`
 failed on a declaration too (probably `rN`; not proven). Renamed; a test now rejects reserved names. Not re-run.
+
+## 2026-12-10 — F7 checkpoint seen in game (user screenshot)
+Legion preview renders: sandbag walls, barriers, fire barrel, banner, tent. Problems: a banner stands in the
+road, and the tent floats where the ground drops. F7 now logs each prop's position to find out why.

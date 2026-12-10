@@ -95,6 +95,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop0" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 -260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 260 * fHeadingCos + 500 * fHeadingSin
@@ -106,6 +110,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop1" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -80 * fHeadingCos + 340 * fHeadingSin
@@ -117,6 +125,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop2" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 -80 340: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 80 * fHeadingCos + 660 * fHeadingSin
@@ -128,6 +140,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop3" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 80 660: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -330 * fHeadingCos + 640 * fHeadingSin
@@ -139,6 +155,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop4" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E849C -330 640: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 300 * fHeadingCos + 580 * fHeadingSin
@@ -150,6 +170,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop5" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0F2174 300 580: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "10C949"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -460 * fHeadingCos + 500 * fHeadingSin
@@ -161,6 +185,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop6" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 10C949 -460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "10C949"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 460 * fHeadingCos + 500 * fHeadingSin
@@ -172,6 +200,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop7" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 10C949 460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -400 * fHeadingCos + 620 * fHeadingSin
@@ -183,6 +215,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop8" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 -400 620: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "1384B4"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 750 * fHeadingCos + 720 * fHeadingSin
@@ -194,6 +230,10 @@ if fStyle == 1
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop9" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 1384B4 750 720: %g %g %g%r" fX fY fPosZ
   MessageExAlt 4 "Checkpoint preview: NCR"
   set fX to player.GetPos X
   set fY to player.GetPos Y
@@ -212,6 +252,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop0" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 -260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 260 * fHeadingCos + 500 * fHeadingSin
@@ -223,6 +267,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop1" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -80 * fHeadingCos + 340 * fHeadingSin
@@ -234,6 +282,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop2" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 -80 340: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 80 * fHeadingCos + 660 * fHeadingSin
@@ -245,6 +297,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop3" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 80 660: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -330 * fHeadingCos + 640 * fHeadingSin
@@ -256,6 +312,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop4" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E849C -330 640: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 300 * fHeadingCos + 580 * fHeadingSin
@@ -267,6 +327,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop5" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0F2174 300 580: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "12A9A8"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -460 * fHeadingCos + 500 * fHeadingSin
@@ -278,6 +342,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop6" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 12A9A8 -460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "12A9A8"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 460 * fHeadingCos + 500 * fHeadingSin
@@ -289,6 +357,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop7" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 12A9A8 460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "128FF5"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -640 * fHeadingCos + 320 * fHeadingSin
@@ -300,6 +372,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop8" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 128FF5 -640 320: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "128F26"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 760 * fHeadingCos + 760 * fHeadingSin
@@ -311,6 +387,10 @@ if fStyle == 2
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop9" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 128F26 760 760: %g %g %g%r" fX fY fPosZ
   MessageExAlt 4 "Checkpoint preview: Legion"
   set fX to player.GetPos X
   set fY to player.GetPos Y
@@ -329,6 +409,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop0" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 -260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 260 * fHeadingCos + 500 * fHeadingSin
@@ -340,6 +424,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop1" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -80 * fHeadingCos + 340 * fHeadingSin
@@ -351,6 +439,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop2" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 -80 340: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 80 * fHeadingCos + 660 * fHeadingSin
@@ -362,6 +454,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop3" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 80 660: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -330 * fHeadingCos + 640 * fHeadingSin
@@ -373,6 +469,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop4" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E849C -330 640: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 300 * fHeadingCos + 580 * fHeadingSin
@@ -384,6 +484,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop5" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0F2174 300 580: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "13F406"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -460 * fHeadingCos + 500 * fHeadingSin
@@ -395,6 +499,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop6" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 13F406 -460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "13F406"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 460 * fHeadingCos + 500 * fHeadingSin
@@ -406,6 +514,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop7" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 13F406 460 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0E8688"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 800 * fHeadingCos + 760 * fHeadingSin
@@ -417,6 +529,10 @@ if fStyle == 3
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop8" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E8688 800 760: %g %g %g%r" fX fY fPosZ
   MessageExAlt 4 "Checkpoint preview: Great Khans"
   set fX to player.GetPos X
   set fY to player.GetPos Y
@@ -435,6 +551,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop0" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 -260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0213F2"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 260 * fHeadingCos + 500 * fHeadingSin
@@ -446,6 +566,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop1" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0213F2 260 500: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -80 * fHeadingCos + 340 * fHeadingSin
@@ -457,6 +581,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop2" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 -80 340: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "05F342"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 80 * fHeadingCos + 660 * fHeadingSin
@@ -468,6 +596,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop3" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 05F342 80 660: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0E849C"
   set rProp to player.PlaceAtMe rBase 1
   set fX to -330 * fHeadingCos + 640 * fHeadingSin
@@ -479,6 +611,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop4" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E849C -330 640: %g %g %g%r" fX fY fPosZ
   set rBase to GetFormFromMod "FalloutNV.esm" "0F2174"
   set rProp to player.PlaceAtMe rBase 1
   set fX to 300 * fHeadingCos + 580 * fHeadingSin
@@ -490,6 +626,10 @@ if fStyle == 4
   rProp.Disable
   rProp.Enable
   AuxVarSetRef "_MF_Prop5" rProp 0 player
+  set fX to rProp.GetPos X
+  set fY to rProp.GetPos Y
+  set fPosZ to rProp.GetPos Z
+  WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0F2174 300 580: %g %g %g%r" fX fY fPosZ
   MessageExAlt 4 "Checkpoint preview: neutral"
   set fX to player.GetPos X
   set fY to player.GetPos Y
