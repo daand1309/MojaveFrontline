@@ -40,12 +40,12 @@ SAFE = (3, 5, 9, 10, 11, 12)
 CAP_EXTRA = {1: 3, 2: 14, 4: 5, 7: 4, 8: 4}
 PHASES = ["standstill", "skirmishes", "open war"]
 CHANCE = [0, 1, 3]     # attack percent per place per tick, by phase
-# FalloutNV.esm quests by editor id (GetQuestCompleted did not compile with a ref variable): completing one moves the war on, or changes a faction's strength (percent)
-PHASE_QUESTS = [("VMQ01", 1), ("VMQTops", 2)]          # They Went That-a-Way, Ring-a-Ding-Ding!
-QUEST_POWER = [(1, "VMQ03a", 120), (1, "VMQ05", 120),  # You'll Know It When It Happens, For the Republic 2
-               (1, "VMQ03b", 80), (2, "VMQ02", 120),   # Arizona Killer, Render Unto Caesar
-               (7, "VMS16", 50), (7, "VMS16b", 150),   # Ghost Town Gunfight, Run Goodsprings Run
-               (8, "VMS12", 50)]                       # Three-Card Bounty
+# FalloutNV.esm quests: completing one moves the war on, or changes a faction's strength (percent)
+PHASE_QUESTS = [("0842DD", 1), ("11345D", 2)]          # They Went That-a-Way, Ring-a-Ding-Ding!
+QUEST_POWER = [(1, "131F08", 120), (1, "136166", 120),  # You'll Know It When It Happens, For the Republic 2
+               (1, "131F09", 80), (2, "129D14", 120),   # Arizona Killer, Render Unto Caesar
+               (7, "104EAE", 50), (7, "15EC5B", 150),   # Ghost Town Gunfight, Run Goodsprings Run
+               (8, "0F81BD", 50)]                       # Three-Card Bounty
 LEADER_DEAD = 60       # percent strength left for each dead leader
 # faction -> (name, NPC base form)
 LEADERS = {1: [("President Kimball", "13002D"), ("General Oliver", "1300A9")],
@@ -193,7 +193,8 @@ def courier() -> str:
     variables = ["float fPhase", "float fForce", "float fLead", "float fCnt", "ref rOff"]
     L = ["set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
-        L += [f"if GetQuestCompleted {quest}", f"  set fPhase to {phase}", "endif"]
+        L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{quest}"',     # editor ids do not resolve at load
+              "if GetQuestCompleted rOff", f"  set fPhase to {phase}", "endif"]
     L += ['set fForce to AuxVarGetFlt "*_MF_Force" 0 player',     # F11 test override
           "if fForce > 0", "  set fPhase to fForce - 1", "endif",
           'if fPhase != AuxVarGetFlt "_MF_Phase" 0 player',
@@ -207,7 +208,8 @@ def courier() -> str:
         L.append(f"set fLead to {FACTIONS[f][2]}")
         for owner, quest, percent in QUEST_POWER:
             if owner == f:
-                L += [f"if GetQuestCompleted {quest}", f"  set fLead to fLead * {percent} / 100", "endif"]
+                L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{quest}"',
+                      "if GetQuestCompleted rOff", f"  set fLead to fLead * {percent} / 100", "endif"]
         L.append("set fCnt to 0")
         for _, npc in LEADERS[f]:
             L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{npc}"',
@@ -488,10 +490,11 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
-# shortcut: temporary probes to learn why courier.txt failed (a declared name or the quest command); remove after.
-PROBE_NAMES = ["float fPow", "float fDead", "ref rN", "float fPower", "float fDeadCount", "ref rLeader"]
-PROBES = {f"probe_{n.split()[1]}": function([n], []) for n in PROBE_NAMES}
-PROBES["probe_quest"] = function([], ["if GetQuestCompleted VMQ01", "endif"])
+# shortcut: temporary probes of the quest check; remove once courier.txt compiles.
+PROBES = {f"probe_{key}": function(["ref rOff"], ['set rOff to GetFormFromMod "FalloutNV.esm" "0842DD"', *body])
+          for key, body in (("completed", ["if GetQuestCompleted rOff", "endif"]),
+                            ("stagedone", ["if GetStageDone rOff 10", "endif"]),
+                            ("stage", ["if GetStage rOff >= 10", "endif"]))}
 
 
 def probe_loader() -> str:
