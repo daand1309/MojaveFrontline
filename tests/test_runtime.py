@@ -52,6 +52,10 @@ class TestGeneratedScripts(unittest.TestCase):
         ground = {r["name"]: r["ground"] for r in g.REGIONS}
         self.assertTrue(all(ground[p][2] != 0 for p in posts))
 
+    def test_forts_leave_the_road_open(self) -> None:
+        walls = [r for r in g.FORTS["188 Trading Post"] if r[0] == "0213F2"]
+        self.assertTrue(walls and min(abs(x) - 309 / 2 for _, x, *_ in walls) > 80)
+
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
 

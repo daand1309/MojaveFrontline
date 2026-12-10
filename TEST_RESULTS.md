@@ -87,3 +87,6 @@ are now aggression 1 with no aggro radius. Not re-run; not proven that the shoot
 Jinx and Cobbett found at the 188 Trading Post. They had spawned high in the air (one soldier died) and looked
 like privates. Fixed: placed on the ground (heightmap or a nearby actor) and re-placed in existing saves;
 uniforms by rank. Not re-run.
+
+## 2026-12-10 — 188 Trading Post fortification (NOT yet seen in game)
+22 props placed while the NCR holds it, set on the terrain heightmap; layout drawn on research/sites/188_Trading_Post.png.

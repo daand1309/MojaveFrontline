@@ -18,6 +18,7 @@ from army_group import NEW_OFFICERS, OFFICERS, PLUGIN, companies     # noqa: E40
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
+FORTS = json.loads((ROOT / "research/geography/forts.json").read_text())     # tools/forts.py
 ICON = r"interface\icons\pipboyimages\reputations\reputations_{}.dds"
 # index -> (short name, reputation emblem or None, attack power; 0 = never attacks)
 FACTIONS = {
@@ -59,7 +60,7 @@ def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
 
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq"]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", "forts"]
 
 
 def cap(f: int) -> int:
@@ -108,6 +109,7 @@ def war_main() -> str:
           '  WriteStringToFile "mf_state.txt" 0 "T %g %g %g%r" fTick fNow fVer']
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
     L += [f"  call rdraw_{n}" for n in count]
+    L += ["  call rforts"]
     L.append("endif")
     return function(variables, L)
 
@@ -471,6 +473,33 @@ def place_officers(part: int) -> str:
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
+def forts() -> str:
+    """Build a place's fortifications while the NCR holds it, and clear them when it does not."""
+    index = {r["name"]: i for i, r in enumerate(REGIONS)}
+    L = []
+    for f, (name, props) in enumerate(FORTS.items()):
+        i = index[name]
+        L += [f'set fOwner to AuxVarGetFlt "_MF_O{i}" 0 player',
+              f'if fOwner == {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player == 0',
+              f'  AuxVarSetFlt "_MF_Fort{f}" 1 0 player',
+              f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
+        for n, (form, dx, dy, dz, angle) in enumerate(props):
+            L += [f'  set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
+                  "  set rProp to rMarker.PlaceAtMe rBase 1",
+                  f"  set fX to {dx}", f"  set fY to {dy}", f"  set fPosZ to {dz}",
+                  "  rProp.MoveTo rMarker fX fY fPosZ", f"  set fTurn to {angle}", "  rProp.SetAngle Z fTurn",
+                  "  rProp.Disable", "  rProp.Enable",
+                  f'  AuxVarSetRef "_MF_Fort{f}_{n}" rProp 0 player']
+        L += ["endif", f'if fOwner != {NCR} && AuxVarGetFlt "_MF_Fort{f}" 0 player == 1',
+              f'  AuxVarSetFlt "_MF_Fort{f}" 0 0 player']
+        for n in range(len(props)):
+            L += [f'  set rProp to AuxVarGetRef "_MF_Fort{f}_{n}" 0 player',
+                  "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete", "  endif"]
+        L.append("endif")
+    return function(["float fOwner", "float fX", "float fY", "float fPosZ", "float fTurn",
+                     "ref rMarker", "ref rBase", "ref rProp"], L)
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -510,6 +539,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
+    "user_defined_functions/mf/forts.txt": forts,
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,
