@@ -39,5 +39,5 @@ The game keeps the rules measured in campaign 3. Legion places stay at 8 and its
 | 5 | a watch post rushes recruits up against a wave | no change; waves still never fail |
 
 What decides the numbers, and was not changed: gangs take NCR ground far more often than the Legion does (77
-losses against 20 over ten wars). Ranger Station Foxtrot, Sloan and Aerotech Office Park fall bare, and some NCR
-posts belong to no company, so nobody looks after them.
+losses against 20 over ten wars). Ranger Station Foxtrot, Sloan and Aerotech Office Park fall bare, and Foxtrot
+belongs to no company, so nobody looks after it.
