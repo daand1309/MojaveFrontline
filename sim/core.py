@@ -1,7 +1,7 @@
 """MOJAVE FRONTLINES - reference simulation kernel (v0.1).
 
-Normative specification for the Papyrus runtime kernel (see MASTER_ARCHITECTURE.md).
-The Papyrus port MUST reproduce these rules byte-for-byte at the rules level: same
+Normative specification for the FNV script runtime kernel (see MASTER_ARCHITECTURE.md).
+The port MUST reproduce these rules at the rules level: same
 inputs -> same outcomes, same ordering, same event sequence numbers.
 
 Design constraints (D-003..D-006):

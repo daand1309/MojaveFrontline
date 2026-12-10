@@ -6,9 +6,9 @@ Status: **v0.1 candidate** (not frozen). Decisions in DECISION_LOG.md.
 
 | Concern | Choice | Why |
 |---|---|---|
-| Game code | Papyrus quest scripts | Only supported, save-safe runtime; no EXE modification |
+| Game code | FNV script (ObScript + xNVSE expressions), run by JIP LN Script Runner | FNV has no Papyrus (D-010) |
 | Script extender | xNVSE + JIP LN NVSE | Arrays, string ops, timers, form access that vanilla lacks |
-| Native plugin | **Deferred** to Phase 5+ | Justified only if Papyrus profiling fails; adds ABI/version risk |
+| Native plugin | **Deferred** to Phase 5+ | Justified only if script profiling fails; adds ABI/version risk |
 | Data authoring | GECK / xEdit | Regions, markers, phase props, quests |
 | Build | `fnv_decomp` is research-only | It must never be linked or shipped |
 
@@ -19,7 +19,7 @@ The decompilation is a **specification source**. We do not call reconstructed fu
 ```
   L4  Interface        Mojave Intelligence Network (map, dossiers, ledger)
   L3  Presentation     banners, garrisons, patrols, occupation props  (GECK refs, enable/disable)
-  L2  Runtime kernel   world state, scheduler, operations, battles, succession   (Papyrus)
+  L2  Runtime kernel   world state, scheduler, operations, battles, succession   (FNV script)
   L1  Data             factions, regions, commanders, phase sets     (.esp records + JSON-ish arrays)
   L0  Engine           FNV 1.4.0.525 + xNVSE + JIP LN
 ```
@@ -29,7 +29,7 @@ APIs so that every change is (a) validated, (b) logged, (c) idempotent on reload
 
 ## 3. Authoritative state
 
-Single source of truth: one versioned state blob owned by quest `MF_WorldState`.
+Single source of truth: one versioned set of `_MF...` aux variables owned by the player reference (D-011).
 
 ```
 World  { version, day, tick, seed, rngState, flags }
@@ -46,7 +46,7 @@ operations live ≤ 32. This bounds save size and per-tick cost.
 
 ## 4. Tick model
 
-- **Macro tick**: every 6 in-game hours (`RegisterForUpdateGameTime`), one simulation step.
+- **Macro tick**: every 6 in-game hours (a `SetGameMainLoopCallback` that compares `GameDaysPassed`), one simulation step.
 - **Region reconciliation**: on cell change into a region, read state, apply phase, then hand
   control back to the abstract sim on exit. Never simulate a battle twice (guarded by `op.status`).
 - **Player presence**: while the player is inside a region, that region's ops resolve through
@@ -62,7 +62,7 @@ occupation capacity (garrison committed ≥ region value) — a patrol passing t
 
 ## 6. Persistence
 
-- State serialised to parallel Papyrus arrays (ints + strings) on a dedicated alias/quest.
+- State serialised to indexed aux variables (floats, strings, refs), written to the xNVSE co-save.
 - Version field + migration function per schema bump. Refuse to load a newer version.
 - Event log stores `seq` monotonic; replay guards compare `lastAppliedSeq`.
 - Checkpoints: JSON snapshots in `checkpoints/` for the reference sim.

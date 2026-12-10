@@ -13,14 +13,14 @@ Phase 7 — Final integration
 - [x] Engine control model documented (6 layers, addresses).
 - [x] Faction dataset (68 FACT IDs) + reputation thresholds.
 - [x] Region hypothesis (10 regions) + controller classification for 88 locations.
-- [ ] xNVSE/JIP function inventory sufficient for kernel (delegated).
+- [x] xNVSE/JIP facts for persistence and loading (from source, 2026-12-10).
 - [ ] Warfare-mod survey (delegated).
-- [ ] Papyrus performance budget (delegated).
+- [ ] Script runtime budget (`research/persistence/SCRIPT_RUNTIME_BUDGET.md`, needs in-game timing).
 - [ ] Architecture v0.1 reviewed and frozen.
 - [ ] Risk register reviewed.
 
 ## Phase 1 — Core foundation (definition of done)
-1. `MF_WorldState` quest + state store with save/load round-trip proven in a test cell.
+1. Aux-variable state store with save/load round-trip proven in game (probe in `runtime/`).
 2. Tick scheduler with 6h cadence and a debug terminal (holotape or terminal) to dump state.
 3. Faction + region registries populated from the dataset.
 4. Event ledger with bounded ring buffer and reload idempotence.

@@ -11,3 +11,8 @@ Result: **9 passed, 0 failed** (0.02 s). Covers:
 ## Template for runtime tests
 | Test | Build | Steps | Expected | Actual | Verdict |
 |---|---|---|---|---|---|
+
+## 2026-12-10 — reference kernel after logic fixes
+`python3 -m unittest discover -s tests`: **14 passed**. 50 seeds x 180 days: ~93 conquests per campaign (before
+the fixes also ~93).
+In-game runtime tests: **none run.**

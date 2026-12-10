@@ -1,0 +1,6 @@
+; MOJAVE FRONTLINES runtime probe: runs on load or new game. See runtime/README.md.
+float fLoads
+set fLoads to AuxVarGetFlt "_MF_ProbeLoads" 0 player
+set fLoads to fLoads + 1
+AuxVarSetFlt "_MF_ProbeLoads" fLoads 0 player
+printc "[MF] probe load count %g" fLoads

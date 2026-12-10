@@ -11,3 +11,6 @@ directive for autonomous development.
 | 3 | GLM | glm-5.3-flash | T-003 Papyrus budget | METERED-UNVERIFIED | standing directive | running |
 
 Rule: if the account reports exhaustion or the user says stop, halt dispatch immediately.
+
+2026-12-10: managed by Claude Sonnet 5.5 on the user's Pro plan, extra usage disabled. At takeover: 5-hour window
+69%, weekly 73%. Two `web-fetch` subagent runs (~75k subagent tokens). No money cost observable.

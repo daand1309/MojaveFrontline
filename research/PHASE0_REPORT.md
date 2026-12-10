@@ -1,5 +1,8 @@
 # PHASE 0 REPORT — RECONNAISSANCE AND FEASIBILITY
 
+> **Superseded in part (D-010, 2026-12-10):** every mention of Papyrus below is wrong. FNV has no Papyrus.
+> The runtime is FNV script + xNVSE + JIP LN. The rest is kept for history.
+
 Date 2026-12-10 · Status: draft (pending T-001..T-003) · Author: development director
 
 ## 1. Method

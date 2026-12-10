@@ -28,3 +28,8 @@ Facts:
 
 Policy actually applied: dispatch only task-scoped research with a written output path; no agent
 may touch another's files; no agent edits `src/` or `architecture/` without a task id.
+
+## 2026-12-10 update (supersedes the DeepAI table above)
+Manager: Claude Sonnet 5.5 (`claude-sonnet-5-5`). Claude-native subagents are available; they draw on the
+user's Pro plan limits (extra usage is disabled, so no extra charge). Used so far: two `web-fetch` runs.
+No external providers.

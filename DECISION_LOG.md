@@ -44,3 +44,28 @@ Concurrency is capped at 2 children, so the backlog must be scheduled, not fired
 Date 2026-12-10. One LCG, state saved with the world. Guarantees reload reproduces the same
 future, which is required by Test H (save integrity). Alternative: engine `GetRandomPercent` —
 rejected, not reproducible across saves.
+
+## D-010 — Runtime is FNV script + xNVSE + JIP LN, not Papyrus (supersedes D-002)
+Date 2026-12-10.
+- **Original assumption (D-002):** the kernel ships as Papyrus quest scripts using `RegisterForUpdateGameTime`.
+- **Correction:** FNV has no Papyrus. It runs the older TES script language (GECK compiler / `ScriptRunner`).
+- **Evidence:** `research/engine/ENGINE_SCRIPTING_NOTES.md` §1-3 (no `papyrus` anywhere in `fnv_decomp`);
+  `research/nvse/NVSE_CAPABILITY_AUDIT.md` (extender source).
+- **New strategy:** plain-text scripts loaded by JIP LN's Script Runner. No GECK or `.esp` needed for the kernel.
+- **Consequences:** state lives in JIP public aux variables, not Papyrus arrays; scheduling uses
+  `SetGameMainLoopCallback` (to be proven in game); an `.esp` is still needed later for authored world objects.
+  A C++ NVSE plugin stays deferred until a measured need.
+
+## D-011 — Persist state in public aux variables, not NVSE arrays
+Date 2026-12-10. Aux variables named `_MF...` are stored under mod index 0xFF and written to the co-save, and
+loaded back (JIP source). NVSE arrays owned by runtime scripts (index 0xFF) are not safe: xNVSE's loader treats
+that owner as a removed mod. Not yet proven in game (see `runtime/README.md`).
+
+## D-012 — Quest-pivotal commanders cannot die in the abstract simulation
+Date 2026-12-10. The 7% death roll could remove Caesar or Mr. House off-screen and break the main quest.
+`sim/data.py` `PROTECTED` lists them. Provisional until quest usage is audited per NPC. Cost: off-screen
+succession now happens mostly among minor officers.
+
+## D-013 — Only a region's owner can be assaulted
+Date 2026-12-10. The garrison belongs to the owner, so attacking anyone else charged one faction's losses to
+another's troops. Unowned and contested-but-unowned regions need their own operation type (backlog).
