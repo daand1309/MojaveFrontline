@@ -43,6 +43,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h24
 float h13
 float h25
@@ -94,11 +95,6 @@ if o25 == 2 || o25 == 4 || o25 == 7 || o25 == 8
     set h24 to g25
   endif
 endif
-if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-  if g27 > h24
-    set h24 to g27
-  endif
-endif
 if o45 == 2 || o45 == 4 || o45 == 7 || o45 == 8
   if g45 > h24
     set h24 to g45
@@ -129,11 +125,6 @@ set h25 to 0
 if o24 == 2 || o24 == 4 || o24 == 7 || o24 == 8
   if g24 > h25
     set h25 to g24
-  endif
-endif
-if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-  if g27 > h25
-    set h25 to g27
   endif
 endif
 if o53 == 2 || o53 == 4 || o53 == 7 || o53 == 8
@@ -289,6 +280,45 @@ if o53 == 0 || o53 == 2 || o53 == 4 || o53 == 7 || o53 == 8
       set fTgt to 53
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 28
+  if fWorks == 0 && o24 == 1 && AuxVarGetFlt "_MF_Kp24" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp24" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a checkpoint at Bitter Springs%r" fTick
+  endif
+  if fWorks == 0 && o13 == 1 && AuxVarGetFlt "_MF_Kp13" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp13" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a checkpoint at Camp Golf%r" fTick
+  endif
+  if fWorks == 0 && o25 == 1 && AuxVarGetFlt "_MF_Kp25" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp25" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a checkpoint at Ranger Station Bravo%r" fTick
+  endif
+  if fWorks == 0 && o24 == 1 && h24 > 0 && AuxVarGetFlt "_MF_Wp24" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp24" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a watch post at Bitter Springs%r" fTick
+  endif
+  if fWorks == 0 && o13 == 1 && h13 > 0 && AuxVarGetFlt "_MF_Wp13" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp13" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a watch post at Camp Golf%r" fTick
+  endif
+  if fWorks == 0 && o25 == 1 && h25 > 0 && AuxVarGetFlt "_MF_Wp25" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp25" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sets up a watch post at Ranger Station Bravo%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R2S" fSpare 0 player

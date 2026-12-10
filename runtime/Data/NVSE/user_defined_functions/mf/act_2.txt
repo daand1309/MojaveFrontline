@@ -221,11 +221,6 @@ if o24 == 1 || o13 == 1 || o25 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
         set h24 to g25
       endif
     endif
-    if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-      if g27 > h24
-        set h24 to g27
-      endif
-    endif
     if o45 == 2 || o45 == 4 || o45 == 7 || o45 == 8
       if g45 > h24
         set h24 to g45
@@ -256,11 +251,6 @@ if o24 == 1 || o13 == 1 || o25 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
     if o24 == 2 || o24 == 4 || o24 == 7 || o24 == 8
       if g24 > h25
         set h25 to g24
-      endif
-    endif
-    if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-      if g27 > h25
-        set h25 to g27
       endif
     endif
     if o53 == 2 || o53 == 4 || o53 == 7 || o53 == 8

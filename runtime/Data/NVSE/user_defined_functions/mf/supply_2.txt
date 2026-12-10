@@ -53,6 +53,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q10" fQ 0 player
 AuxVarSetFlt "*_MF_X10" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp10" 0 0 player
+  AuxVarSetFlt "_MF_Wp10" 0 0 player
+endif
 ; NCR Sharecropper Farms
 set fO to AuxVarGetFlt "_MF_O11" 0 player
 set fQ to 1
@@ -99,6 +103,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q11" fQ 0 player
 AuxVarSetFlt "*_MF_X11" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp11" 0 0 player
+  AuxVarSetFlt "_MF_Wp11" 0 0 player
+endif
 ; Aerotech Office Park
 set fO to AuxVarGetFlt "_MF_O12" 0 player
 set fQ to 1
@@ -148,6 +156,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q12" fQ 0 player
 AuxVarSetFlt "*_MF_X12" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp12" 0 0 player
+  AuxVarSetFlt "_MF_Wp12" 0 0 player
+endif
 ; Camp Golf
 set fO to AuxVarGetFlt "_MF_O13" 0 player
 set fQ to 1
@@ -194,6 +206,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q13" fQ 0 player
 AuxVarSetFlt "*_MF_X13" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp13" 0 0 player
+  AuxVarSetFlt "_MF_Wp13" 0 0 player
+endif
 ; Ranger Station Alpha
 set fO to AuxVarGetFlt "_MF_O14" 0 player
 set fQ to 1
@@ -246,4 +262,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q14" fQ 0 player
 AuxVarSetFlt "*_MF_X14" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp14" 0 0 player
+  AuxVarSetFlt "_MF_Wp14" 0 0 player
+endif
 end

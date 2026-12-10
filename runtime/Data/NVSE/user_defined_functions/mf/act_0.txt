@@ -222,16 +222,6 @@ if o9 == 1 || o27 == 1 || o28 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
         set h9 to g17
       endif
     endif
-    if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-      if g27 > h9
-        set h9 to g27
-      endif
-    endif
-    if o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
-      if g28 > h9
-        set h9 to g28
-      endif
-    endif
     set h27 to 0
     if o9 == 2 || o9 == 4 || o9 == 7 || o9 == 8
       if g9 > h27
@@ -248,11 +238,6 @@ if o9 == 1 || o27 == 1 || o28 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
         set h27 to g25
       endif
     endif
-    if o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
-      if g28 > h27
-        set h27 to g28
-      endif
-    endif
     if o53 == 2 || o53 == 4 || o53 == 7 || o53 == 8
       if g53 > h27
         set h27 to g53
@@ -267,11 +252,6 @@ if o9 == 1 || o27 == 1 || o28 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
     if o17 == 2 || o17 == 4 || o17 == 7 || o17 == 8
       if g17 > h28
         set h28 to g17
-      endif
-    endif
-    if o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
-      if g27 > h28
-        set h28 to g27
       endif
     endif
     if fBotch == 1

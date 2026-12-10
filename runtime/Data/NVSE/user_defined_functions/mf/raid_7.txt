@@ -5,6 +5,9 @@ float fMen
 float fO
 float fG
 float fHurt
+float fZ
+float fKp
+float fEye
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -19,17 +22,38 @@ if fRd == 36
     if fO == 1
       set fG to AuxVarGetFlt "_MF_G35" 0 player
       set fHurt to 3 + GetRandomPercent / 34
-      if fG - fHurt < 4
-        set fHurt to fG - 4
+      set fKp to AuxVarGetFlt "_MF_Kp35" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp35" 0 player
+      if AuxVarGetFlt "_MF_Wp6" 0 player == 1
+        set fEye to 1
       endif
-      if fHurt < 0
-        set fHurt to 0
+      if AuxVarGetFlt "_MF_Wp11" 0 player == 1
+        set fEye to 1
       endif
-      AuxVarSetFlt "_MF_G35" (fG - fHurt) 0 player
-      AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
-      AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
-      AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
-      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Freeside's East Gate%r" fTick
+      if AuxVarGetFlt "_MF_Wp26" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp34" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z35" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Freeside's East Gate is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G35" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Freeside's East Gate%r" fTick
+      endif
     endif
     if fO == 0
       AuxVarSetFlt "_MF_O35" 2 0 player
@@ -50,17 +74,35 @@ if fRd == 37
     if fO == 1
       set fG to AuxVarGetFlt "_MF_G36" 0 player
       set fHurt to 3 + GetRandomPercent / 34
-      if fG - fHurt < 4
-        set fHurt to fG - 4
+      set fKp to AuxVarGetFlt "_MF_Kp36" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp36" 0 player
+      if AuxVarGetFlt "_MF_Wp20" 0 player == 1
+        set fEye to 1
       endif
-      if fHurt < 0
-        set fHurt to 0
+      if AuxVarGetFlt "_MF_Wp40" 0 player == 1
+        set fEye to 1
       endif
-      AuxVarSetFlt "_MF_G36" (fG - fHurt) 0 player
-      AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
-      AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
-      AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
-      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Goodsprings%r" fTick
+      if AuxVarGetFlt "_MF_Wp43" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z36" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Goodsprings is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G36" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Goodsprings%r" fTick
+      endif
     endif
     if fO == 0
       AuxVarSetFlt "_MF_O36" 2 0 player
@@ -81,17 +123,38 @@ if fRd == 38
     if fO == 1
       set fG to AuxVarGetFlt "_MF_G37" 0 player
       set fHurt to 3 + GetRandomPercent / 34
-      if fG - fHurt < 4
-        set fHurt to fG - 4
+      set fKp to AuxVarGetFlt "_MF_Kp37" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp37" 0 player
+      if AuxVarGetFlt "_MF_Wp7" 0 player == 1
+        set fEye to 1
       endif
-      if fHurt < 0
-        set fHurt to 0
+      if AuxVarGetFlt "_MF_Wp10" 0 player == 1
+        set fEye to 1
       endif
-      AuxVarSetFlt "_MF_G37" (fG - fHurt) 0 player
-      AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
-      AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
-      AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
-      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Red Rock Drug Lab%r" fTick
+      if AuxVarGetFlt "_MF_Wp33" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp50" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z37" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Red Rock Drug Lab is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G37" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Red Rock Drug Lab%r" fTick
+      endif
     endif
     if fO == 0
       AuxVarSetFlt "_MF_O37" 2 0 player
@@ -112,17 +175,35 @@ if fRd == 39
     if fO == 1
       set fG to AuxVarGetFlt "_MF_G38" 0 player
       set fHurt to 3 + GetRandomPercent / 34
-      if fG - fHurt < 4
-        set fHurt to fG - 4
+      set fKp to AuxVarGetFlt "_MF_Kp38" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp38" 0 player
+      if AuxVarGetFlt "_MF_Wp20" 0 player == 1
+        set fEye to 1
       endif
-      if fHurt < 0
-        set fHurt to 0
+      if AuxVarGetFlt "_MF_Wp47" 0 player == 1
+        set fEye to 1
       endif
-      AuxVarSetFlt "_MF_G38" (fG - fHurt) 0 player
-      AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
-      AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
-      AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
-      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Vault 19%r" fTick
+      if AuxVarGetFlt "_MF_Wp48" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z38" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Vault 19 is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G38" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Vault 19%r" fTick
+      endif
     endif
     if fO == 0
       AuxVarSetFlt "_MF_O38" 2 0 player
@@ -143,17 +224,44 @@ if fRd == 40
     if fO == 1
       set fG to AuxVarGetFlt "_MF_G39" 0 player
       set fHurt to 3 + GetRandomPercent / 34
-      if fG - fHurt < 4
-        set fHurt to fG - 4
+      set fKp to AuxVarGetFlt "_MF_Kp39" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp39" 0 player
+      if AuxVarGetFlt "_MF_Wp0" 0 player == 1
+        set fEye to 1
       endif
-      if fHurt < 0
-        set fHurt to 0
+      if AuxVarGetFlt "_MF_Wp40" 0 player == 1
+        set fEye to 1
       endif
-      AuxVarSetFlt "_MF_G39" (fG - fHurt) 0 player
-      AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
-      AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
-      AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
-      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike NCR Correctional Facility%r" fTick
+      if AuxVarGetFlt "_MF_Wp41" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp42" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp43" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp51" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z39" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on NCR Correctional Facility is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G39" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike NCR Correctional Facility%r" fTick
+      endif
     endif
     if fO == 0
       AuxVarSetFlt "_MF_O39" 2 0 player

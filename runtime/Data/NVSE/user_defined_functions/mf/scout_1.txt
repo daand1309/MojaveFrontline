@@ -37,6 +37,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h16
 float h17
 float h14
@@ -116,11 +117,6 @@ endif
 if o16 == 2 || o16 == 4 || o16 == 7 || o16 == 8
   if g16 > h17
     set h17 to g16
-  endif
-endif
-if o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
-  if g28 > h17
-    set h17 to g28
   endif
 endif
 set h14 to 0
@@ -308,6 +304,33 @@ if o28 == 0 || o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
       set fTgt to 28
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 37
+  if fWorks == 0 && o16 == 1 && AuxVarGetFlt "_MF_Kp16" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp16" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman sets up a checkpoint at Boulder City%r" fTick
+  endif
+  if fWorks == 0 && o16 == 1 && h16 > 0 && AuxVarGetFlt "_MF_Wp16" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp16" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman sets up a watch post at Boulder City%r" fTick
+  endif
+  if fWorks == 0 && o17 == 1 && h17 > 0 && AuxVarGetFlt "_MF_Wp17" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp17" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman sets up a watch post at Ranger Station Delta%r" fTick
+  endif
+  if fWorks == 0 && o14 == 1 && h14 > 0 && AuxVarGetFlt "_MF_Wp14" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp14" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman sets up a watch post at Ranger Station Alpha%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R1S" fSpare 0 player

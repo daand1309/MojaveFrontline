@@ -56,6 +56,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q25" fQ 0 player
 AuxVarSetFlt "*_MF_X25" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp25" 0 0 player
+  AuxVarSetFlt "_MF_Wp25" 0 0 player
+endif
 ; Crimson Caravan Company
 set fO to AuxVarGetFlt "_MF_O26" 0 player
 set fQ to 1
@@ -102,6 +106,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q26" fQ 0 player
 AuxVarSetFlt "*_MF_X26" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp26" 0 0 player
+  AuxVarSetFlt "_MF_Wp26" 0 0 player
+endif
 ; The Fort
 set fO to AuxVarGetFlt "_MF_O27" 0 player
 set fQ to 1
@@ -158,6 +166,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q27" fQ 0 player
 AuxVarSetFlt "*_MF_X27" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp27" 0 0 player
+  AuxVarSetFlt "_MF_Wp27" 0 0 player
+endif
 ; Legate's Camp
 set fO to AuxVarGetFlt "_MF_O28" 0 player
 set fQ to 1
@@ -207,6 +219,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q28" fQ 0 player
 AuxVarSetFlt "*_MF_X28" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp28" 0 0 player
+  AuxVarSetFlt "_MF_Wp28" 0 0 player
+endif
 ; Nelson
 set fO to AuxVarGetFlt "_MF_O29" 0 player
 set fQ to 1
@@ -259,4 +275,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q29" fQ 0 player
 AuxVarSetFlt "*_MF_X29" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp29" 0 0 player
+  AuxVarSetFlt "_MF_Wp29" 0 0 player
+endif
 end

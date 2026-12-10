@@ -53,6 +53,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q45" fQ 0 player
 AuxVarSetFlt "*_MF_X45" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp45" 0 0 player
+  AuxVarSetFlt "_MF_Wp45" 0 0 player
+endif
 ; Hidden Valley
 set fO to AuxVarGetFlt "_MF_O46" 0 player
 set fQ to 1
@@ -99,6 +103,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q46" fQ 0 player
 AuxVarSetFlt "*_MF_X46" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp46" 0 0 player
+  AuxVarSetFlt "_MF_Wp46" 0 0 player
+endif
 ; South Vegas Ruins East Entrance
 set fO to AuxVarGetFlt "_MF_O47" 0 player
 set fQ to 1
@@ -148,6 +156,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q47" fQ 0 player
 AuxVarSetFlt "*_MF_X47" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp47" 0 0 player
+  AuxVarSetFlt "_MF_Wp47" 0 0 player
+endif
 ; Allied Technologies Offices
 set fO to AuxVarGetFlt "_MF_O48" 0 player
 set fQ to 1
@@ -194,6 +206,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q48" fQ 0 player
 AuxVarSetFlt "*_MF_X48" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp48" 0 0 player
+  AuxVarSetFlt "_MF_Wp48" 0 0 player
+endif
 ; Follower's Outpost
 set fO to AuxVarGetFlt "_MF_O49" 0 player
 set fQ to 1
@@ -243,4 +259,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q49" fQ 0 player
 AuxVarSetFlt "*_MF_X49" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp49" 0 0 player
+  AuxVarSetFlt "_MF_Wp49" 0 0 player
+endif
 end

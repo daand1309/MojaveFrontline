@@ -77,7 +77,7 @@ if fAct == 0 && fWar == 1 && fE >= 0
   set fCo to 0
   set fPlace to fE
 endif
-if fAct == 0 && fCo >= 0
+if fAct == 0 && fCo >= 0 && AuxVarGetFlt "_MF_Pool2" 0 player >= 10 && AuxVarGetFlt "_MF_Sup2" 0 player >= 60
   set fAct to 3
 endif
 if fAct > 0
@@ -111,7 +111,12 @@ if fAct > 0
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the report waits for a stand-in%r" fTick
     MessageExAlt 8 "Dead Sea is dead: the report waits for a stand-in"
   endif
-  AuxVarSetFlt "_MF_S5St" 1 0 player
   AuxVarSetFlt "_MF_S5Due" (fTick + fT) 0 player
+  if fAct == 2
+    AuxVarSetFlt "_MF_S5St" 1 0 player
+  else
+    AuxVarSetFlt "_MF_S5St" 2 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea acts without waiting for Caesar%r" fTick
+  endif
 endif
 end

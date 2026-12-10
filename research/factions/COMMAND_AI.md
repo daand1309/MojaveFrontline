@@ -39,7 +39,14 @@ holds: those are its objectives.
 The game scripts (`tools/gen_runtime.py`) are now the full rules; `sim/command.py` is the earlier prototype of the
 chain of command.
 
-- A war tick is 6 game hours. Orders are logged to `mf_ops.log`; Oliver's attack and defend orders also pop up.
+- A war tick is 6 game hours. Orders are logged to `mf_ops.log`; Oliver's attack orders also pop up.
+- **Colonels** act on their own for their own ground: defend, fortify and (Legion) raid. Only an offensive, and
+  winning back a road post, goes up to the leader. Captains carry out what the colonel passes down.
+- **NCR captains** also put up field works on their own, if stores allow and they get round to it. A *checkpoint*
+  (road posts, 10 supplies) protects the wagons and helps beat off raids; a *watch post* (5 supplies) helps beat off
+  raids on that place and its neighbours. Both are lost with the place. They exist in the war's rules only: nothing
+  is built in the game world yet.
+- Any raid can be beaten off (20%, more with fortification and works), which costs the raiders their men.
 - At standstill nobody attacks or raids, but both armies still defend and fortify.
 - A dead officer in the chain adds a day to every message that has to pass through that post.
 - HQs and quest homes stay protected: The Fort cannot be taken while Caesar or Lanius lives.
@@ -71,8 +78,8 @@ See [LEGION_ARMY.md](LEGION_ARMY.md). Its main host waits at The Fort. The Mojav
 hit-and-run raids that take no ground, assaults only in a giant wave of recruits, sends orders by runner (slow,
 sometimes lost) and has inferior arms.
 
-Headless runs of open war over 60 days (24 seeds): the NCR ends with 13-18 of its 22 places and the Legion with
-7-11; Mojave Outpost falls in at most 2. These numbers come from `tests/obscript.py`, not from the game.
+`python3 tools/campaign.py` fights 20 headless wars of 90 days and reports both commanders; see
+[CAMPAIGNS.md](CAMPAIGNS.md). These numbers come from `tests/obscript.py`, not from the game.
 
 ## Not done
 

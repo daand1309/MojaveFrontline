@@ -45,6 +45,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h32
 float h31
 float h1

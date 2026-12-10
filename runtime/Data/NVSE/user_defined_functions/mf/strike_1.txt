@@ -8,6 +8,10 @@ float fHit
 float fRaid
 float fFall
 float fBurn
+float fLoss
+float fZ
+float fKp
+float fEye
 float o5
 float o6
 float o7
@@ -39,6 +43,7 @@ set fVul to 1
 set fRaid to 0
 set fFall to 0
 set fBurn to 0
+set fLoss to 0
 set rOff to GetFormFromMod "FalloutNV.esm" "131F77"
 if GetDeadCount rOff > 0
   set fVul to 0
@@ -88,17 +93,39 @@ if o5 == 1 && fP > 0 && fChance > 0
   if fHit == 1
     set fG to AuxVarGetFlt "_MF_G5" 0 player
     set fHit to 3 + GetRandomPercent / 34
-    if fG - fHit < 24
-      set fHit to fG - 24
+    set fKp to AuxVarGetFlt "_MF_Kp5" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp5" 0 player
+    if AuxVarGetFlt "_MF_Wp11" 0 player == 1
+      set fEye to 1
     endif
-    if fHit < 0
-      set fHit to 0
+    if AuxVarGetFlt "_MF_Wp12" 0 player == 1
+      set fEye to 1
     endif
-    AuxVarSetFlt "_MF_G5" (fG - fHit) 0 player
-    set fFall to fFall + fHit
-    set fRaid to fRaid + 1
-    set fBurn to fBurn + 1
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Camp McCarran%r" fTick
+    if AuxVarGetFlt "_MF_Wp47" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp48" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z5" 0 player
+    if fKp == 0
+      set fBurn to fBurn + 1
+    endif
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Camp McCarran is driven off%r" fTick
+    else
+      if fG - fHit < 24
+        set fHit to fG - 24
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G5" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Camp McCarran%r" fTick
+    endif
   endif
 endif
 ; The Strip
@@ -112,16 +139,36 @@ if o6 == 1 && fP > 0 && fChance > 0
   if fHit == 1
     set fG to AuxVarGetFlt "_MF_G6" 0 player
     set fHit to 3 + GetRandomPercent / 34
-    if fG - fHit < 4
-      set fHit to fG - 4
+    set fKp to AuxVarGetFlt "_MF_Kp6" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp6" 0 player
+    if AuxVarGetFlt "_MF_Wp11" 0 player == 1
+      set fEye to 1
     endif
-    if fHit < 0
-      set fHit to 0
+    if AuxVarGetFlt "_MF_Wp26" 0 player == 1
+      set fEye to 1
     endif
-    AuxVarSetFlt "_MF_G6" (fG - fHit) 0 player
-    set fFall to fFall + fHit
-    set fRaid to fRaid + 1
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike The Strip%r" fTick
+    if AuxVarGetFlt "_MF_Wp34" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp35" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z6" 0 player
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on The Strip is driven off%r" fTick
+    else
+      if fG - fHit < 4
+        set fHit to fG - 4
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G6" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike The Strip%r" fTick
+    endif
   endif
 endif
 ; Red Rock Canyon
@@ -135,16 +182,33 @@ if o7 == 1 && fP > 0 && fChance > 0
   if fHit == 1
     set fG to AuxVarGetFlt "_MF_G7" 0 player
     set fHit to 3 + GetRandomPercent / 34
-    if fG - fHit < 4
-      set fHit to fG - 4
+    set fKp to AuxVarGetFlt "_MF_Kp7" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp7" 0 player
+    if AuxVarGetFlt "_MF_Wp10" 0 player == 1
+      set fEye to 1
     endif
-    if fHit < 0
-      set fHit to 0
+    if AuxVarGetFlt "_MF_Wp37" 0 player == 1
+      set fEye to 1
     endif
-    AuxVarSetFlt "_MF_G7" (fG - fHit) 0 player
-    set fFall to fFall + fHit
-    set fRaid to fRaid + 1
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Red Rock Canyon%r" fTick
+    if AuxVarGetFlt "_MF_Wp50" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z7" 0 player
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Red Rock Canyon is driven off%r" fTick
+    else
+      if fG - fHit < 4
+        set fHit to fG - 4
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G7" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Red Rock Canyon%r" fTick
+    endif
   endif
 endif
 ; Nellis Air Force Base
@@ -158,16 +222,33 @@ if o8 == 1 && fP > 0 && fChance > 0
   if fHit == 1
     set fG to AuxVarGetFlt "_MF_G8" 0 player
     set fHit to 3 + GetRandomPercent / 34
-    if fG - fHit < 4
-      set fHit to fG - 4
+    set fKp to AuxVarGetFlt "_MF_Kp8" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp8" 0 player
+    if AuxVarGetFlt "_MF_Wp26" 0 player == 1
+      set fEye to 1
     endif
-    if fHit < 0
-      set fHit to 0
+    if AuxVarGetFlt "_MF_Wp44" 0 player == 1
+      set fEye to 1
     endif
-    AuxVarSetFlt "_MF_G8" (fG - fHit) 0 player
-    set fFall to fFall + fHit
-    set fRaid to fRaid + 1
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Nellis Air Force Base%r" fTick
+    if AuxVarGetFlt "_MF_Wp45" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z8" 0 player
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Nellis Air Force Base is driven off%r" fTick
+    else
+      if fG - fHit < 4
+        set fHit to fG - 4
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G8" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Nellis Air Force Base%r" fTick
+    endif
   endif
 endif
 ; Hoover Dam
@@ -186,20 +267,43 @@ if o9 == 1 && fP > 0 && fChance > 0
   if fHit == 1
     set fG to AuxVarGetFlt "_MF_G9" 0 player
     set fHit to 3 + GetRandomPercent / 34
-    if fG - fHit < 30
-      set fHit to fG - 30
+    set fKp to AuxVarGetFlt "_MF_Kp9" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp9" 0 player
+    if AuxVarGetFlt "_MF_Wp16" 0 player == 1
+      set fEye to 1
     endif
-    if fHit < 0
-      set fHit to 0
+    if AuxVarGetFlt "_MF_Wp17" 0 player == 1
+      set fEye to 1
     endif
-    AuxVarSetFlt "_MF_G9" (fG - fHit) 0 player
-    set fFall to fFall + fHit
-    set fRaid to fRaid + 1
-    set fBurn to fBurn + 1
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Hoover Dam%r" fTick
+    if AuxVarGetFlt "_MF_Wp27" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp28" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z9" 0 player
+    if fKp == 0
+      set fBurn to fBurn + 1
+    endif
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Hoover Dam is driven off%r" fTick
+    else
+      if fG - fHit < 30
+        set fHit to fG - 30
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G9" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Hoover Dam%r" fTick
+    endif
   endif
 endif
 AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + fRaid) 0 player
 AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall) 0 player
 AuxVarSetFlt "*_MF_Burn" (AuxVarGetFlt "*_MF_Burn" 0 player + fBurn) 0 player
+AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fLoss) 0 player
 end

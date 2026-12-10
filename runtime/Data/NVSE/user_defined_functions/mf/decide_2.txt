@@ -72,7 +72,7 @@ if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R8L" 0 player == 1 && fE >= 0 &
   set fCo to 2
   set fPlace to fE
 endif
-if fAct == 0 && fShort > 0
+if fAct == 0 && fShort > 8
   set fAct to 1
 endif
 if AuxVarGetFlt "_MF_Sup1" 0 player < 40 || AuxVarGetFlt "_MF_Mor1" 0 player < 35
@@ -125,7 +125,7 @@ if fAct == 0 && fFree == 1
     endif
   endif
 endif
-if fAct == 0 && fCo >= 0
+if fAct == 0 && fCo >= 0 && AuxVarGetFlt "_MF_Pool1" 0 player >= 10 && AuxVarGetFlt "_MF_Sup1" 0 player >= 60
   set fAct to 3
 endif
 if fAct > 0
@@ -154,7 +154,12 @@ if fAct > 0
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the report waits for a stand-in%r" fTick
     MessageExAlt 8 "Colonel Everett is dead: the report waits for a stand-in"
   endif
-  AuxVarSetFlt "_MF_S2St" 1 0 player
   AuxVarSetFlt "_MF_S2Due" (fTick + fT) 0 player
+  if fAct == 2
+    AuxVarSetFlt "_MF_S2St" 1 0 player
+  else
+    AuxVarSetFlt "_MF_S2St" 2 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett acts without waiting for General Oliver%r" fTick
+  endif
 endif
 end

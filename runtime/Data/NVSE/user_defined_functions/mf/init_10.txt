@@ -5,16 +5,24 @@ AuxVarSetFlt "_MF_O50" 11 0 player
 AuxVarSetFlt "_MF_G50" 16 0 player
 AuxVarSetFlt "_MF_Z50" 0 0 player
 AuxVarSetFlt "_MF_L50" 0 0 player
+AuxVarSetFlt "_MF_Kp50" 0 0 player
+AuxVarSetFlt "_MF_Wp50" 0 0 player
 AuxVarSetFlt "_MF_O51" 12 0 player
 AuxVarSetFlt "_MF_G51" 16 0 player
 AuxVarSetFlt "_MF_Z51" 0 0 player
 AuxVarSetFlt "_MF_L51" 0 0 player
+AuxVarSetFlt "_MF_Kp51" 0 0 player
+AuxVarSetFlt "_MF_Wp51" 0 0 player
 AuxVarSetFlt "_MF_O52" 13 0 player
 AuxVarSetFlt "_MF_G52" 16 0 player
 AuxVarSetFlt "_MF_Z52" 0 0 player
 AuxVarSetFlt "_MF_L52" 0 0 player
+AuxVarSetFlt "_MF_Kp52" 0 0 player
+AuxVarSetFlt "_MF_Wp52" 0 0 player
 AuxVarSetFlt "_MF_O53" 0 0 player
 AuxVarSetFlt "_MF_G53" 16 0 player
 AuxVarSetFlt "_MF_Z53" 0 0 player
 AuxVarSetFlt "_MF_L53" 0 0 player
+AuxVarSetFlt "_MF_Kp53" 0 0 player
+AuxVarSetFlt "_MF_Wp53" 0 0 player
 end

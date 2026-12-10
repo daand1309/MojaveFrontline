@@ -53,6 +53,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q20" fQ 0 player
 AuxVarSetFlt "*_MF_X20" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp20" 0 0 player
+  AuxVarSetFlt "_MF_Wp20" 0 0 player
+endif
 ; Ranger Station Charlie
 set fO to AuxVarGetFlt "_MF_O21" 0 player
 set fQ to 1
@@ -102,6 +106,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q21" fQ 0 player
 AuxVarSetFlt "*_MF_X21" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp21" 0 0 player
+  AuxVarSetFlt "_MF_Wp21" 0 0 player
+endif
 ; Ranger Station Echo
 set fO to AuxVarGetFlt "_MF_O22" 0 player
 set fQ to 1
@@ -154,6 +162,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q22" fQ 0 player
 AuxVarSetFlt "*_MF_X22" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp22" 0 0 player
+  AuxVarSetFlt "_MF_Wp22" 0 0 player
+endif
 ; Mojave Outpost
 set fO to AuxVarGetFlt "_MF_O23" 0 player
 set fQ to 1
@@ -201,6 +213,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q23" fQ 0 player
 AuxVarSetFlt "*_MF_X23" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp23" 0 0 player
+  AuxVarSetFlt "_MF_Wp23" 0 0 player
+endif
 ; Bitter Springs
 set fO to AuxVarGetFlt "_MF_O24" 0 player
 set fQ to 1
@@ -250,4 +266,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q24" fQ 0 player
 AuxVarSetFlt "*_MF_X24" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp24" 0 0 player
+  AuxVarSetFlt "_MF_Wp24" 0 0 player
+endif
 end

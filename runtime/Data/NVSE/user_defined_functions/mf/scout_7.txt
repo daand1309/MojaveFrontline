@@ -45,6 +45,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h18
 float h21
 float h4
@@ -277,6 +278,45 @@ if o31 == 0 || o31 == 2 || o31 == 4 || o31 == 7 || o31 == 8
       set fTgt to 31
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 39
+  if fWorks == 0 && o18 == 1 && AuxVarGetFlt "_MF_Kp18" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp18" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a checkpoint at HELIOS One%r" fTick
+  endif
+  if fWorks == 0 && o21 == 1 && AuxVarGetFlt "_MF_Kp21" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp21" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a checkpoint at Ranger Station Charlie%r" fTick
+  endif
+  if fWorks == 0 && o4 == 1 && AuxVarGetFlt "_MF_Kp4" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp4" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a checkpoint at Novac%r" fTick
+  endif
+  if fWorks == 0 && o18 == 1 && h18 > 0 && AuxVarGetFlt "_MF_Wp18" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp18" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a watch post at HELIOS One%r" fTick
+  endif
+  if fWorks == 0 && o21 == 1 && h21 > 0 && AuxVarGetFlt "_MF_Wp21" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp21" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a watch post at Ranger Station Charlie%r" fTick
+  endif
+  if fWorks == 0 && o4 == 1 && h4 > 0 && AuxVarGetFlt "_MF_Wp4" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp4" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman sets up a watch post at Novac%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R7S" fSpare 0 player

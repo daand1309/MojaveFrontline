@@ -31,6 +31,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h2
 float h22
 float h32
@@ -221,6 +222,39 @@ if o32 == 0 || o32 == 2 || o32 == 4 || o32 == 7 || o32 == 8
       set fTgt to 32
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 34
+  if fWorks == 0 && o2 == 1 && AuxVarGetFlt "_MF_Kp2" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp2" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey sets up a checkpoint at Camp Searchlight%r" fTick
+  endif
+  if fWorks == 0 && o22 == 1 && AuxVarGetFlt "_MF_Kp22" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp22" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey sets up a checkpoint at Ranger Station Echo%r" fTick
+  endif
+  if fWorks == 0 && o2 == 1 && h2 > 0 && AuxVarGetFlt "_MF_Wp2" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp2" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey sets up a watch post at Camp Searchlight%r" fTick
+  endif
+  if fWorks == 0 && o22 == 1 && h22 > 0 && AuxVarGetFlt "_MF_Wp22" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp22" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey sets up a watch post at Ranger Station Echo%r" fTick
+  endif
+  if fWorks == 0 && o32 == 1 && h32 > 0 && AuxVarGetFlt "_MF_Wp32" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp32" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey sets up a watch post at Cottonwood Cove%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R8S" fSpare 0 player

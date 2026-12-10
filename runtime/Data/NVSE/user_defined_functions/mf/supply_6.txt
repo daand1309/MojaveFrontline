@@ -59,6 +59,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q30" fQ 0 player
 AuxVarSetFlt "*_MF_X30" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp30" 0 0 player
+  AuxVarSetFlt "_MF_Wp30" 0 0 player
+endif
 ; Legion Raid Camp
 set fO to AuxVarGetFlt "_MF_O31" 0 player
 set fQ to 1
@@ -117,6 +121,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q31" fQ 0 player
 AuxVarSetFlt "*_MF_X31" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp31" 0 0 player
+  AuxVarSetFlt "_MF_Wp31" 0 0 player
+endif
 ; Cottonwood Cove
 set fO to AuxVarGetFlt "_MF_O32" 0 player
 set fQ to 1
@@ -169,6 +177,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q32" fQ 0 player
 AuxVarSetFlt "*_MF_X32" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp32" 0 0 player
+  AuxVarSetFlt "_MF_Wp32" 0 0 player
+endif
 ; Jacobstown
 set fO to AuxVarGetFlt "_MF_O33" 0 player
 set fQ to 1
@@ -215,6 +227,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q33" fQ 0 player
 AuxVarSetFlt "*_MF_X33" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp33" 0 0 player
+  AuxVarSetFlt "_MF_Wp33" 0 0 player
+endif
 ; Westside South Entrance
 set fO to AuxVarGetFlt "_MF_O34" 0 player
 set fQ to 1
@@ -264,4 +280,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q34" fQ 0 player
 AuxVarSetFlt "*_MF_X34" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp34" 0 0 player
+  AuxVarSetFlt "_MF_Wp34" 0 0 player
+endif
 end

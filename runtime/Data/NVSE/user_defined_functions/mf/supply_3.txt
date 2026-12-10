@@ -54,6 +54,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q15" fQ 0 player
 AuxVarSetFlt "*_MF_X15" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp15" 0 0 player
+  AuxVarSetFlt "_MF_Wp15" 0 0 player
+endif
 ; Boulder City
 set fO to AuxVarGetFlt "_MF_O16" 0 player
 set fQ to 1
@@ -100,6 +104,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q16" fQ 0 player
 AuxVarSetFlt "*_MF_X16" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp16" 0 0 player
+  AuxVarSetFlt "_MF_Wp16" 0 0 player
+endif
 ; Ranger Station Delta
 set fO to AuxVarGetFlt "_MF_O17" 0 player
 set fQ to 1
@@ -155,6 +163,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q17" fQ 0 player
 AuxVarSetFlt "*_MF_X17" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp17" 0 0 player
+  AuxVarSetFlt "_MF_Wp17" 0 0 player
+endif
 ; HELIOS One
 set fO to AuxVarGetFlt "_MF_O18" 0 player
 set fQ to 1
@@ -202,6 +214,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q18" fQ 0 player
 AuxVarSetFlt "*_MF_X18" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp18" 0 0 player
+  AuxVarSetFlt "_MF_Wp18" 0 0 player
+endif
 ; El Dorado Substation
 set fO to AuxVarGetFlt "_MF_O19" 0 player
 set fQ to 1
@@ -249,4 +265,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q19" fQ 0 player
 AuxVarSetFlt "*_MF_X19" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp19" 0 0 player
+  AuxVarSetFlt "_MF_Wp19" 0 0 player
+endif
 end

@@ -132,14 +132,14 @@ class TestTheWarAsTheScriptsPlayIt(unittest.TestCase):
     def test_standstill_takes_nothing(self) -> None:
         war = Game(1, phase=0).play(30)
         self.assertEqual((war.said("is taken"), war.said("to attack")), (0, 0))
-        self.assertTrue(war.said("to fortify") + war.said("to defend"))
+        self.assertTrue(war.said("to fortify") + war.said("to defend"))      # colonels' own calls
 
     def test_orders_travel_down_the_chain(self) -> None:
         war = Game(2).play(30)
-        for text in ("General Oliver orders Colonel", "Caesar orders Aurelius of Phoenix", "tells Captain",
+        for text in ("General Oliver orders Colonel", "Aurelius of Phoenix acts without waiting", "tells Captain",
                      "sends", "sits on", "botches", "is fortified"):
             self.assertTrue(war.said(text), text)
-        self.assertFalse(war.said("tick 1: Captain"))          # nothing is done before the order arrives
+        self.assertFalse([l for l in war.log if l.startswith("tick 1: Captain") and "sets up" not in l])   # no order yet
 
     def test_neither_army_runs_away_with_it(self) -> None:
         start = len(Game().held(g.NCR))
@@ -266,6 +266,36 @@ class TestLegion(unittest.TestCase):
         said.play(60)
         self.assertTrue(said.said("burn NCR supplies"))
         self.assertTrue(said.said("takes captives"))
+
+
+class TestRaids(unittest.TestCase):
+    def test_a_dug_in_post_drives_raiders_off(self) -> None:
+        def raided(level: int):
+            war = Game(1)
+            for i in range(len(g.REGIONS)):
+                war.aux[f"_MF_Z{i}"] = level
+            war.play(30)
+            return war.said("is driven off"), war.said("raiders strike")
+
+        (off_bare, hit_bare), (off_dug, hit_dug) = raided(0), raided(5)
+        self.assertGreater(off_bare, 0)
+        self.assertGreater(off_dug / (off_dug + hit_dug), off_bare / (off_bare + hit_bare))
+
+
+class TestInitiative(unittest.TestCase):
+    def test_captains_build_and_the_works_help(self) -> None:
+        war = Game(1).play(60)
+        self.assertTrue(war.said("sets up a checkpoint"))
+        self.assertTrue(war.said("sets up a watch post"))
+        i = next(n for n in range(len(g.REGIONS)) if war.aux.get(f"_MF_Kp{n}"))
+        war.aux[f"_MF_O{i}"] = 2
+        war.step()
+        self.assertEqual(war.aux[f"_MF_Kp{i}"], 0)             # lost with the place
+
+    def test_colonels_only_ask_for_offensives(self) -> None:
+        war = Game(1).play(60)
+        self.assertTrue(war.said("acts without waiting for General Oliver"))
+        self.assertFalse([l for l in war.log if "orders Colonel" in l and not l.endswith("to attack")])
 
 
 class TestManpowerChart(unittest.TestCase):

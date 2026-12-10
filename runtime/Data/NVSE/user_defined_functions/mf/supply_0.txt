@@ -53,6 +53,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q0" fQ 0 player
 AuxVarSetFlt "*_MF_X0" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp0" 0 0 player
+  AuxVarSetFlt "_MF_Wp0" 0 0 player
+endif
 ; Nipton
 set fO to AuxVarGetFlt "_MF_O1" 0 player
 set fQ to 1
@@ -103,6 +107,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q1" fQ 0 player
 AuxVarSetFlt "*_MF_X1" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp1" 0 0 player
+  AuxVarSetFlt "_MF_Wp1" 0 0 player
+endif
 ; Camp Searchlight
 set fO to AuxVarGetFlt "_MF_O2" 0 player
 set fQ to 1
@@ -156,6 +164,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q2" fQ 0 player
 AuxVarSetFlt "*_MF_X2" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp2" 0 0 player
+  AuxVarSetFlt "_MF_Wp2" 0 0 player
+endif
 ; Camp Forlorn Hope
 set fO to AuxVarGetFlt "_MF_O3" 0 player
 set fQ to 1
@@ -208,6 +220,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q3" fQ 0 player
 AuxVarSetFlt "*_MF_X3" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp3" 0 0 player
+  AuxVarSetFlt "_MF_Wp3" 0 0 player
+endif
 ; Novac
 set fO to AuxVarGetFlt "_MF_O4" 0 player
 set fQ to 1
@@ -261,4 +277,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q4" fQ 0 player
 AuxVarSetFlt "*_MF_X4" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp4" 0 0 player
+  AuxVarSetFlt "_MF_Wp4" 0 0 player
+endif
 end

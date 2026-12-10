@@ -41,6 +41,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h0
 float h39
 float h41
@@ -339,6 +340,33 @@ if o43 == 0 || o43 == 2 || o43 == 4 || o43 == 7 || o43 == 8
       set fTgt to 43
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 43
+  if fWorks == 0 && o0 == 1 && AuxVarGetFlt "_MF_Kp0" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp0" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin sets up a checkpoint at Primm%r" fTick
+  endif
+  if fWorks == 0 && o0 == 1 && h0 > 0 && AuxVarGetFlt "_MF_Wp0" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp0" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin sets up a watch post at Primm%r" fTick
+  endif
+  if fWorks == 0 && o39 == 1 && h39 > 0 && AuxVarGetFlt "_MF_Wp39" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp39" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin sets up a watch post at NCR Correctional Facility%r" fTick
+  endif
+  if fWorks == 0 && o41 == 1 && h41 > 0 && AuxVarGetFlt "_MF_Wp41" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp41" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin sets up a watch post at Powder Ganger Camp South%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R10S" fSpare 0 player

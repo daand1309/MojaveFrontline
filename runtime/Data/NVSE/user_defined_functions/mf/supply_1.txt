@@ -54,6 +54,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q5" fQ 0 player
 AuxVarSetFlt "*_MF_X5" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp5" 0 0 player
+  AuxVarSetFlt "_MF_Wp5" 0 0 player
+endif
 ; The Strip
 set fO to AuxVarGetFlt "_MF_O6" 0 player
 set fQ to 1
@@ -103,6 +107,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q6" fQ 0 player
 AuxVarSetFlt "*_MF_X6" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp6" 0 0 player
+  AuxVarSetFlt "_MF_Wp6" 0 0 player
+endif
 ; Red Rock Canyon
 set fO to AuxVarGetFlt "_MF_O7" 0 player
 set fQ to 1
@@ -149,6 +157,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q7" fQ 0 player
 AuxVarSetFlt "*_MF_X7" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp7" 0 0 player
+  AuxVarSetFlt "_MF_Wp7" 0 0 player
+endif
 ; Nellis Air Force Base
 set fO to AuxVarGetFlt "_MF_O8" 0 player
 set fQ to 1
@@ -195,6 +207,10 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q8" fQ 0 player
 AuxVarSetFlt "*_MF_X8" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp8" 0 0 player
+  AuxVarSetFlt "_MF_Wp8" 0 0 player
+endif
 ; Hoover Dam
 set fO to AuxVarGetFlt "_MF_O9" 0 player
 set fQ to 1
@@ -247,4 +263,8 @@ if fO == 2
 endif
 AuxVarSetFlt "*_MF_Q9" fQ 0 player
 AuxVarSetFlt "*_MF_X9" fX 0 player
+if fO != 1
+  AuxVarSetFlt "_MF_Kp9" 0 0 player
+  AuxVarSetFlt "_MF_Wp9" 0 0 player
+endif
 end

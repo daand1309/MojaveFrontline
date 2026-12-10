@@ -253,11 +253,6 @@ if o16 == 1 || o17 == 1 || o14 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
         set h17 to g16
       endif
     endif
-    if o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
-      if g28 > h17
-        set h17 to g28
-      endif
-    endif
     set h14 to 0
     if o13 == 2 || o13 == 4 || o13 == 7 || o13 == 8
       if g13 > h14

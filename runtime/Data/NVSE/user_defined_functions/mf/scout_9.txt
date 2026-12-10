@@ -43,6 +43,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h23
 float h1
 float h31
@@ -304,6 +305,39 @@ if o41 == 0 || o41 == 2 || o41 == 4 || o41 == 7 || o41 == 8
       set fTgt to 41
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 16
+  if fWorks == 0 && o23 == 1 && AuxVarGetFlt "_MF_Kp23" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp23" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sets up a checkpoint at Mojave Outpost%r" fTick
+  endif
+  if fWorks == 0 && o1 == 1 && AuxVarGetFlt "_MF_Kp1" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp1" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sets up a checkpoint at Nipton%r" fTick
+  endif
+  if fWorks == 0 && o23 == 1 && h23 > 0 && AuxVarGetFlt "_MF_Wp23" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp23" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sets up a watch post at Mojave Outpost%r" fTick
+  endif
+  if fWorks == 0 && o1 == 1 && h1 > 0 && AuxVarGetFlt "_MF_Wp1" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp1" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sets up a watch post at Nipton%r" fTick
+  endif
+  if fWorks == 0 && o31 == 1 && h31 > 0 && AuxVarGetFlt "_MF_Wp31" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp31" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sets up a watch post at Legion Raid Camp%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R9S" fSpare 0 player

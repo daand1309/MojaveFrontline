@@ -135,3 +135,6 @@ Checked by the headless runs in tests/ only. The commander AI build before it wa
 59 tests pass in tests/ (headless). 136 script files now compile at load; neither compile nor performance has been
 checked in game. To check: mf_load.log says "war loaded"; F10 shows both armies' stores; Nipton marked destroyed
 when approached.
+
+## 2026-12-11 — war-game campaigns, field works, colonel authority (NOT yet seen in game)
+64 tests pass (headless). Campaign figures: research/factions/CAMPAIGNS.md. Installed; compile and play unchecked.

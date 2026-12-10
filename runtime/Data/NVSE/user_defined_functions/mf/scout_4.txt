@@ -41,6 +41,7 @@ float fZ
 float fW
 float fBestW
 float fRoad
+float fWorks
 float h11
 float h26
 float h35
@@ -312,6 +313,39 @@ if o47 == 0 || o47 == 2 || o47 == 4 || o47 == 7 || o47 == 8
       set fTgt to 47
       set fRoad to 0
     endif
+  endif
+endif
+set fWorks to 0
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 21
+  if fWorks == 0 && o11 == 1 && AuxVarGetFlt "_MF_Kp11" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp11" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sets up a checkpoint at NCR Sharecropper Farms%r" fTick
+  endif
+  if fWorks == 0 && o26 == 1 && AuxVarGetFlt "_MF_Kp26" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Kp26" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sets up a checkpoint at Crimson Caravan Company%r" fTick
+  endif
+  if fWorks == 0 && o11 == 1 && h11 > 0 && AuxVarGetFlt "_MF_Wp11" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp11" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sets up a watch post at NCR Sharecropper Farms%r" fTick
+  endif
+  if fWorks == 0 && o26 == 1 && h26 > 0 && AuxVarGetFlt "_MF_Wp26" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp26" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sets up a watch post at Crimson Caravan Company%r" fTick
+  endif
+  if fWorks == 0 && o35 == 1 && h35 > 0 && AuxVarGetFlt "_MF_Wp35" 0 player == 0
+    set fWorks to 1
+    AuxVarSetFlt "_MF_Wp35" 1 0 player
+    AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sets up a watch post at Freeside's East Gate%r" fTick
   endif
 endif
 AuxVarSetFlt "*_MF_R4S" fSpare 0 player
