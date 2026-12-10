@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atlas import DEFAULT_GAME, locations     # noqa: E402
 from esm import records, text                 # noqa: E402
+from ground import offsets                    # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "research/geography/regions.json"
 # short name by war index (0 = unclaimed); order of the first five matches the original slice
@@ -73,6 +74,9 @@ def build() -> list:
         links[b].add(a)
     for place, near in zip(out, links):
         place["near"] = sorted(near)
+    ground = offsets(DEFAULT_GAME / "Data/FalloutNV.esm", {p["name"]: p["marker"] for p in out})
+    for place in out:
+        place["ground"] = list(ground[place["name"]])
     return out
 
 

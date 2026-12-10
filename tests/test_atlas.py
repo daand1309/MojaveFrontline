@@ -39,6 +39,8 @@ class TestProjection(unittest.TestCase):
             fh.flush()
             # never shoot a neutral player on sight
             self.assertEqual({s["AIDT"][0][0] for _, _, s in records(fh.name, {"NPC_"})}, {1})
+            jinx = next(s for _, _, s in records(fh.name, {"NPC_"}))
+            self.assertIn(gen_plugin.BERET.to_bytes(4, "little"), [c[:4] for c in jinx["CNTO"]])
 
 
 if __name__ == "__main__":

@@ -447,6 +447,7 @@ OFFICER_PARTS = [f"officers_{n}" for n in range((len(NEW_OFFICERS) + OFFICER_CHU
 def place_officers(part: int) -> str:
     """Put these added characters in the world once per save; a dead one is not replaced."""
     marker = {r["name"]: r["marker"] for r in REGIONS}
+    ground = {r["name"]: r["ground"] for r in REGIONS}
     L = []
     if part == 0:
         L += [f'set rBase to GetFormFromMod "{PLUGIN}" "000800"',
@@ -455,16 +456,19 @@ def place_officers(part: int) -> str:
         name, post = NEW_OFFICERS[n]
         slot = sum(p == post for _, p in NEW_OFFICERS[:n])      # rows of four beside the marker
         L += [f"set rBase to {officer_form(name)}",
-              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player == 0',
+              f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < 2',     # 1 = placed in the air by v1
+              f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
+              "  if rOld", "    rOld.MarkForDelete", "  endif",
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[post]}"',
               "  set rNpc to rMarker.PlaceAtMe rBase 1",
               "  if rNpc",
-              f"    set fX to {(slot % 4) * 110 - 165}",
-              f"    set fY to {(slot // 4) * 110}",
-              "    rNpc.MoveTo rMarker fX fY 0",
-              f'    AuxVarSetFlt "_MF_Npc{n}" 1 0 player',
+              f"    set fX to {ground[post][0] + (slot % 4) * 110 - 165}",
+              f"    set fY to {ground[post][1] + (slot // 4) * 110}",
+              f"    set fPosZ to {ground[post][2] + 40}",            # a little above, so nobody clips in
+              "    rNpc.MoveTo rMarker fX fY fPosZ",
+              f'    AuxVarSetFlt "_MF_Npc{n}" 2 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
-    return function(["ref rBase", "ref rMarker", "ref rNpc", "float fX", "float fY"], L)
+    return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
 def report() -> str:

@@ -28,6 +28,24 @@ def calm(aidt: bytes) -> bytes:
     return bytes(out)
 
 
+# clothing by rank, copied from what the game's own NCR officers carry (ARMO / levelled item forms)
+TROOPER_GEAR = {0x0F1B10, 0x0F1B11}                    # the base soldier's armour and helmet
+BERET, OFFICER_ARMOUR = 0x0CD270, 0x0F827D             # Col. Hsu
+GEAR = {"Colonel": [OFFICER_ARMOUR, BERET], "Major": [OFFICER_ARMOUR, BERET], "Captain": [OFFICER_ARMOUR, BERET],
+        "Lieutenant": [0x0F8299, BERET],               # Lt. Monroe, Lt. Hayes
+        "Sergeant": [0x0EE691, 0x0EE68F]}              # First Sgt. Astor: bandoleer armour, helmet
+
+
+def dress(base: list, name: str) -> list:
+    """The base record with the rank's clothing; an unlisted rank keeps the trooper's."""
+    gear = GEAR.get(name.split()[0])
+    if not gear:
+        return base
+    kept = [(t, d) for t, d in base if not (t == "CNTO" and struct.unpack_from("<I", d)[0] in TROOPER_GEAR)]
+    at = next(i for i, (t, _) in enumerate(kept) if t == "CNTO")
+    return kept[:at] + [("CNTO", struct.pack("<Ii", form, 1)) for form in gear] + kept[at:]
+
+
 def base_record(esm: Path) -> list:
     """The base NPC's subrecords, in file order."""
     with open(esm, "rb") as fh:
@@ -62,7 +80,7 @@ def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
     for n, (name, _) in enumerate(NEW_OFFICERS):
         new = {"EDID": f"MFOfficer{n}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
         npcs += record("NPC_", 0x01000800 + n,
-                       b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in base))
+                       b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in dress(base, name)))
     group = b"GRUP" + struct.pack("<I4sIII", len(npcs) + 24, b"NPC_", 0, 0, 0) + npcs
     head = (sub("HEDR", struct.pack("<fiI", 1.34, len(NEW_OFFICERS) + 1, 0x800 + len(NEW_OFFICERS)))
             + sub("CNAM", b"Mojave Frontlines\0") + sub("MAST", b"FalloutNV.esm\0") + sub("DATA", bytes(8)))

@@ -82,3 +82,8 @@ road, and the tent floats where the ground drops. F7 now logs each prop's positi
 ## 2026-12-10 — added officers shot the player
 User was killed by NCR soldiers. The copied base soldier had aggression 2 (attacks neutrals). All added NPCs
 are now aggression 1 with no aggro radius. Not re-run; not proven that the shooters were the added ones.
+
+## 2026-12-10 — officers seen in game (user)
+Jinx and Cobbett found at the 188 Trading Post. They had spawned high in the air (one soldier died) and looked
+like privates. Fixed: placed on the ground (heightmap or a nearby actor) and re-placed in existing saves;
+uniforms by rank. Not re-run.

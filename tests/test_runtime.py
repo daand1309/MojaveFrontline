@@ -49,6 +49,11 @@ class TestGeneratedScripts(unittest.TestCase):
                 if len(p) == 2 and p[0] in ("float", "int", "ref", "string_var"):
                     self.assertNotIn(p[1].lower(), reserved, name)
 
+    def test_nobody_spawns_at_a_marker_height(self) -> None:
+        posts = {post for _, post in g.NEW_OFFICERS}
+        ground = {r["name"]: r["ground"] for r in g.REGIONS}
+        self.assertTrue(all(ground[p][2] != 0 for p in posts))
+
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
 
