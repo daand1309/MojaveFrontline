@@ -27,7 +27,7 @@ FACTIONS = {
 # region id -> map marker reference in FalloutNV.esm
 MARKERS = {
     "south_corridor": "0CDF46", "se_nipton": "0CDF13", "e_searchlight": "0CDF02",
-    "forlorn": "0CDF08", "novac": "09289B", "vegas_west": "0F3775", "vegas_core": "15EC3F",
+    "forlorn": "0CDF08", "novac": "09289B", "vegas_west": "0F3775", "vegas_core": "13A66A",
     "nw_redrock": "0CDF53", "ne_nellis": "0CDEFA", "dam": "135E5F",
 }
 ATTACK_CHANCE = 8      # percent per region per tick

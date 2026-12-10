@@ -17,5 +17,6 @@
 
 ## Next
 1. Run the generated war slice in game.
+- Dashboard plots 50 locations from a user-supplied faction map (`tools/atlas.py`); only 10 are simulated.
 2. Occupation lock is in; ~65 conquests per 180 days is still high.
 3. Port supply, morale and commanders.

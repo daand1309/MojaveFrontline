@@ -13,21 +13,27 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atlas import locations, markers         # noqa: E402
 from gen_runtime import FACTIONS, regions     # noqa: E402
 
 GAME = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "games/Fallout - New Vegas")
 COLOR = {0: "#777", 1: "#c8a45a", 2: "#b3261e", 3: "#3b78c2", 4: "#7a5230", 5: "#3f8f4f"}
-# schematic positions, not game coordinates
-POS = {"south_corridor": (170, 520), "se_nipton": (360, 560), "e_searchlight": (600, 520),
-       "forlorn": (590, 370), "novac": (380, 420), "vegas_west": (170, 300), "vegas_core": (360, 230),
-       "nw_redrock": (130, 100), "ne_nellis": (560, 100), "dam": (690, 260)}
+# where each war region sits: the map marker its game script renames
+WAR_MARKER = {"south_corridor": "Primm", "se_nipton": "Nipton", "e_searchlight": "Camp Searchlight",
+              "forlorn": "Camp Forlorn Hope", "novac": "Novac", "vegas_west": "Camp McCarran",
+              "vegas_core": "Freeside's North Gate", "nw_redrock": "Red Rock Canyon",
+              "ne_nellis": "Nellis Air Force Base", "dam": "Hoover Dam"}
+# starting holders for the places the war does not simulate yet
+HOLDER_COLOR = {"NCR": "#c8a45a", "LEGION": "#b3261e", "HOUSE": "#3b78c2", "KHANS": "#d9822b",
+                "BOOMERS": "#3f8f8f", "INDEPENDENT": "#d46fd4", "PG": "#5b6bd6", "BOS": "#9aa0a6",
+                "FIENDS": "#8b4a1c", "FOLLOWERS": "#f2f2f2", "REMNANTS": "#2f2fd0",
+                "BRIGHT": "#7fd0d0", "UTOBITHA": "#8e44ad", "DESTROYED": "#555"}
 
 
 @lru_cache
-def icon(name: str) -> bytes:
-    """Read one emblem out of the texture BSA and convert it to PNG."""
+def texture(want: str) -> bytes:
+    """Read one texture (by file name) out of the texture BSA and convert it to PNG."""
     from PIL import Image
-    want = f"reputations_{name}.dds"
     with open(GAME / "Data/Fallout - Textures2.bsa", "rb") as f:
         _, _, _, flags, nfolders, nfiles, _, name_len, _ = struct.unpack("<4sIIIIIIII", f.read(36))
         folders = [struct.unpack("<QII", f.read(16)) for _ in range(nfolders)]
@@ -75,32 +81,59 @@ def page() -> str:
     regs = regions()
     when = f"war tick {tick[0]:g}, game hour {tick[1]:.1f}" if tick else \
         "no state from the game yet - showing the starting map"
-    svg = [f'<line x1="{POS[a[1]][0]}" y1="{POS[a[1]][1]}" x2="{POS[regs[n][1]][0]}" '
-           f'y2="{POS[regs[n][1]][1]}" stroke="#444"/>' for a in regs for n in a[3] if n > a[0]]
+    places = markers(GAME)
+
+    def at(name):
+        u, v = places[name]
+        return round(u * 1024), round(v * 1024)
+
+    svg = ['<image href="/map.png" width="1024" height="1024"/>']
+    war = set(WAR_MARKER.values())
+    for name, holder, u, v in locations(GAME)[0]:
+        if name in war:
+            continue
+        x, y = round(u * 1024), round(v * 1024)
+        svg.append(f'<circle cx="{x}" cy="{y}" r="6" fill="{HOLDER_COLOR[holder]}" stroke="#000">'
+                   f'<title>{html.escape(name)}: {holder}</title></circle>'
+                   f'<text class="s" x="{x}" y="{y + 15}">{html.escape(name)}</text>')
+    for i, rid, name, near, *_ in regs:
+        x, y = at(WAR_MARKER[rid])
+        svg += [f'<line x1="{x}" y1="{y}" x2="{at(WAR_MARKER[regs[n][1]])[0]}" '
+                f'y2="{at(WAR_MARKER[regs[n][1]])[1]}" stroke="#fff" stroke-opacity=".25"/>'
+                for n in near if n > i]
     for i, rid, name, *_ in regs:
         owner, garrison = state[i]
-        x, y = POS[rid]
-        svg.append(f'<circle cx="{x}" cy="{y}" r="34" fill="#111" stroke="{COLOR[owner]}" stroke-width="6"/>')
+        x, y = at(WAR_MARKER[rid])
+        svg.append(f'<circle cx="{x}" cy="{y}" r="22" fill="#111" stroke="{COLOR[owner]}" stroke-width="5">'
+                   f'<title>{html.escape(name)}</title></circle>')
         if owner:
-            svg.append(f'<image href="/icon/{owner}.png" x="{x - 26}" y="{y - 26}" width="52" height="52"/>')
+            svg.append(f'<image href="/icon/{owner}.png" x="{x - 17}" y="{y - 17}" width="34" height="34"/>')
         label = FACTIONS[owner][1] if owner else "unclaimed"
-        svg.append(f'<text x="{x}" y="{y + 54}">{html.escape(name)}</text>'
-                   f'<text x="{x}" y="{y + 70}" fill="{COLOR[owner]}">{label} · garrison {garrison:g}</text>')
+        svg.append(f'<text x="{x}" y="{y + 36}" fill="{COLOR[owner]}">{html.escape(name)}: '
+                   f'{label} ({garrison:g})</text>')
     log = "".join(
         f"<li>tick {t}: {FACTIONS[a][1]} {'<b>takes</b>' if won else 'is repelled at'} "
         f"{html.escape(regs[r][2])}</li>" for t, a, r, won in read_events())
-    return (f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="2">'
+    legend = "".join(f'<span style="color:{c}">&#9679; {h}</span> ' for h, c in HOLDER_COLOR.items())
+    return (f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="5">'
             f"<title>Mojave Frontlines debug</title><style>body{{background:#181410;color:#e8d9b0;"
-            f"font:14px sans-serif;display:flex;gap:24px}}text{{fill:#e8d9b0;text-anchor:middle;"
-            f"font:13px sans-serif}}li b{{color:#ff9a4a}}</style><svg viewBox=\"0 0 800 660\" style=\"flex:1;max-width:800px;align-self:flex-start\">"
-            f'{"".join(svg)}</svg><div><h2>Mojave Frontlines</h2><p>{when}</p><ul>{log}</ul></div>')
+            f"font:14px sans-serif;display:flex;gap:16px}}text{{fill:#e8d9b0;text-anchor:middle;"
+            f"font:bold 13px sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px}}"
+            f"text.s{{font-weight:normal;font-size:10px}}li b{{color:#ff9a4a}}</style>"
+            f'<svg viewBox="0 0 1024 1024" style="flex:3;align-self:flex-start;max-height:96vh">'
+            f'{"".join(svg)}</svg><div style="flex:1"><h2>Mojave Frontlines</h2><p>{when}</p>'
+            f"<p>Large circles: simulated now. Small dots: starting holder only.</p>"
+            f"<p>{legend}</p><ul>{log}</ul></div>")
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             if self.path.startswith("/icon/"):
-                body, kind = icon(FACTIONS[int(self.path[6:-4])][2]), "image/png"
+                emblem = FACTIONS[int(self.path[6:-4])][2]
+                body, kind = texture(f"reputations_{emblem}.dds"), "image/png"
+            elif self.path == "/map.png":
+                body, kind = texture("wasteland_nv_1024_no_map.dds"), "image/png"
             else:
                 body, kind = page().encode(), "text/html; charset=utf-8"
         except Exception as e:   # show the problem instead of dropping the connection
