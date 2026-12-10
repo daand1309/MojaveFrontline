@@ -78,3 +78,7 @@ failed on a declaration too (probably `rN`; not proven). Renamed; a test now rej
 ## 2026-12-10 — F7 checkpoint seen in game (user screenshot)
 Legion preview renders: sandbag walls, barriers, fire barrel, banner, tent. Problems: a banner stands in the
 road, and the tent floats where the ground drops. F7 now logs each prop's position to find out why.
+
+## 2026-12-10 — added officers shot the player
+User was killed by NCR soldiers. The copied base soldier had aggression 2 (attacks neutrals). All added NPCs
+are now aggression 1 with no aggro radius. Not re-run; not proven that the shooters were the added ones.

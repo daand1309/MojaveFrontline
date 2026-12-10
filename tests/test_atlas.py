@@ -34,6 +34,11 @@ class TestProjection(unittest.TestCase):
             got = [(f, text(s, "FULL"), len(s["ACBS"][0])) for _, f, s in records(fh.name, {"NPC_"})]
         self.assertEqual(got[0], (0x01000800, "Captain Jinx", 24))
         self.assertEqual(len(got), len(gen_plugin.NEW_OFFICERS))
+        with tempfile.NamedTemporaryFile(suffix=".esp") as fh:
+            fh.write(gen_plugin.build())
+            fh.flush()
+            # never shoot a neutral player on sight
+            self.assertEqual({s["AIDT"][0][0] for _, _, s in records(fh.name, {"NPC_"})}, {1})
 
 
 if __name__ == "__main__":
