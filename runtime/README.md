@@ -3,7 +3,7 @@
 Proves two assumptions before the kernel is ported: JIP's Script Runner compiles and runs our text scripts, and
 a `_MF` aux variable survives save/load.
 
-Needs xNVSE and JIP LN NVSE. Do not use your original install; use a copy of the game folder.
+Needs xNVSE and JIP LN NVSE. Besides the console line, the probe appends to `mf_probe.log` in the game folder.
 
 1. Copy `runtime/Data/NVSE/plugins/scripts/ln_mf_probe.txt` to the same path in the game copy.
 2. Start with `nvse_loader.exe`, load a save, open the console: expect `[MF] probe load count 1`.

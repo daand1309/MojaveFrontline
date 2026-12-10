@@ -1,8 +1,8 @@
 # BLOCKERS
 
-## B-01 — Runtime not testable by the agent (OPEN)
-The game and `FalloutNV.esm` exist at `~/games/Fallout - New Vegas` (read-only use). xNVSE and JIP LN are not
-installed there, and running the game needs a person. Needed: a game copy with both, and the `runtime/` probe run.
+## B-01 — Runtime probe not yet run (OPEN)
+xNVSE 6.4.9, JIP LN 57.30 and the probe are installed in `~/games/Fallout - New Vegas` at the user's request
+(list: `mf_installed_files.txt` there; no existing file overwritten). Running it needs a person.
 
 ## B-02 — Vision (CLOSED as a blocker)
 The manager model can read images; no screenshots exist yet.
