@@ -30,3 +30,8 @@ longer wait: one tick per 6 game hours, four missed ticks caught up one per call
 ## 2026-12-10 — war slice and dashboard
 17 tests pass. Occupation lock (28 ticks) in `sim/`: 50 seeds x 180 days went from ~93 to ~65 conquests.
 Dashboard served the starting map and five emblems. `ln_mf_war.txt` and `ln_mf_ui.txt`: **not yet run in game.**
+
+## 2026-12-10 — war slice, first run in game: FAILED to compile
+`Max script expression length inside parenthesis (512 characters) exceeded` for both inline functions. Fixed by
+compiling function files with `CompileScript` (`user_defined_functions/mf/`); `mf_load.log` records the result.
+The fixed version has **not yet run**.

@@ -14,7 +14,10 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertEqual(text, build(), f"{name}: run tools/gen_runtime.py")
             words = [line.split()[0] for line in text.splitlines() if line.strip()]
             self.assertEqual(words.count("if"), words.count("endif"), name)
-            self.assertEqual(words.count("end)"), 1, name)
+            # a parenthesised block is capped at 512 characters in game: no inline functions
+            self.assertNotIn("(begin", text, name)
+            if "user_defined_functions" in name:
+                self.assertEqual((words.count("begin"), words.count("end")), (1, 1), name)
 
     def test_every_region_has_a_map_marker(self) -> None:
         self.assertEqual({r[1] for r in g.regions()}, set(g.MARKERS))
