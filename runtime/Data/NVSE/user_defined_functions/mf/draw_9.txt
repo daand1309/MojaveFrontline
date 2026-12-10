@@ -126,7 +126,7 @@ if fO == 7
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] South Vegas Ruins East Entrance"
+  rM.SetMapMarkerName "[Fiends HQ] South Vegas Ruins East Entrance"
   set c8 to c8 + 1
 endif
 if fO == 9

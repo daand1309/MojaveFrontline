@@ -2,6 +2,7 @@
 float fPhase
 float fForce
 float fPow
+float fDead
 ref rQ
 ref rN
 
@@ -53,13 +54,20 @@ set rQ to GetFormFromMod "FalloutNV.esm" "131F09"
 if GetQuestCompleted rQ
   set fPow to fPow * 80 / 100
 endif
+set fDead to 0
 set rN to GetFormFromMod "FalloutNV.esm" "13002D"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
 endif
 set rN to GetFormFromMod "FalloutNV.esm" "1300A9"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
+endif
+AuxVarSetFlt "*_MF_B1" 0 0 player
+if fDead >= 2
+  AuxVarSetFlt "*_MF_B1" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_C1" 0 player >= 25
   set fPow to 0
@@ -70,26 +78,40 @@ set rQ to GetFormFromMod "FalloutNV.esm" "129D14"
 if GetQuestCompleted rQ
   set fPow to fPow * 120 / 100
 endif
+set fDead to 0
 set rN to GetFormFromMod "FalloutNV.esm" "121FEF"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
 endif
 set rN to GetFormFromMod "FalloutNV.esm" "1300AA"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
+endif
+AuxVarSetFlt "*_MF_B2" 0 0 player
+if fDead >= 2
+  AuxVarSetFlt "*_MF_B2" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_C2" 0 player >= 20
   set fPow to 0
 endif
 AuxVarSetFlt "*_MF_P2" fPow 0 player
 set fPow to 26
+set fDead to 0
 set rN to GetFormFromMod "FalloutNV.esm" "15A936"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
 endif
 set rN to GetFormFromMod "FalloutNV.esm" "140E53"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
+endif
+AuxVarSetFlt "*_MF_B4" 0 0 player
+if fDead >= 1
+  AuxVarSetFlt "*_MF_B4" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_C4" 0 player >= 7
   set fPow to 0
@@ -104,9 +126,15 @@ set rQ to GetFormFromMod "FalloutNV.esm" "15EC5B"
 if GetQuestCompleted rQ
   set fPow to fPow * 150 / 100
 endif
+set fDead to 0
 set rN to GetFormFromMod "FalloutNV.esm" "08D0E9"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
+endif
+AuxVarSetFlt "*_MF_B7" 0 0 player
+if fDead >= 1
+  AuxVarSetFlt "*_MF_B7" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_C7" 0 player >= 10
   set fPow to 0
@@ -117,9 +145,15 @@ set rQ to GetFormFromMod "FalloutNV.esm" "0F81BD"
 if GetQuestCompleted rQ
   set fPow to fPow * 50 / 100
 endif
+set fDead to 0
 set rN to GetFormFromMod "FalloutNV.esm" "0EF3AB"
 if GetDeadCount rN > 0
   set fPow to fPow * 60 / 100
+  set fDead to fDead + 1
+endif
+AuxVarSetFlt "*_MF_B8" 0 0 player
+if fDead >= 1
+  AuxVarSetFlt "*_MF_B8" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_C8" 0 player >= 6
   set fPow to 0

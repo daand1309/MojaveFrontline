@@ -379,6 +379,146 @@ set fG to AuxVarGetFlt "_MF_G38" 0 player
 if fG < 16
   set fG to fG + 1
 endif
+set fLock to AuxVarGetFlt "_MF_L38" 0 player
+set iAtk to 0
+if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B7" 0 player == 1
+  if o0 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o0 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o0 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o0 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o0 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o39 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o39 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o39 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o39 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o39 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o40 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o40 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o40 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o40 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o40 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o41 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o41 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o41 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o41 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o41 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o42 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o42 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o42 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o42 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o42 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o50 == 1 && o38 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 1
+  endif
+  if o50 == 2 && o38 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 2
+  endif
+  if o50 == 4 && o38 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o50 == 7 && o38 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o50 == 8 && o38 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+endif
+if iAtk > 0
+  if iAtk == 1
+    set fAtk to p1 * (50 + GetRandomPercent) / 100
+  endif
+  if iAtk == 2
+    set fAtk to p2 * (50 + GetRandomPercent) / 100
+  endif
+  if iAtk == 4
+    set fAtk to p4 * (50 + GetRandomPercent) / 100
+  endif
+  if iAtk == 7
+    set fAtk to p7 * (50 + GetRandomPercent) / 100
+  endif
+  if iAtk == 8
+    set fAtk to p8 * (50 + GetRandomPercent) / 100
+  endif
+  set fDef to fG * 1.00 * (90 + GetRandomPercent / 5) / 100
+  if fAtk > fDef
+    set o38 to iAtk
+    AuxVarSetFlt "_MF_O38" iAtk 0 player
+    AuxVarSetFlt "_MF_L38" (fTick + 28) 0 player
+    set fG to 16
+    if iAtk == 1
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes NCR Correctional Facility"
+    endif
+    if iAtk == 2
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes NCR Correctional Facility"
+    endif
+    if iAtk == 4
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes NCR Correctional Facility"
+    endif
+    if iAtk == 7
+      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes NCR Correctional Facility"
+    endif
+    if iAtk == 8
+      MessageExAlt 6 "Fiends takes NCR Correctional Facility"
+    endif
+    WriteStringToFile "mf_war.log" 1 "%g %g 38 1%r" fTick iAtk
+  else
+    set fG to fG - 4
+    if fG < 4
+      set fG to 4
+    endif
+    WriteStringToFile "mf_war.log" 1 "%g %g 38 0%r" fTick iAtk
+  endif
+endif
 AuxVarSetFlt "_MF_G38" fG 0 player
 ; Powder Ganger Camp North
 set fG to AuxVarGetFlt "_MF_G39" 0 player

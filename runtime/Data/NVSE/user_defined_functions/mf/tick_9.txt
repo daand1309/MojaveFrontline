@@ -69,7 +69,7 @@ if fG < 16
 endif
 set fLock to AuxVarGetFlt "_MF_L46" 0 player
 set iAtk to 0
-if fTick >= fLock && GetRandomPercent < fChance
+if fTick >= fLock && GetRandomPercent < fChance && AuxVarGetFlt "*_MF_B8" 0 player == 1
   if o5 == 1 && o46 != 1 && p1 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 1
   endif

@@ -32,14 +32,17 @@ class TestGeneratedScripts(unittest.TestCase):
                 todo.append(n)
         self.assertEqual(len(seen), len(g.REGIONS))
 
-    def test_hqs_and_quest_homes_cannot_be_attacked(self) -> None:
+    def test_hqs_and_quest_homes_are_protected(self) -> None:
         for n, slots in enumerate(g.chunks()):
             text = g.tick_chunk(slots)
             for i in slots:
                 place = g.REGIONS[i]
                 attacked = f'"_MF_O{i}" iAtk' in text
-                self.assertEqual(attacked, not (place["hq"] or place["owner"] in g.SAFE), place["name"])
-        self.assertEqual(len([r for r in g.REGIONS if r["hq"]]), 11)
+                hq = place["hq"]
+                self.assertEqual(attacked, hq in g.ATTACKERS or not (hq or place["owner"] in g.SAFE), place["name"])
+        # every faction that can lose ground has a home that holds while any of its leaders lives
+        self.assertTrue(set(g.ATTACKERS) <= {r["hq"] for r in g.REGIONS})
+        self.assertTrue(set(g.ATTACKERS) <= set(g.LEADERS))
 
 
 if __name__ == "__main__":

@@ -29,7 +29,8 @@ ATTACKERS = [f for f, v in FACTIONS.items() if v[2]]
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
 VERSION = 3            # a save from another version starts the war over from the map
-# these never attack and their homes cannot be taken, nor can any faction's HQ
+# these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
+# leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
 SAFE = (3, 5, 9, 10, 11, 12)
 # how many places a faction may take beyond its starting number before it stops pushing (no steamroll)
 CAP_EXTRA = {1: 3, 2: 14, 4: 5, 7: 4, 8: 4}
@@ -119,10 +120,12 @@ def tick_chunk(slots) -> str:
         L += [f"; {name}",
               f'set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
               f"if fG < {base}", "  set fG to fG + 1", "endif"]
-        if not (place["hq"] or place["owner"] in SAFE):
+        hq = place["hq"]
+        if hq in ATTACKERS or not (hq or place["owner"] in SAFE):
+            broken = f' && AuxVarGetFlt "*_MF_B{hq}" 0 player == 1' if hq else ""
             L += [f'set fLock to AuxVarGetFlt "_MF_L{i}" 0 player',
                   "set iAtk to 0",
-                  "if fTick >= fLock && GetRandomPercent < fChance"]
+                  "if fTick >= fLock && GetRandomPercent < fChance" + broken]
             for n in place["near"]:
                 for f in ATTACKERS:
                     L += [f"  if o{n} == {f} && o{i} != {f} && p{f} > 0 && (iAtk == 0 || GetRandomPercent < 50)",
@@ -180,7 +183,7 @@ def init_chunk(slots) -> str:
 
 def courier() -> str:
     """War phase and faction strength, read from the courier's quests and from dead leaders."""
-    variables = ["float fPhase", "float fForce", "float fPow", "ref rQ", "ref rN"]
+    variables = ["float fPhase", "float fForce", "float fPow", "float fDead", "ref rQ", "ref rN"]
     L = ["set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
         L += [f'set rQ to GetFormFromMod "FalloutNV.esm" "{quest}"',
@@ -200,9 +203,14 @@ def courier() -> str:
             if owner == f:
                 L += [f'set rQ to GetFormFromMod "FalloutNV.esm" "{quest}"',
                       "if GetQuestCompleted rQ", f"  set fPow to fPow * {percent} / 100", "endif"]
-        for _, npc in LEADERS.get(f, []):
+        L.append("set fDead to 0")
+        for _, npc in LEADERS[f]:
             L += [f'set rN to GetFormFromMod "FalloutNV.esm" "{npc}"',
-                  "if GetDeadCount rN > 0", f"  set fPow to fPow * {LEADER_DEAD} / 100", "endif"]
+                  "if GetDeadCount rN > 0", f"  set fPow to fPow * {LEADER_DEAD} / 100",
+                  "  set fDead to fDead + 1", "endif"]
+        # broken = every named leader dead (Papa Khan has two forms, one of them in use)
+        L += [f'AuxVarSetFlt "*_MF_B{f}" 0 0 player',
+              f"if fDead >= {len({name for name, _ in LEADERS[f]})}", f'  AuxVarSetFlt "*_MF_B{f}" 1 0 player', "endif"]
         L += [f'if AuxVarGetFlt "*_MF_C{f}" 0 player >= {cap(f)}', "  set fPow to 0", "endif",
               f'AuxVarSetFlt "*_MF_P{f}" fPow 0 player']
     return function(variables, L)
