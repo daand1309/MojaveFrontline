@@ -42,8 +42,6 @@ class TestGeneratedScripts(unittest.TestCase):
         reserved = (g.ROOT / "research/nvse/reserved_names.txt").read_text().lower().split()
         self.assertIn("fsin", reserved)
         for name, build in g.SCRIPTS.items():
-            if "probe_" in name:      # probes declare suspect names on purpose
-                continue
             for line in build().splitlines():
                 p = line.split()
                 if len(p) == 2 and p[0] in ("float", "int", "ref", "string_var"):

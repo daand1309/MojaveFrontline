@@ -496,26 +496,8 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
-# shortcut: temporary probes of the quest check; remove once courier.txt compiles.
-PROBES = {f"probe_{key}": function(["ref rOff"], ['set rOff to GetFormFromMod "FalloutNV.esm" "0842DD"', *body])
-          for key, body in (("completed", ["if GetQuestCompleted rOff", "endif"]),
-                            ("stagedone", ["if GetStageDone rOff 10", "endif"]),
-                            ("stage", ["if GetStage rOff >= 10", "endif"]))}
-
-
-def probe_loader() -> str:
-    L = [HEADER, "ref rProbe"]
-    for name in PROBES:
-        L += [f'let rProbe := CompileScript "mf\\{name}.txt"', "if rProbe",
-              f'  WriteStringToFile "mf_probe2.log" 1 "{name} ok%r"', "else",
-              f'  WriteStringToFile "mf_probe2.log" 1 "{name} FAILED%r"', "endif"]
-    return "\n".join(L) + "\n"
-
-
 SCRIPTS = {
-    "plugins/scripts/ln_mf_probe.txt": probe_loader,
-    **{f"user_defined_functions/mf/{name}.txt": (lambda t=text: t) for name, text in PROBES.items()},
-    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *(p for p in PARTS if p != "courier"), *OFFICER_PARTS], [
+    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
