@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_runtime import FACTIONS, LEADERS, PHASES, REGIONS     # noqa: E402
+from gen_runtime import FACTIONS, LEADERS, PHASES, REGIONS, RESOURCES, ROUTES     # noqa: E402
 
 GAME = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "games/Fallout - New Vegas")
 COLOR = {0: "#555", 1: "#c8a45a", 2: "#b3261e", 3: "#3b78c2", 4: "#d9822b", 5: "#3f8f8f", 6: "#d46fd4",
@@ -58,6 +58,29 @@ def read_state():
     return tick, state
 
 
+def read_stores() -> dict:
+    """{faction: [at home, waiting, recruits, supplies, morale, places cut off, fallen]} from the game."""
+    path = GAME / "mf_state.txt"
+    rows = [line.split() for line in path.read_text(errors="replace").splitlines()] if path.exists() else []
+    return {int(p[1]): [round(float(x)) for x in p[2:9]] for p in rows if p[:1] == ["F"] and len(p) == 9}
+
+
+def route_lines(state, at) -> list:
+    """The supply routes: green while convoys get through, red from the first lost place outward."""
+    out = []
+    for f, route in ROUTES.items():
+        reached = set()
+        for i, parent in route:
+            if state[i][0] == f and (parent is None or parent in reached):
+                reached.add(i)
+            if parent is not None:
+                color = COLOR[f] if i in reached else "#ff2a2a"
+                dash = "" if i in reached else ' stroke-dasharray="6 6"'
+                out.append(f'<line x1="{at[parent][0]}" y1="{at[parent][1]}" x2="{at[i][0]}" y2="{at[i][1]}" '
+                           f'stroke="{color}" stroke-width="5" stroke-opacity=".8"{dash}/>')
+    return out
+
+
 def read_events(limit=30):
     path = GAME / "mf_war.log"
     if not path.exists():
@@ -71,6 +94,18 @@ def read_orders(limit=12):
     return path.read_text(errors="replace").split("\n")[-limit - 1:][::-1] if path.exists() else []
 
 
+def stores_table() -> str:
+    stores = read_stores()
+    if not stores:
+        return "<h3>Stores</h3><p>none reported by the game yet</p>"
+    names = ["at home", "waiting at the gate", "recruits", "supplies", "morale", "places cut off", "fallen"]
+    head = "".join(f"<th>{FACTIONS[f][0]}</th>" for f in stores)
+    rows = "".join(f"<tr><td>{name}</td>" + "".join(f"<td>{stores[f][n]}</td>" for f in stores) + "</tr>"
+                   for n, name in enumerate(names))
+    gates = ", ".join(f"{FACTIONS[f][0]}: {RESOURCES[f]['gate']}" for f in RESOURCES)
+    return f"<h3>Stores</h3><table><tr><th></th>{head}</tr>{rows}</table><p>Gates - {gates}</p>"
+
+
 def page() -> str:
     tick, state = read_state()
     when = f"war tick {tick[0]:g}, game hour {tick[1]:.1f}, {PHASES[tick[2]]}" if tick else \
@@ -79,6 +114,7 @@ def page() -> str:
     svg = ['<image href="/map.png" width="1024" height="1024"/>']
     svg += [f'<line x1="{at[i][0]}" y1="{at[i][1]}" x2="{at[n][0]}" y2="{at[n][1]}" stroke="#fff" '
             f'stroke-opacity=".18"/>' for i, r in enumerate(REGIONS) for n in r["near"] if n > i]
+    svg += route_lines(state, at)
     held = {}
     for i, place in enumerate(REGIONS):
         owner, garrison = state[i]
@@ -108,7 +144,7 @@ def page() -> str:
             f"font:10px sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px}}li b{{color:#ff9a4a}}</style>"
             f'<svg viewBox="0 0 1024 1024" style="flex:3;align-self:flex-start;max-height:96vh">'
             f'{"".join(svg)}</svg><div style="flex:1"><h2>Mojave Frontlines</h2><p>{when}</p>'
-            f"<p>{legend}</p><h3>Orders</h3><ul>"
+            f"<p>{legend}</p>{stores_table()}<h3>Orders</h3><ul>"
             f'{"".join(f"<li>{html.escape(line)}</li>" for line in read_orders() if line.strip())}</ul>'
             f"<h3>Battles</h3><ul>{log}</ul></div>")
 

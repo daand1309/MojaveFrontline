@@ -126,3 +126,7 @@ ground rises or drops too far. Known: the El Dorado tent still overlaps the edge
 46 tests pass, including 60-day runs of the generated scripts in tests/obscript.py (checks the rules, not whether
 the game compiles them). Officers move to the new company sectors; war state restarts once (version 5).
 To check in game: mf_load.log says "war loaded"; mf_ops.log fills with orders after a few game days.
+
+## 2026-12-11 — stores and supply routes (NOT yet seen in game)
+Manpower, supplies, morale and supply routes for the NCR and Legion; war state restarts once (version 6).
+Checked by the headless runs in tests/ only. The commander AI build before it was never run in game either.

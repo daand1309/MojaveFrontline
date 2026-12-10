@@ -39,6 +39,8 @@ float fPool
 float fSent
 float fBest
 float fKeep
+float fSup
+float fMor
 
 begin function {}
 let rP0 := CompileScript "mf\place_0.txt"
@@ -75,57 +77,137 @@ if GetRandomPercent * 2 > 147
   set fBotch to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch botches the order%r" fTick
 endif
-if o9 == 1 || o27 == 1 || o28 == 1
+if o9 == 1 || o27 == 1 || o28 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5))
   if fAct == 2
-    set fForce to 0
-    if o9 == 1 && g9 > 8
-      set fSpare to g9 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+    if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+      set fForce to 0
+      if o9 == 1 && g9 > 8
+        set fSpare to g9 - 8
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G9" (g9 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G9" (g9 - fSpare) 0 player
-    endif
-    if o27 == 1 && g27 > 8
-      set fSpare to g27 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+      if o27 == 1 && g27 > 8
+        set fSpare to g27 - 8
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
-    endif
-    if o28 == 1 && g28 > 8
-      set fSpare to g28 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+      if o28 == 1 && g28 > 8
+        set fSpare to g28 - 8
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
-    endif
-    AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
-    AuxVarSetFlt "*_MF_Men" fForce 0 player
-    AuxVarSetFlt "*_MF_Back" 0 0 player
-    AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P1" 0 player / 34) 0 player
-    call rP0
-    call rP1
-    call rP2
-    call rP3
-    call rP4
-    call rP5
-    call rP9
-    call rP10
-    set fBack to AuxVarGetFlt "*_MF_Back" 0 player
-    if fBack > 0 && o9 == 1
-      AuxVarSetFlt "_MF_G9" (AuxVarGetFlt "_MF_G9" 0 player + fBack) 0 player
-      set fBack to 0
-    endif
-    if fBack > 0 && o27 == 1
-      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
-      set fBack to 0
-    endif
-    if fBack > 0 && o28 == 1
-      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
-      set fBack to 0
+      if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+        set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+        set fForce to fForce + fSent
+        AuxVarSetFlt "_MF_Wait1" 0 0 player
+        AuxVarSetFlt "_MF_Pool1" 0 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Finch to reopen the road%r" fTick fSent
+      endif
+      AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
+      AuxVarSetFlt "*_MF_Men" fForce 0 player
+      AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P1" 0 player / 34) 0 player
+      AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor1" 0 player 0 player
+      call rP0
+      call rP1
+      call rP2
+      call rP3
+      call rP4
+      call rP5
+      call rP9
+      call rP10
+      set fBack to AuxVarGetFlt "*_MF_Back" 0 player
+      if fBack > 0 && o9 == 1
+        AuxVarSetFlt "_MF_G9" (AuxVarGetFlt "_MF_G9" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+      if fBack > 0 && o27 == 1
+        AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+      if fBack > 0 && o28 == 1
+        AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+    else
+      set fSup to AuxVarGetFlt "_MF_Sup1" 0 player
+      set fMor to AuxVarGetFlt "_MF_Mor1" 0 player
+      if fSup < 40
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch has no supplies to attack with%r" fTick
+      else
+        if GetRandomPercent < fMor + 25
+          AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 40) 0 player
+          set fForce to 0
+          if o9 == 1 && g9 > 8
+            set fSpare to g9 - 8
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G9" (g9 - fSpare) 0 player
+          endif
+          if o27 == 1 && g27 > 8
+            set fSpare to g27 - 8
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
+          endif
+          if o28 == 1 && g28 > 8
+            set fSpare to g28 - 8
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
+          endif
+          if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+            set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+            set fForce to fForce + fSent
+            AuxVarSetFlt "_MF_Wait1" 0 0 player
+            AuxVarSetFlt "_MF_Pool1" 0 0 player
+            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Finch to reopen the road%r" fTick fSent
+          endif
+          AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
+          AuxVarSetFlt "*_MF_Men" fForce 0 player
+          AuxVarSetFlt "*_MF_Back" 0 0 player
+          AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P1" 0 player / 34) 0 player
+          AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor1" 0 player 0 player
+          call rP0
+          call rP1
+          call rP2
+          call rP3
+          call rP4
+          call rP5
+          call rP9
+          call rP10
+          set fBack to AuxVarGetFlt "*_MF_Back" 0 player
+          if fBack > 0 && o9 == 1
+            AuxVarSetFlt "_MF_G9" (AuxVarGetFlt "_MF_G9" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+          if fBack > 0 && o27 == 1
+            AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+          if fBack > 0 && o28 == 1
+            AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+        else
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch's company refuses to move%r" fTick
+        endif
+      endif
     endif
   endif
   if fAct == 1
@@ -208,6 +290,19 @@ if o9 == 1 || o27 == 1 || o28 == 1
       endif
     endif
     set fPool to AuxVarGetFlt "_MF_Pool1" 0 player
+    set fKeep to 0
+    if fPlace == 9 && AuxVarGetFlt "*_MF_X9" 0 player == 1
+      set fKeep to 1
+    endif
+    if fPlace == 27 && AuxVarGetFlt "*_MF_X27" 0 player == 1
+      set fKeep to 1
+    endif
+    if fPlace == 28 && AuxVarGetFlt "*_MF_X28" 0 player == 1
+      set fKeep to 1
+    endif
+    if fKeep == 1
+      set fPool to 0
+    endif
     set fSent to 8
     if fShort > fSent
       set fSent to fShort
@@ -215,7 +310,7 @@ if o9 == 1 || o27 == 1 || o28 == 1
     if fSent > fPool
       set fSent to fPool
     endif
-    AuxVarSetFlt "_MF_Pool1" (fPool - fSent) 0 player
+    AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
     if o9 == 1 && fPlace != 9
       set fKeep to 8
       if h9 > fKeep
@@ -259,9 +354,10 @@ if o9 == 1 || o27 == 1 || o28 == 1
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch sends %g men forward%r" fTick fSent
   endif
   if fAct == 3
-    if fBotch == 1 || AuxVarGetFlt "_MF_Pool1" 0 player < 10
+    if fBotch == 1 || AuxVarGetFlt "_MF_Pool1" 0 player < 10 || AuxVarGetFlt "_MF_Sup1" 0 player < 60
       WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch gets no fortifying done%r" fTick
     else
+      AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 20) 0 player
       AuxVarSetFlt "*_MF_Fx" (fPlace + 1) 0 player
       AuxVarSetFlt "*_MF_Add" -1 0 player
       call rP0

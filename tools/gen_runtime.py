@@ -39,7 +39,7 @@ FREE = [f for f in ATTACKERS if f != NCR]  # these also pick on neighbours place
 LEGION_RAIDS = 8       # percent of those chances the Legion's raiding parties take; more and it overruns the NCR
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
-VERSION = 5            # a save from another version starts the war over from the map
+VERSION = 6            # a save from another version starts the war over from the map
 # these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
 # leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
 SAFE = (3, 5, 9, 10, 11, 12)
@@ -75,10 +75,39 @@ UNITS = [(f, k, c, captain, [INDEX[p] for p in names])          # companies, num
 SKILL = War.new(1).s["skill"]                                  # the same officers in every playthrough
 LEGION_OFFICERS = {"Caesar": "121FEF", "Legate Lanius": "1300AA", "Dead Sea": "11F90F",
                    "Aurelius of Phoenix": "12B512"}
-PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place") for n in range(len(chunks()))]
+# Supply routes: (place, the place its convoys come from), listed outward from the source. A route place is
+# supplied only while every place back to the source is held; any other place needs a supplied route place beside it.
+ROUTES = {
+    NCR: [("Mojave Outpost", None), ("Primm", "Mojave Outpost"), ("Sloan", "Primm"), ("Camp McCarran", "Sloan"),
+          ("NCR Sharecropper Farms", "Camp McCarran"), ("Crimson Caravan Company", "NCR Sharecropper Farms"),
+          ("Ranger Station Foxtrot", "Camp McCarran"), ("188 Trading Post", "Camp McCarran"),
+          ("Boulder City", "188 Trading Post"), ("Hoover Dam", "Boulder City"),
+          ("El Dorado Substation", "188 Trading Post"), ("HELIOS One", "El Dorado Substation"),
+          ("Camp Forlorn Hope", "HELIOS One"), ("Ranger Station Charlie", "HELIOS One"),
+          ("Camp Searchlight", "Ranger Station Charlie"), ("Ranger Station Echo", "Camp Searchlight"),
+          ("Camp Golf", "Camp McCarran"), ("Bitter Springs", "Camp Golf"), ("Ranger Station Bravo", "Bitter Springs")],
+    LEGION: [("The Fort", None), ("Legate's Camp", "The Fort"), ("Cottonwood Cove", "The Fort"),
+             ("Techatticup Mine", "Cottonwood Cove"), ("Nelson", "Techatticup Mine"),
+             ("Legion Raid Camp", "Cottonwood Cove")],
+}
+ROUTES = {f: [(INDEX[p], None if q is None else INDEX[q]) for p, q in route] for f, route in ROUTES.items()}
+# gate: where men and stores enter the Mojave. depot: where recruits must get to before they can be used.
+# manpower: men waiting at home; replace: new ones a day there; rest: the morale an army settles back to
+RESOURCES = {
+    NCR: {"gate": "Mojave Outpost", "depot": "Camp McCarran", "manpower": 600, "replace": 4, "supplies": 150,
+          "delivery": 45, "morale": 55, "rest": 50},
+    LEGION: {"gate": "The Fort", "depot": "The Fort", "manpower": 450, "replace": 8, "supplies": 150,
+             "delivery": 30, "morale": 70, "rest": 70},
+}
+LIFELINE = {NCR: ["Mojave Outpost", "Primm", "Sloan", "Camp McCarran"], LEGION: ["The Fort"]}
+SUPPLY_CAP, ATTACK_SUPPLIES, FORTIFY_SUPPLIES = 300, 40, 20
+MORALE_LOW = 35          # below this no offensive is ordered
+POOL_CAP, WAIT_CAP = 80, 60      # recruits ready; men the gate can hold while they wait for the road
+MORALE_FLOOR = 20        # an army that is beaten and starved still stands where it is
+PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "cmd_hq", *FORT_PARTS, "recall"])
+         + ["courier", "routes", "cmd_hq", *FORT_PARTS, "recall"])
 
 
 def cap(f: int) -> int:
@@ -92,9 +121,10 @@ def function(variables: list[str], body: list[str], params: str = "") -> str:
 def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
-    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in count]
-    parts += ["courier", "cmd_hq", *FORT_PARTS, "recall", *OFFICER_PARTS, "patrol"]
+    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply") for n in count]
+    parts += ["courier", "routes", "cmd_hq", *FORT_PARTS, "recall", *OFFICER_PARTS, "patrol"]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
+    variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
           'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
@@ -103,7 +133,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Tick" 0 0 player']
     L += [f"  call rinit_{n}" for n in count]
     L += ['  AuxVarSetFlt "_MF_Day" 0 0 player']
-    L += [f'  AuxVarSetFlt "_MF_{v}{f}" 0 0 player' for f in CHAIN for v in ("Next", "Pool")]
+    L += [f'  AuxVarSetFlt "_MF_Next{f}" 0 0 player' for f in CHAIN]
     L += [f'  AuxVarSetFlt "_MF_S{k}St" 0 0 player' for k in range(len(COMMANDS))]
     L += [f'  AuxVarSetFlt "_MF_Ver" {VERSION} 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player',
@@ -122,6 +152,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
     L += ["  if rcourier", "    call rcourier", "  endif"]
+    L += ["  call rroutes", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
     L += [f"  call rtick_{n}" for n in count]
     L += ["  call rcmd_hq"]
     L += ["endif",
@@ -133,6 +164,10 @@ def war_main() -> str:
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
     L += [f"  call rdraw_{n}" for n in count]
     L += [f"  call r{p}" for p in FORT_PARTS]
+    for f in CHAIN:                       # the armies' stores, for the dashboard
+        keys = ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")
+        L += [f'  set f{key} to AuxVarGetFlt "_MF_{key}{f}" 0 player' for key in keys]
+        L += [f'  WriteStringToFile "mf_state.txt" 1 "F {f} %g %g %g %g %g %g %g%r" ' + " ".join(f"f{k}" for k in keys)]
     L += ["  call rrecall", "  if rpatrol", "    call rpatrol", "  endif"]
     L.append("endif")
     return function(variables, L)
@@ -143,6 +178,7 @@ def tick_chunk(slots) -> str:
     variables = ["float fTick", "float iAtk", "float fAtk", "float fDef", "float fG", "float fLock", "float fChance", "float fZ"]
     variables += [f"float p{f}" for f in ATTACKERS]
     variables += [f"float o{i}" for i in needed]
+    variables += ["float fM", "float fWon"] + [f"float f{kind}{f}" for kind in ("Lost", "Fall") for f in CHAIN]
     L = ['set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
          'set fChance to AuxVarGetFlt "*_MF_Chance" 0 player']
     L += [f'set p{f} to AuxVarGetFlt "*_MF_P{f}" 0 player' for f in ATTACKERS]
@@ -152,7 +188,8 @@ def tick_chunk(slots) -> str:
         name, base = place["name"], place["garrison"]
         L += [f"; {name}",
               f'set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
-              f"if fG < {base}", "  set fG to fG + 1", "endif"]
+              # the armies' places are refilled from their own manpower by the supply scripts
+              f"if fG < {base} && o{i} != {NCR} && o{i} != {LEGION}", "  set fG to fG + 1", "endif"]
         hq = place["hq"]
         if hq in ATTACKERS or not (hq or place["owner"] in SAFE):
             broken = f' && AuxVarGetFlt "*_MF_B{hq}" 0 player == 1' if hq else ""
@@ -168,8 +205,12 @@ def tick_chunk(slots) -> str:
             for f in FREE:
                 L += [f"  if iAtk == {f}", f"    set fAtk to p{f} * (50 + GetRandomPercent) / 100", "  endif"]
             L += [f'  set fZ to AuxVarGetFlt "_MF_Z{i}" 0 player',
-                  "  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100",
+                  f'  set fM to AuxVarGetFlt "*_MF_Q{i}" 0 player',
+                  "  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100",
                   "  if fAtk > fDef",
+                  *("    " + line for f in CHAIN for line in when(
+                      f"o{i} == {f}", [f"set fLost{f} to fLost{f} + 1", f"set fFall{f} to fFall{f} + fG"])),
+                  *("    " + line for line in when(f"iAtk == {LEGION}", ["set fWon to fWon + 1"])),
                   f"    set o{i} to iAtk",
                   f'    AuxVarSetFlt "_MF_O{i}" iAtk 0 player',
                   f'    AuxVarSetFlt "_MF_L{i}" (fTick + {OCCUPATION_TICKS}) 0 player',
@@ -182,10 +223,14 @@ def tick_chunk(slots) -> str:
                   "  else",
                   f"    set fG to fG - {FAILED_ATTACK}",
                   "    if fG < 4", "      set fG to 4", "    endif",
+                  *("    " + line for f in CHAIN for line in when(f"o{i} == {f}", [f"set fFall{f} to fFall{f} + {FAILED_ATTACK}"])),
                   f'    WriteStringToFile "mf_war.log" 1 "%g %g {i} 0%r" fTick iAtk',
                   "  endif",
                   "endif"]
         L.append(f'AuxVarSetFlt "_MF_G{i}" fG 0 player')
+    for f in CHAIN:
+        L += [add(f"*_MF_Lost{f}", f"fLost{f}"), add(f"*_MF_Fall{f}", f"fFall{f}")]
+    L += [add(f"*_MF_Won{LEGION}", "fWon")]
     return function(variables, L)
 
 
@@ -215,6 +260,11 @@ def init_chunk(slots) -> str:
               f'AuxVarSetFlt "_MF_G{i}" {REGIONS[i]["garrison"]} 0 player',
               f'AuxVarSetFlt "_MF_Z{i}" {REGIONS[i]["fort"]} 0 player',
               f'AuxVarSetFlt "_MF_L{i}" 0 0 player']
+    if 0 in slots:
+        for f, res in RESOURCES.items():
+            start = {"Man": res["manpower"], "Sup": res["supplies"], "Mor": res["morale"], "Wait": 0, "Pool": 0,
+                     "Cut": 0, "Dead": 0}
+            L += [put(f"_MF_{key}{f}", value) for key, value in start.items()]
     return function([], L)
 
 
@@ -389,6 +439,107 @@ def protected(i: int) -> str | None:
     return None if place["owner"] in SAFE else ""
 
 
+def life(faction: int) -> list[int]:
+    return [INDEX[p] for p in LIFELINE[faction]]
+
+
+def hold(faction: int, i: int) -> int:
+    """Men who never leave a place; the road home keeps its whole garrison."""
+    return REGIONS[i]["garrison"] if i in life(faction) else HOLD
+
+
+def add(name: str, value) -> str:
+    sign, amount = ("-", -value) if isinstance(value, int) and value < 0 else ("+", value)
+    return put(name, f"({aux(name)} {sign} {amount})")
+
+
+def routes() -> str:
+    """Walk each supply route outward from its source; *_MF_U{place} names the army whose convoys reach it."""
+    variables, L = [], []
+    for f, route in ROUTES.items():
+        L += [put(f"*_MF_Cut{f}", 0), put(f"*_MF_Fld{f}", 0)]
+        for i, parent in route:
+            variables += [f"float s{i}"]
+            held = [f'set fO to {aux(f"_MF_O{i}")}', f"set s{i} to 0"]
+            reach = [f"set s{i} to 1"] if parent is None else when(f"s{parent} == 1", [f"set s{i} to 1"])
+            L += held + when(f"fO == {f}", reach)
+            L += when(f"s{i} == 1", [put(f"*_MF_U{i}", f)], [put(f"*_MF_U{i}", 0)])
+    return function(["float fO", *variables], L)
+
+
+def supply_chunk(slots) -> str:
+    """Each army's places: cut off or not, their fighting weight, and refilling from manpower."""
+    L = []
+    for i in slots:
+        base = REGIONS[i]["garrison"]
+        L += [f"; {REGIONS[i]['name']}", f'set fO to {aux(f"_MF_O{i}")}', "set fQ to 1", "set fX to 0"]
+        for f in CHAIN:
+            onroute = dict(ROUTES[f])
+            reach = ["set fOk to 0"]
+            sources = [i] if i in onroute else [n for n in REGIONS[i]["near"] if n in onroute]
+            for n in sources:
+                reach += when(f'{aux(f"*_MF_U{n}")} == {f}', ["set fOk to 1"])
+            refill = [f'set fG to {aux(f"_MF_G{i}")}', f'set fMan to {aux(f"_MF_Man{f}")}',
+                      *when(f"fG < {base} && fMan >= 1", [add(f"_MF_G{i}", 1), add(f"_MF_Man{f}", -1)])]
+            dug_in = ["set fQ to fQ * 1.5"] if i in life(f) else []           # the road home is fortified
+            body = [*reach, *when("fOk == 1", refill, ["set fX to 1", "set fQ to 0.75", add(f"*_MF_Cut{f}", 1)]), *dug_in,
+                    f'set fQ to fQ * (75 + {aux(f"_MF_Mor{f}")} / 2) / 100',
+                    f'set fG to {aux(f"_MF_G{i}")}', add(f"*_MF_Fld{f}", "fG")]
+            L += when(f"fO == {f}", body)
+        L += [put(f"*_MF_Q{i}", "fQ"), put(f"*_MF_X{i}", "fX")]
+    return function([f"float {v}" for v in ("fO", "fQ", "fX", "fOk", "fG", "fMan")], L)
+
+
+def ledger(faction: int) -> list[str]:
+    """One day of an army's stores: men through the gate and up the road, supplies in and eaten, morale."""
+    res = RESOURCES[faction]
+    gate, depot = INDEX[res["gate"]], INDEX[res["depot"]]
+    income = DOCTRINE[faction]["income"]
+    short = FACTIONS[faction][0]
+    keys = ("Man", "Wait", "Pool", "Sup", "Mor", "Cut")
+    L = [f'set f{key} to {aux(f"_MF_{key}{faction}")}' for key in keys]
+    L += [f'set fHeld to {aux(f"*_MF_C{faction}")}', f'set fFld to {aux(f"*_MF_Fld{faction}")}']
+    L += when("fHeld < 1", ["set fHeld to 1"])
+    L += [f"set fMan to fMan + {res['replace']}",
+          *when(f"fMan > {res['manpower']}", [f"set fMan to {res['manpower']}"])]
+    # new men and stores only come through the gate
+    arrive = [f"set fT to {income}", *when(f"fT > {WAIT_CAP} - fWait", [f"set fT to {WAIT_CAP} - fWait"]),
+              *when("fT > fMan", ["set fT to fMan"]),
+              *when(f'{aux("_MF_Phase")} == 0', ["set fT to 0"]),          # no call-up until there is a war
+              "set fMan to fMan - fT",
+              "set fWait to fWait + fT", f"set fSup to fSup + {res['delivery']} * (fHeld - fCut) / fHeld"]
+    L += when(f'{aux(f"*_MF_U{gate}")} == {faction}', arrive,
+              ["set fSup to fSup + 5", ops_line(f"{short}: {res['gate']} is lost, nothing gets in")])
+    march = ["set fT to fWait", *when(f"fT > {income}", [f"set fT to {income}"]),
+             *when(f"fT > {POOL_CAP} - fPool", [f"set fT to {POOL_CAP} - fPool"]),
+             *when("fT < 0", ["set fT to 0"]),                      # returned men can overfill the pool
+             "set fWait to fWait - fT", "set fPool to fPool + fT"]
+    L += when(f'{aux(f"*_MF_U{depot}")} == {faction}', march)
+    L += ["set fSup to fSup - (fHeld - fCut) - fFld / 32",       # cut off places eat what they have
+          *when("fSup < 0", ["set fSup to 0"]),
+          *when(f"fSup > {SUPPLY_CAP}", [f"set fSup to {SUPPLY_CAP}"])]
+    L += when(f"fMor < {res['rest']}", ["set fMor to fMor + 1"])
+    L += when(f"fMor > {res['rest']}", ["set fMor to fMor - 1"])
+    L += when("fSup <= 0", ["set fMor to fMor - 4"])
+    L += when("fCut * 4 > fHeld", ["set fMor to fMor - 2"])
+    L += when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"])
+    L += [put(f"_MF_{key}{faction}", f"f{key}") for key in ("Man", "Wait", "Pool", "Sup", "Mor")]
+    L += [ops_line(f"{short} stores: %g at home, %g waiting, %g recruits, %g supplies, %g morale",
+                   " fMan fWait fPool fSup fMor")]
+    return L
+
+
+def events(faction: int) -> list[str]:
+    """What this tick's fighting did to an army: morale and its dead."""
+    L = [f'set fCut to {aux(f"*_MF_Cut{faction}")}', put(f"_MF_Cut{faction}", "fCut")]
+    L += [f'set f{key} to {aux(f"*_MF_{key}{faction}")}' for key in ("Won", "Lost", "Beat", "Fall")]
+    L += [f'set fMor to {aux(f"_MF_Mor{faction}")} + fWon * 4 - fLost * 5 - fBeat * 4',
+          *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), *when("fMor > 100", ["set fMor to 100"]),
+          put(f"_MF_Mor{faction}", "fMor"), add(f"_MF_Dead{faction}", "fFall")]
+    L += [put(f"*_MF_{key}{faction}", 0) for key in ("Won", "Lost", "Beat", "Fall")]
+    return L
+
+
 def scout(unit: int) -> str:
     """A company's share of its colonel's report: spare men, most exposed place, cheapest target."""
     faction, _, _, _, own = UNITS[unit]
@@ -397,13 +548,17 @@ def scout(unit: int) -> str:
     second = sorted({m for n in wanted for m in REGIONS[n]["near"]} - set(wanted))
     variables, L = readings(sorted(wanted + second))
     variables += ["float fTick", "float fSpare", "float fExp", "float fShort", "float fTgt", "float fCost", "float fC",
-                  "float fOk", "float fZ", *(f"float h{i}" for i in own)]
+                  "float fOk", "float fZ", "float fW", "float fBestW", "float fRoad",
+                  *(f"float h{i}" for i in own)]
+    lifeline = {INDEX[p] for p in LIFELINE[faction]}
+    onroute = dict(ROUTES[faction])
     L = [f'set fTick to {aux("_MF_Tick")}', *L, "set fSpare to 0", "set fExp to -1", "set fShort to -999",
-         "set fTgt to -1", "set fCost to 99999", *threats(faction, own)]
+         "set fTgt to -1", "set fCost to 99999", "set fBestW to 99999", "set fRoad to 0", *threats(faction, own)]
     for i in own:
+        worry = f"h{i} - g{i} + {HOLD}" if i in lifeline else f"h{i} - g{i}"       # the road home comes first
         L += when(f"o{i} == {faction}",
-                  [*when(f"g{i} > {HOLD}", [f"set fSpare to fSpare + g{i} - {HOLD}"]),
-                   *when(f"h{i} - g{i} > fShort", [f"set fShort to h{i} - g{i}", f"set fExp to {i}"])])
+                  [*when(f"g{i} > {hold(faction, i)}", [f"set fSpare to fSpare + g{i} - {hold(faction, i)}"]),
+                   *when(f"{worry} > fShort", [f"set fShort to {worry}", f"set fExp to {i}"])])
     for j in wanted:
         guard = protected(j)
         if guard is None:
@@ -415,11 +570,13 @@ def scout(unit: int) -> str:
                 if j in REGIONS[i]["near"]:
                     body += when(f"o{i} == {faction}", ["set fOk to 1"])
         price = [f'set fZ to {aux(f"_MF_Z{j}")}', f"set fC to g{j} * (1 + fZ * 0.18)",
-                 *when("fC < fCost", ["set fCost to fC", f"set fTgt to {j}"])]
+                 f"set fW to fC * {0.1 if j in lifeline else 0.5 if j in onroute else 1}",      # reopen the road
+                 *when("fW < fBestW", ["set fBestW to fW", "set fCost to fC", f"set fTgt to {j}",
+                                       f"set fRoad to {1 if j in lifeline else 0}"])]
         ready = f'fOk == 1 && fTick >= {aux(f"_MF_L{j}")}' + (f" && {guard}" if guard else "")
         L += [f"; {REGIONS[j]['name']}", *when(hostile, [*body, *when(ready, price)])]
     L += [put(f"*_MF_R{unit}{key}", value) for key, value in
-          (("S", "fSpare"), ("E", "fExp"), ("D", "fShort"), ("T", "fTgt"), ("C", "fCost"))]
+          (("S", "fSpare"), ("E", "fExp"), ("D", "fShort"), ("T", "fTgt"), ("C", "fCost"), ("L", "fRoad"))]
     return function(variables, L)
 
 
@@ -431,9 +588,16 @@ def decide(k: int) -> str:
     for u, c in mine:
         L += [f'set fE to {aux(f"*_MF_R{u}E")}', f'set fD to {aux(f"*_MF_R{u}D")}']
         L += when("fE >= 0 && fD > fShort", ["set fShort to fD", f"set fCo to {c}", "set fPlace to fE"])
-    L += when("fShort > 0", ["set fAct to 1"])
     L += [f'set fFree to {aux("_MF_Phase")}', "if fFree > 0", "  set fFree to 1", "endif"]
     L += when(f'{aux(f"*_MF_P{faction}")} <= 0', ["set fFree to 0"])      # holds all it can, or leaderless
+    for u, c in mine:       # a cut road comes before everything, and the men stuck at the gate can help
+        L += [f'set fE to {aux(f"*_MF_R{u}T")}', f'set fD to {aux(f"*_MF_R{u}S")} + {aux(f"_MF_Wait{faction}")} + {aux(f"_MF_Pool{faction}")}',
+              f'set fC to {aux(f"*_MF_R{u}C")}']
+        L += when(f'fAct == 0 && fFree == 1 && {aux(f"*_MF_R{u}L")} == 1 && fE >= 0 && fD >= fC',
+                  ["set fAct to 2", f"set fCo to {c}", "set fPlace to fE"])
+    L += when("fAct == 0 && fShort > 0", ["set fAct to 1"])
+    L += when(f'{aux(f"_MF_Sup{faction}")} < {ATTACK_SUPPLIES} || {aux(f"_MF_Mor{faction}")} < {MORALE_LOW}',
+              ["set fFree to 0"])
     for other, (f, *_) in enumerate(COMMANDS):                            # one offensive at a time
         if f == faction:
             L += when(f'{aux(f"_MF_S{other}St")} > 0 && {aux(f"_MF_S{other}Act")} == 2', ["set fFree to 0"])
@@ -509,7 +673,7 @@ def act(unit: int) -> str:
     refs, compiles, apply = calls(reach(k))
     variables += refs + [f"float h{i}" for i in own]
     variables += [f"float {v}" for v in ("fTick", "fAct", "fPlace", "fShort", "fMine", "fBotch", "fForce", "fSpare",
-                                         "fBack", "fPool", "fSent", "fBest", "fKeep")]
+                                         "fBack", "fPool", "fSent", "fBest", "fKeep", "fSup", "fMor")]
     held = " || ".join(f"o{i} == {faction}" for i in own)
     pool = f"_MF_Pool{faction}"
     L = compiles + [f'set fTick to {aux("_MF_Tick")}', f'set fAct to {aux(f"_MF_S{k}Act")}',
@@ -520,65 +684,91 @@ def act(unit: int) -> str:
 
     attack = ["set fForce to 0"]
     for i in own:
-        send = [f"set fSpare to g{i} - {HOLD}", *when("fBotch == 1", ["set fSpare to fSpare / 2"]),
+        send = [f"set fSpare to g{i} - {hold(faction, i)}", *when("fBotch == 1", ["set fSpare to fSpare / 2"]),
                 "set fForce to fForce + fSpare", put(f"_MF_G{i}", f"(g{i} - fSpare)")]
-        attack += when(f"o{i} == {faction} && g{i} > {HOLD}", send)
+        attack += when(f"o{i} == {faction} && g{i} > {hold(faction, i)}", send)
     attack += [put("*_MF_Bt", "(fPlace + 1)"), put("*_MF_Men", "fForce"), put("*_MF_Back", 0),
-               put("*_MF_Pw", f'({aux(f"*_MF_P{faction}")} / {FACTIONS[faction][2]})'), *apply,
+               put("*_MF_Pw", f'({aux(f"*_MF_P{faction}")} / {FACTIONS[faction][2]})'),
+               put("*_MF_Am", aux(f"_MF_Mor{faction}")), *apply,
                f'set fBack to {aux("*_MF_Back")}']
     for i in own:                                            # survivors fall back to the first place still held
         attack += when(f"fBack > 0 && o{i} == {faction}",
                        [put(f"_MF_G{i}", f'({aux(f"_MF_G{i}")} + fBack)'), "set fBack to 0"])
+
+    stores, heart = f"_MF_Sup{faction}", f"_MF_Mor{faction}"
+    road = " || ".join(f"fPlace == {i}" for i in life(faction))
+    waiting = [f'set fSent to {aux(f"_MF_Wait{faction}")} + {aux(f"_MF_Pool{faction}")}', "set fForce to fForce + fSent",
+               put(f"_MF_Wait{faction}", 0), put(f"_MF_Pool{faction}", 0),
+               ops_line(f"%g recruits join {captain} to reopen the road", " fSent")]
+    attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = when(road, waiting)
+    march = [add(stores, -ATTACK_SUPPLIES), *attack]
+    nerve = when("GetRandomPercent < fMor + 25", march,                       # the morale check
+                 [ops_line(f"{captain}'s company refuses to move")])
+    careful = [f"set fSup to {aux(stores)}", f"set fMor to {aux(heart)}",
+               *when(f"fSup < {ATTACK_SUPPLIES}", [ops_line(f"{captain} has no supplies to attack with")], nerve)]
+    attack = when(road, attack, careful)                      # nobody has to be talked into reopening the road
 
     defend = [*threats(faction, own)]
     quiet = ["set fBest to 99999"]                             # a botched order reinforces the quietest place
     for i in own:
         quiet += when(f"o{i} == {faction} && h{i} < fBest", [f"set fBest to h{i}", f"set fPlace to {i}"])
     defend += when("fBotch == 1", quiet)
-    defend += [f'set fPool to {aux(pool)}', f"set fSent to {HOLD}",
+    defend += [f'set fPool to {aux(pool)}', "set fKeep to 0"]
+    for i in own:                                            # recruits cannot get through to a cut off place
+        defend += when(f'fPlace == {i} && {aux(f"*_MF_X{i}")} == 1', ["set fKeep to 1"])
+    defend += when("fKeep == 1", ["set fPool to 0"])
+    defend += [f"set fSent to {HOLD}",
                *when("fShort > fSent", ["set fSent to fShort"]), *when("fSent > fPool", ["set fSent to fPool"]),
-               put(pool, "(fPool - fSent)")]
+               put(pool, f"({aux(pool)} - fSent)")]
     for i in own:
-        spare = [f"set fKeep to {HOLD}", *when(f"h{i} > fKeep", [f"set fKeep to h{i}"]),
+        spare = [f"set fKeep to {hold(faction, i)}", *when(f"h{i} > fKeep", [f"set fKeep to h{i}"]),
                  *when(f"g{i} > fKeep", [f"set fSent to fSent + g{i} - fKeep", put(f"_MF_G{i}", "fKeep")])]
         defend += when(f"o{i} == {faction} && fPlace != {i}", spare)
     defend += [put("*_MF_Fx", "(fPlace + 1)"), put("*_MF_Add", "fSent"), *apply,
                ops_line(f"{captain} sends %g men forward", " fSent")]
 
-    fortify = when(f"fBotch == 1 || {aux(pool)} < {FORT_COST}", [ops_line(f"{captain} gets no fortifying done")],
-                   [put("*_MF_Fx", "(fPlace + 1)"), put("*_MF_Add", -1), *apply])
+    fortify = when(f"fBotch == 1 || {aux(pool)} < {FORT_COST} || {aux(stores)} < {FORTIFY_SUPPLIES + ATTACK_SUPPLIES}",
+                   [ops_line(f"{captain} gets no fortifying done")],
+                   [add(stores, -FORTIFY_SUPPLIES), put("*_MF_Fx", "(fPlace + 1)"), put("*_MF_Add", -1), *apply])
 
     body = [*when("fAct == 2", attack), *when("fAct == 1", defend), *when("fAct == 3", fortify)]
-    L += when(held, body, [ops_line(f"{captain} has no ground left to act from")])
+    retake = " || ".join(f"fPlace == {i}" for i in life(faction))           # the gate's waiting men need no ground
+    L += when(f"{held} || (fAct == 2 && ({retake}))", body, [ops_line(f"{captain} has no ground left to act from")])
     return function(variables, L)
 
 
 def place_chunk(slots) -> str:
     """What reaches a place: its name in an order, an assault, reinforcements or fortifying."""
     L = [f'set fTick to {aux("_MF_Tick")}', f'set fSay to {aux("*_MF_Say")}', f'set fBt to {aux("*_MF_Bt")}',
-         f'set fFx to {aux("*_MF_Fx")}', f'set fFac to {aux("*_MF_Bf")}']
+         f'set fFx to {aux("*_MF_Fx")}', f'set fFac to {aux("*_MF_Bf")}', "set fWin to 0", "set fFail to 0",
+         "set fBuilt to 0", "set fUnsent to 0"]
     for i in slots:
         place = REGIONS[i]
         name = place["name"]
         L += [f"; {name}"]
         L += when(f"fSay == {i + 1}", [put("*_MF_Say", 0), ops_line(f"objective {name}"),
                                        *when(f'{aux("*_MF_Pop")} == 1', [f'MessageExAlt 6 "Objective: {name}"'])])
-        taken, held = [], []
+        taken, held = [], []                      # only the messages need the place's name
         for f in CHAIN:
             short, emblem, _ = FACTIONS[f]
             taken += when(f"fFac == {f}", [f'MessageExAlt 6 "{ICON.format(emblem)}|{short} takes {name}"'])
             held += when(f"fFac == {f}", [f'MessageExAlt 6 "{short} is thrown back at {name}"'])
-        win = [put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"),
+        win = ["set fWin to 1", "set fLostD to fG", put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"),
                "set fG to fMen * (70 + GetRandomPercent / 5) / 100", *when("fG < 1", ["set fG to 1"]),
-               put(f"_MF_G{i}", "fG"), *when("fZ > 0", [put(f"_MF_Z{i}", "(fZ - 1)")]), *taken,
+               put(f"_MF_G{i}", "fG"), "set fLostA to fMen - fG", *when("fZ > 0", [put(f"_MF_Z{i}", "(fZ - 1)")]),
+               *taken,
                ops_line(f"{name} is taken"), f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 1%r" fTick fFac']
-        lose = ["set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100", *when("fG < 4", ["set fG to 4"]),
-                put(f"_MF_G{i}", "fG"), put("*_MF_Back", "(fMen * (50 + GetRandomPercent / 5) / 100)"), *held,
+        lose = ["set fFail to 1", "set fLostD to fG", "set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100",
+                *when("fG < 4", ["set fG to 4"]), "set fLostD to fLostD - fG",
+                put(f"_MF_G{i}", "fG"), "set fT to fMen * (50 + GetRandomPercent / 5) / 100",
+                put("*_MF_Back", "fT"), "set fLostA to fMen - fT", *held,
                 ops_line(f"the assault on {name} failed"),
                 f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 0%r" fTick fFac']
         fight = [f'set fAtk to fMen * {aux("*_MF_Pw")} * (80 + GetRandomPercent * 2 / 5) / 100',
-                 f'set fZ to {aux(f"_MF_Z{i}")}', "set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100",
-                 *when("fAtk > fDef", win, lose)]
+                 f'set fAtk to fAtk * (75 + {aux("*_MF_Am")} / 2) / 100',
+                 f'set fZ to {aux(f"_MF_Z{i}")}', f'set fM to {aux(f"*_MF_Q{i}")}',
+                 "set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100",
+                 "set fFoe to fO", *when("fAtk > fDef", win, lose)]
         stale = [put("*_MF_Back", "fMen"), ops_line(f"{name} is already ours, the order is stale")]
         L += when(f"fBt == {i + 1}",
                   [put("*_MF_Bt", 0), f'set fMen to {aux("*_MF_Men")}', f'set fO to {aux(f"_MF_O{i}")}',
@@ -586,35 +776,40 @@ def place_chunk(slots) -> str:
                    *when("fO == fFac", stale, when("fMen > 0", fight))])
         build = [f'set fZ to {aux(f"_MF_Z{i}")}',
                  *when(f"fZ < {FORT_MAX}",
-                       [put(f"_MF_Z{i}", "(fZ + 1)"),
-                        *(line for f in CHAIN for line in when(
-                            f"fFac == {f}", [put(f"_MF_Pool{f}", f'({aux(f"_MF_Pool{f}")} - {FORT_COST})')])),
-                        ops_line(f"{name} is fortified")])]
+                       [put(f"_MF_Z{i}", "(fZ + 1)"), "set fBuilt to 1", ops_line(f"{name} is fortified")])]
         reinforce = [f'set fG to {aux(f"_MF_G{i}")}', put(f"_MF_G{i}", "(fG + fMen)")]
-        too_late = [line for f in CHAIN for line in when(
-            f"fFac == {f} && fMen > 0", [put(f"_MF_Pool{f}", f'({aux(f"_MF_Pool{f}")} + fMen)')])]
+        too_late = when("fMen > 0", ["set fUnsent to fMen"])
         L += when(f"fFx == {i + 1}",
                   [put("*_MF_Fx", 0), f'set fMen to {aux("*_MF_Add")}', f'set fO to {aux(f"_MF_O{i}")}',
                    *when("fO == fFac", when("fMen < 0", build, reinforce), too_late)])
+    for f in CHAIN:
+        books = [*when("fWin == 1", [add(f"*_MF_Won{f}", 1)]), *when("fFail == 1", [add(f"*_MF_Beat{f}", 1)]),
+                 *when("fWin == 1 || fFail == 1", [add(f"*_MF_Fall{f}", "fLostA")]),
+                 *when("fBuilt == 1", [add(f"_MF_Pool{f}", -FORT_COST)]), add(f"_MF_Pool{f}", "fUnsent")]
+        L += when(f"fFac == {f}", books)
+        L += when(f"fFoe == {f}", [*when("fWin == 1", [add(f"*_MF_Lost{f}", 1)]), add(f"*_MF_Fall{f}", "fLostD")])
     return function([f"float {v}" for v in ("fTick", "fSay", "fBt", "fFx", "fFac", "fMen", "fO", "fG", "fZ", "fAtk",
-                                            "fDef")], L)
+                                            "fDef", "fM", "fT", "fWin", "fFail", "fBuilt", "fUnsent", "fFoe",
+                                            "fLostA", "fLostD")], L)
 
 
 def cmd_hq() -> str:
     """Once a war tick: recruits arrive, messages move, and each leader holds council when it is due."""
-    variables = [f"float {v}" for v in ("fTick", "fPool")]
+    variables = [f"float {v}" for v in ("fTick", "fT", "fMan", "fWait", "fPool", "fSup", "fMor", "fCut", "fHeld",
+                                        "fFld", "fWon", "fLost", "fBeat", "fFall")]
     variables += [f"ref rS{u}" for u in range(len(UNITS))]
     variables += [f"ref r{kind}{k}" for kind in ("D", "M") for k in range(len(COMMANDS))]
     L = [f'let rS{u} := CompileScript "mf\\scout_{u}.txt"' for u in range(len(UNITS))]
     for k in range(len(COMMANDS)):
         L += [f'let rD{k} := CompileScript "mf\\decide_{k}.txt"', f'let rM{k} := CompileScript "mf\\pass_{k}.txt"']
     L.append(f'set fTick to {aux("_MF_Tick")}')
+    L += [f"call rM{k}" for k in range(len(COMMANDS))]
+    for f in CHAIN:
+        L += events(f)
     day = [put("_MF_Day", "(fTick + 4)")]
     for f in CHAIN:
-        day += [f'set fPool to {aux(f"_MF_Pool{f}")} + {DOCTRINE[f]["income"]}',
-                *when("fPool > 80", ["set fPool to 80"]), put(f"_MF_Pool{f}", "fPool")]
+        day += ledger(f)
     L += when(f'fTick >= {aux("_MF_Day")}', day)
-    L += [f"call rM{k}" for k in range(len(COMMANDS))]
     for f in CHAIN:
         council = [put(f"_MF_Next{f}", f"(fTick + {DOCTRINE[f]['council']})")]
         for k, (faction, *_) in enumerate(COMMANDS):
@@ -760,11 +955,17 @@ def patrol() -> str:
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
+    keys = ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")
+    variables += [f"float f{key}" for key in keys]
     L = [f'set c{f} to AuxVarGetFlt "*_MF_C{f}" 0 player' for f in FACTIONS]
     L.append('set fPhase to AuxVarGetFlt "_MF_Phase" 0 player')
     rows = "%r".join(f"{short}: %g" for short, *_ in FACTIONS.values())
     L.append(f'MessageBoxEx "MOJAVE FRONTLINES - phase %g (0 standstill, 1 skirmishes, 2 war)%r%r{rows}" fPhase '
              + " ".join(f"c{f}" for f in FACTIONS))
+    for f in CHAIN:
+        L += [f'set f{key} to AuxVarGetFlt "_MF_{key}{f}" 0 player' for key in keys]
+        L.append(f'MessageExAlt 12 "{FACTIONS[f][0]}: %g men at home, %g waiting, %g recruits%r'
+                 f'supplies %g, morale %g, places cut off %g, fallen %g" ' + " ".join(f"f{k}" for k in keys))
     return function(variables, L, "iKey")
 
 
@@ -800,6 +1001,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
+    "user_defined_functions/mf/routes.txt": routes,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     "user_defined_functions/mf/recall.txt": recall,
     "user_defined_functions/mf/patrol.txt": patrol,
@@ -814,7 +1016,8 @@ SCRIPTS = {
         "SetOnKeyDownEventHandler r0 1 65"]),        # 65 = F7
 }
 for _n, _slots in enumerate(chunks()):
-    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("place", place_chunk)):
+    for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("place", place_chunk),
+                          ("supply", supply_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
 if __name__ == "__main__":

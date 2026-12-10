@@ -142,7 +142,8 @@ class TestTheWarAsTheScriptsPlayIt(unittest.TestCase):
         start = len(Game().held(g.NCR))
         for seed in range(1, 7):
             war = Game(seed).play(60)
-            self.assertTrue(start * 0.4 <= len(war.held(g.NCR)) <= start * 1.2, (seed, len(war.held(g.NCR))))
+            floor = 0.4 if "Mojave Outpost" in war.held(g.NCR) else 0.2        # losing the gate is a disaster
+            self.assertTrue(start * floor <= len(war.held(g.NCR)) <= start * 1.2, (seed, len(war.held(g.NCR))))
             self.assertLessEqual(len(war.held(g.LEGION)), g.cap(g.LEGION), seed)
             self.assertIn("The Fort", war.held(g.LEGION))        # Caesar lives
             self.assertTrue(all(war.aux[f"_MF_G{i}"] >= 0 for i in range(len(g.REGIONS))), seed)
@@ -152,6 +153,60 @@ class TestTheWarAsTheScriptsPlayIt(unittest.TestCase):
         war.dead = {g.officer_form("Colonel Moore").split('"')[3]}
         war.play(20)
         self.assertTrue(war.said("Colonel Moore is dead"))
+
+
+class TestSupply(unittest.TestCase):
+    """Stores and supply routes, as the generated scripts play them."""
+
+    def at(self, name: str) -> int:
+        return g.INDEX[name]
+
+    def test_everyone_starts_supplied(self) -> None:
+        war = Game(1, phase=0).play(1)
+        self.assertEqual((war.aux["_MF_Cut1"], war.aux["_MF_Cut2"]), (0, 0))
+
+    def test_manpower_waits_for_the_war(self) -> None:
+        war = Game(1, phase=0).play(10)
+        self.assertGreaterEqual(war.aux["_MF_Man1"], g.RESOURCES[1]["manpower"])
+        self.assertEqual(war.aux["_MF_Wait1"] + war.aux["_MF_Pool1"], 0)
+
+    def test_the_outpost_is_the_only_way_in(self) -> None:
+        war = Game(1)
+        war.aux[f"_MF_O{self.at('Mojave Outpost')}"] = 2
+        war.aux["_MF_Sup1"] = 0
+        war.tick = 3
+        war.play(0)
+        war.step()
+        self.assertTrue(war.said("Mojave Outpost is lost, nothing gets in"))
+        self.assertGreaterEqual(war.aux["_MF_Man1"], g.RESOURCES[1]["manpower"])     # nobody comes through
+        self.assertEqual(war.aux[f"*_MF_X{self.at('Hoover Dam')}"], 1)              # and the whole army is cut off
+
+    def test_a_cut_road_starves_what_is_behind_it(self) -> None:
+        war = Game(1)
+        war.aux[f"_MF_O{self.at('188 Trading Post')}"] = 2
+        war.step()
+        cut = {r["name"] for i, r in enumerate(g.REGIONS) if war.aux[f"*_MF_X{i}"] == 1}
+        self.assertLessEqual({"Boulder City", "Hoover Dam", "HELIOS One"}, cut)
+        self.assertFalse({"Primm", "Camp McCarran"} & cut)
+
+    def test_stores_stay_in_bounds(self) -> None:
+        for seed in range(1, 5):
+            war = Game(seed)
+            for _ in range(60):
+                war.play(1)
+                for f in g.CHAIN:
+                    self.assertTrue(0 <= war.aux[f"_MF_Sup{f}"] <= g.SUPPLY_CAP, (seed, f, "supplies"))
+                    self.assertTrue(g.MORALE_FLOOR <= war.aux[f"_MF_Mor{f}"] <= 100, (seed, f, "morale"))
+                    for key in ("Man", "Wait", "Pool"):
+                        self.assertGreaterEqual(war.aux[f"_MF_{key}{f}"], 0, (seed, f, key))
+                    self.assertLessEqual(war.aux[f"_MF_Wait{f}"], g.WAIT_CAP)
+
+    def test_no_supplies_no_offensive(self) -> None:
+        war = Game(2)
+        for _ in range(40):
+            war.aux["_MF_Sup1"] = 0
+            war.step()
+        self.assertEqual(war.said("General Oliver orders Colonel Moore to attack"), 0)
 
 
 if __name__ == "__main__":

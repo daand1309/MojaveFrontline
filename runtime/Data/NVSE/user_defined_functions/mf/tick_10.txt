@@ -31,6 +31,12 @@ float o50
 float o51
 float o52
 float o53
+float fM
+float fWon
+float fLost1
+float fLost2
+float fFall1
+float fFall2
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -61,25 +67,25 @@ set o52 to AuxVarGetFlt "_MF_O52" 0 player
 set o53 to AuxVarGetFlt "_MF_O53" 0 player
 ; Remnants Bunker
 set fG to AuxVarGetFlt "_MF_G50" 0 player
-if fG < 16
+if fG < 16 && o50 != 1 && o50 != 2
   set fG to fG + 1
 endif
 AuxVarSetFlt "_MF_G50" fG 0 player
 ; REPCONN Test Site
 set fG to AuxVarGetFlt "_MF_G51" 0 player
-if fG < 16
+if fG < 16 && o51 != 1 && o51 != 2
   set fG to fG + 1
 endif
 AuxVarSetFlt "_MF_G51" fG 0 player
 ; Black Mountain
 set fG to AuxVarGetFlt "_MF_G52" 0 player
-if fG < 16
+if fG < 16 && o52 != 1 && o52 != 2
   set fG to fG + 1
 endif
 AuxVarSetFlt "_MF_G52" fG 0 player
 ; Camp Guardian
 set fG to AuxVarGetFlt "_MF_G53" 0 player
-if fG < 16
+if fG < 16 && o53 != 1 && o53 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L53" 0 player
@@ -139,8 +145,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z53" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q53" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o53 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o53 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o53 to iAtk
     AuxVarSetFlt "_MF_O53" iAtk 0 player
     AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
@@ -163,8 +181,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o53 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o53 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 53 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G53" fG 0 player
+AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + fLost1) 0 player
+AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall1) 0 player
+AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + fLost2) 0 player
+AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fFall2) 0 player
+AuxVarSetFlt "*_MF_Won2" (AuxVarGetFlt "*_MF_Won2" 0 player + fWon) 0 player
 end

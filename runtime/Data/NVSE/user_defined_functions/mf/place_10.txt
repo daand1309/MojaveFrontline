@@ -10,6 +10,15 @@ float fG
 float fZ
 float fAtk
 float fDef
+float fM
+float fT
+float fWin
+float fFail
+float fBuilt
+float fUnsent
+float fFoe
+float fLostA
+float fLostD
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -17,6 +26,10 @@ set fSay to AuxVarGetFlt "*_MF_Say" 0 player
 set fBt to AuxVarGetFlt "*_MF_Bt" 0 player
 set fFx to AuxVarGetFlt "*_MF_Fx" 0 player
 set fFac to AuxVarGetFlt "*_MF_Bf" 0 player
+set fWin to 0
+set fFail to 0
+set fBuilt to 0
+set fUnsent to 0
 ; Remnants Bunker
 if fSay == 51
   AuxVarSetFlt "*_MF_Say" 0 0 player
@@ -36,9 +49,14 @@ if fBt == 51
   else
     if fMen > 0
       set fAtk to fMen * AuxVarGetFlt "*_MF_Pw" 0 player * (80 + GetRandomPercent * 2 / 5) / 100
+      set fAtk to fAtk * (75 + AuxVarGetFlt "*_MF_Am" 0 player / 2) / 100
       set fZ to AuxVarGetFlt "_MF_Z50" 0 player
-      set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+      set fM to AuxVarGetFlt "*_MF_Q50" 0 player
+      set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+      set fFoe to fO
       if fAtk > fDef
+        set fWin to 1
+        set fLostD to fG
         AuxVarSetFlt "_MF_O50" fFac 0 player
         AuxVarSetFlt "_MF_L50" (fTick + 28) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
@@ -46,6 +64,7 @@ if fBt == 51
           set fG to 1
         endif
         AuxVarSetFlt "_MF_G50" fG 0 player
+        set fLostA to fMen - fG
         if fZ > 0
           AuxVarSetFlt "_MF_Z50" (fZ - 1) 0 player
         endif
@@ -58,12 +77,17 @@ if fBt == 51
         WriteStringToFile "mf_ops.log" 1 "tick %g: Remnants Bunker is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 50 1%r" fTick fFac
       else
+        set fFail to 1
+        set fLostD to fG
         set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100
         if fG < 4
           set fG to 4
         endif
+        set fLostD to fLostD - fG
         AuxVarSetFlt "_MF_G50" fG 0 player
-        AuxVarSetFlt "*_MF_Back" (fMen * (50 + GetRandomPercent / 5) / 100) 0 player
+        set fT to fMen * (50 + GetRandomPercent / 5) / 100
+        AuxVarSetFlt "*_MF_Back" fT 0 player
+        set fLostA to fMen - fT
         if fFac == 1
           MessageExAlt 6 "NCR is thrown back at Remnants Bunker"
         endif
@@ -85,12 +109,7 @@ if fFx == 51
       set fZ to AuxVarGetFlt "_MF_Z50" 0 player
       if fZ < 5
         AuxVarSetFlt "_MF_Z50" (fZ + 1) 0 player
-        if fFac == 1
-          AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - 10) 0 player
-        endif
-        if fFac == 2
-          AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - 10) 0 player
-        endif
+        set fBuilt to 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: Remnants Bunker is fortified%r" fTick
       endif
     else
@@ -98,11 +117,8 @@ if fFx == 51
       AuxVarSetFlt "_MF_G50" (fG + fMen) 0 player
     endif
   else
-    if fFac == 1 && fMen > 0
-      AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player + fMen) 0 player
-    endif
-    if fFac == 2 && fMen > 0
-      AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fMen) 0 player
+    if fMen > 0
+      set fUnsent to fMen
     endif
   endif
 endif
@@ -125,9 +141,14 @@ if fBt == 52
   else
     if fMen > 0
       set fAtk to fMen * AuxVarGetFlt "*_MF_Pw" 0 player * (80 + GetRandomPercent * 2 / 5) / 100
+      set fAtk to fAtk * (75 + AuxVarGetFlt "*_MF_Am" 0 player / 2) / 100
       set fZ to AuxVarGetFlt "_MF_Z51" 0 player
-      set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+      set fM to AuxVarGetFlt "*_MF_Q51" 0 player
+      set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+      set fFoe to fO
       if fAtk > fDef
+        set fWin to 1
+        set fLostD to fG
         AuxVarSetFlt "_MF_O51" fFac 0 player
         AuxVarSetFlt "_MF_L51" (fTick + 28) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
@@ -135,6 +156,7 @@ if fBt == 52
           set fG to 1
         endif
         AuxVarSetFlt "_MF_G51" fG 0 player
+        set fLostA to fMen - fG
         if fZ > 0
           AuxVarSetFlt "_MF_Z51" (fZ - 1) 0 player
         endif
@@ -147,12 +169,17 @@ if fBt == 52
         WriteStringToFile "mf_ops.log" 1 "tick %g: REPCONN Test Site is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 51 1%r" fTick fFac
       else
+        set fFail to 1
+        set fLostD to fG
         set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100
         if fG < 4
           set fG to 4
         endif
+        set fLostD to fLostD - fG
         AuxVarSetFlt "_MF_G51" fG 0 player
-        AuxVarSetFlt "*_MF_Back" (fMen * (50 + GetRandomPercent / 5) / 100) 0 player
+        set fT to fMen * (50 + GetRandomPercent / 5) / 100
+        AuxVarSetFlt "*_MF_Back" fT 0 player
+        set fLostA to fMen - fT
         if fFac == 1
           MessageExAlt 6 "NCR is thrown back at REPCONN Test Site"
         endif
@@ -174,12 +201,7 @@ if fFx == 52
       set fZ to AuxVarGetFlt "_MF_Z51" 0 player
       if fZ < 5
         AuxVarSetFlt "_MF_Z51" (fZ + 1) 0 player
-        if fFac == 1
-          AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - 10) 0 player
-        endif
-        if fFac == 2
-          AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - 10) 0 player
-        endif
+        set fBuilt to 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: REPCONN Test Site is fortified%r" fTick
       endif
     else
@@ -187,11 +209,8 @@ if fFx == 52
       AuxVarSetFlt "_MF_G51" (fG + fMen) 0 player
     endif
   else
-    if fFac == 1 && fMen > 0
-      AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player + fMen) 0 player
-    endif
-    if fFac == 2 && fMen > 0
-      AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fMen) 0 player
+    if fMen > 0
+      set fUnsent to fMen
     endif
   endif
 endif
@@ -214,9 +233,14 @@ if fBt == 53
   else
     if fMen > 0
       set fAtk to fMen * AuxVarGetFlt "*_MF_Pw" 0 player * (80 + GetRandomPercent * 2 / 5) / 100
+      set fAtk to fAtk * (75 + AuxVarGetFlt "*_MF_Am" 0 player / 2) / 100
       set fZ to AuxVarGetFlt "_MF_Z52" 0 player
-      set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+      set fM to AuxVarGetFlt "*_MF_Q52" 0 player
+      set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+      set fFoe to fO
       if fAtk > fDef
+        set fWin to 1
+        set fLostD to fG
         AuxVarSetFlt "_MF_O52" fFac 0 player
         AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
@@ -224,6 +248,7 @@ if fBt == 53
           set fG to 1
         endif
         AuxVarSetFlt "_MF_G52" fG 0 player
+        set fLostA to fMen - fG
         if fZ > 0
           AuxVarSetFlt "_MF_Z52" (fZ - 1) 0 player
         endif
@@ -236,12 +261,17 @@ if fBt == 53
         WriteStringToFile "mf_ops.log" 1 "tick %g: Black Mountain is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 52 1%r" fTick fFac
       else
+        set fFail to 1
+        set fLostD to fG
         set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100
         if fG < 4
           set fG to 4
         endif
+        set fLostD to fLostD - fG
         AuxVarSetFlt "_MF_G52" fG 0 player
-        AuxVarSetFlt "*_MF_Back" (fMen * (50 + GetRandomPercent / 5) / 100) 0 player
+        set fT to fMen * (50 + GetRandomPercent / 5) / 100
+        AuxVarSetFlt "*_MF_Back" fT 0 player
+        set fLostA to fMen - fT
         if fFac == 1
           MessageExAlt 6 "NCR is thrown back at Black Mountain"
         endif
@@ -263,12 +293,7 @@ if fFx == 53
       set fZ to AuxVarGetFlt "_MF_Z52" 0 player
       if fZ < 5
         AuxVarSetFlt "_MF_Z52" (fZ + 1) 0 player
-        if fFac == 1
-          AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - 10) 0 player
-        endif
-        if fFac == 2
-          AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - 10) 0 player
-        endif
+        set fBuilt to 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: Black Mountain is fortified%r" fTick
       endif
     else
@@ -276,11 +301,8 @@ if fFx == 53
       AuxVarSetFlt "_MF_G52" (fG + fMen) 0 player
     endif
   else
-    if fFac == 1 && fMen > 0
-      AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player + fMen) 0 player
-    endif
-    if fFac == 2 && fMen > 0
-      AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fMen) 0 player
+    if fMen > 0
+      set fUnsent to fMen
     endif
   endif
 endif
@@ -303,9 +325,14 @@ if fBt == 54
   else
     if fMen > 0
       set fAtk to fMen * AuxVarGetFlt "*_MF_Pw" 0 player * (80 + GetRandomPercent * 2 / 5) / 100
+      set fAtk to fAtk * (75 + AuxVarGetFlt "*_MF_Am" 0 player / 2) / 100
       set fZ to AuxVarGetFlt "_MF_Z53" 0 player
-      set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+      set fM to AuxVarGetFlt "*_MF_Q53" 0 player
+      set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+      set fFoe to fO
       if fAtk > fDef
+        set fWin to 1
+        set fLostD to fG
         AuxVarSetFlt "_MF_O53" fFac 0 player
         AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
@@ -313,6 +340,7 @@ if fBt == 54
           set fG to 1
         endif
         AuxVarSetFlt "_MF_G53" fG 0 player
+        set fLostA to fMen - fG
         if fZ > 0
           AuxVarSetFlt "_MF_Z53" (fZ - 1) 0 player
         endif
@@ -325,12 +353,17 @@ if fBt == 54
         WriteStringToFile "mf_ops.log" 1 "tick %g: Camp Guardian is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 53 1%r" fTick fFac
       else
+        set fFail to 1
+        set fLostD to fG
         set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100
         if fG < 4
           set fG to 4
         endif
+        set fLostD to fLostD - fG
         AuxVarSetFlt "_MF_G53" fG 0 player
-        AuxVarSetFlt "*_MF_Back" (fMen * (50 + GetRandomPercent / 5) / 100) 0 player
+        set fT to fMen * (50 + GetRandomPercent / 5) / 100
+        AuxVarSetFlt "*_MF_Back" fT 0 player
+        set fLostA to fMen - fT
         if fFac == 1
           MessageExAlt 6 "NCR is thrown back at Camp Guardian"
         endif
@@ -352,12 +385,7 @@ if fFx == 54
       set fZ to AuxVarGetFlt "_MF_Z53" 0 player
       if fZ < 5
         AuxVarSetFlt "_MF_Z53" (fZ + 1) 0 player
-        if fFac == 1
-          AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - 10) 0 player
-        endif
-        if fFac == 2
-          AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - 10) 0 player
-        endif
+        set fBuilt to 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: Camp Guardian is fortified%r" fTick
       endif
     else
@@ -365,12 +393,51 @@ if fFx == 54
       AuxVarSetFlt "_MF_G53" (fG + fMen) 0 player
     endif
   else
-    if fFac == 1 && fMen > 0
-      AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player + fMen) 0 player
-    endif
-    if fFac == 2 && fMen > 0
-      AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fMen) 0 player
+    if fMen > 0
+      set fUnsent to fMen
     endif
   endif
+endif
+if fFac == 1
+  if fWin == 1
+    AuxVarSetFlt "*_MF_Won1" (AuxVarGetFlt "*_MF_Won1" 0 player + 1) 0 player
+  endif
+  if fFail == 1
+    AuxVarSetFlt "*_MF_Beat1" (AuxVarGetFlt "*_MF_Beat1" 0 player + 1) 0 player
+  endif
+  if fWin == 1 || fFail == 1
+    AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fLostA) 0 player
+  endif
+  if fBuilt == 1
+    AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - 10) 0 player
+  endif
+  AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player + fUnsent) 0 player
+endif
+if fFoe == 1
+  if fWin == 1
+    AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + 1) 0 player
+  endif
+  AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fLostD) 0 player
+endif
+if fFac == 2
+  if fWin == 1
+    AuxVarSetFlt "*_MF_Won2" (AuxVarGetFlt "*_MF_Won2" 0 player + 1) 0 player
+  endif
+  if fFail == 1
+    AuxVarSetFlt "*_MF_Beat2" (AuxVarGetFlt "*_MF_Beat2" 0 player + 1) 0 player
+  endif
+  if fWin == 1 || fFail == 1
+    AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fLostA) 0 player
+  endif
+  if fBuilt == 1
+    AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - 10) 0 player
+  endif
+  AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fUnsent) 0 player
+endif
+if fFoe == 2
+  if fWin == 1
+    AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + 1) 0 player
+  endif
+  AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fLostD) 0 player
 endif
 end

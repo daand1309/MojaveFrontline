@@ -92,6 +92,18 @@ ref r88
 ref r89
 ref r90
 ref r91
+ref r92
+ref r93
+ref r94
+ref r95
+ref r96
+ref r97
+ref r98
+ref r99
+ref r100
+ref r101
+ref r102
+ref r103
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -137,53 +149,65 @@ let r41 := CompileScript "mf\place_7.txt"
 let r42 := CompileScript "mf\place_8.txt"
 let r43 := CompileScript "mf\place_9.txt"
 let r44 := CompileScript "mf\place_10.txt"
-let r45 := CompileScript "mf\scout_0.txt"
-let r46 := CompileScript "mf\scout_1.txt"
-let r47 := CompileScript "mf\scout_2.txt"
-let r48 := CompileScript "mf\scout_3.txt"
-let r49 := CompileScript "mf\scout_4.txt"
-let r50 := CompileScript "mf\scout_5.txt"
-let r51 := CompileScript "mf\scout_6.txt"
-let r52 := CompileScript "mf\scout_7.txt"
-let r53 := CompileScript "mf\scout_8.txt"
-let r54 := CompileScript "mf\scout_9.txt"
-let r55 := CompileScript "mf\scout_10.txt"
-let r56 := CompileScript "mf\scout_11.txt"
-let r57 := CompileScript "mf\scout_12.txt"
-let r58 := CompileScript "mf\act_0.txt"
-let r59 := CompileScript "mf\act_1.txt"
-let r60 := CompileScript "mf\act_2.txt"
-let r61 := CompileScript "mf\act_3.txt"
-let r62 := CompileScript "mf\act_4.txt"
-let r63 := CompileScript "mf\act_5.txt"
-let r64 := CompileScript "mf\act_6.txt"
-let r65 := CompileScript "mf\act_7.txt"
-let r66 := CompileScript "mf\act_8.txt"
-let r67 := CompileScript "mf\act_9.txt"
-let r68 := CompileScript "mf\act_10.txt"
-let r69 := CompileScript "mf\act_11.txt"
-let r70 := CompileScript "mf\act_12.txt"
-let r71 := CompileScript "mf\decide_0.txt"
-let r72 := CompileScript "mf\decide_1.txt"
-let r73 := CompileScript "mf\decide_2.txt"
-let r74 := CompileScript "mf\decide_3.txt"
-let r75 := CompileScript "mf\decide_4.txt"
-let r76 := CompileScript "mf\pass_0.txt"
-let r77 := CompileScript "mf\pass_1.txt"
-let r78 := CompileScript "mf\pass_2.txt"
-let r79 := CompileScript "mf\pass_3.txt"
-let r80 := CompileScript "mf\pass_4.txt"
-let r81 := CompileScript "mf\courier.txt"
-let r82 := CompileScript "mf\cmd_hq.txt"
-let r83 := CompileScript "mf\forts_0.txt"
-let r84 := CompileScript "mf\forts_1.txt"
-let r85 := CompileScript "mf\forts_2.txt"
-let r86 := CompileScript "mf\forts_3.txt"
-let r87 := CompileScript "mf\recall.txt"
-let r88 := CompileScript "mf\officers_0.txt"
-let r89 := CompileScript "mf\officers_1.txt"
-let r90 := CompileScript "mf\officers_2.txt"
-let r91 := CompileScript "mf\officers_3.txt"
+let r45 := CompileScript "mf\supply_0.txt"
+let r46 := CompileScript "mf\supply_1.txt"
+let r47 := CompileScript "mf\supply_2.txt"
+let r48 := CompileScript "mf\supply_3.txt"
+let r49 := CompileScript "mf\supply_4.txt"
+let r50 := CompileScript "mf\supply_5.txt"
+let r51 := CompileScript "mf\supply_6.txt"
+let r52 := CompileScript "mf\supply_7.txt"
+let r53 := CompileScript "mf\supply_8.txt"
+let r54 := CompileScript "mf\supply_9.txt"
+let r55 := CompileScript "mf\supply_10.txt"
+let r56 := CompileScript "mf\scout_0.txt"
+let r57 := CompileScript "mf\scout_1.txt"
+let r58 := CompileScript "mf\scout_2.txt"
+let r59 := CompileScript "mf\scout_3.txt"
+let r60 := CompileScript "mf\scout_4.txt"
+let r61 := CompileScript "mf\scout_5.txt"
+let r62 := CompileScript "mf\scout_6.txt"
+let r63 := CompileScript "mf\scout_7.txt"
+let r64 := CompileScript "mf\scout_8.txt"
+let r65 := CompileScript "mf\scout_9.txt"
+let r66 := CompileScript "mf\scout_10.txt"
+let r67 := CompileScript "mf\scout_11.txt"
+let r68 := CompileScript "mf\scout_12.txt"
+let r69 := CompileScript "mf\act_0.txt"
+let r70 := CompileScript "mf\act_1.txt"
+let r71 := CompileScript "mf\act_2.txt"
+let r72 := CompileScript "mf\act_3.txt"
+let r73 := CompileScript "mf\act_4.txt"
+let r74 := CompileScript "mf\act_5.txt"
+let r75 := CompileScript "mf\act_6.txt"
+let r76 := CompileScript "mf\act_7.txt"
+let r77 := CompileScript "mf\act_8.txt"
+let r78 := CompileScript "mf\act_9.txt"
+let r79 := CompileScript "mf\act_10.txt"
+let r80 := CompileScript "mf\act_11.txt"
+let r81 := CompileScript "mf\act_12.txt"
+let r82 := CompileScript "mf\decide_0.txt"
+let r83 := CompileScript "mf\decide_1.txt"
+let r84 := CompileScript "mf\decide_2.txt"
+let r85 := CompileScript "mf\decide_3.txt"
+let r86 := CompileScript "mf\decide_4.txt"
+let r87 := CompileScript "mf\pass_0.txt"
+let r88 := CompileScript "mf\pass_1.txt"
+let r89 := CompileScript "mf\pass_2.txt"
+let r90 := CompileScript "mf\pass_3.txt"
+let r91 := CompileScript "mf\pass_4.txt"
+let r92 := CompileScript "mf\courier.txt"
+let r93 := CompileScript "mf\routes.txt"
+let r94 := CompileScript "mf\cmd_hq.txt"
+let r95 := CompileScript "mf\forts_0.txt"
+let r96 := CompileScript "mf\forts_1.txt"
+let r97 := CompileScript "mf\forts_2.txt"
+let r98 := CompileScript "mf\forts_3.txt"
+let r99 := CompileScript "mf\recall.txt"
+let r100 := CompileScript "mf\officers_0.txt"
+let r101 := CompileScript "mf\officers_1.txt"
+let r102 := CompileScript "mf\officers_2.txt"
+let r103 := CompileScript "mf\officers_3.txt"
 set iGood to 0
 if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19
   set iGood to iGood + 1
@@ -197,10 +221,13 @@ endif
 if r60 && r61 && r62 && r63 && r64 && r65 && r66 && r67 && r68 && r69 && r70 && r71 && r72 && r73 && r74 && r75 && r76 && r77 && r78 && r79
   set iGood to iGood + 1
 endif
-if r80 && r81 && r82 && r83 && r84 && r85 && r86 && r87 && r88 && r89 && r90 && r91
+if r80 && r81 && r82 && r83 && r84 && r85 && r86 && r87 && r88 && r89 && r90 && r91 && r92 && r93 && r94 && r95 && r96 && r97 && r98 && r99
   set iGood to iGood + 1
 endif
-if iGood == 5
+if r100 && r101 && r102 && r103
+  set iGood to iGood + 1
+endif
+if iGood == 6
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
   AuxVarSetFlt "*_MF_Hello" 1 0 player
   AuxVarSetFlt "_MF_Phase" 0 0 player

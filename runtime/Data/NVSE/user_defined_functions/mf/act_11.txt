@@ -44,6 +44,8 @@ float fPool
 float fSent
 float fBest
 float fKeep
+float fSup
+float fMor
 
 begin function {}
 let rP0 := CompileScript "mf\place_0.txt"
@@ -85,56 +87,135 @@ if GetRandomPercent * 2 > 190
   set fBotch to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea botches the order%r" fTick
 endif
-if o27 == 2 || o28 == 2 || o32 == 2
+if o27 == 2 || o28 == 2 || o32 == 2 || (fAct == 2 && (fPlace == 27))
   if fAct == 2
-    set fForce to 0
-    if o27 == 2 && g27 > 8
-      set fSpare to g27 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+    if fPlace == 27
+      set fForce to 0
+      if o27 == 2 && g27 > 16
+        set fSpare to g27 - 16
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
-    endif
-    if o28 == 2 && g28 > 8
-      set fSpare to g28 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+      if o28 == 2 && g28 > 8
+        set fSpare to g28 - 8
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
-    endif
-    if o32 == 2 && g32 > 8
-      set fSpare to g32 - 8
-      if fBotch == 1
-        set fSpare to fSpare / 2
+      if o32 == 2 && g32 > 8
+        set fSpare to g32 - 8
+        if fBotch == 1
+          set fSpare to fSpare / 2
+        endif
+        set fForce to fForce + fSpare
+        AuxVarSetFlt "_MF_G32" (g32 - fSpare) 0 player
       endif
-      set fForce to fForce + fSpare
-      AuxVarSetFlt "_MF_G32" (g32 - fSpare) 0 player
-    endif
-    AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
-    AuxVarSetFlt "*_MF_Men" fForce 0 player
-    AuxVarSetFlt "*_MF_Back" 0 0 player
-    AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P2" 0 player / 42) 0 player
-    call rP0
-    call rP1
-    call rP3
-    call rP4
-    call rP5
-    call rP6
-    call rP10
-    set fBack to AuxVarGetFlt "*_MF_Back" 0 player
-    if fBack > 0 && o27 == 2
-      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
-      set fBack to 0
-    endif
-    if fBack > 0 && o28 == 2
-      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
-      set fBack to 0
-    endif
-    if fBack > 0 && o32 == 2
-      AuxVarSetFlt "_MF_G32" (AuxVarGetFlt "_MF_G32" 0 player + fBack) 0 player
-      set fBack to 0
+      if fPlace == 27
+        set fSent to AuxVarGetFlt "_MF_Wait2" 0 player + AuxVarGetFlt "_MF_Pool2" 0 player
+        set fForce to fForce + fSent
+        AuxVarSetFlt "_MF_Wait2" 0 0 player
+        AuxVarSetFlt "_MF_Pool2" 0 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Dead Sea to reopen the road%r" fTick fSent
+      endif
+      AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
+      AuxVarSetFlt "*_MF_Men" fForce 0 player
+      AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P2" 0 player / 42) 0 player
+      AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor2" 0 player 0 player
+      call rP0
+      call rP1
+      call rP3
+      call rP4
+      call rP5
+      call rP6
+      call rP10
+      set fBack to AuxVarGetFlt "*_MF_Back" 0 player
+      if fBack > 0 && o27 == 2
+        AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+      if fBack > 0 && o28 == 2
+        AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+      if fBack > 0 && o32 == 2
+        AuxVarSetFlt "_MF_G32" (AuxVarGetFlt "_MF_G32" 0 player + fBack) 0 player
+        set fBack to 0
+      endif
+    else
+      set fSup to AuxVarGetFlt "_MF_Sup2" 0 player
+      set fMor to AuxVarGetFlt "_MF_Mor2" 0 player
+      if fSup < 40
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea has no supplies to attack with%r" fTick
+      else
+        if GetRandomPercent < fMor + 25
+          AuxVarSetFlt "_MF_Sup2" (AuxVarGetFlt "_MF_Sup2" 0 player - 40) 0 player
+          set fForce to 0
+          if o27 == 2 && g27 > 16
+            set fSpare to g27 - 16
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G27" (g27 - fSpare) 0 player
+          endif
+          if o28 == 2 && g28 > 8
+            set fSpare to g28 - 8
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G28" (g28 - fSpare) 0 player
+          endif
+          if o32 == 2 && g32 > 8
+            set fSpare to g32 - 8
+            if fBotch == 1
+              set fSpare to fSpare / 2
+            endif
+            set fForce to fForce + fSpare
+            AuxVarSetFlt "_MF_G32" (g32 - fSpare) 0 player
+          endif
+          if fPlace == 27
+            set fSent to AuxVarGetFlt "_MF_Wait2" 0 player + AuxVarGetFlt "_MF_Pool2" 0 player
+            set fForce to fForce + fSent
+            AuxVarSetFlt "_MF_Wait2" 0 0 player
+            AuxVarSetFlt "_MF_Pool2" 0 0 player
+            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Dead Sea to reopen the road%r" fTick fSent
+          endif
+          AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
+          AuxVarSetFlt "*_MF_Men" fForce 0 player
+          AuxVarSetFlt "*_MF_Back" 0 0 player
+          AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P2" 0 player / 42) 0 player
+          AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor2" 0 player 0 player
+          call rP0
+          call rP1
+          call rP3
+          call rP4
+          call rP5
+          call rP6
+          call rP10
+          set fBack to AuxVarGetFlt "*_MF_Back" 0 player
+          if fBack > 0 && o27 == 2
+            AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+          if fBack > 0 && o28 == 2
+            AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+          if fBack > 0 && o32 == 2
+            AuxVarSetFlt "_MF_G32" (AuxVarGetFlt "_MF_G32" 0 player + fBack) 0 player
+            set fBack to 0
+          endif
+        else
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea's company refuses to move%r" fTick
+        endif
+      endif
     endif
   endif
   if fAct == 1
@@ -212,6 +293,19 @@ if o27 == 2 || o28 == 2 || o32 == 2
       endif
     endif
     set fPool to AuxVarGetFlt "_MF_Pool2" 0 player
+    set fKeep to 0
+    if fPlace == 27 && AuxVarGetFlt "*_MF_X27" 0 player == 1
+      set fKeep to 1
+    endif
+    if fPlace == 28 && AuxVarGetFlt "*_MF_X28" 0 player == 1
+      set fKeep to 1
+    endif
+    if fPlace == 32 && AuxVarGetFlt "*_MF_X32" 0 player == 1
+      set fKeep to 1
+    endif
+    if fKeep == 1
+      set fPool to 0
+    endif
     set fSent to 8
     if fShort > fSent
       set fSent to fShort
@@ -219,9 +313,9 @@ if o27 == 2 || o28 == 2 || o32 == 2
     if fSent > fPool
       set fSent to fPool
     endif
-    AuxVarSetFlt "_MF_Pool2" (fPool - fSent) 0 player
+    AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player - fSent) 0 player
     if o27 == 2 && fPlace != 27
-      set fKeep to 8
+      set fKeep to 16
       if h27 > fKeep
         set fKeep to h27
       endif
@@ -262,9 +356,10 @@ if o27 == 2 || o28 == 2 || o32 == 2
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sends %g men forward%r" fTick fSent
   endif
   if fAct == 3
-    if fBotch == 1 || AuxVarGetFlt "_MF_Pool2" 0 player < 10
+    if fBotch == 1 || AuxVarGetFlt "_MF_Pool2" 0 player < 10 || AuxVarGetFlt "_MF_Sup2" 0 player < 60
       WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea gets no fortifying done%r" fTick
     else
+      AuxVarSetFlt "_MF_Sup2" (AuxVarGetFlt "_MF_Sup2" 0 player - 20) 0 player
       AuxVarSetFlt "*_MF_Fx" (fPlace + 1) 0 player
       AuxVarSetFlt "*_MF_Add" -1 0 player
       call rP0

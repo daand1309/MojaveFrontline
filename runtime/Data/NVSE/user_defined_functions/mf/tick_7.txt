@@ -34,6 +34,12 @@ float o47
 float o48
 float o50
 float o51
+float fM
+float fWon
+float fLost1
+float fLost2
+float fFall1
+float fFall2
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -67,7 +73,7 @@ set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 ; Freeside's East Gate
 set fG to AuxVarGetFlt "_MF_G35" 0 player
-if fG < 16
+if fG < 16 && o35 != 1 && o35 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L35" 0 player
@@ -139,8 +145,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z35" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q35" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o35 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o35 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o35 to iAtk
     AuxVarSetFlt "_MF_O35" iAtk 0 player
     AuxVarSetFlt "_MF_L35" (fTick + 28) 0 player
@@ -163,13 +181,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o35 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o35 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 35 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G35" fG 0 player
 ; Goodsprings
 set fG to AuxVarGetFlt "_MF_G36" 0 player
-if fG < 16
+if fG < 16 && o36 != 1 && o36 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L36" 0 player
@@ -229,8 +253,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z36" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q36" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o36 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o36 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o36 to iAtk
     AuxVarSetFlt "_MF_O36" iAtk 0 player
     AuxVarSetFlt "_MF_L36" (fTick + 28) 0 player
@@ -253,13 +289,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o36 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o36 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 36 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G36" fG 0 player
 ; Red Rock Drug Lab
 set fG to AuxVarGetFlt "_MF_G37" 0 player
-if fG < 16
+if fG < 16 && o37 != 1 && o37 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L37" 0 player
@@ -331,8 +373,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z37" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q37" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o37 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o37 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o37 to iAtk
     AuxVarSetFlt "_MF_O37" iAtk 0 player
     AuxVarSetFlt "_MF_L37" (fTick + 28) 0 player
@@ -355,13 +409,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o37 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o37 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 37 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G37" fG 0 player
 ; Vault 19
 set fG to AuxVarGetFlt "_MF_G38" 0 player
-if fG < 16
+if fG < 16 && o38 != 1 && o38 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L38" 0 player
@@ -421,8 +481,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z38" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q38" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o38 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o38 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o38 to iAtk
     AuxVarSetFlt "_MF_O38" iAtk 0 player
     AuxVarSetFlt "_MF_L38" (fTick + 28) 0 player
@@ -445,13 +517,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o38 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o38 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 38 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G38" fG 0 player
 ; NCR Correctional Facility
 set fG to AuxVarGetFlt "_MF_G39" 0 player
-if fG < 16
+if fG < 16 && o39 != 1 && o39 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L39" 0 player
@@ -547,8 +625,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z39" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q39" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o39 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o39 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o39 to iAtk
     AuxVarSetFlt "_MF_O39" iAtk 0 player
     AuxVarSetFlt "_MF_L39" (fTick + 28) 0 player
@@ -571,8 +661,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o39 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o39 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 39 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G39" fG 0 player
+AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + fLost1) 0 player
+AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall1) 0 player
+AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + fLost2) 0 player
+AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fFall2) 0 player
+AuxVarSetFlt "*_MF_Won2" (AuxVarGetFlt "*_MF_Won2" 0 player + fWon) 0 player
 end

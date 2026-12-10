@@ -14,6 +14,13 @@ float c10
 float c11
 float c12
 float c13
+float fMan
+float fWait
+float fPool
+float fSup
+float fMor
+float fCut
+float fDead
 
 begin function {iKey}
 set c1 to AuxVarGetFlt "*_MF_C1" 0 player
@@ -31,4 +38,20 @@ set c12 to AuxVarGetFlt "*_MF_C12" 0 player
 set c13 to AuxVarGetFlt "*_MF_C13" 0 player
 set fPhase to AuxVarGetFlt "_MF_Phase" 0 player
 MessageBoxEx "MOJAVE FRONTLINES - phase %g (0 standstill, 1 skirmishes, 2 war)%r%rNCR: %g%rLegion: %g%rHouse: %g%rKhans: %g%rBoomers: %g%rIndependent: %g%rPowder Gangers: %g%rFiends: %g%rBrotherhood: %g%rFollowers: %g%rRemnants: %g%rBright: %g%rUtobitha: %g" fPhase c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13
+set fMan to AuxVarGetFlt "_MF_Man1" 0 player
+set fWait to AuxVarGetFlt "_MF_Wait1" 0 player
+set fPool to AuxVarGetFlt "_MF_Pool1" 0 player
+set fSup to AuxVarGetFlt "_MF_Sup1" 0 player
+set fMor to AuxVarGetFlt "_MF_Mor1" 0 player
+set fCut to AuxVarGetFlt "_MF_Cut1" 0 player
+set fDead to AuxVarGetFlt "_MF_Dead1" 0 player
+MessageExAlt 12 "NCR: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g" fMan fWait fPool fSup fMor fCut fDead
+set fMan to AuxVarGetFlt "_MF_Man2" 0 player
+set fWait to AuxVarGetFlt "_MF_Wait2" 0 player
+set fPool to AuxVarGetFlt "_MF_Pool2" 0 player
+set fSup to AuxVarGetFlt "_MF_Sup2" 0 player
+set fMor to AuxVarGetFlt "_MF_Mor2" 0 player
+set fCut to AuxVarGetFlt "_MF_Cut2" 0 player
+set fDead to AuxVarGetFlt "_MF_Dead2" 0 player
+MessageExAlt 12 "Legion: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g" fMan fWait fPool fSup fMor fCut fDead
 end

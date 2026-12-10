@@ -32,14 +32,33 @@ if fE >= 0 && fD > fShort
   set fCo to 1
   set fPlace to fE
 endif
-if fShort > 0
-  set fAct to 1
-endif
 set fFree to AuxVarGetFlt "_MF_Phase" 0 player
 if fFree > 0
   set fFree to 1
 endif
 if AuxVarGetFlt "*_MF_P1" 0 player <= 0
+  set fFree to 0
+endif
+set fE to AuxVarGetFlt "*_MF_R9T" 0 player
+set fD to AuxVarGetFlt "*_MF_R9S" 0 player + AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+set fC to AuxVarGetFlt "*_MF_R9C" 0 player
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R9L" 0 player == 1 && fE >= 0 && fD >= fC
+  set fAct to 2
+  set fCo to 0
+  set fPlace to fE
+endif
+set fE to AuxVarGetFlt "*_MF_R10T" 0 player
+set fD to AuxVarGetFlt "*_MF_R10S" 0 player + AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+set fC to AuxVarGetFlt "*_MF_R10C" 0 player
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R10L" 0 player == 1 && fE >= 0 && fD >= fC
+  set fAct to 2
+  set fCo to 1
+  set fPlace to fE
+endif
+if fAct == 0 && fShort > 0
+  set fAct to 1
+endif
+if AuxVarGetFlt "_MF_Sup1" 0 player < 40 || AuxVarGetFlt "_MF_Mor1" 0 player < 35
   set fFree to 0
 endif
 if AuxVarGetFlt "_MF_S0St" 0 player > 0 && AuxVarGetFlt "_MF_S0Act" 0 player == 2

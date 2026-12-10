@@ -28,6 +28,9 @@ float fCost
 float fC
 float fOk
 float fZ
+float fW
+float fBestW
+float fRoad
 float h2
 float h22
 float h32
@@ -59,6 +62,8 @@ set fExp to -1
 set fShort to -999
 set fTgt to -1
 set fCost to 99999
+set fBestW to 99999
+set fRoad to 0
 set h2 to 0
 if o22 == 2 || o22 == 4 || o22 == 7 || o22 == 8
   if g22 > h2
@@ -140,9 +145,12 @@ if o2 == 0 || o2 == 2 || o2 == 4 || o2 == 7 || o2 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L2" 0 player
     set fZ to AuxVarGetFlt "_MF_Z2" 0 player
     set fC to g2 * (1 + fZ * 0.18)
-    if fC < fCost
+    set fW to fC * 0.5
+    if fW < fBestW
+      set fBestW to fW
       set fCost to fC
       set fTgt to 2
+      set fRoad to 0
     endif
   endif
 endif
@@ -152,9 +160,12 @@ if o22 == 0 || o22 == 2 || o22 == 4 || o22 == 7 || o22 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L22" 0 player
     set fZ to AuxVarGetFlt "_MF_Z22" 0 player
     set fC to g22 * (1 + fZ * 0.18)
-    if fC < fCost
+    set fW to fC * 0.5
+    if fW < fBestW
+      set fBestW to fW
       set fCost to fC
       set fTgt to 22
+      set fRoad to 0
     endif
   endif
 endif
@@ -170,9 +181,12 @@ if o30 == 0 || o30 == 2 || o30 == 4 || o30 == 7 || o30 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L30" 0 player
     set fZ to AuxVarGetFlt "_MF_Z30" 0 player
     set fC to g30 * (1 + fZ * 0.18)
-    if fC < fCost
+    set fW to fC * 1
+    if fW < fBestW
+      set fBestW to fW
       set fCost to fC
       set fTgt to 30
+      set fRoad to 0
     endif
   endif
 endif
@@ -185,9 +199,12 @@ if o31 == 0 || o31 == 2 || o31 == 4 || o31 == 7 || o31 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L31" 0 player
     set fZ to AuxVarGetFlt "_MF_Z31" 0 player
     set fC to g31 * (1 + fZ * 0.18)
-    if fC < fCost
+    set fW to fC * 1
+    if fW < fBestW
+      set fBestW to fW
       set fCost to fC
       set fTgt to 31
+      set fRoad to 0
     endif
   endif
 endif
@@ -197,9 +214,12 @@ if o32 == 0 || o32 == 2 || o32 == 4 || o32 == 7 || o32 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L32" 0 player
     set fZ to AuxVarGetFlt "_MF_Z32" 0 player
     set fC to g32 * (1 + fZ * 0.18)
-    if fC < fCost
+    set fW to fC * 1
+    if fW < fBestW
+      set fBestW to fW
       set fCost to fC
       set fTgt to 32
+      set fRoad to 0
     endif
   endif
 endif
@@ -208,4 +228,5 @@ AuxVarSetFlt "*_MF_R8E" fExp 0 player
 AuxVarSetFlt "*_MF_R8D" fShort 0 player
 AuxVarSetFlt "*_MF_R8T" fTgt 0 player
 AuxVarSetFlt "*_MF_R8C" fCost 0 player
+AuxVarSetFlt "*_MF_R8L" fRoad 0 player
 end

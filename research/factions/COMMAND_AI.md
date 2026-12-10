@@ -43,8 +43,27 @@ holds: those are its objectives.
 - Differences from the reference: garrisons still refill slowly to their starting size, the Legion also sends
   small raiding parties (8% of the old raid chance), and the Khans, Powder Gangers and Fiends raid as before.
 
-Run headlessly over 60 days of open war (seeds 1-12), the NCR goes from 22 places to 10-19 and the Legion from 7
-to 7-14. These numbers come from `tests/obscript.py`, not from the game.
+## Stores and supply routes (NCR and Legion)
+
+| Store | How it moves |
+|---|---|
+| Manpower at home | NCR 600, +4 a day. Nobody is called up until the war leaves standstill |
+| Waiting at the gate | New men arrive here (at most 60). NCR gate: **Mojave Outpost**. Legion gate: The Fort |
+| Recruits | Men who reached the depot (Camp McCarran) and can be sent to a company; at most 80 |
+| Supplies | Arrive through the gate, less for every place cut off; eaten daily; attacking costs 40, fortifying 20 |
+| Morale | +4 a victory, -5 a lost place, -4 a repulse; falls when supplies run out or many places are cut off |
+
+- **Supply routes** run outward from the gate (`ROUTES` in `tools/gen_runtime.py`). Lose a place on one and
+  everything past it is cut off: no refill, no recruits, weaker defence.
+- **Morale check:** a company ordered to attack can refuse to move. Morale also weighs on every fight.
+- **The leader manages:** no offensive below 40 supplies or 35 morale, a reserve is kept back before
+  fortifying, the road home (Mojave Outpost, Primm, Sloan, McCarran) stays fully garrisoned and dug in, and
+  retaking it comes before anything else, using the men stuck at the gate.
+- F10 shows each army's stores; the dashboard draws the routes (red where cut).
+
+Headless runs of open war over 60 days (24 seeds): the NCR ends with 9-19 of its 22 places (typically 16) and
+the Legion goes from 7 to 8-18. These numbers
+come from `tests/obscript.py`, not from the game.
 
 ## Not done
 

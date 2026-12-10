@@ -25,6 +25,12 @@ float o19
 float o28
 float o49
 float o52
+float fM
+float fWon
+float fLost1
+float fLost2
+float fFall1
+float fFall2
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -49,7 +55,7 @@ set o49 to AuxVarGetFlt "_MF_O49" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
 ; 188 Trading Post
 set fG to AuxVarGetFlt "_MF_G15" 0 player
-if fG < 16
+if fG < 16 && o15 != 1 && o15 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L15" 0 player
@@ -133,8 +139,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z15" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q15" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o15 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o15 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o15 to iAtk
     AuxVarSetFlt "_MF_O15" iAtk 0 player
     AuxVarSetFlt "_MF_L15" (fTick + 28) 0 player
@@ -157,13 +175,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o15 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o15 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 15 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G15" fG 0 player
 ; Boulder City
 set fG to AuxVarGetFlt "_MF_G16" 0 player
-if fG < 16
+if fG < 16 && o16 != 1 && o16 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L16" 0 player
@@ -247,8 +271,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z16" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q16" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o16 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o16 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o16 to iAtk
     AuxVarSetFlt "_MF_O16" iAtk 0 player
     AuxVarSetFlt "_MF_L16" (fTick + 28) 0 player
@@ -271,13 +307,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o16 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o16 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 16 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G16" fG 0 player
 ; Ranger Station Delta
 set fG to AuxVarGetFlt "_MF_G17" 0 player
-if fG < 16
+if fG < 16 && o17 != 1 && o17 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L17" 0 player
@@ -349,8 +391,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z17" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q17" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o17 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o17 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o17 to iAtk
     AuxVarSetFlt "_MF_O17" iAtk 0 player
     AuxVarSetFlt "_MF_L17" (fTick + 28) 0 player
@@ -373,13 +427,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o17 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o17 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 17 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G17" fG 0 player
 ; HELIOS One
 set fG to AuxVarGetFlt "_MF_G18" 0 player
-if fG < 16
+if fG < 16 && o18 != 1 && o18 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L18" 0 player
@@ -439,8 +499,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z18" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q18" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o18 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o18 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o18 to iAtk
     AuxVarSetFlt "_MF_O18" iAtk 0 player
     AuxVarSetFlt "_MF_L18" (fTick + 28) 0 player
@@ -463,13 +535,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o18 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o18 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 18 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G18" fG 0 player
 ; El Dorado Substation
 set fG to AuxVarGetFlt "_MF_G19" 0 player
-if fG < 16
+if fG < 16 && o19 != 1 && o19 != 2
   set fG to fG + 1
 endif
 set fLock to AuxVarGetFlt "_MF_L19" 0 player
@@ -529,8 +607,20 @@ if iAtk > 0
     set fAtk to p8 * (50 + GetRandomPercent) / 100
   endif
   set fZ to AuxVarGetFlt "_MF_Z19" 0 player
-  set fDef to fG * (1 + fZ * 0.18) * (90 + GetRandomPercent / 5) / 100
+  set fM to AuxVarGetFlt "*_MF_Q19" 0 player
+  set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
   if fAtk > fDef
+    if o19 == 1
+      set fLost1 to fLost1 + 1
+      set fFall1 to fFall1 + fG
+    endif
+    if o19 == 2
+      set fLost2 to fLost2 + 1
+      set fFall2 to fFall2 + fG
+    endif
+    if iAtk == 2
+      set fWon to fWon + 1
+    endif
     set o19 to iAtk
     AuxVarSetFlt "_MF_O19" iAtk 0 player
     AuxVarSetFlt "_MF_L19" (fTick + 28) 0 player
@@ -553,8 +643,19 @@ if iAtk > 0
     if fG < 4
       set fG to 4
     endif
+    if o19 == 1
+      set fFall1 to fFall1 + 4
+    endif
+    if o19 == 2
+      set fFall2 to fFall2 + 4
+    endif
     WriteStringToFile "mf_war.log" 1 "%g %g 19 0%r" fTick iAtk
   endif
 endif
 AuxVarSetFlt "_MF_G19" fG 0 player
+AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + fLost1) 0 player
+AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall1) 0 player
+AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + fLost2) 0 player
+AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fFall2) 0 player
+AuxVarSetFlt "*_MF_Won2" (AuxVarGetFlt "*_MF_Won2" 0 player + fWon) 0 player
 end
