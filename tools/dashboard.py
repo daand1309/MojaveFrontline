@@ -86,6 +86,9 @@ def page() -> str:
             who = ", ".join(sorted({n for n, _ in LEADERS.get(place["hq"], [])})) or "headquarters"
             svg.append(f'<path d="M{x + 8} {y - 4}v-24h20l-6 7 6 7h-20" fill="{COLOR[place["hq"]]}" stroke="#fff">'
                        f'<title>{FACTIONS[place["hq"]][0]} HQ: {html.escape(who)}</title></path>')
+        if place["cp"]:
+            svg.append(f'<rect x="{x - 15}" y="{y - 15}" width="30" height="30" fill="none" stroke="#fff" '
+                       f'stroke-width="2" stroke-dasharray="5 3"><title>checkpoint: {name}</title></rect>')
         if owner and FACTIONS[owner][1]:
             svg.append(f'<image href="/icon/{owner}.png" x="{x - 9}" y="{y - 9}" width="18" height="18"/>')
         svg.append(f'<text x="{x}" y="{y + 22}" fill="{COLOR[owner]}">{name}</text>')

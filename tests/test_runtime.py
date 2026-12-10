@@ -21,6 +21,9 @@ class TestGeneratedScripts(unittest.TestCase):
                 # compiled scripts are capped at 16 KB; 24 KB of source stays well below that
                 self.assertLess(len(text), 24000, name)
 
+    def test_checkpoints_marked(self) -> None:
+        self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
+
     def test_places_are_connected_and_first_slots_unchanged(self) -> None:
         self.assertEqual(g.REGIONS[0]["name"], "Primm")
         self.assertEqual(g.REGIONS[9]["name"], "Hoover Dam")

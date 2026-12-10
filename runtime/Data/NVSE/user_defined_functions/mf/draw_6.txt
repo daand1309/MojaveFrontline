@@ -278,55 +278,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] Freeside's East Gate"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Freeside's East Gate"
+  rM.SetMapMarkerName "[NCR CP] Freeside's East Gate"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Freeside's East Gate"
+  rM.SetMapMarkerName "[Legion CP] Freeside's East Gate"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] Freeside's East Gate"
+  rM.SetMapMarkerName "[House CP] Freeside's East Gate"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Freeside's East Gate"
+  rM.SetMapMarkerName "[Khans CP] Freeside's East Gate"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Freeside's East Gate"
+  rM.SetMapMarkerName "[Boomers CP] Freeside's East Gate"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] Freeside's East Gate"
+  rM.SetMapMarkerName "[Independent CP] Freeside's East Gate"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Freeside's East Gate"
+  rM.SetMapMarkerName "[Powder Gangers CP] Freeside's East Gate"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] Freeside's East Gate"
+  rM.SetMapMarkerName "[Fiends CP] Freeside's East Gate"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Freeside's East Gate"
+  rM.SetMapMarkerName "[Brotherhood CP] Freeside's East Gate"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Freeside's East Gate"
+  rM.SetMapMarkerName "[Followers CP] Freeside's East Gate"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Freeside's East Gate"
+  rM.SetMapMarkerName "[Remnants CP] Freeside's East Gate"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] Freeside's East Gate"
+  rM.SetMapMarkerName "[Bright CP] Freeside's East Gate"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Freeside's East Gate"
+  rM.SetMapMarkerName "[Utobitha CP] Freeside's East Gate"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 34 %g %g%r" fO fG

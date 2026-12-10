@@ -38,55 +38,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] 188 Trading Post"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] 188 Trading Post"
+  rM.SetMapMarkerName "[NCR CP] 188 Trading Post"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] 188 Trading Post"
+  rM.SetMapMarkerName "[Legion CP] 188 Trading Post"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] 188 Trading Post"
+  rM.SetMapMarkerName "[House CP] 188 Trading Post"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] 188 Trading Post"
+  rM.SetMapMarkerName "[Khans CP] 188 Trading Post"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] 188 Trading Post"
+  rM.SetMapMarkerName "[Boomers CP] 188 Trading Post"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] 188 Trading Post"
+  rM.SetMapMarkerName "[Independent CP] 188 Trading Post"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] 188 Trading Post"
+  rM.SetMapMarkerName "[Powder Gangers CP] 188 Trading Post"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] 188 Trading Post"
+  rM.SetMapMarkerName "[Fiends CP] 188 Trading Post"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] 188 Trading Post"
+  rM.SetMapMarkerName "[Brotherhood CP] 188 Trading Post"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] 188 Trading Post"
+  rM.SetMapMarkerName "[Followers CP] 188 Trading Post"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] 188 Trading Post"
+  rM.SetMapMarkerName "[Remnants CP] 188 Trading Post"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] 188 Trading Post"
+  rM.SetMapMarkerName "[Bright CP] 188 Trading Post"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] 188 Trading Post"
+  rM.SetMapMarkerName "[Utobitha CP] 188 Trading Post"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 15 %g %g%r" fO fG
@@ -98,55 +98,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] Boulder City"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Boulder City"
+  rM.SetMapMarkerName "[NCR CP] Boulder City"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Boulder City"
+  rM.SetMapMarkerName "[Legion CP] Boulder City"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] Boulder City"
+  rM.SetMapMarkerName "[House CP] Boulder City"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Boulder City"
+  rM.SetMapMarkerName "[Khans CP] Boulder City"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Boulder City"
+  rM.SetMapMarkerName "[Boomers CP] Boulder City"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] Boulder City"
+  rM.SetMapMarkerName "[Independent CP] Boulder City"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Boulder City"
+  rM.SetMapMarkerName "[Powder Gangers CP] Boulder City"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] Boulder City"
+  rM.SetMapMarkerName "[Fiends CP] Boulder City"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Boulder City"
+  rM.SetMapMarkerName "[Brotherhood CP] Boulder City"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Boulder City"
+  rM.SetMapMarkerName "[Followers CP] Boulder City"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Boulder City"
+  rM.SetMapMarkerName "[Remnants CP] Boulder City"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] Boulder City"
+  rM.SetMapMarkerName "[Bright CP] Boulder City"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Boulder City"
+  rM.SetMapMarkerName "[Utobitha CP] Boulder City"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 16 %g %g%r" fO fG

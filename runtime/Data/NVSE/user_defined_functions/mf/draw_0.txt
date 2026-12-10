@@ -38,55 +38,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] Primm"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Primm"
+  rM.SetMapMarkerName "[NCR CP] Primm"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Primm"
+  rM.SetMapMarkerName "[Legion CP] Primm"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] Primm"
+  rM.SetMapMarkerName "[House CP] Primm"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Primm"
+  rM.SetMapMarkerName "[Khans CP] Primm"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Primm"
+  rM.SetMapMarkerName "[Boomers CP] Primm"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] Primm"
+  rM.SetMapMarkerName "[Independent CP] Primm"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Primm"
+  rM.SetMapMarkerName "[Powder Gangers CP] Primm"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] Primm"
+  rM.SetMapMarkerName "[Fiends CP] Primm"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Primm"
+  rM.SetMapMarkerName "[Brotherhood CP] Primm"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Primm"
+  rM.SetMapMarkerName "[Followers CP] Primm"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Primm"
+  rM.SetMapMarkerName "[Remnants CP] Primm"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] Primm"
+  rM.SetMapMarkerName "[Bright CP] Primm"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Primm"
+  rM.SetMapMarkerName "[Utobitha CP] Primm"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 0 %g %g%r" fO fG
@@ -98,55 +98,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] Nipton"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Nipton"
+  rM.SetMapMarkerName "[NCR CP] Nipton"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Nipton"
+  rM.SetMapMarkerName "[Legion CP] Nipton"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] Nipton"
+  rM.SetMapMarkerName "[House CP] Nipton"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Nipton"
+  rM.SetMapMarkerName "[Khans CP] Nipton"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Nipton"
+  rM.SetMapMarkerName "[Boomers CP] Nipton"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] Nipton"
+  rM.SetMapMarkerName "[Independent CP] Nipton"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Nipton"
+  rM.SetMapMarkerName "[Powder Gangers CP] Nipton"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] Nipton"
+  rM.SetMapMarkerName "[Fiends CP] Nipton"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Nipton"
+  rM.SetMapMarkerName "[Brotherhood CP] Nipton"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Nipton"
+  rM.SetMapMarkerName "[Followers CP] Nipton"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Nipton"
+  rM.SetMapMarkerName "[Remnants CP] Nipton"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] Nipton"
+  rM.SetMapMarkerName "[Bright CP] Nipton"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Nipton"
+  rM.SetMapMarkerName "[Utobitha CP] Nipton"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 1 %g %g%r" fO fG
@@ -278,55 +278,55 @@ if fO == 0
   rM.SetMapMarkerName "[---] Novac"
 endif
 if fO == 1
-  rM.SetMapMarkerName "[NCR] Novac"
+  rM.SetMapMarkerName "[NCR CP] Novac"
   set c1 to c1 + 1
 endif
 if fO == 2
-  rM.SetMapMarkerName "[Legion] Novac"
+  rM.SetMapMarkerName "[Legion CP] Novac"
   set c2 to c2 + 1
 endif
 if fO == 3
-  rM.SetMapMarkerName "[House] Novac"
+  rM.SetMapMarkerName "[House CP] Novac"
   set c3 to c3 + 1
 endif
 if fO == 4
-  rM.SetMapMarkerName "[Khans] Novac"
+  rM.SetMapMarkerName "[Khans CP] Novac"
   set c4 to c4 + 1
 endif
 if fO == 5
-  rM.SetMapMarkerName "[Boomers] Novac"
+  rM.SetMapMarkerName "[Boomers CP] Novac"
   set c5 to c5 + 1
 endif
 if fO == 6
-  rM.SetMapMarkerName "[Independent] Novac"
+  rM.SetMapMarkerName "[Independent CP] Novac"
   set c6 to c6 + 1
 endif
 if fO == 7
-  rM.SetMapMarkerName "[Powder Gangers] Novac"
+  rM.SetMapMarkerName "[Powder Gangers CP] Novac"
   set c7 to c7 + 1
 endif
 if fO == 8
-  rM.SetMapMarkerName "[Fiends] Novac"
+  rM.SetMapMarkerName "[Fiends CP] Novac"
   set c8 to c8 + 1
 endif
 if fO == 9
-  rM.SetMapMarkerName "[Brotherhood] Novac"
+  rM.SetMapMarkerName "[Brotherhood CP] Novac"
   set c9 to c9 + 1
 endif
 if fO == 10
-  rM.SetMapMarkerName "[Followers] Novac"
+  rM.SetMapMarkerName "[Followers CP] Novac"
   set c10 to c10 + 1
 endif
 if fO == 11
-  rM.SetMapMarkerName "[Remnants] Novac"
+  rM.SetMapMarkerName "[Remnants CP] Novac"
   set c11 to c11 + 1
 endif
 if fO == 12
-  rM.SetMapMarkerName "[Bright] Novac"
+  rM.SetMapMarkerName "[Bright CP] Novac"
   set c12 to c12 + 1
 endif
 if fO == 13
-  rM.SetMapMarkerName "[Utobitha] Novac"
+  rM.SetMapMarkerName "[Utobitha CP] Novac"
   set c13 to c13 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 4 %g %g%r" fO fG

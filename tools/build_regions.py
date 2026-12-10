@@ -28,6 +28,10 @@ HQ = {"Hoover Dam": 1, "Cottonwood Cove": 2, "Freeside's North Gate": 3, "Red Ro
       "Remnants Bunker": 11, "REPCONN Test Site": 12, "Black Mountain": 13,
       "South Vegas Ruins East Entrance": 8}   # Vault 3 is not on the Mojave map
 
+# road chokepoints, chosen by eye from the map (not a navmesh check): where soldiers can later be posted
+CHECKPOINTS = {"Mojave Outpost", "Primm", "Nipton", "Sloan", "Novac", "188 Trading Post", "Boulder City",
+               "Freeside's East Gate"}
+
 
 def marker_ids(game=DEFAULT_GAME) -> dict:
     out, world = {}, None
@@ -45,7 +49,7 @@ def build() -> list:
     first = {name for name, *_ in FIRST}
     rows = FIRST + [(n, 0, 16, HOLDER.index(h)) for n, (h, _, _) in places.items() if n not in first]
     out = [{"name": RENAME.get(n, n), "marker": ids[n], "u": round(places[n][1], 4),
-            "v": round(places[n][2], 4), "fort": fort, "garrison": g, "owner": HQ.get(n, owner), "hq": HQ.get(n, 0)}
+            "v": round(places[n][2], 4), "fort": fort, "garrison": g, "owner": HQ.get(n, owner), "hq": HQ.get(n, 0), "cp": n in CHECKPOINTS}
            for n, fort, g, owner in rows]
 
     def dist(a, b):

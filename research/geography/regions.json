@@ -8,6 +8,7 @@
   "garrison": 24,
   "owner": 1,
   "hq": 0,
+  "cp": true,
   "near": [
    1,
    23,
@@ -25,6 +26,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 0,
+  "cp": true,
   "near": [
    0,
    23,
@@ -40,6 +42,7 @@
   "garrison": 24,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    22,
    30,
@@ -55,6 +58,7 @@
   "garrison": 32,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    16,
    17,
@@ -71,6 +75,7 @@
   "garrison": 24,
   "owner": 0,
   "hq": 0,
+  "cp": true,
   "near": [
    18,
    21,
@@ -88,6 +93,7 @@
   "garrison": 32,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    11,
    12,
@@ -104,6 +110,7 @@
   "garrison": 40,
   "owner": 3,
   "hq": 3,
+  "cp": false,
   "near": [
    11,
    26,
@@ -120,6 +127,7 @@
   "garrison": 24,
   "owner": 4,
   "hq": 4,
+  "cp": false,
   "near": [
    10,
    36,
@@ -135,6 +143,7 @@
   "garrison": 24,
   "owner": 5,
   "hq": 5,
+  "cp": false,
   "near": [
    25,
    26,
@@ -151,6 +160,7 @@
   "garrison": 40,
   "owner": 1,
   "hq": 1,
+  "cp": false,
   "near": [
    16,
    17,
@@ -167,6 +177,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    7,
    32,
@@ -184,6 +195,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    5,
    6,
@@ -202,6 +214,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    5,
    11,
@@ -218,6 +231,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    14,
    15,
@@ -234,6 +248,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    13,
    15,
@@ -249,6 +264,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": true,
   "near": [
    13,
    14,
@@ -266,6 +282,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": true,
   "near": [
    3,
    9,
@@ -283,6 +300,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    3,
    9,
@@ -299,6 +317,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    4,
    19,
@@ -314,6 +333,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    15,
    18,
@@ -329,6 +349,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": true,
   "near": [
    35,
    37,
@@ -346,6 +367,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    4,
    30,
@@ -361,6 +383,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    2,
    29,
@@ -376,6 +399,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": true,
   "near": [
    0,
    1,
@@ -391,6 +415,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    13,
    25,
@@ -407,6 +432,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    8,
    24,
@@ -422,6 +448,7 @@
   "garrison": 16,
   "owner": 1,
   "hq": 0,
+  "cp": false,
   "near": [
    6,
    8,
@@ -440,6 +467,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 0,
+  "cp": false,
   "near": [
    9,
    17,
@@ -455,6 +483,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 0,
+  "cp": false,
   "near": [
    3,
    4,
@@ -470,6 +499,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 0,
+  "cp": false,
   "near": [
    3,
    22,
@@ -486,6 +516,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 0,
+  "cp": false,
   "near": [
    1,
    2,
@@ -502,6 +533,7 @@
   "garrison": 16,
   "owner": 2,
   "hq": 2,
+  "cp": false,
   "near": [
    2,
    22,
@@ -517,6 +549,7 @@
   "garrison": 16,
   "owner": 6,
   "hq": 0,
+  "cp": false,
   "near": [
    10,
    36,
@@ -532,6 +565,7 @@
   "garrison": 16,
   "owner": 6,
   "hq": 0,
+  "cp": false,
   "near": [
    6,
    10,
@@ -548,6 +582,7 @@
   "garrison": 16,
   "owner": 6,
   "hq": 0,
+  "cp": true,
   "near": [
    6,
    11,
@@ -564,6 +599,7 @@
   "garrison": 16,
   "owner": 6,
   "hq": 0,
+  "cp": false,
   "near": [
    20,
    39,
@@ -579,6 +615,7 @@
   "garrison": 16,
   "owner": 4,
   "hq": 0,
+  "cp": false,
   "near": [
    7,
    10,
@@ -595,6 +632,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 0,
+  "cp": false,
   "near": [
    20,
    46,
@@ -610,6 +648,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 7,
+  "cp": false,
   "near": [
    0,
    39,
@@ -628,6 +667,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 0,
+  "cp": false,
   "near": [
    20,
    35,
@@ -645,6 +685,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 0,
+  "cp": false,
   "near": [
    0,
    23,
@@ -662,6 +703,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 0,
+  "cp": false,
   "near": [
    38,
    40,
@@ -677,6 +719,7 @@
   "garrison": 16,
   "owner": 7,
   "hq": 0,
+  "cp": false,
   "near": [
    0,
    35,
@@ -694,6 +737,7 @@
   "garrison": 16,
   "owner": 5,
   "hq": 0,
+  "cp": false,
   "near": [
    8,
    26,
@@ -709,6 +753,7 @@
   "garrison": 16,
   "owner": 5,
   "hq": 0,
+  "cp": false,
   "near": [
    8,
    24,
@@ -724,6 +769,7 @@
   "garrison": 16,
   "owner": 9,
   "hq": 9,
+  "cp": false,
   "near": [
    20,
    39,
@@ -739,6 +785,7 @@
   "garrison": 16,
   "owner": 8,
   "hq": 8,
+  "cp": false,
   "near": [
    5,
    11,
@@ -755,6 +802,7 @@
   "garrison": 16,
   "owner": 8,
   "hq": 0,
+  "cp": false,
   "near": [
    5,
    12,
@@ -771,6 +819,7 @@
   "garrison": 16,
   "owner": 10,
   "hq": 10,
+  "cp": false,
   "near": [
    12,
    13,
@@ -786,6 +835,7 @@
   "garrison": 16,
   "owner": 11,
   "hq": 11,
+  "cp": false,
   "near": [
    7,
    10,
@@ -802,6 +852,7 @@
   "garrison": 16,
   "owner": 12,
   "hq": 12,
+  "cp": false,
   "near": [
    4,
    21,
@@ -818,6 +869,7 @@
   "garrison": 16,
   "owner": 13,
   "hq": 13,
+  "cp": false,
   "near": [
    18,
    19,
@@ -834,6 +886,7 @@
   "garrison": 16,
   "owner": 0,
   "hq": 0,
+  "cp": false,
   "near": [
    9,
    24,

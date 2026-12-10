@@ -166,7 +166,7 @@ def draw_chunk(slots) -> str:
               "rM.SetMapMarkerVisible 1",
               "if fO == 0", f'  rM.SetMapMarkerName "[---] {name}"', "endif"]
         for f, (short, *_) in FACTIONS.items():
-            tag = f"{short} HQ" if f == REGIONS[i]["hq"] else short
+            tag = f"{short} HQ" if f == REGIONS[i]["hq"] else f"{short} CP" if REGIONS[i]["cp"] else short
             L += [f"if fO == {f}", f'  rM.SetMapMarkerName "[{tag}] {name}"', f"  set c{f} to c{f} + 1", "endif"]
         L.append(f'WriteStringToFile "mf_state.txt" 1 "R {i} %g %g%r" fO fG')
     L += [f'AuxVarSetFlt "*_MF_C{f}" (AuxVarGetFlt "*_MF_C{f}" 0 player + c{f}) 0 player' for f in FACTIONS]
