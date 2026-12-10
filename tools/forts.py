@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from army_group import PLUGIN, SOLDIERS       # noqa: E402
 from render_site import render, site          # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "research/geography/forts.json"
@@ -26,6 +27,15 @@ CP_X, CP_Y = -1400, -950
 COMMAND_POST = [("1384B4", CP_X, CP_Y, 0), ("015832", CP_X, CP_Y, 0), ("02942E", CP_X, CP_Y, 0),
                 ("08D33E", CP_X - 190, CP_Y - 40, 90), ("0F2174", CP_X + 190, CP_Y - 60, 0),
                 ("10C949", CP_X + 400, CP_Y + 120, 0)]
+# squads of F1 Platoon: (corporal + 4 troopers) at the north block, the south block and beside the command post
+SQUAD_SPOTS = [([-480, -360, -240, 240, 360], 590, 0), ([-520, -340, -250, 250, 340], -780, 180),
+               ([CP_X - 160, CP_X - 80, CP_X, CP_X + 80, CP_X + 160], CP_Y + 330, 0)]
+PLATOON = []
+for _s, (_xs, _y, _facing) in enumerate(SQUAD_SPOTS):
+    for _i, _x in enumerate(_xs):
+        _form = f"{PLUGIN}:{0xA00 + 5 * _s + _i:06X}"              # the first is the corporal
+        PROPS[_form] = (SOLDIERS[5 * _s + _i].split()[0][:3], 40, 40, 10, (60, 230, 130))
+        PLATOON.append((_form, _x, _y, _facing))
 # where the captain stations people: name -> (site, x, y, facing)
 POSTS = {"Captain Jinx": ("188 Trading Post", CP_X, CP_Y + 90, 180),          # in the command post
          "Lieutenant Cobbett": ("188 Trading Post", 150, 560, 0),             # north road block
@@ -43,7 +53,7 @@ def gate(y: int, face: int) -> list:
 # site -> (form, x east, y north, angle) from the map marker
 SITES = {"188 Trading Post": gate(680, 1) + gate(-850, -1) + [
     ("0AD6C9", -1500, -150, 90),        # watchtower on the high ground west of the road
-]  + COMMAND_POST}
+]  + COMMAND_POST + PLATOON}
 
 
 def build() -> dict:

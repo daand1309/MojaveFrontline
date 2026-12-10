@@ -94,3 +94,7 @@ uniforms by rank. Not re-run.
 ## 2026-12-10 — F Company command post (NOT yet seen in game)
 Tent with table, radio, cot, ammo and flag. Captain Jinx stands in it; Lt Cobbett and Sgt Dawson at the road
 blocks. Added officers no longer carry AI packages. Saves rebuild the 188 fortifications.
+
+## 2026-12-10 — F1 Platoon squads (NOT yet seen in game)
+15 named soldiers (3 squads: corporal + 4 privates) placed with the 188 fortifications while the NCR holds it.
+Same calm AI and trooper gear. Dead ones return only if the fortifications are rebuilt.

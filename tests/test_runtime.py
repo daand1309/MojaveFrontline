@@ -60,6 +60,10 @@ class TestGeneratedScripts(unittest.TestCase):
         self.assertTrue(set(g.POSTS) <= {name for name, _ in g.NEW_OFFICERS})
         self.assertIn("Captain Jinx", g.POSTS)
 
+    def test_platoon_has_three_squads_of_five(self) -> None:
+        men = [r[0] for r in g.FORTS["188 Trading Post"] if r[0].startswith(g.PLUGIN)]
+        self.assertEqual(len(set(men)), 15)     # everyone has their own record, so their own name
+
     def test_checkpoints_marked(self) -> None:
         self.assertEqual(len([r for r in g.REGIONS if r["cp"]]), 8)
 

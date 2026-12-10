@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from army_group import NEW_OFFICERS, PLUGIN    # noqa: E402
+from army_group import NEW_OFFICERS, PLUGIN, SOLDIERS    # noqa: E402
 from atlas import DEFAULT_GAME                 # noqa: E402
 from esm import subrecords                     # noqa: E402
 
@@ -78,16 +78,18 @@ def record(rtype: str, formid: int, body: bytes) -> bytes:
 def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
     base = base_record(esm)
     npcs = b""
-    for n, (name, _) in enumerate(NEW_OFFICERS):
-        new = {"EDID": f"MFOfficer{n}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
-        npcs += record("NPC_", 0x01000800 + n,
+    people = [(0x800 + n, f"MFOfficer{n}", name) for n, (name, _) in enumerate(NEW_OFFICERS)]
+    people += [(0xA00 + n, f"MFSoldier{n}", name) for n, name in enumerate(SOLDIERS)]
+    for formid, edid, name in people:
+        new = {"EDID": f"{edid}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
+        npcs += record("NPC_", 0x01000000 + formid,
                        b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in dress(base, name)))
     group = b"GRUP" + struct.pack("<I4sIII", len(npcs) + 24, b"NPC_", 0, 0, 0) + npcs
-    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(NEW_OFFICERS) + 1, 0x800 + len(NEW_OFFICERS)))
+    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + 1, 0xA00 + len(SOLDIERS)))
             + sub("CNAM", b"Mojave Frontlines\0") + sub("MAST", b"FalloutNV.esm\0") + sub("DATA", bytes(8)))
     return record("TES4", 0, head) + group
 
 
 if __name__ == "__main__":
     OUT.write_bytes(build())
-    print(OUT, OUT.stat().st_size, "bytes,", len(NEW_OFFICERS), "officers")
+    print(OUT, OUT.stat().st_size, "bytes,", len(NEW_OFFICERS), "officers,", len(SOLDIERS), "soldier types")

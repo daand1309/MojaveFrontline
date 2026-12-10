@@ -480,7 +480,7 @@ def place_officers(part: int) -> str:
     return function(["ref rBase", "ref rMarker", "ref rNpc", "ref rOld", "float fX", "float fY", "float fPosZ"], L)
 
 
-FORT_VERSION = 2       # raise when a layout changes, so saves rebuild it
+FORT_VERSION = 3       # raise when a layout changes, so saves rebuild it
 
 
 def forts() -> str:
@@ -498,7 +498,8 @@ def forts() -> str:
               f'  AuxVarSetFlt "_MF_Fort{f}" {FORT_VERSION} 0 player',
               f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
         for n, (form, dx, dy, dz, angle) in enumerate(props):
-            L += [f'  set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
+            mod, _, formid = form.rpartition(":")           # squad members come from our plugin
+            L += [f'  set rBase to GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"',
                   "  set rProp to rMarker.PlaceAtMe rBase 1",
                   f"  set fX to {dx}", f"  set fY to {dy}", f"  set fPosZ to {dz}",
                   "  rProp.MoveTo rMarker fX fY fPosZ", f"  set fTurn to {angle}", "  rProp.SetAngle Z fTurn",

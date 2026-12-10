@@ -61,6 +61,10 @@ for _k, _spot in enumerate(spot for *_, units in BATTALIONS for *_, spots in uni
     NEW_OFFICERS += [(f"Lieutenant {_lt}", _spot), (f"Sergeant {_sgt}", _spot)]
 OFFICERS.update({name: f"{PLUGIN}:{0x800 + n:06X}" for n, (name, _) in enumerate(NEW_OFFICERS)})
 DUTY = ["gate", "patrol", "reserve"]
+# squad members the plugin defines: a corporal and 4 privates each; FormID is 0xA00 + position, so only append.
+# shortcut: F1 platoon only, until seen in game. Names start at NAMES[100], clear of the officers'.
+SOLDIERS = [f"{'Private' if i else 'Corporal'} {NAMES[100 + 5 * s + i]}, F1-{s + 1}"
+            for s in range(3) for i in range(5)]
 KIND = {"1": "rifle", "2": "rifle", "3": "heavy"}   # 3rd platoon of each company carries the heavy weapons
 
 
