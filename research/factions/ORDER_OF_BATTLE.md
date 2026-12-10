@@ -23,6 +23,9 @@ templates in the game file, **not** a troop count. No soldiers are spawned by th
 
 Independent places (4) and unclaimed ones (2) have no army.
 
+Organisation charts: [NCR](ncr.mermaid) · [Legion](legion.mermaid). Who reports to whom is drawn from the game's story and
+design judgement, not from game data.
+
 ## NCR
 - **Command:** Kimball (13002D) → Gen. Oliver (1300A9) → Col. Moore (1206FC, the Dam), Col. Hsu (0E8992,
   McCarran), Chief Hanlon (104310, rangers).
