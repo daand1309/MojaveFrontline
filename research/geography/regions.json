@@ -1,0 +1,791 @@
+[
+ {
+  "name": "Primm",
+  "marker": "0CDF46",
+  "u": 0.379,
+  "v": 0.7391,
+  "fort": 1,
+  "garrison": 24,
+  "owner": 1,
+  "near": [
+   1,
+   23,
+   38,
+   40,
+   42
+  ]
+ },
+ {
+  "name": "Nipton",
+  "marker": "0CDF13",
+  "u": 0.4554,
+  "v": 0.8687,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   0,
+   23,
+   30
+  ]
+ },
+ {
+  "name": "Camp Searchlight",
+  "marker": "0CDF02",
+  "u": 0.6427,
+  "v": 0.8777,
+  "fort": 1,
+  "garrison": 24,
+  "owner": 1,
+  "near": [
+   22,
+   30,
+   31
+  ]
+ },
+ {
+  "name": "Camp Forlorn Hope",
+  "marker": "0CDF08",
+  "u": 0.7479,
+  "v": 0.6058,
+  "fort": 2,
+  "garrison": 32,
+  "owner": 1,
+  "near": [
+   16,
+   17,
+   28,
+   29
+  ]
+ },
+ {
+  "name": "Novac",
+  "marker": "09289B",
+  "u": 0.6297,
+  "v": 0.6744,
+  "fort": 1,
+  "garrison": 24,
+  "owner": 0,
+  "near": [
+   18,
+   21,
+   28,
+   30,
+   50
+  ]
+ },
+ {
+  "name": "Camp McCarran",
+  "marker": "0F3775",
+  "u": 0.4965,
+  "v": 0.3299,
+  "fort": 2,
+  "garrison": 32,
+  "owner": 1,
+  "near": [
+   11,
+   12,
+   46,
+   47
+  ]
+ },
+ {
+  "name": "The Strip",
+  "marker": "13A66A",
+  "u": 0.5285,
+  "v": 0.2159,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 3,
+  "near": [
+   11,
+   26,
+   33,
+   34
+  ]
+ },
+ {
+  "name": "Red Rock Canyon",
+  "marker": "0CDF53",
+  "u": 0.3178,
+  "v": 0.3579,
+  "fort": 3,
+  "garrison": 24,
+  "owner": 4,
+  "near": [
+   10,
+   36,
+   49
+  ]
+ },
+ {
+  "name": "Nellis Air Force Base",
+  "marker": "0CDEFA",
+  "u": 0.6681,
+  "v": 0.1709,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 5,
+  "near": [
+   25,
+   26,
+   43,
+   44
+  ]
+ },
+ {
+  "name": "Hoover Dam",
+  "marker": "135E5F",
+  "u": 0.7964,
+  "v": 0.492,
+  "fort": 3,
+  "garrison": 40,
+  "owner": 1,
+  "near": [
+   16,
+   17,
+   27,
+   52
+  ]
+ },
+ {
+  "name": "Ranger Station Foxtrot",
+  "marker": "126F4D",
+  "u": 0.3434,
+  "v": 0.2812,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   7,
+   32,
+   33,
+   36,
+   49
+  ]
+ },
+ {
+  "name": "NCR Sharecropper Farms",
+  "marker": "0F33C4",
+  "u": 0.5296,
+  "v": 0.3005,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   5,
+   6,
+   12,
+   26,
+   34,
+   46
+  ]
+ },
+ {
+  "name": "Aerotech Office Park",
+  "marker": "0F3088",
+  "u": 0.5575,
+  "v": 0.333,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   5,
+   11,
+   47,
+   48
+  ]
+ },
+ {
+  "name": "Camp Golf",
+  "marker": "0CDF05",
+  "u": 0.6577,
+  "v": 0.3713,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   14,
+   15,
+   24,
+   48
+  ]
+ },
+ {
+  "name": "Ranger Station Alpha",
+  "marker": "110D8C",
+  "u": 0.7061,
+  "v": 0.4405,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   13,
+   15,
+   16
+  ]
+ },
+ {
+  "name": "188 Trading Post",
+  "marker": "0E7795",
+  "u": 0.6534,
+  "v": 0.47,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   13,
+   14,
+   16,
+   19,
+   48
+  ]
+ },
+ {
+  "name": "Boulder City",
+  "marker": "0CDF06",
+  "u": 0.7217,
+  "v": 0.5006,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   3,
+   9,
+   14,
+   15,
+   17
+  ]
+ },
+ {
+  "name": "Ranger Station Delta",
+  "marker": "1124B4",
+  "u": 0.7617,
+  "v": 0.5603,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   3,
+   9,
+   16,
+   27
+  ]
+ },
+ {
+  "name": "HELIOS One",
+  "marker": "0CDEFD",
+  "u": 0.629,
+  "v": 0.6025,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   4,
+   19,
+   51
+  ]
+ },
+ {
+  "name": "El Dorado Substation",
+  "marker": "0E7E14",
+  "u": 0.6044,
+  "v": 0.521,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   15,
+   18,
+   51
+  ]
+ },
+ {
+  "name": "Sloan",
+  "marker": "0E62DF",
+  "u": 0.4653,
+  "v": 0.5463,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   35,
+   37,
+   39,
+   45,
+   51
+  ]
+ },
+ {
+  "name": "Ranger Station Charlie",
+  "marker": "090A7B",
+  "u": 0.5745,
+  "v": 0.7299,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   4,
+   30,
+   50
+  ]
+ },
+ {
+  "name": "Ranger Station Echo",
+  "marker": "1132CB",
+  "u": 0.7296,
+  "v": 0.7969,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   2,
+   29,
+   31
+  ]
+ },
+ {
+  "name": "Mojave Outpost",
+  "marker": "0CDF4F",
+  "u": 0.2957,
+  "v": 0.8943,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   0,
+   1,
+   40
+  ]
+ },
+ {
+  "name": "Bitter Springs",
+  "marker": "0CDF0A",
+  "u": 0.792,
+  "v": 0.2886,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   13,
+   25,
+   44,
+   52
+  ]
+ },
+ {
+  "name": "Ranger Station Bravo",
+  "marker": "110D8A",
+  "u": 0.8262,
+  "v": 0.2771,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   8,
+   24,
+   52
+  ]
+ },
+ {
+  "name": "Crimson Caravan Company",
+  "marker": "0EEC30",
+  "u": 0.5454,
+  "v": 0.2287,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 1,
+  "near": [
+   6,
+   8,
+   11,
+   33,
+   34,
+   43
+  ]
+ },
+ {
+  "name": "Legate's Camp",
+  "marker": "15E8A9",
+  "u": 0.8969,
+  "v": 0.5115,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   9,
+   17,
+   52
+  ]
+ },
+ {
+  "name": "Nelson",
+  "marker": "0CDF04",
+  "u": 0.7284,
+  "v": 0.6776,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   3,
+   4,
+   29
+  ]
+ },
+ {
+  "name": "Techatticup Mine",
+  "marker": "0CDF03",
+  "u": 0.753,
+  "v": 0.7215,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   3,
+   22,
+   28,
+   31
+  ]
+ },
+ {
+  "name": "Legion Raid Camp",
+  "marker": "13849E",
+  "u": 0.5798,
+  "v": 0.8009,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   1,
+   2,
+   4,
+   21
+  ]
+ },
+ {
+  "name": "Cottonwood Cove",
+  "marker": "12B3C7",
+  "u": 0.7596,
+  "v": 0.8542,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 2,
+  "near": [
+   2,
+   22,
+   29
+  ]
+ },
+ {
+  "name": "Jacobstown",
+  "marker": "0CDF57",
+  "u": 0.2149,
+  "v": 0.2646,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 6,
+  "near": [
+   10,
+   36,
+   49
+  ]
+ },
+ {
+  "name": "Westside South Entrance",
+  "marker": "15EC59",
+  "u": 0.4433,
+  "v": 0.228,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 6,
+  "near": [
+   6,
+   10,
+   26,
+   34
+  ]
+ },
+ {
+  "name": "Freeside's East Gate",
+  "marker": "15E8AC",
+  "u": 0.5285,
+  "v": 0.2442,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 6,
+  "near": [
+   6,
+   11,
+   26,
+   33
+  ]
+ },
+ {
+  "name": "Goodsprings",
+  "marker": "0CDF51",
+  "u": 0.3338,
+  "v": 0.5627,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 6,
+  "near": [
+   20,
+   39,
+   42
+  ]
+ },
+ {
+  "name": "Red Rock Drug Lab",
+  "marker": "15E8AF",
+  "u": 0.311,
+  "v": 0.3218,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 4,
+  "near": [
+   7,
+   10,
+   32,
+   49
+  ]
+ },
+ {
+  "name": "Vault 19",
+  "marker": "0CDF52",
+  "u": 0.4205,
+  "v": 0.4496,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   20,
+   46,
+   47
+  ]
+ },
+ {
+  "name": "NCR Correctional Facility",
+  "marker": "0D793D",
+  "u": 0.4537,
+  "v": 0.6541,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   0,
+   39,
+   40,
+   41,
+   42,
+   50
+  ]
+ },
+ {
+  "name": "Powder Ganger Camp North",
+  "marker": "15354F",
+  "u": 0.4521,
+  "v": 0.6067,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   20,
+   35,
+   38,
+   42,
+   45
+  ]
+ },
+ {
+  "name": "Powder Ganger Camp South",
+  "marker": "153550",
+  "u": 0.4382,
+  "v": 0.6886,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   0,
+   23,
+   38,
+   41,
+   42
+  ]
+ },
+ {
+  "name": "Powder Ganger Camp East",
+  "marker": "153551",
+  "u": 0.4881,
+  "v": 0.6889,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   38,
+   40,
+   50
+  ]
+ },
+ {
+  "name": "Powder Ganger Camp West",
+  "marker": "153552",
+  "u": 0.3885,
+  "v": 0.6484,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 7,
+  "near": [
+   0,
+   35,
+   38,
+   39,
+   40
+  ]
+ },
+ {
+  "name": "Nellis Hangars",
+  "marker": "15DA0A",
+  "u": 0.6722,
+  "v": 0.1082,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 5,
+  "near": [
+   8,
+   26,
+   44
+  ]
+ },
+ {
+  "name": "Nellis Array",
+  "marker": "15DA09",
+  "u": 0.7115,
+  "v": 0.0968,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 5,
+  "near": [
+   8,
+   24,
+   43
+  ]
+ },
+ {
+  "name": "Hidden Valley",
+  "marker": "0CDA74",
+  "u": 0.5071,
+  "v": 0.5863,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 9,
+  "near": [
+   20,
+   39,
+   51
+  ]
+ },
+ {
+  "name": "South Vegas Ruins East Entrance",
+  "marker": "15EC3E",
+  "u": 0.4504,
+  "v": 0.3535,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 8,
+  "near": [
+   5,
+   11,
+   37,
+   47
+  ]
+ },
+ {
+  "name": "Allied Technologies Offices",
+  "marker": "1525E4",
+  "u": 0.5155,
+  "v": 0.4045,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 8,
+  "near": [
+   5,
+   12,
+   37,
+   46
+  ]
+ },
+ {
+  "name": "Follower's Outpost",
+  "marker": "15E8AA",
+  "u": 0.6135,
+  "v": 0.4076,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 10,
+  "near": [
+   12,
+   13,
+   15
+  ]
+ },
+ {
+  "name": "Remnants Bunker",
+  "marker": "15A2E6",
+  "u": 0.3137,
+  "v": 0.2709,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 11,
+  "near": [
+   7,
+   10,
+   32,
+   36
+  ]
+ },
+ {
+  "name": "REPCONN Test Site",
+  "marker": "092898",
+  "u": 0.5323,
+  "v": 0.6654,
+  "fort": 4,
+  "garrison": 40,
+  "owner": 12,
+  "near": [
+   4,
+   21,
+   38,
+   41
+  ]
+ },
+ {
+  "name": "Black Mountain",
+  "marker": "0CDEFB",
+  "u": 0.5692,
+  "v": 0.5339,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 13,
+  "near": [
+   18,
+   19,
+   20,
+   45
+  ]
+ },
+ {
+  "name": "Camp Guardian",
+  "marker": "0CDF0C",
+  "u": 0.8528,
+  "v": 0.3435,
+  "fort": 0,
+  "garrison": 16,
+  "owner": 0,
+  "near": [
+   9,
+   24,
+   25,
+   27
+  ]
+ }
+]

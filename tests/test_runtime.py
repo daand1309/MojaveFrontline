@@ -18,9 +18,25 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertNotIn("(begin", text, name)
             if "user_defined_functions" in name:
                 self.assertEqual((words.count("begin"), words.count("end")), (1, 1), name)
+                # compiled scripts are capped at 16 KB; 24 KB of source stays well below that
+                self.assertLess(len(text), 24000, name)
 
-    def test_every_region_has_a_map_marker(self) -> None:
-        self.assertEqual({r[1] for r in g.regions()}, set(g.MARKERS))
+    def test_places_are_connected_and_first_slots_unchanged(self) -> None:
+        self.assertEqual(g.REGIONS[0]["name"], "Primm")
+        self.assertEqual(g.REGIONS[9]["name"], "Hoover Dam")
+        self.assertEqual(len({r["marker"] for r in g.REGIONS}), len(g.REGIONS))
+        seen, todo = {0}, [0]
+        while todo:
+            for n in set(g.REGIONS[todo.pop()]["near"]) - seen:
+                seen.add(n)
+                todo.append(n)
+        self.assertEqual(len(seen), len(g.REGIONS))
+
+    def test_quest_faction_homes_cannot_be_taken(self) -> None:
+        best = max(power for *_, power in g.FACTIONS.values()) * 149 / 100
+        for place in g.REGIONS:
+            if g.FACTIONS.get(place["owner"], ("",))[0] in ("House", "Boomers", "Brotherhood", "Remnants"):
+                self.assertGreater(place["garrison"] * (1 + 0.18 * place["fort"]) * 0.9, best, place["name"])
 
 
 if __name__ == "__main__":
