@@ -43,3 +43,4 @@ Not yet confirmed in game: captures, marker names, F10.
 ## 2026-12-10 — first war in game (user waited ~3 days)
 12 war ticks, all caught up. Captures: Legion took Searchlight, NCR took Nipton and Red Rock Canyon; 7 attacks
 repelled. Not yet confirmed by the user: pop-ups, marker names, F10.
+User confirmed in game (2026-12-10): pop-ups, renamed map markers and the F10 report all work.
