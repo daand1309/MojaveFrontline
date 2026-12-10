@@ -16,5 +16,5 @@
 - Protected-commander list is provisional (D-012).
 
 ## Next
-1. Prove the main-loop tick callback, then port the state store.
+1. Port the state store and scheduler onto the proven tick.
 2. T-008: occupation balance.

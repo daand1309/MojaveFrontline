@@ -21,3 +21,8 @@ In-game runtime tests: **none run.**
 xNVSE 6.4.9 + JIP LN 57.30 under GE-Proton: Script Runner compiled `ln_mf_probe.txt` with no errors; new game wrote
 `probe load count 1` to `mf_probe.log`. Part 2: after save, relaunch and load, the log shows `probe load count 2`, and the `.nvse` co-save holds the
 variable. **Persistence across save/load works.** Not tested: loading an older save, main-loop callback.
+
+## 2026-12-10 — timer probe (in game, run by the user)
+`ln_mf_tick.txt` compiled and registered. Ticks logged at hour 152.009, then 176.017/.026/.034/.043 after a
+longer wait: one tick per 6 game hours, four missed ticks caught up one per callback about 1 s apart.
+**Not tested:** tick count across save/restart, cost per step with real work in it.

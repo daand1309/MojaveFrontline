@@ -10,7 +10,7 @@ Needs xNVSE and JIP LN NVSE. Besides the console line, the probe appends to `mf_
 3. Save, quit, restart, load that save: expect `2`. Load a save made before step 2: expect `1`.
 4. If nothing prints, check `jip_ln_nvse.log` for `[SCRIPT RUNNER]` errors.
 
-## Timer probe (`ln_mf_tick.txt`, UNTESTED)
+## Timer probe (`ln_mf_tick.txt`, passed in game 2026-12-10)
 Load a save, wait 24 in-game hours (T key, somewhere safe and out of dialogue), then stand around for a few
 seconds. `mf_tick.log` should show `timer registered` and four `tick` lines. Wait again: the numbers continue.
 After a save, restart and load, they continue from the saved count and nothing is repeated.
