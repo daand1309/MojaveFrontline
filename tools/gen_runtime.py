@@ -6,6 +6,7 @@ split into files of CHUNK places: the game needs no arrays, and a compiled scrip
 at 16 KB.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -97,13 +98,13 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Tick" fTick 0 player',
           '  AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
-    L += ["  call rcourier"]
+    L += ["  if rcourier", "    call rcourier", "  endif"]
     L += [f"  call rtick_{n}" for n in count]
     L += ["  call rncr_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
-          "  call rcourier",
+          "  if rcourier", "    call rcourier", "  endif",
           '  set fVer to AuxVarGetFlt "_MF_Phase" 0 player',
           '  WriteStringToFile "mf_state.txt" 0 "T %g %g %g%r" fTick fNow fVer']
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
@@ -488,33 +489,52 @@ def loader(name: str, files: list[str], register: list[str]):
     return build
 
 
-# shortcut: temporary compile probes, to find which line xNVSE rejects (it only logs the file name).
-# Remove once checkpoint.txt compiles.
-PROBES = {
-    "angle": ["set fA to player.GetAngle Z", "set fA to player.GetPos X"],
-    "trig": ["set fA to dSin fA", "set fA to dCos fA"],
-    "getref": ['set rA to AuxVarGetRef "_MF_Probe" 0 player'],
-    "erase": ['AuxVarErase "_MF_Probe" -1 player'],
-    "object": ["set rA to player", "if rA", "  rA.Disable", "  rA.Enable", "endif"],
-    "delete": ["if rA", "  rA.MarkForDelete", "endif"],
-    "setangle": ["if rA", "  rA.SetAngle Z fA", "endif"],
-}
+# shortcut: temporary compile probes, because xNVSE only logs the name of a file it rejects. Each probe is one
+# statement (or short block) of a failing script. Remove once courier.txt and checkpoint.txt compile.
+def units(lines: list[str]) -> list[list[str]]:
+    """Top-level statements; long if-blocks are split into their header and their own statements."""
+    out, depth, block = [], 0, []
+    for line in lines:
+        word = (line.split() or [""])[0]
+        block.append(line.strip())
+        depth += (word == "if") - (word == "endif")
+        if depth == 0:
+            if len(block) > 8:
+                out += [[block[0], "endif"], *units(block[1:-1])]
+            elif word and not word.startswith(";"):
+                out.append(block)
+            block = []
+    return out
+
+
+def probes() -> dict:
+    """{probe file name: text}, one per distinct statement shape."""
+    out, seen = {}, set()
+    for source in (courier, checkpoint_preview):
+        text = source().splitlines()
+        begin = next(i for i, line in enumerate(text) if line.startswith("begin "))
+        variables = [line for line in text[1:begin] if line]
+        for unit in units(text[begin + 1:-1]):
+            shape = re.sub(r"\d+", "0", "\n".join(unit))
+            if shape not in seen:
+                seen.add(shape)
+                out[f"probe_{len(out)}"] = function(variables, unit)
+    return out
 
 
 def probe_loader() -> str:
-    L = [HEADER] + [f"ref r{n}" for n in range(len(PROBES))]
-    for n, name in enumerate(PROBES):
-        L += [f'let r{n} := CompileScript "mf\\probe_{name}.txt"', f"if r{n}",
-              f'  WriteStringToFile "mf_probe2.log" 1 "{name} ok%r"', "else",
+    names = list(probes())
+    L = [HEADER] + [f"ref r{n}" for n in range(len(names))]
+    for n, name in enumerate(names):
+        L += [f'let r{n} := CompileScript "mf\\{name}.txt"', f"if r{n} == 0",
               f'  WriteStringToFile "mf_probe2.log" 1 "{name} FAILED%r"', "endif"]
+    L.append('WriteStringToFile "mf_probe2.log" 1 "probes done%r"')
     return "\n".join(L) + "\n"
 
 
 SCRIPTS = {
     "plugins/scripts/ln_mf_probe.txt": probe_loader,
-    **{f"user_defined_functions/mf/probe_{name}.txt": (lambda b=body: function(["float fA", "ref rA"], b))
-       for name, body in PROBES.items()},
-    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *PARTS, *OFFICER_PARTS], [
+    "plugins/scripts/ln_mf_war.txt": loader("war", ["war_tick", *(p for p in PARTS if p != "courier"), *OFFICER_PARTS], [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
@@ -536,6 +556,8 @@ SCRIPTS = {
 for _n, _slots in enumerate(chunks()):
     for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("ncr", ncr_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
+
+SCRIPTS.update({f"user_defined_functions/mf/{name}.txt": (lambda t=text: t) for name, text in probes().items()})
 
 if __name__ == "__main__":
     for path, build in SCRIPTS.items():

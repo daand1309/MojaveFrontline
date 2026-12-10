@@ -6,45 +6,347 @@ ref r3
 ref r4
 ref r5
 ref r6
-let r0 := CompileScript "mf\probe_angle.txt"
-if r0
-  WriteStringToFile "mf_probe2.log" 1 "angle ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "angle FAILED%r"
+ref r7
+ref r8
+ref r9
+ref r10
+ref r11
+ref r12
+ref r13
+ref r14
+ref r15
+ref r16
+ref r17
+ref r18
+ref r19
+ref r20
+ref r21
+ref r22
+ref r23
+ref r24
+ref r25
+ref r26
+ref r27
+ref r28
+ref r29
+ref r30
+ref r31
+ref r32
+ref r33
+ref r34
+ref r35
+ref r36
+ref r37
+ref r38
+ref r39
+ref r40
+ref r41
+ref r42
+ref r43
+ref r44
+ref r45
+ref r46
+ref r47
+ref r48
+ref r49
+ref r50
+ref r51
+ref r52
+ref r53
+ref r54
+ref r55
+ref r56
+ref r57
+ref r58
+ref r59
+ref r60
+ref r61
+ref r62
+ref r63
+ref r64
+ref r65
+ref r66
+ref r67
+ref r68
+ref r69
+let r0 := CompileScript "mf\probe_0.txt"
+if r0 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_0 FAILED%r"
 endif
-let r1 := CompileScript "mf\probe_trig.txt"
-if r1
-  WriteStringToFile "mf_probe2.log" 1 "trig ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "trig FAILED%r"
+let r1 := CompileScript "mf\probe_1.txt"
+if r1 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_1 FAILED%r"
 endif
-let r2 := CompileScript "mf\probe_getref.txt"
-if r2
-  WriteStringToFile "mf_probe2.log" 1 "getref ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "getref FAILED%r"
+let r2 := CompileScript "mf\probe_2.txt"
+if r2 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_2 FAILED%r"
 endif
-let r3 := CompileScript "mf\probe_erase.txt"
-if r3
-  WriteStringToFile "mf_probe2.log" 1 "erase ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "erase FAILED%r"
+let r3 := CompileScript "mf\probe_3.txt"
+if r3 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_3 FAILED%r"
 endif
-let r4 := CompileScript "mf\probe_object.txt"
-if r4
-  WriteStringToFile "mf_probe2.log" 1 "object ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "object FAILED%r"
+let r4 := CompileScript "mf\probe_4.txt"
+if r4 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_4 FAILED%r"
 endif
-let r5 := CompileScript "mf\probe_delete.txt"
-if r5
-  WriteStringToFile "mf_probe2.log" 1 "delete ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "delete FAILED%r"
+let r5 := CompileScript "mf\probe_5.txt"
+if r5 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_5 FAILED%r"
 endif
-let r6 := CompileScript "mf\probe_setangle.txt"
-if r6
-  WriteStringToFile "mf_probe2.log" 1 "setangle ok%r"
-else
-  WriteStringToFile "mf_probe2.log" 1 "setangle FAILED%r"
+let r6 := CompileScript "mf\probe_6.txt"
+if r6 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_6 FAILED%r"
 endif
+let r7 := CompileScript "mf\probe_7.txt"
+if r7 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_7 FAILED%r"
+endif
+let r8 := CompileScript "mf\probe_8.txt"
+if r8 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_8 FAILED%r"
+endif
+let r9 := CompileScript "mf\probe_9.txt"
+if r9 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_9 FAILED%r"
+endif
+let r10 := CompileScript "mf\probe_10.txt"
+if r10 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_10 FAILED%r"
+endif
+let r11 := CompileScript "mf\probe_11.txt"
+if r11 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_11 FAILED%r"
+endif
+let r12 := CompileScript "mf\probe_12.txt"
+if r12 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_12 FAILED%r"
+endif
+let r13 := CompileScript "mf\probe_13.txt"
+if r13 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_13 FAILED%r"
+endif
+let r14 := CompileScript "mf\probe_14.txt"
+if r14 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_14 FAILED%r"
+endif
+let r15 := CompileScript "mf\probe_15.txt"
+if r15 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_15 FAILED%r"
+endif
+let r16 := CompileScript "mf\probe_16.txt"
+if r16 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_16 FAILED%r"
+endif
+let r17 := CompileScript "mf\probe_17.txt"
+if r17 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_17 FAILED%r"
+endif
+let r18 := CompileScript "mf\probe_18.txt"
+if r18 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_18 FAILED%r"
+endif
+let r19 := CompileScript "mf\probe_19.txt"
+if r19 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_19 FAILED%r"
+endif
+let r20 := CompileScript "mf\probe_20.txt"
+if r20 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_20 FAILED%r"
+endif
+let r21 := CompileScript "mf\probe_21.txt"
+if r21 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_21 FAILED%r"
+endif
+let r22 := CompileScript "mf\probe_22.txt"
+if r22 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_22 FAILED%r"
+endif
+let r23 := CompileScript "mf\probe_23.txt"
+if r23 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_23 FAILED%r"
+endif
+let r24 := CompileScript "mf\probe_24.txt"
+if r24 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_24 FAILED%r"
+endif
+let r25 := CompileScript "mf\probe_25.txt"
+if r25 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_25 FAILED%r"
+endif
+let r26 := CompileScript "mf\probe_26.txt"
+if r26 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_26 FAILED%r"
+endif
+let r27 := CompileScript "mf\probe_27.txt"
+if r27 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_27 FAILED%r"
+endif
+let r28 := CompileScript "mf\probe_28.txt"
+if r28 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_28 FAILED%r"
+endif
+let r29 := CompileScript "mf\probe_29.txt"
+if r29 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_29 FAILED%r"
+endif
+let r30 := CompileScript "mf\probe_30.txt"
+if r30 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_30 FAILED%r"
+endif
+let r31 := CompileScript "mf\probe_31.txt"
+if r31 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_31 FAILED%r"
+endif
+let r32 := CompileScript "mf\probe_32.txt"
+if r32 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_32 FAILED%r"
+endif
+let r33 := CompileScript "mf\probe_33.txt"
+if r33 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_33 FAILED%r"
+endif
+let r34 := CompileScript "mf\probe_34.txt"
+if r34 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_34 FAILED%r"
+endif
+let r35 := CompileScript "mf\probe_35.txt"
+if r35 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_35 FAILED%r"
+endif
+let r36 := CompileScript "mf\probe_36.txt"
+if r36 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_36 FAILED%r"
+endif
+let r37 := CompileScript "mf\probe_37.txt"
+if r37 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_37 FAILED%r"
+endif
+let r38 := CompileScript "mf\probe_38.txt"
+if r38 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_38 FAILED%r"
+endif
+let r39 := CompileScript "mf\probe_39.txt"
+if r39 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_39 FAILED%r"
+endif
+let r40 := CompileScript "mf\probe_40.txt"
+if r40 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_40 FAILED%r"
+endif
+let r41 := CompileScript "mf\probe_41.txt"
+if r41 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_41 FAILED%r"
+endif
+let r42 := CompileScript "mf\probe_42.txt"
+if r42 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_42 FAILED%r"
+endif
+let r43 := CompileScript "mf\probe_43.txt"
+if r43 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_43 FAILED%r"
+endif
+let r44 := CompileScript "mf\probe_44.txt"
+if r44 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_44 FAILED%r"
+endif
+let r45 := CompileScript "mf\probe_45.txt"
+if r45 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_45 FAILED%r"
+endif
+let r46 := CompileScript "mf\probe_46.txt"
+if r46 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_46 FAILED%r"
+endif
+let r47 := CompileScript "mf\probe_47.txt"
+if r47 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_47 FAILED%r"
+endif
+let r48 := CompileScript "mf\probe_48.txt"
+if r48 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_48 FAILED%r"
+endif
+let r49 := CompileScript "mf\probe_49.txt"
+if r49 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_49 FAILED%r"
+endif
+let r50 := CompileScript "mf\probe_50.txt"
+if r50 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_50 FAILED%r"
+endif
+let r51 := CompileScript "mf\probe_51.txt"
+if r51 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_51 FAILED%r"
+endif
+let r52 := CompileScript "mf\probe_52.txt"
+if r52 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_52 FAILED%r"
+endif
+let r53 := CompileScript "mf\probe_53.txt"
+if r53 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_53 FAILED%r"
+endif
+let r54 := CompileScript "mf\probe_54.txt"
+if r54 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_54 FAILED%r"
+endif
+let r55 := CompileScript "mf\probe_55.txt"
+if r55 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_55 FAILED%r"
+endif
+let r56 := CompileScript "mf\probe_56.txt"
+if r56 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_56 FAILED%r"
+endif
+let r57 := CompileScript "mf\probe_57.txt"
+if r57 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_57 FAILED%r"
+endif
+let r58 := CompileScript "mf\probe_58.txt"
+if r58 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_58 FAILED%r"
+endif
+let r59 := CompileScript "mf\probe_59.txt"
+if r59 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_59 FAILED%r"
+endif
+let r60 := CompileScript "mf\probe_60.txt"
+if r60 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_60 FAILED%r"
+endif
+let r61 := CompileScript "mf\probe_61.txt"
+if r61 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_61 FAILED%r"
+endif
+let r62 := CompileScript "mf\probe_62.txt"
+if r62 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_62 FAILED%r"
+endif
+let r63 := CompileScript "mf\probe_63.txt"
+if r63 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_63 FAILED%r"
+endif
+let r64 := CompileScript "mf\probe_64.txt"
+if r64 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_64 FAILED%r"
+endif
+let r65 := CompileScript "mf\probe_65.txt"
+if r65 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_65 FAILED%r"
+endif
+let r66 := CompileScript "mf\probe_66.txt"
+if r66 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_66 FAILED%r"
+endif
+let r67 := CompileScript "mf\probe_67.txt"
+if r67 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_67 FAILED%r"
+endif
+let r68 := CompileScript "mf\probe_68.txt"
+if r68 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_68 FAILED%r"
+endif
+let r69 := CompileScript "mf\probe_69.txt"
+if r69 == 0
+  WriteStringToFile "mf_probe2.log" 1 "probe_69 FAILED%r"
+endif
+WriteStringToFile "mf_probe2.log" 1 "probes done%r"

@@ -147,7 +147,9 @@ if fNow >= fNext
   AuxVarSetFlt "_MF_Tick" fTick 0 player
   AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
-  call rcourier
+  if rcourier
+    call rcourier
+  endif
   call rtick_0
   call rtick_1
   call rtick_2
@@ -163,7 +165,9 @@ if fNow >= fNext
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   AuxVarSetFlt "*_MF_Dirty" 0 0 player
-  call rcourier
+  if rcourier
+    call rcourier
+  endif
   set fVer to AuxVarGetFlt "_MF_Phase" 0 player
   WriteStringToFile "mf_state.txt" 0 "T %g %g %g%r" fTick fNow fVer
   AuxVarSetFlt "*_MF_C1" 0 0 player
