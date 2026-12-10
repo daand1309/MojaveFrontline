@@ -268,5 +268,25 @@ class TestLegion(unittest.TestCase):
         self.assertTrue(said.said("takes captives"))
 
 
+class TestManpowerChart(unittest.TestCase):
+    """The Legion's organisation chart is the manpower the war starts with."""
+
+    def test_chart_is_current_and_adds_up(self) -> None:
+        import legion_army as legion
+        doc, chart = legion.build()
+        self.assertEqual((legion.OUT / "LEGION_ARMY.md").read_text(), doc, "run tools/legion_army.py")
+        self.assertEqual((legion.OUT / "legion.mermaid").read_text(), chart)
+        war = Game(1)
+        in_game = sum(war.aux[f"_MF_G{i}"] for i in range(len(g.REGIONS)) if war.aux[f"_MF_O{i}"] == g.LEGION)
+        charted = sum(u[3] for u in legion.HOST) + sum(men for *_, places in legion.bands() for _, men in places)
+        self.assertEqual(charted, in_game)
+
+    def test_dashboard_counts_men_by_unit(self) -> None:
+        import dashboard
+        rows = dashboard.unit_men({i: (r["owner"], r["garrison"]) for i, r in enumerate(g.REGIONS)})
+        self.assertEqual(len(rows), len(g.UNITS) + 1)
+        self.assertIn("main host", [row[2] for row in rows])
+
+
 if __name__ == "__main__":
     unittest.main()

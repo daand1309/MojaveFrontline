@@ -13,7 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_runtime import FACTIONS, GAUNTLET, INDEX, LEADERS, PHASES, REGIONS, RESOURCES, ROUTES     # noqa: E402
+from gen_runtime import (COMMANDS, FACTIONS, GAUNTLET, INDEX, LEADERS, MAIN_HOST, PHASES, REGIONS,   # noqa: E402
+                         RESOURCES, ROUTES, RUIN, UNITS)
 
 GAME = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "games/Fallout - New Vegas")
 COLOR = {0: "#555", 1: "#c8a45a", 2: "#b3261e", 3: "#3b78c2", 4: "#d9822b", 5: "#3f8f8f", 6: "#d46fd4",
@@ -95,6 +96,26 @@ def read_orders(limit=12):
     return path.read_text(errors="replace").split("\n")[-limit - 1:][::-1] if path.exists() else []
 
 
+def unit_men(state) -> list:
+    """Manpower by unit: (army, commander, unit, men now, men at the start, places held, places)."""
+    def at_start(i):
+        name = REGIONS[i]["name"]
+        return 0 if name == RUIN else MAIN_HOST.get(name, REGIONS[i]["garrison"])
+
+    units = [(f, COMMANDS[k][1], leader, places) for f, k, _, leader, places in UNITS]
+    units.append((2, "Legate Lanius", "main host", [INDEX[name] for name in MAIN_HOST]))
+    return [(f, boss, leader, round(sum(state[i][1] for i in places if state[i][0] == f)),
+             sum(at_start(i) for i in places if REGIONS[i]["owner"] == f),
+             sum(state[i][0] == f for i in places), len(places)) for f, boss, leader, places in units]
+
+
+def units_table(state) -> str:
+    rows = "".join(
+        f'<tr style="color:{COLOR[f]}"><td>{boss}</td><td>{leader}</td><td>{men} / {start}</td>'
+        f"<td>{held} / {total}</td></tr>" for f, boss, leader, men, start, held, total in unit_men(state))
+    return f"<h3>Units</h3><table><tr><th>Command</th><th>Unit</th><th>Men</th><th>Places</th></tr>{rows}</table>"
+
+
 def stores_table() -> str:
     stores = read_stores()
     if not stores:
@@ -145,7 +166,7 @@ def page() -> str:
             f"font:10px sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px}}li b{{color:#ff9a4a}}</style>"
             f'<svg viewBox="0 0 1024 1024" style="flex:3;align-self:flex-start;max-height:96vh">'
             f'{"".join(svg)}</svg><div style="flex:1"><h2>Mojave Frontlines</h2><p>{when}</p>'
-            f"<p>{legend}</p>{stores_table()}<h3>Orders</h3><ul>"
+            f"<p>{legend}</p>{stores_table()}{units_table(state)}<h3>Orders</h3><ul>"
             f'{"".join(f"<li>{html.escape(line)}</li>" for line in read_orders() if line.strip())}</ul>'
             f"<h3>Battles</h3><ul>{log}</ul></div>")
 
