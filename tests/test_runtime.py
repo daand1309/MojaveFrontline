@@ -62,6 +62,9 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertTrue(near, name)
             self.assertFalse([r for r in near if abs(r[1 + across] - (x, y)[across]) < 80], name)
 
+    def test_everyone_stationed_can_be_sent_back(self) -> None:
+        self.assertEqual(g.recall().count("MoveTo"), len(g.POSTS) + 15)
+
     def test_every_fortification_is_built(self) -> None:
         built = sum(g.forts(n).count("PlaceAtMe") for n in range(len(g.FORT_PARTS)))
         self.assertEqual(built, sum(map(len, g.FORTS.values())))

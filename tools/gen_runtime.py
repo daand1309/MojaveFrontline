@@ -63,7 +63,7 @@ def chunks():
 
 FORT_CHUNK = 22                # objects per fort script: a compiled script has a size cap
 FORT_PARTS = [f"forts_{n}" for n in range((max(map(len, FORTS.values())) + FORT_CHUNK - 1) // FORT_CHUNK)]
-PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", *FORT_PARTS]
+PARTS = [f"{kind}_{n}" for kind in ("tick", "draw", "init") for n in range(len(chunks()))] + [f"ncr_{n}" for n in range(len(chunks()))] + [f"ncr_step{n}" for n in range(4)] + ["courier", "ncr_hq", *FORT_PARTS, "recall"]
 
 
 def cap(f: int) -> int:
@@ -113,6 +113,7 @@ def war_main() -> str:
     L += [f'  AuxVarSetFlt "*_MF_C{f}" 0 0 player' for f in FACTIONS]
     L += [f"  call rdraw_{n}" for n in count]
     L += [f"  call r{p}" for p in FORT_PARTS]
+    L += ["  call rrecall"]
     L.append("endif")
     return function(variables, L)
 
@@ -519,6 +520,27 @@ def forts(part: int) -> str:
                      "ref rMarker", "ref rBase", "ref rProp"], L)
 
 
+def recall() -> str:
+    """Send stationed people back to their posts after a fight has moved them. Only when the player is far
+    enough away not to see it; near the player they idle where they are."""
+    marker = {r["name"]: r["marker"] for r in REGIONS}
+    number = {name: n for n, (name, _) in enumerate(NEW_OFFICERS)}
+    people = [(f"_MF_Officer{number[who]}", *post) for who, post in POSTS.items()]
+    people += [(f"_MF_Fort{f}_{n}", name, dx, dy, dz, angle)
+               for f, (name, props) in enumerate(FORTS.items())
+               for n, (form, dx, dy, dz, angle) in enumerate(props) if form.startswith(PLUGIN)]
+    L = []
+    for key, site, dx, dy, dz, angle in people:
+        L += [f'set rNpc to AuxVarGetRef "{key}" 0 player',
+              "if rNpc",
+              "  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000",
+              f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[site]}"',
+              f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
+              "    rNpc.MoveTo rMarker fX fY fPosZ", f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ",
+              "  endif", "endif"]
+    return function(["ref rNpc", "ref rMarker", "float fX", "float fY", "float fPosZ"], L)
+
+
 def report() -> str:
     """F10: how many places each side holds. A separate file so an error here cannot stop the war."""
     variables = ["int iKey", "float fPhase"] + [f"float c{f}" for f in FACTIONS]
@@ -559,6 +581,7 @@ SCRIPTS = {
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/ncr_hq.txt": ncr_hq,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
+    "user_defined_functions/mf/recall.txt": recall,
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},
     **{f"user_defined_functions/mf/ncr_step{n}.txt": (lambda n=n: ncr_step(n)) for n in range(4)},
     "user_defined_functions/mf/checkpoint.txt": checkpoint_preview,

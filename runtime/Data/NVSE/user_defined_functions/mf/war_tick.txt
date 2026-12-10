@@ -57,6 +57,7 @@ ref rforts_0
 ref rforts_1
 ref rforts_2
 ref rforts_3
+ref rrecall
 ref rofficers_0
 ref rofficers_1
 ref rofficers_2
@@ -116,6 +117,7 @@ let rforts_0 := CompileScript "mf\forts_0.txt"
 let rforts_1 := CompileScript "mf\forts_1.txt"
 let rforts_2 := CompileScript "mf\forts_2.txt"
 let rforts_3 := CompileScript "mf\forts_3.txt"
+let rrecall := CompileScript "mf\recall.txt"
 let rofficers_0 := CompileScript "mf\officers_0.txt"
 let rofficers_1 := CompileScript "mf\officers_1.txt"
 let rofficers_2 := CompileScript "mf\officers_2.txt"
@@ -206,5 +208,6 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rforts_1
   call rforts_2
   call rforts_3
+  call rrecall
 endif
 end

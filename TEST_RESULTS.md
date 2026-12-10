@@ -107,3 +107,7 @@ lanes through the road blocks kept clear, room around the vanilla traders.
 
 ## 2026-12-10 — idle routine (NOT yet seen in game)
 Added NCR people now carry the vanilla sandbox package 129114 (stay within 256 units: idles, sitting, smoking).
+
+## 2026-12-10 — return to post (NOT yet seen in game)
+The idle routine resumes by itself after combat or talk (no conditions or schedule). On each war update, living,
+non-fighting stationed people more than 5000 units from the player are moved back to their posts.
