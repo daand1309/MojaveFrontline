@@ -96,5 +96,16 @@ CMDS = [
 ]
 
 
+# Quest-pivotal NPCs: the abstract simulation may never kill them (only the game may).
+# Provisional list, pending a quest-usage audit. Lanius is flagged essential in FalloutNV.esm.
+PROTECTED = {
+    "ncr-hsu", "ncr-moore", "ncr-hanlon", "leg-caesar", "leg-lanius", "leg-vulpes",
+    "house-house", "house-benny", "house-swank", "khan-papa", "boomer-pearl",
+    "bos-mcnamara", "kings-king",
+}
+for _c in CMDS:
+    _c["protected"] = _c["id"] in PROTECTED
+
+
 def dataset() -> dict:
     return {"factions": FACTIONS, "regions": REGIONS, "cmds": CMDS}

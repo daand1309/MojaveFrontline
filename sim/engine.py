@@ -16,7 +16,14 @@ from .core import (
 class World:
     def __init__(self, state: dict[str, Any]) -> None:
         self.s = state
-        self.player_region: str | None = None
+
+    @property
+    def player_region(self) -> str | None:
+        return self.s.get("player_region")
+
+    @player_region.setter
+    def player_region(self, rid: str | None) -> None:
+        self.s["player_region"] = rid  # saved: a reload must not auto-resolve a watched battle
 
     # ------------------------------------------------------------------ ctor
 
@@ -132,8 +139,8 @@ class World:
         for op in list(self.s["ops"]):
             if op["status"] != "marching":
                 continue
-            if op["resolve_tick"] > self.s["tick"]:
-                continue
+            if op["resolve_tick"] > self.s["tick"] or op["region"] == self.player_region:
+                continue  # the player's region is fought on screen, not abstractly
             self._resolve(op, r)
 
     # -------------------------------------------------------------- operations
@@ -144,14 +151,19 @@ class World:
         a, d, reg = self.f(attacker), self.f(defender), self.r(rid)
         if not a["alive"] or not d["alive"]:
             return None
-        if len(s["ops"]) >= CAP_OPS:
+        # the garrison belongs to the owner, so only the owner can be assaulted
+        if attacker == defender or reg["owner"] != defender:
+            return None
+        if sum(o["status"] == "marching" for o in s["ops"]) >= CAP_OPS:
             return None
         if a["supply"] < 15:
             self.emit("logistics", f"{a['name']} cannot mount an operation: supplies exhausted.",
                       rid, (attacker,), 2)
             return None
+        marching = sum(o["committed"] for o in s["ops"]
+                       if o["status"] == "marching" and o["attacker"] == attacker)
         commit = strength if strength is not None else a["strength"] * 0.75
-        commit = round(min(commit, a["strength"]), 3)
+        commit = round(min(commit, a["strength"] - marching), 3)
         if commit <= 0:
             return None
         cmd = self.region_commander(attacker, rid)
@@ -172,8 +184,8 @@ class World:
         s = self.s
         a, d = self.f(op["attacker"]), self.f(op["defender"])
         reg = self.r(op["region"])
-        if not a["alive"] or not d["alive"]:
-            op["status"] = "cancelled"
+        if not a["alive"] or not d["alive"] or reg["owner"] != d["id"]:
+            op["status"] = "cancelled"  # target changed hands while marching
             return
         if reg["garrison"] <= 0 and reg["owner"]:
             reg["garrison"] = max(8, reg["value"] * 8)
@@ -215,7 +227,7 @@ class World:
                     cmd["experience"] = min(100, cmd["experience"] + 8)
             else:
                 reg["garrison"] = max(10, int(reg["garrison"] * 0.7))
-                self.emit("battle", f"{a['name']} assault on {reg['name']} repulsed.",
+                self.emit("battle", f"{a['name']} gains ground in {reg['name']}.",
                           reg["id"], (a["id"], d["id"]), 2)
             op["result"] = "attacker_won"
             reg["garrison"] = max(reg["garrison"], 8)
@@ -234,12 +246,13 @@ class World:
             self.emit("battle", f"{a['name']} assault on {reg['name']} was repulsed.",
                       reg["id"], (a["id"], d["id"]), 2)
 
-        if a["manpower"] <= 0 and a["strength"] <= max(1.0, a.get("peak", 100.0) * 0.04):
-            a["alive"] = False
-            self.emit("collapse", f"{a['name']} has collapsed.", reg["id"], (a["id"],), 3)
+        for side in (a, d):
+            if side["manpower"] <= 0 and side["strength"] <= max(1.0, side.get("peak", 100.0) * 0.04):
+                side["alive"] = False
+                self.emit("collapse", f"{side['name']} has collapsed.", reg["id"], (side["id"],), 3)
 
         # commander risk
-        if cmd and cmd["alive"] and r.f() < 0.07:
+        if cmd and cmd["alive"] and not cmd.get("protected") and r.f() < 0.07:
             self._kill(cmd["id"], r, f"fell at {reg['name']}")
 
         op["status"] = "done"
@@ -315,19 +328,36 @@ class World:
                   "experience": 55, "alive": True, "superior": dead["superior"],
                   "subs": [], "history": [{"day": self.s["day"], "event": "promoted from the ranks"}]}
             self.s["cmds"][cid] = nc
+            self._take_post(nc, dead)
             self.emit("succession", f"{nc['name']} takes command of {self.f(fid)['name']} forces.",
                       dead["region"], (fid,), 3)
             return
         scored = sorted(pool, key=lambda c: (c["loyalty"] * 2 + c["experience"]
                                              + (tier - c["tier"]) * 25 + r.f() * 20), reverse=True)
         heir = scored[0]
-        heir["tier"] = max(heir["tier"], tier - 1)
+        self._take_post(heir, dead)
         heir["loyalty"] = min(100, heir["loyalty"] + 5)
         heir["history"].append({"day": self.s["day"], "event": f"succeeded {dead['name']}"})
         if len(heir["history"]) > 8:
             del heir["history"][0]
         self.emit("succession", f"{heir['name']} succeeds {dead['name']}.", dead["region"],
                   (fid,), 3)
+
+    def _take_post(self, heir: dict, dead: dict) -> None:
+        cmds = self.s["cmds"]
+        old = cmds.get(heir["superior"])
+        if old and heir["id"] in old["subs"]:
+            old["subs"].remove(heir["id"])
+        heir["tier"] = dead["tier"]
+        heir["superior"] = dead["superior"] if dead["superior"] != heir["id"] else None
+        boss = cmds.get(heir["superior"])
+        if boss:
+            boss["subs"] = [x for x in boss["subs"] if x not in (dead["id"], heir["id"])] + [heir["id"]]
+        for sid in dead["subs"]:
+            if sid != heir["id"] and cmds[sid]["alive"]:
+                cmds[sid]["superior"] = heir["id"]
+                heir["subs"].append(sid)
+        dead["subs"] = []
 
     # ------------------------------------------------------------ persistence
 

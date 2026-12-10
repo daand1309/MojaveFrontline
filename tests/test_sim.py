@@ -20,15 +20,14 @@ class TestOffensive(unittest.TestCase):
 
     def test_assault_captures_region(self) -> None:
         w = new_world()
-        w.r("dam")["garrison"] = 8
-        op = w.launch("NCR", "LEGION", "dam", 100.0)
+        reg = w.r("se_nipton")
+        reg["control"], reg["garrison"] = {"LEGION": 55, "NCR": 40}, 8
+        op = w.launch("NCR", "LEGION", "se_nipton", 100.0)
         self.assertIsNotNone(op)
-        w.tick(3)
+        w.tick(2)
         self.assertEqual(op["status"], "done")
-        self.assertEqual(w.r("dam")["owner"], "NCR")
-        kinds = [e["type"] for e in w.s["events"]]
-        self.assertIn("conquest", kinds)
-        self.assertGreaterEqual(w.f("NCR")["supply"], 0)
+        self.assertEqual(reg["owner"], "NCR")
+        self.assertIn("conquest", [e["type"] for e in w.s["events"]])
         self.assertLess(w.f("LEGION")["strength"], 85.0)
 
 
@@ -103,16 +102,55 @@ class TestPersistence(unittest.TestCase):
 class TestControlRules(unittest.TestCase):
     def test_patrol_does_not_conquer(self) -> None:
         w = new_world()
-        before = w.r("se_nipton")["owner"]
-        # weakening a faction's presence without an operation must not flip ownership
-        w.r("se_nipton")["control"]["NCR"] = 25
-        self.assertEqual(before, "LEGION")
+        reg = w.r("se_nipton")
+        reg["control"] = {"LEGION": 45, "NCR": 25}  # presence without winning an operation
+        w._recompute(reg)
+        self.assertEqual(reg["owner"], "LEGION")
 
     def test_contested_flag(self) -> None:
         w = new_world()
         w.r("forlorn")["control"] = {"NCR": 50, "LEGION": 32}
         w._recompute(w.r("forlorn"))
         self.assertTrue(w.r("forlorn")["contested"])
+
+
+class TestRegressions(unittest.TestCase):
+    def test_only_the_owner_can_be_assaulted(self) -> None:
+        w = new_world()
+        self.assertIsNone(w.launch("NCR", "NCR", "dam"))
+        self.assertIsNone(w.launch("LEGION", "KHANS", "dam"))
+
+    def test_strength_cannot_be_committed_twice(self) -> None:
+        w = new_world()
+        w.launch("NCR", "LEGION", "se_nipton", 100.0)
+        self.assertIsNone(w.launch("NCR", "BOOMERS", "ne_nellis"))
+
+    def test_watched_battle_waits_even_after_reload(self) -> None:
+        w = new_world()
+        w.launch("NCR", "LEGION", "se_nipton")
+        w.player_region = "se_nipton"
+        with tempfile.TemporaryDirectory() as d:
+            w.save(os.path.join(d, "c.json"))
+            w = World.load(os.path.join(d, "c.json"))
+        w.tick(4)
+        self.assertEqual(w.s["ops"][0]["status"], "marching")
+
+    def test_heir_inherits_post_and_chain_of_command(self) -> None:
+        w = new_world()
+        w._kill("ncr-polarli", w.rng(), "for test")
+        heir = next(c for c in w.s["cmds"].values()
+                    if any(h["event"] == "succeeded Maj. Polatli" for h in c["history"]))
+        self.assertEqual((heir["tier"], heir["superior"]), (3, "ncr-moore"))
+        self.assertIn(heir["id"], w.c("ncr-moore")["subs"])
+        gilles = w.c("ncr-gilles")
+        self.assertIn(gilles["superior"], (heir["id"], "ncr-moore"))
+        self.assertNotEqual(gilles["superior"], "ncr-polarli")
+
+    def test_protected_characters_survive_offscreen_war(self) -> None:
+        for seed in range(20):
+            w = new_world(seed)
+            w.tick(400)
+            self.assertTrue(all(c["alive"] for c in w.s["cmds"].values() if c.get("protected")))
 
 
 if __name__ == "__main__":
