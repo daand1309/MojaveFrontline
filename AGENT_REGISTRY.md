@@ -12,8 +12,16 @@ verifiable from inside the session** → treated as account-metered (`METERED-UN
 | Muse | `deepai/muse-ember` | yes | no | creative / systems design | METERED-UNVERIFIED | idle |
 | Vision | — | **none registered** | — | image analysis | — | unavailable |
 
+**Finding (2026-12-10, verified by probe): the delegation tool ignores provider/model overrides.**
+Every child run reports `providerInstanceId: deepai-deepseek`, `model: deepseek-v4.1-flash`, whatever is
+requested. Specialist roles are therefore **prompt-scoped, not model-scoped** in this environment: we can assign
+"act as GLM/Qwen/Muse" personas but not actually run those models through `delegate_task`.
+Consequence: the directive's model-routing table is recorded as **intent only** until the tool supports targeting.
+
 Facts:
 - `appOwnedSubagents: true`, `maxBatchThreads: 20`, `scheduledTasks: true`.
+- **Concurrency limit observed: 2 simultaneous DeepAI subagents** ("Two DeepAI subagents or launched threads are
+  already active"). Tasks beyond that must queue.
 - Disabled providers: codex, cursor, grok, opencode, antigravity, muse-code, pi.
 - No model in the catalog declares vision support. The directive's vision role is therefore
   **blocked** until a vision-capable model is registered. All image tasks stay pending.

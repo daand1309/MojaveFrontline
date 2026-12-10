@@ -1,6 +1,6 @@
 # PROJECT STATUS — MOJAVE FRONTLINES
 
-**Stage:** Phase 0 (Reconnaissance) — in progress, ~60% complete
+**Stage:** Phase 0 (Reconnaissance) — ~85% complete
 **Updated:** 2026-12-10
 **Latest validated build:** none (no runtime build required yet; reference simulation passing tests)
 **Next checkpoint:** CP-002 — Phase 0 exit review
@@ -17,8 +17,10 @@
   versioned save/load, deterministic RNG. Unit tests passing (see TEST_RESULTS.md).
 
 ## Active
-- Phase 0 research: xNVSE/JIP capability audit, warfare-mod survey, Papyrus performance limits
-  (delegated, see AGENT_TASKS.md).
+- Phase 0 research: xNVSE/JIP capability audit (T-001) and warfare-mod survey (T-002) running;
+  Papyrus performance audit (T-003) queued behind the 2-subagent concurrency limit.
+- `research/PHASE0_REPORT.md` written: feasibility verdict per subsystem, integration decision,
+  and the finding that the strategic map UI is the largest hidden cost (defer to Phase 6).
 - Architecture freeze candidate v0.1 (MASTER_ARCHITECTURE.md) awaiting review.
 
 ## Not started
