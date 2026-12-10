@@ -32,7 +32,8 @@ class TestGeneratedScripts(unittest.TestCase):
         for k, (faction, colonel, units) in enumerate(g.COMMANDS):
             text = g.decide(k) + g.pass_down(k)
             for name in (colonel, *(captain for captain, _ in units)):
-                self.assertIn(g.officer_form(name), text, name)         # every link has a real person
+                if g.officer_form(name):
+                    self.assertIn(g.officer_form(name), text, name)     # every link with a real person is watched
             self.assertIn(f"set fT to fT + {g.STALL}", text)
 
     def test_officers_stand_where_the_ncr_does(self) -> None:
@@ -116,7 +117,9 @@ class TestGeneratedScripts(unittest.TestCase):
                 place = g.REGIONS[i]
                 attacked = f'"_MF_O{i}" iAtk' in text
                 hq = place["hq"]
-                self.assertEqual(attacked, hq in g.ATTACKERS or not (hq or place["owner"] in g.SAFE), place["name"])
+                gate = place["name"] == g.RESOURCES[g.NCR]["gate"]              # no gang takes the gate
+                self.assertEqual(attacked, not gate and (hq in g.ATTACKERS or not (hq or place["owner"] in g.SAFE)),
+                                 place["name"])
         # every faction that can lose ground has a home that holds while any of its leaders lives
         self.assertTrue(set(g.ATTACKERS) <= {r["hq"] for r in g.REGIONS})
         self.assertTrue(set(g.ATTACKERS) <= set(g.LEADERS))
@@ -133,7 +136,7 @@ class TestTheWarAsTheScriptsPlayIt(unittest.TestCase):
 
     def test_orders_travel_down_the_chain(self) -> None:
         war = Game(2).play(30)
-        for text in ("General Oliver orders Colonel", "Caesar orders Legate Lanius", "tells Captain",
+        for text in ("General Oliver orders Colonel", "Caesar orders Aurelius of Phoenix", "tells Captain",
                      "sends", "sits on", "botches", "is fortified"):
             self.assertTrue(war.said(text), text)
         self.assertFalse(war.said("tick 1: Captain"))          # nothing is done before the order arrives
@@ -167,7 +170,7 @@ class TestSupply(unittest.TestCase):
 
     def test_manpower_waits_for_the_war(self) -> None:
         war = Game(1, phase=0).play(10)
-        self.assertGreaterEqual(war.aux["_MF_Man1"], g.RESOURCES[1]["manpower"])
+        self.assertGreater(war.aux["_MF_Man1"], g.RESOURCES[1]["manpower"] - 60)     # only garrison top-ups
         self.assertEqual(war.aux["_MF_Wait1"] + war.aux["_MF_Pool1"], 0)
 
     def test_the_outpost_is_the_only_way_in(self) -> None:
@@ -183,11 +186,25 @@ class TestSupply(unittest.TestCase):
 
     def test_a_cut_road_starves_what_is_behind_it(self) -> None:
         war = Game(1)
-        war.aux[f"_MF_O{self.at('188 Trading Post')}"] = 2
+        war.aux[f"_MF_O{self.at('HELIOS One')}"] = 2
         war.step()
         cut = {r["name"] for i, r in enumerate(g.REGIONS) if war.aux[f"*_MF_X{i}"] == 1}
-        self.assertLessEqual({"Boulder City", "Hoover Dam", "HELIOS One"}, cut)
-        self.assertFalse({"Primm", "Camp McCarran"} & cut)
+        self.assertLessEqual({"188 Trading Post", "Camp McCarran", "Hoover Dam"}, cut)
+        self.assertFalse({"Primm", "Camp Searchlight"} & cut)
+
+    def test_nobody_fights_over_nipton_before_the_player_sees_it(self) -> None:
+        war = Game(1).play(40)
+        i = self.at("Nipton")
+        self.assertEqual((war.aux[f"_MF_O{i}"], war.aux[f"_MF_G{i}"]), (0, 0))
+        self.assertIn('SetMapMarkerName "[NCR] Nipton"', g.draw_chunk(range(i, i + 1)))
+        self.assertIn("player.GetDistance rRuin", g.war_main())
+
+    def test_an_enemy_on_the_long_road_chokes_it_without_closing_it(self) -> None:
+        war = Game(1, phase=0)
+        war.aux[f"_MF_O{self.at('Novac')}"] = 2
+        war.play(1)
+        self.assertEqual((war.aux["*_MF_Choke1"], war.aux["_MF_Cut1"]), (1, 0))
+        self.assertTrue(war.said("run the gauntlet"))
 
     def test_stores_stay_in_bounds(self) -> None:
         for seed in range(1, 5):
@@ -207,6 +224,48 @@ class TestSupply(unittest.TestCase):
             war.aux["_MF_Sup1"] = 0
             war.step()
         self.assertEqual(war.said("General Oliver orders Colonel Moore to attack"), 0)
+
+
+class TestLegion(unittest.TestCase):
+    """Raids on the road, terror and captives."""
+
+    def test_a_defeat_by_the_legion_hurts_more_and_feeds_it(self) -> None:
+        war = Game(1, phase=0).play(1)
+        war.aux.update({"*_MF_Lost1": 1, "*_MF_Terror": 1, "*_MF_Burn": 1, "*_MF_Won2": 1})
+        before = dict(war.aux)
+        war.tick += 1
+        war.aux["_MF_Tick"], war.aux["_MF_Day"] = war.tick, war.tick + 9      # no daily ledger in the way
+        war.run("cmd_hq")
+        self.assertEqual(before["_MF_Mor1"] - war.aux["_MF_Mor1"], 5 + g.TERROR)
+        self.assertEqual(before["_MF_Sup1"] - war.aux["_MF_Sup1"], g.BURNED)
+        self.assertEqual(war.aux["_MF_Man2"] - before["_MF_Man2"], g.CAPTIVES)
+
+    def test_raids_take_no_ground(self) -> None:
+        war = Game(1)
+        war.aux["*_MF_Chance"], war.aux["*_MF_P2"] = 100, 42
+        before = {i: war.aux[f"_MF_O{i}"] for i in range(len(g.REGIONS))}
+        for n in range(len(g.chunks())):
+            war.run(f"strike_{n}")
+        self.assertTrue(war.said("Legion raiders strike"))
+        self.assertEqual(before, {i: war.aux[f"_MF_O{i}"] for i in before})
+        self.assertNotIn("set iAtk to 2\n", "".join(g.tick_chunk(s) for s in g.chunks()))
+
+    def test_the_main_host_waits_at_the_fort(self) -> None:
+        war = Game(1).play(30)
+        self.assertEqual(war.aux[f"_MF_G{g.INDEX['The Fort']}"], g.MAIN_HOST["The Fort"])
+        self.assertFalse([u for u in g.UNITS if u[0] == g.LEGION and g.INDEX["The Fort"] in u[4]])
+
+    def test_legion_orders_go_on_foot(self) -> None:
+        war = Game(1).play(40)
+        self.assertTrue(war.said("a Legion runner never arrives"))
+        self.assertGreaterEqual(sum(g.delay(g.LEGION, "Dead Sea", "x").count(f"set fT to fT + {g.RUNNER}") for _ in "x"), 1)
+        self.assertNotIn(f"set fT to fT + {g.RUNNER}\n", "\n".join(g.delay(g.NCR, "Colonel Moore", "x")))
+
+    def test_the_legion_hunts_the_road(self) -> None:
+        said = Game(1)
+        said.play(60)
+        self.assertTrue(said.said("burn NCR supplies"))
+        self.assertTrue(said.said("takes captives"))
 
 
 if __name__ == "__main__":

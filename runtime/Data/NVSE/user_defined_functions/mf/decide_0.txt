@@ -5,6 +5,7 @@ float fCo
 float fPlace
 float fAct
 float fFree
+float fWar
 float fBest
 float fE
 float fD
@@ -46,10 +47,11 @@ endif
 if AuxVarGetFlt "*_MF_P1" 0 player <= 0
   set fFree to 0
 endif
+set fWar to fFree
 set fE to AuxVarGetFlt "*_MF_R0T" 0 player
 set fD to AuxVarGetFlt "*_MF_R0S" 0 player + AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
 set fC to AuxVarGetFlt "*_MF_R0C" 0 player
-if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R0L" 0 player == 1 && fE >= 0 && fD >= fC
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R0L" 0 player == 1 && fE >= 0 && fD >= fC * 1.35
   set fAct to 2
   set fCo to 0
   set fPlace to fE
@@ -57,7 +59,7 @@ endif
 set fE to AuxVarGetFlt "*_MF_R1T" 0 player
 set fD to AuxVarGetFlt "*_MF_R1S" 0 player + AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
 set fC to AuxVarGetFlt "*_MF_R1C" 0 player
-if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R1L" 0 player == 1 && fE >= 0 && fD >= fC
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R1L" 0 player == 1 && fE >= 0 && fD >= fC * 1.35
   set fAct to 2
   set fCo to 1
   set fPlace to fE
@@ -65,7 +67,7 @@ endif
 set fE to AuxVarGetFlt "*_MF_R2T" 0 player
 set fD to AuxVarGetFlt "*_MF_R2S" 0 player + AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
 set fC to AuxVarGetFlt "*_MF_R2C" 0 player
-if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R2L" 0 player == 1 && fE >= 0 && fD >= fC
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R2L" 0 player == 1 && fE >= 0 && fD >= fC * 1.35
   set fAct to 2
   set fCo to 2
   set fPlace to fE

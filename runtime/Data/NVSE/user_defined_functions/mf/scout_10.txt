@@ -168,11 +168,11 @@ if o43 == 2 || o43 == 4 || o43 == 7 || o43 == 8
   endif
 endif
 if o0 == 1
-  if g0 > 24
-    set fSpare to fSpare + g0 - 24
+  if g0 > 8
+    set fSpare to fSpare + g0 - 8
   endif
-  if h0 - g0 + 8 > fShort
-    set fShort to h0 - g0 + 8
+  if h0 - g0 > fShort
+    set fShort to h0 - g0
     set fExp to 0
   endif
 endif
@@ -200,12 +200,12 @@ if o0 == 0 || o0 == 2 || o0 == 4 || o0 == 7 || o0 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L0" 0 player
     set fZ to AuxVarGetFlt "_MF_Z0" 0 player
     set fC to g0 * (1 + fZ * 0.18)
-    set fW to fC * 0.1
+    set fW to fC * 0.5
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 0
-      set fRoad to 1
+      set fRoad to 0
     endif
   endif
 endif
@@ -218,12 +218,12 @@ if o1 == 0 || o1 == 2 || o1 == 4 || o1 == 7 || o1 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L1" 0 player
     set fZ to AuxVarGetFlt "_MF_Z1" 0 player
     set fC to g1 * (1 + fZ * 0.18)
-    set fW to fC * 1
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 1
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif

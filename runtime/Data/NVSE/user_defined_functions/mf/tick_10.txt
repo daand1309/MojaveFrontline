@@ -32,7 +32,6 @@ float o51
 float o52
 float o53
 float fM
-float fWon
 float fLost1
 float fLost2
 float fFall1
@@ -91,9 +90,6 @@ endif
 set fLock to AuxVarGetFlt "_MF_L53" 0 player
 set iAtk to 0
 if fTick >= fLock && GetRandomPercent < fChance
-  if o24 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
   if o24 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
@@ -103,9 +99,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   if o24 == 8 && o53 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
-  if o25 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
-  endif
   if o25 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
   endif
@@ -114,9 +107,6 @@ if fTick >= fLock && GetRandomPercent < fChance
   endif
   if o25 == 8 && o53 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
-  endif
-  if o27 == 2 && o53 != 2 && p2 > 0 && (iAtk == 0 || GetRandomPercent < 50)
-    set iAtk to 2
   endif
   if o27 == 4 && o53 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 4
@@ -128,13 +118,7 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 8
   endif
 endif
-if iAtk == 2 && GetRandomPercent >= 8
-  set iAtk to 0
-endif
 if iAtk > 0
-  if iAtk == 2
-    set fAtk to p2 * (50 + GetRandomPercent) / 100
-  endif
   if iAtk == 4
     set fAtk to p4 * (50 + GetRandomPercent) / 100
   endif
@@ -156,16 +140,10 @@ if iAtk > 0
       set fLost2 to fLost2 + 1
       set fFall2 to fFall2 + fG
     endif
-    if iAtk == 2
-      set fWon to fWon + 1
-    endif
     set o53 to iAtk
     AuxVarSetFlt "_MF_O53" iAtk 0 player
     AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
     set fG to 16
-    if iAtk == 2
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Camp Guardian"
-    endif
     if iAtk == 4
       MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Guardian"
     endif
@@ -195,5 +173,4 @@ AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + fLost1) 0 player
 AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall1) 0 player
 AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + fLost2) 0 player
 AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fFall2) 0 player
-AuxVarSetFlt "*_MF_Won2" (AuxVarGetFlt "*_MF_Won2" 0 player + fWon) 0 player
 end

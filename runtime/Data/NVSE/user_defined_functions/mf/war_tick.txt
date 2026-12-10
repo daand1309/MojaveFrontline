@@ -47,6 +47,17 @@ ref rsupply_7
 ref rsupply_8
 ref rsupply_9
 ref rsupply_10
+ref rstrike_0
+ref rstrike_1
+ref rstrike_2
+ref rstrike_3
+ref rstrike_4
+ref rstrike_5
+ref rstrike_6
+ref rstrike_7
+ref rstrike_8
+ref rstrike_9
+ref rstrike_10
 ref rcourier
 ref rroutes
 ref rcmd_hq
@@ -67,6 +78,7 @@ float fSup
 float fMor
 float fCut
 float fDead
+ref rRuin
 
 begin function {}
 let rtick_0 := CompileScript "mf\tick_0.txt"
@@ -113,6 +125,17 @@ let rsupply_7 := CompileScript "mf\supply_7.txt"
 let rsupply_8 := CompileScript "mf\supply_8.txt"
 let rsupply_9 := CompileScript "mf\supply_9.txt"
 let rsupply_10 := CompileScript "mf\supply_10.txt"
+let rstrike_0 := CompileScript "mf\strike_0.txt"
+let rstrike_1 := CompileScript "mf\strike_1.txt"
+let rstrike_2 := CompileScript "mf\strike_2.txt"
+let rstrike_3 := CompileScript "mf\strike_3.txt"
+let rstrike_4 := CompileScript "mf\strike_4.txt"
+let rstrike_5 := CompileScript "mf\strike_5.txt"
+let rstrike_6 := CompileScript "mf\strike_6.txt"
+let rstrike_7 := CompileScript "mf\strike_7.txt"
+let rstrike_8 := CompileScript "mf\strike_8.txt"
+let rstrike_9 := CompileScript "mf\strike_9.txt"
+let rstrike_10 := CompileScript "mf\strike_10.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rcmd_hq := CompileScript "mf\cmd_hq.txt"
@@ -155,12 +178,28 @@ if fVer != 6
   AuxVarSetFlt "_MF_S2St" 0 0 player
   AuxVarSetFlt "_MF_S3St" 0 0 player
   AuxVarSetFlt "_MF_S4St" 0 0 player
+  AuxVarSetFlt "_MF_S5St" 0 0 player
   AuxVarSetFlt "_MF_Ver" 6 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   AuxVarSetFlt "*_MF_Hello" 0 0 player
   MessageExAlt 6 "Mojave Frontlines is running: 54 places. F10: war report"
+endif
+if AuxVarGetFlt "_MF_Ruin" 0 player == 0
+  set rRuin to GetFormFromMod "FalloutNV.esm" "0CDF13"
+  if player.GetDistance rRuin < 8000
+    AuxVarSetFlt "_MF_Ruin" 1 0 player
+    AuxVarSetFlt "_MF_L1" 0 0 player
+    set fVer to AuxVarGetFlt "_MF_Mor1" 0 player - 10
+    if fVer < 20
+      set fVer to 20
+    endif
+    AuxVarSetFlt "_MF_Mor1" fVer 0 player
+    AuxVarSetFlt "*_MF_Dirty" 1 0 player
+    WriteStringToFile "mf_ops.log" 1 "word reaches the NCR: Nipton is destroyed%r"
+    MessageExAlt 10 "Nipton has been destroyed. The NCR had not heard."
+  endif
 endif
 set fNow to GameDaysPassed * 24
 set fNext to AuxVarGetFlt "_MF_Next" 0 player
@@ -197,6 +236,17 @@ if fNow >= fNext
   call rtick_8
   call rtick_9
   call rtick_10
+  call rstrike_0
+  call rstrike_1
+  call rstrike_2
+  call rstrike_3
+  call rstrike_4
+  call rstrike_5
+  call rstrike_6
+  call rstrike_7
+  call rstrike_8
+  call rstrike_9
+  call rstrike_10
   call rcmd_hq
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1

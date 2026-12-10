@@ -130,3 +130,8 @@ To check in game: mf_load.log says "war loaded"; mf_ops.log fills with orders af
 ## 2026-12-11 — stores and supply routes (NOT yet seen in game)
 Manpower, supplies, morale and supply routes for the NCR and Legion; war state restarts once (version 6).
 Checked by the headless runs in tests/ only. The commander AI build before it was never run in game either.
+
+## 2026-12-11 — Legion detachment, long supply road, Nipton ruin (NOT yet seen in game)
+59 tests pass in tests/ (headless). 136 script files now compile at load; neither compile nor performance has been
+checked in game. To check: mf_load.log says "war loaded"; F10 shows both armies' stores; Nipton marked destroyed
+when approached.

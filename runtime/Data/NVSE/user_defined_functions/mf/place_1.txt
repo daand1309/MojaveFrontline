@@ -19,6 +19,7 @@ float fUnsent
 float fFoe
 float fLostA
 float fLostD
+float fRoad
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -30,7 +31,11 @@ set fWin to 0
 set fFail to 0
 set fBuilt to 0
 set fUnsent to 0
+set fRoad to 0
 ; Camp McCarran
+if fBt == 6
+  set fRoad to 1
+endif
 if fSay == 6
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Camp McCarran%r" fTick
@@ -399,6 +404,9 @@ if fFx == 9
   endif
 endif
 ; Hoover Dam
+if fBt == 10
+  set fRoad to 1
+endif
 if fSay == 10
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Hoover Dam%r" fTick
@@ -531,5 +539,13 @@ if fFoe == 2
     AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + 1) 0 player
   endif
   AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fLostD) 0 player
+endif
+if fFac == 2 && fFoe == 1 && (fWin == 1 || fFail == 1)
+  if fWin == 1
+    AuxVarSetFlt "*_MF_Terror" (AuxVarGetFlt "*_MF_Terror" 0 player + 1) 0 player
+  endif
+  if fRoad == 1
+    AuxVarSetFlt "*_MF_Burn" (AuxVarGetFlt "*_MF_Burn" 0 player + 1) 0 player
+  endif
 endif
 end

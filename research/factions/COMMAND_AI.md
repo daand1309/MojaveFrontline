@@ -36,34 +36,43 @@ holds: those are its objectives.
 
 ## In the game
 
+The game scripts (`tools/gen_runtime.py`) are now the full rules; `sim/command.py` is the earlier prototype of the
+chain of command.
+
 - A war tick is 6 game hours. Orders are logged to `mf_ops.log`; Oliver's attack and defend orders also pop up.
-- At standstill nobody attacks, but both armies still defend and fortify.
+- At standstill nobody attacks or raids, but both armies still defend and fortify.
 - A dead officer in the chain adds a day to every message that has to pass through that post.
 - HQs and quest homes stay protected: The Fort cannot be taken while Caesar or Lanius lives.
-- Differences from the reference: garrisons still refill slowly to their starting size, the Legion also sends
-  small raiding parties (8% of the old raid chance), and the Khans, Powder Gangers and Fiends raid as before.
+- Khans, Powder Gangers and Fiends raid as before. They cannot take Mojave Outpost.
 
-## Stores and supply routes (NCR and Legion)
+## Stores and supply (NCR and Legion)
 
 | Store | How it moves |
 |---|---|
-| Manpower at home | NCR 600, +4 a day. Nobody is called up until the war leaves standstill |
+| Manpower at home | NCR 600 (+4 a day), Legion 900 (+12). The NCR calls nobody up until the war starts |
 | Waiting at the gate | New men arrive here (at most 60). NCR gate: **Mojave Outpost**. Legion gate: The Fort |
-| Recruits | Men who reached the depot (Camp McCarran) and can be sent to a company; at most 80 |
-| Supplies | Arrive through the gate, less for every place cut off; eaten daily; attacking costs 40, fortifying 20 |
-| Morale | +4 a victory, -5 a lost place, -4 a repulse; falls when supplies run out or many places are cut off |
+| Recruits | Men at the depot (Camp McCarran / The Fort), ready for a company; 80 NCR, 160 Legion |
+| Supplies | Arrive through the gate, eaten daily; attacking costs 40, fortifying 20 |
+| Morale | Rises with victories, falls with lost places, repulses, raids and empty stores |
 
-- **Supply routes** run outward from the gate (`ROUTES` in `tools/gen_runtime.py`). Lose a place on one and
-  everything past it is cut off: no refill, no recruits, weaker defence.
-- **Morale check:** a company ordered to attack can refuse to move. Morale also weighs on every fight.
-- **The leader manages:** no offensive below 40 supplies or 35 morale, a reserve is kept back before
-  fortifying, the road home (Mojave Outpost, Primm, Sloan, McCarran) stays fully garrisoned and dug in, and
-  retaking it comes before anything else, using the men stuck at the gate.
-- F10 shows each army's stores; the dashboard draws the routes (red where cut).
+- **The NCR's long road.** Deathclaws hold the short road past Sloan, so convoys go Mojave Outpost, Nipton, Camp
+  Searchlight, Novac, HELIOS One, El Dorado, 188, McCarran. Nipton and Novac are in Legion country: convoys push
+  through, losing 30% for each one an enemy holds. Losing any other place on a road cuts off everything past it.
+- **Nipton** is already burned out, but the map shows it as NCR until you get close. Then it is marked destroyed,
+  the NCR loses heart, and both armies may fight over the ruins.
+- **Morale check:** a company ordered to attack can refuse to move.
+- **The leader manages:** no offensive below 40 supplies or 35 morale, supplies kept back before fortifying, the
+  road posts fully garrisoned and dug in, and retaking one comes first.
+- F10 shows each army's stores; the dashboard draws the roads (orange through enemy hands, red where cut).
 
-Headless runs of open war over 60 days (24 seeds): the NCR ends with 9-19 of its 22 places (typically 16) and
-the Legion goes from 7 to 8-18. These numbers
-come from `tests/obscript.py`, not from the game.
+## The Legion
+
+See [LEGION_ARMY.md](LEGION_ARMY.md). Its main host waits at The Fort. The Mojave detachment fights with
+hit-and-run raids that take no ground, assaults only in a giant wave of recruits, sends orders by runner (slow,
+sometimes lost) and has inferior arms.
+
+Headless runs of open war over 60 days (24 seeds): the NCR ends with 13-18 of its 22 places and the Legion with
+7-11; Mojave Outpost falls in at most 2. These numbers come from `tests/obscript.py`, not from the game.
 
 ## Not done
 

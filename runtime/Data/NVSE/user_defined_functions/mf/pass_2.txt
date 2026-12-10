@@ -45,6 +45,10 @@ endif
 if fAct == 3
   WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to fortify%r" fTick
 endif
+if fAct == 4
+  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to raid%r" fTick
+  MessageExAlt 6 "General Oliver orders Colonel Everett to raid"
+endif
 AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
 if fAct != 3 && 1 == 1
   AuxVarSetFlt "*_MF_Pop" 1 0 player
@@ -91,6 +95,9 @@ if fCo == 0
   if fAct == 3
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Acosta to fortify%r" fTick
   endif
+  if fAct == 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Acosta to raid%r" fTick
+  endif
   set fT to 2
   set fHeld to AuxVarGetFlt "*_MF_C1" 0 player
   if fHeld >= 12
@@ -123,6 +130,9 @@ if fCo == 1
   if fAct == 3
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Berryman to fortify%r" fTick
   endif
+  if fAct == 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Berryman to raid%r" fTick
+  endif
   set fT to 2
   set fHeld to AuxVarGetFlt "*_MF_C1" 0 player
   if fHeld >= 12
@@ -154,6 +164,9 @@ if fCo == 2
   endif
   if fAct == 3
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Caffrey to fortify%r" fTick
+  endif
+  if fAct == 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett tells Captain Caffrey to raid%r" fTick
   endif
   set fT to 2
   set fHeld to AuxVarGetFlt "*_MF_C1" 0 player

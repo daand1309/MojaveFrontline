@@ -101,35 +101,35 @@ if GetRandomPercent * 2 > 129
   set fBotch to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Jinx botches the order%r" fTick
 endif
-if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5))
+if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5))
   if fAct == 2
-    if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+    if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
       set fForce to 0
-      if o15 == 1 && g15 > 8
-        set fSpare to g15 - 8
+      if o15 == 1 && g15 > 16
+        set fSpare to g15 - 16
         if fBotch == 1
           set fSpare to fSpare / 2
         endif
         set fForce to fForce + fSpare
         AuxVarSetFlt "_MF_G15" (g15 - fSpare) 0 player
       endif
-      if o19 == 1 && g19 > 8
-        set fSpare to g19 - 8
+      if o19 == 1 && g19 > 16
+        set fSpare to g19 - 16
         if fBotch == 1
           set fSpare to fSpare / 2
         endif
         set fForce to fForce + fSpare
         AuxVarSetFlt "_MF_G19" (g19 - fSpare) 0 player
       endif
-      if o20 == 1 && g20 > 16
-        set fSpare to g20 - 16
+      if o20 == 1 && g20 > 8
+        set fSpare to g20 - 8
         if fBotch == 1
           set fSpare to fSpare / 2
         endif
         set fForce to fForce + fSpare
         AuxVarSetFlt "_MF_G20" (g20 - fSpare) 0 player
       endif
-      if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+      if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
         set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
         set fForce to fForce + fSent
         AuxVarSetFlt "_MF_Wait1" 0 0 player
@@ -173,31 +173,31 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
         if GetRandomPercent < fMor + 25
           AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 40) 0 player
           set fForce to 0
-          if o15 == 1 && g15 > 8
-            set fSpare to g15 - 8
+          if o15 == 1 && g15 > 16
+            set fSpare to g15 - 16
             if fBotch == 1
               set fSpare to fSpare / 2
             endif
             set fForce to fForce + fSpare
             AuxVarSetFlt "_MF_G15" (g15 - fSpare) 0 player
           endif
-          if o19 == 1 && g19 > 8
-            set fSpare to g19 - 8
+          if o19 == 1 && g19 > 16
+            set fSpare to g19 - 16
             if fBotch == 1
               set fSpare to fSpare / 2
             endif
             set fForce to fForce + fSpare
             AuxVarSetFlt "_MF_G19" (g19 - fSpare) 0 player
           endif
-          if o20 == 1 && g20 > 16
-            set fSpare to g20 - 16
+          if o20 == 1 && g20 > 8
+            set fSpare to g20 - 8
             if fBotch == 1
               set fSpare to fSpare / 2
             endif
             set fForce to fForce + fSpare
             AuxVarSetFlt "_MF_G20" (g20 - fSpare) 0 player
           endif
-          if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+          if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
             set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
             set fForce to fForce + fSent
             AuxVarSetFlt "_MF_Wait1" 0 0 player
@@ -345,7 +345,7 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
     endif
     AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
     if o15 == 1 && fPlace != 15
-      set fKeep to 8
+      set fKeep to 16
       if h15 > fKeep
         set fKeep to h15
       endif
@@ -355,7 +355,7 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       endif
     endif
     if o19 == 1 && fPlace != 19
-      set fKeep to 8
+      set fKeep to 16
       if h19 > fKeep
         set fKeep to h19
       endif
@@ -365,7 +365,7 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       endif
     endif
     if o20 == 1 && fPlace != 20
-      set fKeep to 16
+      set fKeep to 8
       if h20 > fKeep
         set fKeep to h20
       endif

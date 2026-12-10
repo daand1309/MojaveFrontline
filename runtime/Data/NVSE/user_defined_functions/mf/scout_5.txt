@@ -181,29 +181,29 @@ if o52 == 2 || o52 == 4 || o52 == 7 || o52 == 8
   endif
 endif
 if o15 == 1
-  if g15 > 8
-    set fSpare to fSpare + g15 - 8
+  if g15 > 16
+    set fSpare to fSpare + g15 - 16
   endif
-  if h15 - g15 > fShort
-    set fShort to h15 - g15
+  if h15 - g15 + 8 > fShort
+    set fShort to h15 - g15 + 8
     set fExp to 15
   endif
 endif
 if o19 == 1
-  if g19 > 8
-    set fSpare to fSpare + g19 - 8
+  if g19 > 16
+    set fSpare to fSpare + g19 - 16
   endif
-  if h19 - g19 > fShort
-    set fShort to h19 - g19
+  if h19 - g19 + 8 > fShort
+    set fShort to h19 - g19 + 8
     set fExp to 19
   endif
 endif
 if o20 == 1
-  if g20 > 16
-    set fSpare to fSpare + g20 - 16
+  if g20 > 8
+    set fSpare to fSpare + g20 - 8
   endif
-  if h20 - g20 + 8 > fShort
-    set fShort to h20 - g20 + 8
+  if h20 - g20 > fShort
+    set fShort to h20 - g20
     set fExp to 20
   endif
 endif
@@ -249,12 +249,12 @@ if o15 == 0 || o15 == 2 || o15 == 4 || o15 == 7 || o15 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L15" 0 player
     set fZ to AuxVarGetFlt "_MF_Z15" 0 player
     set fC to g15 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 15
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif
@@ -285,12 +285,12 @@ if o18 == 0 || o18 == 2 || o18 == 4 || o18 == 7 || o18 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L18" 0 player
     set fZ to AuxVarGetFlt "_MF_Z18" 0 player
     set fC to g18 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 18
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif
@@ -300,12 +300,12 @@ if o19 == 0 || o19 == 2 || o19 == 4 || o19 == 7 || o19 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L19" 0 player
     set fZ to AuxVarGetFlt "_MF_Z19" 0 player
     set fC to g19 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 19
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif
@@ -315,12 +315,12 @@ if o20 == 0 || o20 == 2 || o20 == 4 || o20 == 7 || o20 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L20" 0 player
     set fZ to AuxVarGetFlt "_MF_Z20" 0 player
     set fC to g20 * (1 + fZ * 0.18)
-    set fW to fC * 0.1
+    set fW to fC * 0.5
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 20
-      set fRoad to 1
+      set fRoad to 0
     endif
   endif
 endif

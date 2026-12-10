@@ -47,9 +47,10 @@ ORG = {
         ("Colonel Gatlin", [("Captain Conley", ["Mojave Outpost", "Nipton", "Legion Raid Camp"]),
                             ("Captain Devlin", ["Primm", "NCR Correctional Facility", "Powder Ganger Camp South"])]),
     ]),
+    # only the detachment west of the river takes orders here: Lanius's host waits at The Fort for the Dam
     LEGION: ("Caesar", [
-        ("Legate Lanius", [("Dead Sea", ["The Fort", "Legate's Camp", "Cottonwood Cove"]),
-                           ("Aurelius of Phoenix", ["Nelson", "Techatticup Mine", "Legion Raid Camp"])]),
+        ("Aurelius of Phoenix", [("Decanus Severus", ["Cottonwood Cove", "Legion Raid Camp", "Nipton"])]),
+        ("Dead Sea", [("the Nelson decanus", ["Nelson", "Techatticup Mine"])]),
     ]),
 }
 

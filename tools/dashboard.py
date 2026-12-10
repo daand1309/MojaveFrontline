@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_runtime import FACTIONS, LEADERS, PHASES, REGIONS, RESOURCES, ROUTES     # noqa: E402
+from gen_runtime import FACTIONS, GAUNTLET, INDEX, LEADERS, PHASES, REGIONS, RESOURCES, ROUTES     # noqa: E402
 
 GAME = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "games/Fallout - New Vegas")
 COLOR = {0: "#555", 1: "#c8a45a", 2: "#b3261e", 3: "#3b78c2", 4: "#d9822b", 5: "#3f8f8f", 6: "#d46fd4",
@@ -71,10 +71,11 @@ def route_lines(state, at) -> list:
     for f, route in ROUTES.items():
         reached = set()
         for i, parent in route:
-            if state[i][0] == f and (parent is None or parent in reached):
+            forced = REGIONS[i]["name"] in GAUNTLET[f]          # convoys push through, at a price
+            if (state[i][0] == f or forced) and (parent is None or parent in reached):
                 reached.add(i)
             if parent is not None:
-                color = COLOR[f] if i in reached else "#ff2a2a"
+                color = ("#ff9a2a" if forced and state[i][0] not in (0, f) else COLOR[f]) if i in reached else "#ff2a2a"
                 dash = "" if i in reached else ' stroke-dasharray="6 6"'
                 out.append(f'<line x1="{at[parent][0]}" y1="{at[parent][1]}" x2="{at[i][0]}" y2="{at[i][1]}" '
                            f'stroke="{color}" stroke-width="5" stroke-opacity=".8"{dash}/>')

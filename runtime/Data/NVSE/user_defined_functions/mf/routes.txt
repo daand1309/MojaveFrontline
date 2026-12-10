@@ -2,20 +2,22 @@
 float fO
 float s23
 float s0
-float s20
+float s1
+float s2
+float s22
+float s4
+float s21
+float s18
+float s3
+float s19
+float s15
 float s5
+float s20
 float s11
 float s26
 float s10
-float s15
 float s16
 float s9
-float s19
-float s18
-float s3
-float s21
-float s2
-float s22
 float s13
 float s24
 float s25
@@ -29,6 +31,7 @@ float s31
 begin function {}
 AuxVarSetFlt "*_MF_Cut1" 0 0 player
 AuxVarSetFlt "*_MF_Fld1" 0 0 player
+AuxVarSetFlt "*_MF_Choke1" 0 0 player
 set fO to AuxVarGetFlt "_MF_O23" 0 player
 set s23 to 0
 if fO == 1
@@ -51,22 +54,120 @@ if s0 == 1
 else
   AuxVarSetFlt "*_MF_U0" 0 0 player
 endif
-set fO to AuxVarGetFlt "_MF_O20" 0 player
-set s20 to 0
+set fO to AuxVarGetFlt "_MF_O1" 0 player
+set s1 to 0
+if s23 == 1
+  set s1 to 1
+endif
+if fO != 0 && fO != 1
+  AuxVarSetFlt "*_MF_Choke1" (AuxVarGetFlt "*_MF_Choke1" 0 player + 1) 0 player
+endif
+if s1 == 1
+  AuxVarSetFlt "*_MF_U1" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U1" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O2" 0 player
+set s2 to 0
 if fO == 1
-  if s0 == 1
-    set s20 to 1
+  if s1 == 1
+    set s2 to 1
   endif
 endif
-if s20 == 1
-  AuxVarSetFlt "*_MF_U20" 1 0 player
+if s2 == 1
+  AuxVarSetFlt "*_MF_U2" 1 0 player
 else
-  AuxVarSetFlt "*_MF_U20" 0 0 player
+  AuxVarSetFlt "*_MF_U2" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O22" 0 player
+set s22 to 0
+if fO == 1
+  if s2 == 1
+    set s22 to 1
+  endif
+endif
+if s22 == 1
+  AuxVarSetFlt "*_MF_U22" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U22" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O4" 0 player
+set s4 to 0
+if s2 == 1
+  set s4 to 1
+endif
+if fO != 0 && fO != 1
+  AuxVarSetFlt "*_MF_Choke1" (AuxVarGetFlt "*_MF_Choke1" 0 player + 1) 0 player
+endif
+if s4 == 1
+  AuxVarSetFlt "*_MF_U4" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U4" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O21" 0 player
+set s21 to 0
+if fO == 1
+  if s4 == 1
+    set s21 to 1
+  endif
+endif
+if s21 == 1
+  AuxVarSetFlt "*_MF_U21" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U21" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O18" 0 player
+set s18 to 0
+if fO == 1
+  if s4 == 1
+    set s18 to 1
+  endif
+endif
+if s18 == 1
+  AuxVarSetFlt "*_MF_U18" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U18" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O3" 0 player
+set s3 to 0
+if fO == 1
+  if s18 == 1
+    set s3 to 1
+  endif
+endif
+if s3 == 1
+  AuxVarSetFlt "*_MF_U3" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U3" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O19" 0 player
+set s19 to 0
+if fO == 1
+  if s18 == 1
+    set s19 to 1
+  endif
+endif
+if s19 == 1
+  AuxVarSetFlt "*_MF_U19" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U19" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O15" 0 player
+set s15 to 0
+if fO == 1
+  if s19 == 1
+    set s15 to 1
+  endif
+endif
+if s15 == 1
+  AuxVarSetFlt "*_MF_U15" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U15" 0 0 player
 endif
 set fO to AuxVarGetFlt "_MF_O5" 0 player
 set s5 to 0
 if fO == 1
-  if s20 == 1
+  if s15 == 1
     set s5 to 1
   endif
 endif
@@ -74,6 +175,18 @@ if s5 == 1
   AuxVarSetFlt "*_MF_U5" 1 0 player
 else
   AuxVarSetFlt "*_MF_U5" 0 0 player
+endif
+set fO to AuxVarGetFlt "_MF_O20" 0 player
+set s20 to 0
+if fO == 1
+  if s5 == 1
+    set s20 to 1
+  endif
+endif
+if s20 == 1
+  AuxVarSetFlt "*_MF_U20" 1 0 player
+else
+  AuxVarSetFlt "*_MF_U20" 0 0 player
 endif
 set fO to AuxVarGetFlt "_MF_O11" 0 player
 set s11 to 0
@@ -111,18 +224,6 @@ if s10 == 1
 else
   AuxVarSetFlt "*_MF_U10" 0 0 player
 endif
-set fO to AuxVarGetFlt "_MF_O15" 0 player
-set s15 to 0
-if fO == 1
-  if s5 == 1
-    set s15 to 1
-  endif
-endif
-if s15 == 1
-  AuxVarSetFlt "*_MF_U15" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U15" 0 0 player
-endif
 set fO to AuxVarGetFlt "_MF_O16" 0 player
 set s16 to 0
 if fO == 1
@@ -146,78 +247,6 @@ if s9 == 1
   AuxVarSetFlt "*_MF_U9" 1 0 player
 else
   AuxVarSetFlt "*_MF_U9" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O19" 0 player
-set s19 to 0
-if fO == 1
-  if s15 == 1
-    set s19 to 1
-  endif
-endif
-if s19 == 1
-  AuxVarSetFlt "*_MF_U19" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U19" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O18" 0 player
-set s18 to 0
-if fO == 1
-  if s19 == 1
-    set s18 to 1
-  endif
-endif
-if s18 == 1
-  AuxVarSetFlt "*_MF_U18" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U18" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O3" 0 player
-set s3 to 0
-if fO == 1
-  if s18 == 1
-    set s3 to 1
-  endif
-endif
-if s3 == 1
-  AuxVarSetFlt "*_MF_U3" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U3" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O21" 0 player
-set s21 to 0
-if fO == 1
-  if s18 == 1
-    set s21 to 1
-  endif
-endif
-if s21 == 1
-  AuxVarSetFlt "*_MF_U21" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U21" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O2" 0 player
-set s2 to 0
-if fO == 1
-  if s21 == 1
-    set s2 to 1
-  endif
-endif
-if s2 == 1
-  AuxVarSetFlt "*_MF_U2" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U2" 0 0 player
-endif
-set fO to AuxVarGetFlt "_MF_O22" 0 player
-set s22 to 0
-if fO == 1
-  if s2 == 1
-    set s22 to 1
-  endif
-endif
-if s22 == 1
-  AuxVarSetFlt "*_MF_U22" 1 0 player
-else
-  AuxVarSetFlt "*_MF_U22" 0 0 player
 endif
 set fO to AuxVarGetFlt "_MF_O13" 0 player
 set s13 to 0
@@ -257,6 +286,7 @@ else
 endif
 AuxVarSetFlt "*_MF_Cut2" 0 0 player
 AuxVarSetFlt "*_MF_Fld2" 0 0 player
+AuxVarSetFlt "*_MF_Choke2" 0 0 player
 set fO to AuxVarGetFlt "_MF_O27" 0 player
 set s27 to 0
 if fO == 2

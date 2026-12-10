@@ -55,8 +55,9 @@ def translate(source: str) -> str:
             out.append(f"{pad}aux[{m[1]!r}] = {names_to_v(expression(m[2]))}")
         elif SKIP.match(line):
             if line.startswith("WriteStringToFile"):
-                text = line.split('"')[3].replace("%r", "")
-                out.append(f"{pad}log.append({text!r})")
+                text, args = line.split('"')[3].replace("%r", ""), line.split('"')[4].split()
+                values = "".join(f"v.get({a!r}, 0), " for a in args)
+                out.append(f"{pad}log.append({text!r} % ({values}))" if args else f"{pad}log.append({text!r})")
             else:
                 out.append(f"{pad}pass")
         else:
@@ -104,6 +105,8 @@ class Game:
             self.run(f"supply_{n}")
         for n in range(len(g.chunks())):
             self.run(f"tick_{n}")
+        for n in range(len(g.chunks())):
+            self.run(f"strike_{n}")
         self.run("cmd_hq")
         for f in g.FACTIONS:
             self.aux[f"*_MF_C{f}"] = len(self.held(f))

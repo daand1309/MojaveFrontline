@@ -21,6 +21,10 @@ AuxVarSetFlt "_MF_O4" 0 0 player
 AuxVarSetFlt "_MF_G4" 24 0 player
 AuxVarSetFlt "_MF_Z4" 1 0 player
 AuxVarSetFlt "_MF_L4" 0 0 player
+AuxVarSetFlt "_MF_O1" 0 0 player
+AuxVarSetFlt "_MF_G1" 0 0 player
+AuxVarSetFlt "_MF_L1" 999999 0 player
+AuxVarSetFlt "_MF_Ruin" 0 0 player
 AuxVarSetFlt "_MF_Man1" 600 0 player
 AuxVarSetFlt "_MF_Sup1" 150 0 player
 AuxVarSetFlt "_MF_Mor1" 55 0 player
@@ -28,7 +32,7 @@ AuxVarSetFlt "_MF_Wait1" 0 0 player
 AuxVarSetFlt "_MF_Pool1" 0 0 player
 AuxVarSetFlt "_MF_Cut1" 0 0 player
 AuxVarSetFlt "_MF_Dead1" 0 0 player
-AuxVarSetFlt "_MF_Man2" 450 0 player
+AuxVarSetFlt "_MF_Man2" 900 0 player
 AuxVarSetFlt "_MF_Sup2" 150 0 player
 AuxVarSetFlt "_MF_Mor2" 70 0 player
 AuxVarSetFlt "_MF_Wait2" 0 0 player

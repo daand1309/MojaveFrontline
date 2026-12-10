@@ -5,6 +5,7 @@ float fCo
 float fPlace
 float fAct
 float fFree
+float fWar
 float fBest
 float fE
 float fD
@@ -25,13 +26,6 @@ if fE >= 0 && fD > fShort
   set fCo to 0
   set fPlace to fE
 endif
-set fE to AuxVarGetFlt "*_MF_R12E" 0 player
-set fD to AuxVarGetFlt "*_MF_R12D" 0 player
-if fE >= 0 && fD > fShort
-  set fShort to fD
-  set fCo to 1
-  set fPlace to fE
-endif
 set fFree to AuxVarGetFlt "_MF_Phase" 0 player
 if fFree > 0
   set fFree to 1
@@ -39,23 +33,16 @@ endif
 if AuxVarGetFlt "*_MF_P2" 0 player <= 0
   set fFree to 0
 endif
+set fWar to fFree
 set fE to AuxVarGetFlt "*_MF_R11T" 0 player
 set fD to AuxVarGetFlt "*_MF_R11S" 0 player + AuxVarGetFlt "_MF_Wait2" 0 player + AuxVarGetFlt "_MF_Pool2" 0 player
 set fC to AuxVarGetFlt "*_MF_R11C" 0 player
-if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R11L" 0 player == 1 && fE >= 0 && fD >= fC
+if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R11L" 0 player == 1 && fE >= 0 && fD >= fC * 1.2
   set fAct to 2
   set fCo to 0
   set fPlace to fE
 endif
-set fE to AuxVarGetFlt "*_MF_R12T" 0 player
-set fD to AuxVarGetFlt "*_MF_R12S" 0 player + AuxVarGetFlt "_MF_Wait2" 0 player + AuxVarGetFlt "_MF_Pool2" 0 player
-set fC to AuxVarGetFlt "*_MF_R12C" 0 player
-if fAct == 0 && fFree == 1 && AuxVarGetFlt "*_MF_R12L" 0 player == 1 && fE >= 0 && fD >= fC
-  set fAct to 2
-  set fCo to 1
-  set fPlace to fE
-endif
-if fAct == 0 && fShort > 0
+if fAct == 0 && fShort > 8
   set fAct to 1
 endif
 if AuxVarGetFlt "_MF_Sup2" 0 player < 40 || AuxVarGetFlt "_MF_Mor2" 0 player < 35
@@ -64,11 +51,18 @@ endif
 if AuxVarGetFlt "_MF_S4St" 0 player > 0 && AuxVarGetFlt "_MF_S4Act" 0 player == 2
   set fFree to 0
 endif
+if AuxVarGetFlt "_MF_S5St" 0 player > 0 && AuxVarGetFlt "_MF_S5Act" 0 player == 2
+  set fFree to 0
+endif
 if fAct == 0 && fFree == 1
   set fE to AuxVarGetFlt "*_MF_R11T" 0 player
   set fD to AuxVarGetFlt "*_MF_R11S" 0 player
   set fC to AuxVarGetFlt "*_MF_R11C" 0 player
-  if fE >= 0 && fD >= fC * 1.2
+  set fD to fD + AuxVarGetFlt "_MF_Pool2" 0 player
+  if AuxVarGetFlt "_MF_Pool2" 0 player < 100
+    set fD to 0
+  endif
+  if fE >= 0 && fD >= fC * 2.5
     if fAct == 0 || fD - fC > fBest
       set fAct to 2
       set fBest to fD - fC
@@ -76,17 +70,12 @@ if fAct == 0 && fFree == 1
       set fPlace to fE
     endif
   endif
-  set fE to AuxVarGetFlt "*_MF_R12T" 0 player
-  set fD to AuxVarGetFlt "*_MF_R12S" 0 player
-  set fC to AuxVarGetFlt "*_MF_R12C" 0 player
-  if fE >= 0 && fD >= fC * 1.2
-    if fAct == 0 || fD - fC > fBest
-      set fAct to 2
-      set fBest to fD - fC
-      set fCo to 1
-      set fPlace to fE
-    endif
-  endif
+endif
+set fE to AuxVarGetFlt "*_MF_R11T" 0 player
+if fAct == 0 && fWar == 1 && fE >= 0
+  set fAct to 4
+  set fCo to 0
+  set fPlace to fE
 endif
 if fAct == 0 && fCo >= 0
   set fAct to 3
@@ -107,15 +96,20 @@ if fAct > 0
   if fHeld >= 36
     set fT to fT + 1
   endif
+  set fT to fT + 2
+  if GetRandomPercent < 12
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the report; another is sent%r" fTick
+  endif
   if GetRandomPercent * 7 / 5 > 71
     set fT to fT + 2 + GetRandomPercent / 34
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius sits on the report%r" fTick
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix sits on the report%r" fTick
   endif
-  set rOff to GetFormFromMod "FalloutNV.esm" "1300AA"
+  set rOff to GetFormFromMod "FalloutNV.esm" "12B512"
   if GetDeadCount rOff > 0
     set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius is dead: the report waits for a stand-in%r" fTick
-    MessageExAlt 8 "Legate Lanius is dead: the report waits for a stand-in"
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix is dead: the report waits for a stand-in%r" fTick
+    MessageExAlt 8 "Aurelius of Phoenix is dead: the report waits for a stand-in"
   endif
   AuxVarSetFlt "_MF_S4St" 1 0 player
   AuxVarSetFlt "_MF_S4Due" (fTick + fT) 0 player

@@ -28,6 +28,7 @@ if fO == 1
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut1" (AuxVarGetFlt "*_MF_Cut1" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 1.5
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor1" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G15" 0 player
   AuxVarSetFlt "*_MF_Fld1" (AuxVarGetFlt "*_MF_Fld1" 0 player + fG) 0 player
@@ -46,6 +47,7 @@ if fO == 2
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut2" (AuxVarGetFlt "*_MF_Cut2" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 0.85
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor2" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G15" 0 player
   AuxVarSetFlt "*_MF_Fld2" (AuxVarGetFlt "*_MF_Fld2" 0 player + fG) 0 player
@@ -91,6 +93,7 @@ if fO == 2
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut2" (AuxVarGetFlt "*_MF_Cut2" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 0.85
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor2" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G16" 0 player
   AuxVarSetFlt "*_MF_Fld2" (AuxVarGetFlt "*_MF_Fld2" 0 player + fG) 0 player
@@ -145,6 +148,7 @@ if fO == 2
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut2" (AuxVarGetFlt "*_MF_Cut2" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 0.85
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor2" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G17" 0 player
   AuxVarSetFlt "*_MF_Fld2" (AuxVarGetFlt "*_MF_Fld2" 0 player + fG) 0 player
@@ -172,6 +176,7 @@ if fO == 1
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut1" (AuxVarGetFlt "*_MF_Cut1" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 1.5
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor1" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G18" 0 player
   AuxVarSetFlt "*_MF_Fld1" (AuxVarGetFlt "*_MF_Fld1" 0 player + fG) 0 player
@@ -190,6 +195,7 @@ if fO == 2
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut2" (AuxVarGetFlt "*_MF_Cut2" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 0.85
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor2" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G18" 0 player
   AuxVarSetFlt "*_MF_Fld2" (AuxVarGetFlt "*_MF_Fld2" 0 player + fG) 0 player
@@ -217,6 +223,7 @@ if fO == 1
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut1" (AuxVarGetFlt "*_MF_Cut1" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 1.5
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor1" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G19" 0 player
   AuxVarSetFlt "*_MF_Fld1" (AuxVarGetFlt "*_MF_Fld1" 0 player + fG) 0 player
@@ -235,6 +242,7 @@ if fO == 2
     set fQ to 0.75
     AuxVarSetFlt "*_MF_Cut2" (AuxVarGetFlt "*_MF_Cut2" 0 player + 1) 0 player
   endif
+  set fQ to fQ * 0.85
   set fQ to fQ * (75 + AuxVarGetFlt "_MF_Mor2" 0 player / 2) / 100
   set fG to AuxVarGetFlt "_MF_G19" 0 player
   AuxVarSetFlt "*_MF_Fld2" (AuxVarGetFlt "*_MF_Fld2" 0 player + fG) 0 player

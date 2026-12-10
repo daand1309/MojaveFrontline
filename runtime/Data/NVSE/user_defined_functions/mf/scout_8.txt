@@ -113,11 +113,11 @@ if o30 == 2 || o30 == 4 || o30 == 7 || o30 == 8
   endif
 endif
 if o2 == 1
-  if g2 > 8
-    set fSpare to fSpare + g2 - 8
+  if g2 > 24
+    set fSpare to fSpare + g2 - 24
   endif
-  if h2 - g2 > fShort
-    set fShort to h2 - g2
+  if h2 - g2 + 8 > fShort
+    set fShort to h2 - g2 + 8
     set fExp to 2
   endif
 endif
@@ -145,12 +145,12 @@ if o2 == 0 || o2 == 2 || o2 == 4 || o2 == 7 || o2 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L2" 0 player
     set fZ to AuxVarGetFlt "_MF_Z2" 0 player
     set fC to g2 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 2
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif

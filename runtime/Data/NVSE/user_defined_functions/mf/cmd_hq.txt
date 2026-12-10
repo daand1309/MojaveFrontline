@@ -13,6 +13,11 @@ float fWon
 float fLost
 float fBeat
 float fFall
+float fBurn
+float fTerror
+float fRaid
+float fChoke
+float fFlow
 ref rS0
 ref rS1
 ref rS2
@@ -31,11 +36,13 @@ ref rD1
 ref rD2
 ref rD3
 ref rD4
+ref rD5
 ref rM0
 ref rM1
 ref rM2
 ref rM3
 ref rM4
+ref rM5
 
 begin function {}
 let rS0 := CompileScript "mf\scout_0.txt"
@@ -61,12 +68,59 @@ let rD3 := CompileScript "mf\decide_3.txt"
 let rM3 := CompileScript "mf\pass_3.txt"
 let rD4 := CompileScript "mf\decide_4.txt"
 let rM4 := CompileScript "mf\pass_4.txt"
+let rD5 := CompileScript "mf\decide_5.txt"
+let rM5 := CompileScript "mf\pass_5.txt"
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 call rM0
 call rM1
 call rM2
 call rM3
 call rM4
+call rM5
+set fBurn to AuxVarGetFlt "*_MF_Burn" 0 player
+set fTerror to AuxVarGetFlt "*_MF_Terror" 0 player
+set fWon to AuxVarGetFlt "*_MF_Won2" 0 player
+if fBurn > 0
+  set fSup to AuxVarGetFlt "_MF_Sup1" 0 player - fBurn * 3
+  if fSup < 0
+    set fSup to 0
+  endif
+  AuxVarSetFlt "_MF_Sup1" fSup 0 player
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders burn NCR supplies on the road%r" fTick
+endif
+if fTerror > 0
+  set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - fTerror * 5
+  if fMor < 20
+    set fMor to 20
+  endif
+  AuxVarSetFlt "_MF_Mor1" fMor 0 player
+  WriteStringToFile "mf_ops.log" 1 "tick %g: word of the crosses spreads through the NCR ranks%r" fTick
+endif
+set fRaid to AuxVarGetFlt "*_MF_Raid" 0 player
+if fRaid > 0
+  set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - fRaid / 4
+  if fMor < 20
+    set fMor to 20
+  endif
+  AuxVarSetFlt "_MF_Mor1" fMor 0 player
+  set fMan to AuxVarGetFlt "_MF_Man2" 0 player + fRaid * 2
+  if fMan > 1200
+    set fMan to 1200
+  endif
+  AuxVarSetFlt "_MF_Man2" fMan 0 player
+  AuxVarSetFlt "*_MF_Raid" 0 0 player
+endif
+if fWon > 0
+  set fMan to AuxVarGetFlt "_MF_Man2" 0 player + fWon * 20
+  if fMan > 1200
+    set fMan to 1200
+  endif
+  AuxVarSetFlt "_MF_Man2" fMan 0 player
+  AuxVarSetFlt "_MF_Pool2" (AuxVarGetFlt "_MF_Pool2" 0 player + fWon * 8) 0 player
+  WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion takes captives and puts them under arms%r" fTick
+endif
+AuxVarSetFlt "*_MF_Burn" 0 0 player
+AuxVarSetFlt "*_MF_Terror" 0 0 player
 set fCut to AuxVarGetFlt "*_MF_Cut1" 0 player
 AuxVarSetFlt "_MF_Cut1" fCut 0 player
 set fWon to AuxVarGetFlt "*_MF_Won1" 0 player
@@ -118,12 +172,20 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   if fHeld < 1
     set fHeld to 1
   endif
+  set fChoke to AuxVarGetFlt "*_MF_Choke1" 0 player
+  set fFlow to 100 - fChoke * 30
+  if fFlow < 20
+    set fFlow to 20
+  endif
+  if fChoke > 0
+    WriteStringToFile "mf_ops.log" 1 "tick %g: NCR convoys run the gauntlet: %g road posts in enemy hands%r" fTick fChoke
+  endif
   set fMan to fMan + 4
   if fMan > 600
     set fMan to 600
   endif
   if AuxVarGetFlt "*_MF_U23" 0 player == 1
-    set fT to 12
+    set fT to 12 * fFlow / 100
     if fT > 60 - fWait
       set fT to 60 - fWait
     endif
@@ -135,7 +197,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     endif
     set fMan to fMan - fT
     set fWait to fWait + fT
-    set fSup to fSup + 45 * (fHeld - fCut) / fHeld
+    set fSup to fSup + 45 * (fHeld - fCut) / fHeld * fFlow / 100
   else
     set fSup to fSup + 5
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR: Mojave Outpost is lost, nothing gets in%r" fTick
@@ -162,7 +224,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     set fSup to 300
   endif
   if fMor < 50
-    set fMor to fMor + 1
+    set fMor to fMor + 2
   endif
   if fMor > 50
     set fMor to fMor - 1
@@ -193,12 +255,20 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   if fHeld < 1
     set fHeld to 1
   endif
-  set fMan to fMan + 8
-  if fMan > 450
-    set fMan to 450
+  set fChoke to AuxVarGetFlt "*_MF_Choke2" 0 player
+  set fFlow to 100 - fChoke * 30
+  if fFlow < 20
+    set fFlow to 20
+  endif
+  if fChoke > 0
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Legion convoys run the gauntlet: %g road posts in enemy hands%r" fTick fChoke
+  endif
+  set fMan to fMan + 12
+  if fMan > 1200
+    set fMan to 1200
   endif
   if AuxVarGetFlt "*_MF_U27" 0 player == 2
-    set fT to 10
+    set fT to 10 * fFlow / 100
     if fT > 60 - fWait
       set fT to 60 - fWait
     endif
@@ -210,7 +280,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     endif
     set fMan to fMan - fT
     set fWait to fWait + fT
-    set fSup to fSup + 30 * (fHeld - fCut) / fHeld
+    set fSup to fSup + 45 * (fHeld - fCut) / fHeld * fFlow / 100
   else
     set fSup to fSup + 5
     WriteStringToFile "mf_ops.log" 1 "tick %g: Legion: The Fort is lost, nothing gets in%r" fTick
@@ -220,8 +290,8 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     if fT > 10
       set fT to 10
     endif
-    if fT > 80 - fPool
-      set fT to 80 - fPool
+    if fT > 160 - fPool
+      set fT to 160 - fPool
     endif
     if fT < 0
       set fT to 0
@@ -237,7 +307,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     set fSup to 300
   endif
   if fMor < 70
-    set fMor to fMor + 1
+    set fMor to fMor + 2
   endif
   if fMor > 70
     set fMor to fMor - 1
@@ -288,8 +358,11 @@ if fTick >= AuxVarGetFlt "_MF_Next2" 0 player
   AuxVarSetFlt "_MF_Next2" (fTick + 4) 0 player
   if AuxVarGetFlt "_MF_S4St" 0 player == 0
     call rS11
-    call rS12
     call rD4
+  endif
+  if AuxVarGetFlt "_MF_S5St" 0 player == 0
+    call rS12
+    call rD5
   endif
 endif
 end

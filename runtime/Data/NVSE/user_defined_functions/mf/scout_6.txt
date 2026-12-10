@@ -201,12 +201,12 @@ if o4 == 0 || o4 == 2 || o4 == 4 || o4 == 7 || o4 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L4" 0 player
     set fZ to AuxVarGetFlt "_MF_Z4" 0 player
     set fC to g4 * (1 + fZ * 0.18)
-    set fW to fC * 1
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 4
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif

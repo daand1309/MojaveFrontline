@@ -149,6 +149,52 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha CP] Nipton"
   set c13 to c13 + 1
 endif
+if AuxVarGetFlt "_MF_Ruin" 0 player == 0
+  rM.SetMapMarkerName "[NCR] Nipton"
+else
+  if fO == 0
+    rM.SetMapMarkerName "[destroyed] Nipton"
+  endif
+  if fO == 1
+    rM.SetMapMarkerName "[NCR] Nipton (destroyed)"
+  endif
+  if fO == 2
+    rM.SetMapMarkerName "[Legion] Nipton (destroyed)"
+  endif
+  if fO == 3
+    rM.SetMapMarkerName "[House] Nipton (destroyed)"
+  endif
+  if fO == 4
+    rM.SetMapMarkerName "[Khans] Nipton (destroyed)"
+  endif
+  if fO == 5
+    rM.SetMapMarkerName "[Boomers] Nipton (destroyed)"
+  endif
+  if fO == 6
+    rM.SetMapMarkerName "[Independent] Nipton (destroyed)"
+  endif
+  if fO == 7
+    rM.SetMapMarkerName "[Powder Gangers] Nipton (destroyed)"
+  endif
+  if fO == 8
+    rM.SetMapMarkerName "[Fiends] Nipton (destroyed)"
+  endif
+  if fO == 9
+    rM.SetMapMarkerName "[Brotherhood] Nipton (destroyed)"
+  endif
+  if fO == 10
+    rM.SetMapMarkerName "[Followers] Nipton (destroyed)"
+  endif
+  if fO == 11
+    rM.SetMapMarkerName "[Remnants] Nipton (destroyed)"
+  endif
+  if fO == 12
+    rM.SetMapMarkerName "[Bright] Nipton (destroyed)"
+  endif
+  if fO == 13
+    rM.SetMapMarkerName "[Utobitha] Nipton (destroyed)"
+  endif
+endif
 WriteStringToFile "mf_state.txt" 1 "R 1 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O2" 0 player
 set fG to AuxVarGetFlt "_MF_G2" 0 player

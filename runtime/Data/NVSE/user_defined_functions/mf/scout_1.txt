@@ -253,12 +253,12 @@ if o15 == 0 || o15 == 2 || o15 == 4 || o15 == 7 || o15 == 8
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L15" 0 player
     set fZ to AuxVarGetFlt "_MF_Z15" 0 player
     set fC to g15 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
+    set fW to fC * 0.1
     if fW < fBestW
       set fBestW to fW
       set fCost to fC
       set fTgt to 15
-      set fRoad to 0
+      set fRoad to 1
     endif
   endif
 endif

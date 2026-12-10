@@ -73,9 +73,9 @@ if GetRandomPercent * 2 > 116
   set fBotch to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley botches the order%r" fTick
 endif
-if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5))
+if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5))
   if fAct == 2
-    if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+    if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
       set fForce to 0
       if o23 == 1 && g23 > 16
         set fSpare to g23 - 16
@@ -85,8 +85,8 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0
         set fForce to fForce + fSpare
         AuxVarSetFlt "_MF_G23" (g23 - fSpare) 0 player
       endif
-      if o1 == 1 && g1 > 8
-        set fSpare to g1 - 8
+      if o1 == 1 && g1 > 16
+        set fSpare to g1 - 16
         if fBotch == 1
           set fSpare to fSpare / 2
         endif
@@ -101,7 +101,7 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0
         set fForce to fForce + fSpare
         AuxVarSetFlt "_MF_G31" (g31 - fSpare) 0 player
       endif
-      if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+      if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
         set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
         set fForce to fForce + fSent
         AuxVarSetFlt "_MF_Wait1" 0 0 player
@@ -149,8 +149,8 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0
             set fForce to fForce + fSpare
             AuxVarSetFlt "_MF_G23" (g23 - fSpare) 0 player
           endif
-          if o1 == 1 && g1 > 8
-            set fSpare to g1 - 8
+          if o1 == 1 && g1 > 16
+            set fSpare to g1 - 16
             if fBotch == 1
               set fSpare to fSpare / 2
             endif
@@ -165,7 +165,7 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0
             set fForce to fForce + fSpare
             AuxVarSetFlt "_MF_G31" (g31 - fSpare) 0 player
           endif
-          if fPlace == 23 || fPlace == 0 || fPlace == 20 || fPlace == 5
+          if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
             set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
             set fForce to fForce + fSent
             AuxVarSetFlt "_MF_Wait1" 0 0 player
@@ -304,7 +304,7 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 0
       endif
     endif
     if o1 == 1 && fPlace != 1
-      set fKeep to 8
+      set fKeep to 16
       if h1 > fKeep
         set fKeep to h1
       endif
