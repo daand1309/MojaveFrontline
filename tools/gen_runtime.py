@@ -65,6 +65,10 @@ def war_script() -> str:
     L.append('  AuxVarSetFlt "*_MF_Dirty" 1 0 player')
     L.append("endif")
     L += [f'set o{i} to AuxVarGetFlt "_MF_O{i}" 0 player' for i, *_ in regs]
+    L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1',
+          '  AuxVarSetFlt "*_MF_Hello" 0 0 player',
+          '  MessageExAlt 6 "Mojave Frontlines is running. F10: war report"',
+          "endif"]
     L += ["set fNow to GameDaysPassed * 24",
           'set fNext to AuxVarGetFlt "_MF_Next" 0 player',
           'set fTick to AuxVarGetFlt "_MF_Tick" 0 player',
@@ -149,7 +153,8 @@ def loader(name: str, function: str, register: list[str]):
              f'let rFn := CompileScript "mf\\{function}"', "if rFn"]
         L += [f"  {line}" for line in register]
         L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else",
-              f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"', "endif"]
+              f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
+              f'  MessageExAlt 10 "Mojave Frontlines: the {name} script failed to load"', "endif"]
         return "\n".join(L) + "\n"
     return build
 
@@ -157,6 +162,7 @@ def loader(name: str, function: str, register: list[str]):
 SCRIPTS = {
     "plugins/scripts/ln_mf_war.txt": loader("war", "war_tick.txt", [
         'AuxVarSetFlt "*_MF_Dirty" 1 0 player',      # redraw after every load
+        'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         "SetGameMainLoopCallback rFn 1 60 1"]),      # every 60 frames, gameplay only
     "plugins/scripts/ln_mf_ui.txt": loader("ui", "war_report.txt", [
         "SetOnKeyDownEventHandler rFn 1 68"]),       # 68 = F10

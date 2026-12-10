@@ -6,4 +6,5 @@ if rFn
   WriteStringToFile "mf_load.log" 1 "ui loaded%r"
 else
   WriteStringToFile "mf_load.log" 1 "ui FAILED to compile%r"
+  MessageExAlt 10 "Mojave Frontlines: the ui script failed to load"
 endif

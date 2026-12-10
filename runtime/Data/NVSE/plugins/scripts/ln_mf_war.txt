@@ -3,8 +3,10 @@ ref rFn
 let rFn := CompileScript "mf\war_tick.txt"
 if rFn
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
+  AuxVarSetFlt "*_MF_Hello" 1 0 player
   SetGameMainLoopCallback rFn 1 60 1
   WriteStringToFile "mf_load.log" 1 "war loaded%r"
 else
   WriteStringToFile "mf_load.log" 1 "war FAILED to compile%r"
+  MessageExAlt 10 "Mojave Frontlines: the war script failed to load"
 endif

@@ -65,6 +65,10 @@ set o6 to AuxVarGetFlt "_MF_O6" 0 player
 set o7 to AuxVarGetFlt "_MF_O7" 0 player
 set o8 to AuxVarGetFlt "_MF_O8" 0 player
 set o9 to AuxVarGetFlt "_MF_O9" 0 player
+if AuxVarGetFlt "*_MF_Hello" 0 player == 1
+  AuxVarSetFlt "*_MF_Hello" 0 0 player
+  MessageExAlt 6 "Mojave Frontlines is running. F10: war report"
+endif
 set fNow to GameDaysPassed * 24
 set fNext to AuxVarGetFlt "_MF_Next" 0 player
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
