@@ -274,7 +274,7 @@ MORALE_FLOOR = 20        # an army that is beaten and starved still stands where
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
+         + ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
 
 
 def cap(f: int) -> int:
@@ -1789,12 +1789,14 @@ def loader(name: str, files: list[str], register: list[str]):
         L += [f'let r{n} := CompileScript "mf\\{f}.txt"' for n, f in enumerate(files)]
         groups = [range(i, min(i + 20, len(files))) for i in range(0, len(files), 20)]    # a line has a length cap
         L.append("set iGood to 0")
-        for group in groups:
-            L += ["if " + " && ".join(f"r{n}" for n in group), "  set iGood to iGood + 1", "endif"]
+        for k, group in enumerate(groups):          # a failed group is logged: files 20k to 20k+19 of the list
+            L += ["if " + " && ".join(f"r{n}" for n in group), "  set iGood to iGood + 1", "else",
+                  f'  WriteStringToFile "mf_load.log" 1 "  file group {k} failed%r"', "endif"]
+        L.append(f'MessageExAlt 10 "{name} loader: %g of {len(groups)} groups compiled" iGood')
         L.append(f"if iGood == {len(groups)}")
         L += [f"  {line}" for line in register]
-        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else",
-              f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
+        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else"]
+        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
               f'  MessageExAlt 10 "Mojave Frontlines: the {name} script failed to load"', "endif"]
         return "\n".join(L) + "\n"
     return build

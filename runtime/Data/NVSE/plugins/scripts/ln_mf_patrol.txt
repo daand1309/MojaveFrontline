@@ -5,7 +5,10 @@ let r0 := CompileScript "mf\patrol.txt"
 set iGood to 0
 if r0
   set iGood to iGood + 1
+else
+  WriteStringToFile "mf_load.log" 1 "  file group 0 failed%r"
 endif
+MessageExAlt 10 "patrol loader: %g of 1 groups compiled" iGood
 if iGood == 1
   WriteStringToFile "mf_load.log" 1 "patrol loaded%r"
 else

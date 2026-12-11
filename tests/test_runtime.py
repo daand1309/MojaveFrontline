@@ -589,3 +589,11 @@ class TestCasinoGuards(unittest.TestCase):
         strip = g.INDEX["Gomorrah"]
         block = text.split("player.GetInWorldspace TheStripWorldNew == 1")[1].split("endif\n")[0:0] or text
         self.assertEqual(text.count(f'"*_MF_Near{strip}" 1 0 player'), 1)    # chosen in one worldspace only
+
+
+class TestLoaderFiles(unittest.TestCase):
+    def test_every_file_the_war_loader_compiles_is_generated(self) -> None:
+        files = g.SCRIPTS["plugins/scripts/ln_mf_war.txt"]()
+        names = re.findall(r'CompileScript "mf\\\\([a-z_0-9]+)\.txt"', files)
+        self.assertGreater(len(names), 100)
+        self.assertEqual([n for n in names if f"user_defined_functions/mf/{n}.txt" not in g.SCRIPTS], [])

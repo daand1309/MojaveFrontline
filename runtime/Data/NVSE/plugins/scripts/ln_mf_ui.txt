@@ -9,7 +9,10 @@ let r2 := CompileScript "mf\war_chain.txt"
 set iGood to 0
 if r0 && r1 && r2
   set iGood to iGood + 1
+else
+  WriteStringToFile "mf_load.log" 1 "  file group 0 failed%r"
 endif
+MessageExAlt 10 "ui loader: %g of 1 groups compiled" iGood
 if iGood == 1
   SetOnKeyDownEventHandler r0 1 68
   SetOnKeyDownEventHandler r1 1 87
