@@ -512,3 +512,17 @@ class TestChainOfCommand(unittest.TestCase):
             self.assertTrue(all(c in text for c, _ in units))
         self.assertTrue(all(len(line) < 480 for line in text.splitlines()))
         self.assertIn("SetOnKeyDownEventHandler r2 1 66", g.SCRIPTS["plugins/scripts/ln_mf_ui.txt"]())
+
+
+class TestSoldiersLiveOffscreen(unittest.TestCase):
+    def test_soldiers_follow_the_garrison_and_the_dead_are_counted_off_it(self) -> None:
+        works = "".join(g.works_script(n) for n in range(len(g.WORK_PARTS)))
+        npcs = sum(r[0].startswith(g.PLUGIN) for k in g.WORKS.values() for kind, rows in k.items()
+                   if kind in g.POOLED for r in rows)
+        self.assertEqual(works.count("rProp.GetDead == 1"), npcs)          # every pooled soldier is checked on clearing
+        self.assertEqual(works.count("if fAlive > "), npcs)                # and only as many appear as the garrison allows
+        self.assertEqual(works.count("fAlive to "), len({(i, k) for i, k, _ in sum(g.work_groups(), []) if k in g.POOLED}))
+        for group in range(len(g.WORK_PARTS)):                             # statics and tents are not alive
+            for line in g.works_script(group).splitlines():
+                if "GetDead" in line:
+                    self.assertTrue(line.strip().startswith("if rProp.GetDead"))

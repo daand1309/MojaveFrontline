@@ -4,6 +4,8 @@ float fX
 float fY
 float fPosZ
 float fTurn
+float fAlive
+float fG
 ref rMarker
 ref rBase
 ref rProp
@@ -16,159 +18,232 @@ endif
 if AuxVarGetFlt "_MF_Work3Gn" 0 player != fWant
   set rProp to AuxVarGetRef "_MF_Work3Gn_0" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_0" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_1" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_1" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_2" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_2" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_3" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_3" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_4" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_4" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_5" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_5" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_6" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_6" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_7" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_7" -1 player
   endif
   set rProp to AuxVarGetRef "_MF_Work3Gn_8" 0 player
   if rProp
+    if rProp.GetDead == 1
+      set fG to AuxVarGetFlt "_MF_G3" 0 player
+      if fG > 1
+        AuxVarSetFlt "_MF_G3" (fG - 1) 0 player
+      endif
+    endif
     rProp.Disable
     rProp.MarkForDelete
     AuxVarErase "_MF_Work3Gn_8" -1 player
   endif
   if fWant > 0
     set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 509
-    set fY to 1044
-    set fPosZ to -1837
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 29
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_0" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 573
-    set fY to 403
-    set fPosZ to -1832
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 29
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_1" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 447
-    set fY to 165
-    set fPosZ to -1837
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 29
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_2" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 473
-    set fY to -601
-    set fPosZ to -1827
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 150
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_3" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 227
-    set fY to -682
-    set fPosZ to -1853
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 150
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_4" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to 123
-    set fY to -387
-    set fPosZ to -1831
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 150
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_5" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -823
-    set fY to -259
-    set fPosZ to -1836
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 270
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_6" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -1047
-    set fY to 50
-    set fPosZ to -1832
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 270
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_7" rProp 0 player
-    set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
-    set rProp to rMarker.PlaceAtMe rBase 1
-    set fX to -823
-    set fY to -299
-    set fPosZ to -1834
-    rProp.MoveTo rMarker fX fY fPosZ
-    set fTurn to 270
-    rProp.SetAngle Z fTurn
-    rProp.Disable
-    rProp.Enable
-    AuxVarSetRef "_MF_Work3Gn_8" rProp 0 player
+    set fAlive to AuxVarGetFlt "_MF_G3" 0 player * 9 / 32
+    if fAlive > 0
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 509
+      set fY to 1044
+      set fPosZ to -1837
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 29
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_0" rProp 0 player
+    endif
+    if fAlive > 1
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 573
+      set fY to 403
+      set fPosZ to -1832
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 29
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_1" rProp 0 player
+    endif
+    if fAlive > 2
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 447
+      set fY to 165
+      set fPosZ to -1837
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 29
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_2" rProp 0 player
+    endif
+    if fAlive > 3
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 473
+      set fY to -601
+      set fPosZ to -1827
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 150
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_3" rProp 0 player
+    endif
+    if fAlive > 4
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 227
+      set fY to -682
+      set fPosZ to -1853
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 150
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_4" rProp 0 player
+    endif
+    if fAlive > 5
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to 123
+      set fY to -387
+      set fPosZ to -1831
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 150
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_5" rProp 0 player
+    endif
+    if fAlive > 6
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to -823
+      set fY to -259
+      set fPosZ to -1836
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 270
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_6" rProp 0 player
+    endif
+    if fAlive > 7
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to -1047
+      set fY to 50
+      set fPosZ to -1832
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 270
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_7" rProp 0 player
+    endif
+    if fAlive > 8
+      set rBase to GetFormFromMod "MojaveFrontlines.esp" "000B00"
+      set rProp to rMarker.PlaceAtMe rBase 1
+      set fX to -823
+      set fY to -299
+      set fPosZ to -1834
+      rProp.MoveTo rMarker fX fY fPosZ
+      set fTurn to 270
+      rProp.SetAngle Z fTurn
+      rProp.Disable
+      rProp.Enable
+      AuxVarSetRef "_MF_Work3Gn_8" rProp 0 player
+    endif
   endif
   AuxVarSetFlt "_MF_Work3Gn" fWant 0 player
 endif

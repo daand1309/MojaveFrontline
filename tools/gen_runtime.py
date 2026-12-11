@@ -1511,35 +1511,50 @@ def forts(part: int) -> str:
 
 
 def works_script(group: int) -> str:
-    """Put a captain's checkpoint or watch post in the world while it stands, and clear it when it is lost."""
+    """Put a captain's checkpoint or watch post in the world while it stands, and clear it when it is lost.
+    Pooled soldiers (see pool_main) are alive only as far as the war says: a place's garrison share decides how many
+    of its men appear, and men who die while it is loaded are taken off that garrison when it is cleared."""
     L = []
     for i, kind, rows in work_groups()[group]:
         key = f"_MF_Work{i}{kind}"
         built = f'AuxVarGetFlt "{key}" 0 player'
-        ordered = ("" if kind == "Gn" else f' && AuxVarGetFlt "_MF_Lcl" 0 player < {DEPOT_GROUPS[kind]}' if kind in DEPOT_GROUPS
-                   else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1')
+        ordered = "" if kind == "Gn" else f' && AuxVarGetFlt "_MF_Lcl" 0 player < {DEPOT_GROUPS[kind]}' if kind in DEPOT_GROUPS \
+            else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1'
         owner = LEGION if kind == "Lg" else NCR
-        if kind in POOLED:       # generic soldiers only exist while the player is near and the pool has room
+        pooled = kind in POOLED
+        if pooled:       # generic soldiers only exist while the player is near and the pool has room
             ordered += f' && AuxVarGetFlt "*_MF_Near{i}" 0 player == 1'
+        men = sum(r[0].startswith(PLUGIN) for r in rows)
         L += ["set fWant to 0",
-              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {owner}{ordered}',
-                    [f"set fWant to {WORKS_VERSION}"]),
+              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {owner}{ordered}', [f"set fWant to {WORKS_VERSION}"]),
               f"if {built} != fWant"]
-        for n in range(len(rows)):
+        for n, row in enumerate(rows):
+            dead = []
+            if pooled and row[0].startswith(PLUGIN):
+                dead = ["    if rProp.GetDead == 1", f'      set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
+                        "      if fG > 1", f'        AuxVarSetFlt "_MF_G{i}" (fG - 1) 0 player', "      endif", "    endif"]
             L += [f'  set rProp to AuxVarGetRef "{key}_{n}" 0 player',
-                  "  if rProp", "    rProp.Disable", "    rProp.MarkForDelete",
+                  "  if rProp", *dead, "    rProp.Disable", "    rProp.MarkForDelete",
                   f'    AuxVarErase "{key}_{n}" -1 player', "  endif"]
         L += ["  if fWant > 0", f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
+        if pooled:
+            L += [f'    set fAlive to AuxVarGetFlt "_MF_G{i}" 0 player * {men} / {max(REGIONS[i]["garrison"], 1)}']
+        rank = 0
         for n, (form, dx, dy, dz, angle) in enumerate(rows):
             mod, _, formid = form.rpartition(":")
-            L += [f'    set rBase to GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"',
-                  "    set rProp to rMarker.PlaceAtMe rBase 1",
-                  f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
-                  "    rProp.MoveTo rMarker fX fY fPosZ", f"    set fTurn to {angle}", "    rProp.SetAngle Z fTurn",
-                  "    rProp.Disable", "    rProp.Enable",
-                  f'    AuxVarSetRef "{key}_{n}" rProp 0 player']
+            body = [f'    set rBase to GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"',
+                    "    set rProp to rMarker.PlaceAtMe rBase 1",
+                    f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
+                    "    rProp.MoveTo rMarker fX fY fPosZ", f"    set fTurn to {angle}", "    rProp.SetAngle Z fTurn",
+                    "    rProp.Disable", "    rProp.Enable",
+                    f'    AuxVarSetRef "{key}_{n}" rProp 0 player']
+            if pooled and form.startswith(PLUGIN):
+                L += [f"    if fAlive > {rank}", *("  " + b for b in body), "    endif"]
+                rank += 1
+            else:
+                L += body
         L += ["  endif", f'  AuxVarSetFlt "{key}" fWant 0 player', "endif"]
-    return function(["float fWant", "float fX", "float fY", "float fPosZ", "float fTurn",
+    return function(["float fWant", "float fX", "float fY", "float fPosZ", "float fTurn", "float fAlive", "float fG",
                      "ref rMarker", "ref rBase", "ref rProp"], L)
 
 
