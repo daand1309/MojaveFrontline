@@ -179,13 +179,12 @@ def cap(f: int) -> int:
     return sum(r["owner"] == f for r in REGIONS) + CAP_EXTRA[f]
 
 
-# The game refused every script that declared these (2026-12-11): some or all clash with its own names.
-# ln_mf_probe.txt logs which, so this can be narrowed.
+# fW broke every script that declared it (2026-12-11, confirmed by a probe in game). The other names were
+# renamed with it before we knew; they are fine either way.
 RENAME = {"fSpare": "fExtraMen", "fExp": "fWorstAt", "fTgt": "fTargetAt", "fCost": "fPrice", "fW": "fWeigh",
           "fBestW": "fLightest", "fWorks": "fDidBuild", "fSent": "fMarching", "fKeep": "fStay", "fBack": "fReturned",
           "fMine": "fOwnMen", "fBotch": "fMuddle"}
 RENAMED = re.compile(r"\b(?:%s|[gh]\d+)\b" % "|".join(RENAME))
-PROBES = [*RENAME, "g3", "h3"]
 
 
 def renamed(name: str) -> str:
@@ -195,20 +194,6 @@ def renamed(name: str) -> str:
 def function(variables: list[str], body: list[str], params: str = "") -> str:
     text = "\n".join([HEADER, *variables, "", "begin function {%s}" % params, *body, "end"]) + "\n"
     return RENAMED.sub(lambda m: renamed(m[0]), text)
-
-
-def probe(name: str) -> str:
-    return "\n".join([HEADER, f"float {name}", "", "begin function {}", f"set {name} to 1", "end"]) + "\n"
-
-
-def probe_loader() -> str:
-    """Records which of the suspect variable names the game accepts (mf_probe.log)."""
-    L = [HEADER, "ref r"]
-    for name in PROBES:
-        L += [f'let r := CompileScript "mf\\probe_{name}.txt"', "if r",
-              f'  WriteStringToFile "mf_probe.log" 1 "{name} ok%r"', "else",
-              f'  WriteStringToFile "mf_probe.log" 1 "{name} REFUSED%r"', "endif"]
-    return "\n".join(L) + "\n"
 
 
 def discover() -> list[str]:
@@ -1374,8 +1359,6 @@ SCRIPTS = {
         "SetOnKeyDownEventHandler r0 1 68",          # 68 = F10
         "SetOnKeyDownEventHandler r1 1 87"]),        # 87 = F11
     "user_defined_functions/mf/war_tick.txt": war_main,
-    "plugins/scripts/ln_mf_probe.txt": probe_loader,
-    **{f"user_defined_functions/mf/probe_{n}.txt": (lambda n=n: probe(n)) for n in PROBES},
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,

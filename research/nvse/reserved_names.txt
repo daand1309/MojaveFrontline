@@ -13,3 +13,5 @@ rTan
 # suspected vanilla console short names (courier.txt failed with rN)
 rN
 rP
+# refused by the game, confirmed 2026-12-11
+fW

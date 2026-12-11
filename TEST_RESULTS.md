@@ -150,3 +150,8 @@ watch post checked by render only.
 30 of 142 scripts were refused (act_*, scout_*, the Legion decide/pass). Causes fixed: a command passed as an
 argument without parentheses (act), a semicolon inside message text (Legion), and suspected variable-name clashes
 (scout; ln_mf_probe.txt records which). 70 headless tests pass. NOT yet confirmed in game.
+
+## 2026-12-11 01:04 — commander war compiled and ran in game
+mf_load.log: war, checkpoint, ui, patrol loaded; 155 function files precompiled. Only refusal: the probe for `fW`.
+mf_ops.log reached tick 8 with orders, colonels' own calls, checkpoints, rangers, Legion raids. NOT checked: how
+the checkpoints look in the world, performance.
