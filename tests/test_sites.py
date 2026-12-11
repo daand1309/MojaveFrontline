@@ -7,8 +7,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class TestSites(unittest.TestCase):
     def test_every_place_has_a_valid_site(self):
-        names = [r["name"] for r in json.load(open(ROOT / "research/geography/regions.json"))]
-        self.assertEqual(sorted(names), sorted(SITES))
+        import sys
+        sys.path[:0] = [str(ROOT / "tools")]
+        import gen_runtime
+        self.assertEqual(sorted(r["name"] for r in gen_runtime.REGIONS), sorted(SITES))
         for name, (kind, level) in SITES.items():
             self.assertIn(kind, SITE_TYPES, name)
             self.assertLessEqual(level, SITE_TYPES[kind], name)

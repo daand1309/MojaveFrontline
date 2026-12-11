@@ -31,6 +31,9 @@ float o50
 float o51
 float o52
 float o53
+float o54
+float o55
+float o56
 float fM
 float fLost1
 float fLost2
@@ -64,6 +67,9 @@ set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
 set o53 to AuxVarGetFlt "_MF_O53" 0 player
+set o54 to AuxVarGetFlt "_MF_O54" 0 player
+set o55 to AuxVarGetFlt "_MF_O55" 0 player
+set o56 to AuxVarGetFlt "_MF_O56" 0 player
 ; Remnants Bunker
 set fG to AuxVarGetFlt "_MF_G50" 0 player
 if fG < 16 && o50 != 1 && o50 != 2
@@ -184,6 +190,12 @@ if iAtk > 0
   endif
 endif
 AuxVarSetFlt "_MF_G53" fG 0 player
+; Lucky 38
+set fG to AuxVarGetFlt "_MF_G54" 0 player
+if fG < 24 && o54 != 1 && o54 != 2
+  set fG to fG + 1
+endif
+AuxVarSetFlt "_MF_G54" fG 0 player
 AuxVarSetFlt "*_MF_Lost1" (AuxVarGetFlt "*_MF_Lost1" 0 player + fLost1) 0 player
 AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall1) 0 player
 AuxVarSetFlt "*_MF_Lost2" (AuxVarGetFlt "*_MF_Lost2" 0 player + fLost2) 0 player

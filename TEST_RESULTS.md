@@ -213,3 +213,13 @@ Tuning after each campaign: seed 1 showed Black Mountain over-active -> one targ
 2-3 places with 1,050 men idle -> wave ratio 2.5 -> 2.0 and wave size 150 -> 100 (Legion then took 3-5 and spent its supplies);
 seeds 4-5 needed no change. 50 seeds after: NCR 19.2 places (14-24), Legion 8.7 (7-11), owner changes 38, NCR morale 26.6,
 Legion men left 818 and morale 49.8. The NCR still hits zero supplies in some seeds.
+
+### The Strip and Freeside added (generated scripts, headless; not the game)
+7 places appended after the original 54 (indices 54-60): Lucky 38 (House), Gomorrah (Omertas), The Tops (Chairmen), Ultra-Luxe
+(White Glove), Atomic Wrangler (independent), Silver Rush (Van Graffs), King's School of Impersonation (Kings). Five factions
+added (indices 14-18). Markers are the casinos' outside doors from FalloutNV.esm; they sit in TheStripWorldNew / FreesideWorld.
+Old saves: the new places are initialised once from the map; the original 54 keep their state (tested).
+50 seeds x 180 days after: NCR 18.7 places (14-24), Legion 9.0 (6-11), owner changes 44, NCR morale 24, Legion morale 54.
+The families hold their casinos in every campaign and cannot be wiped out; they do not attack or fight yet.
+Not done: soldiers or officers at the casinos (no layouts; they are in other worldspaces, so the pool and spawner are
+untried there), per-family behaviour, the casino quest states, the pool's distance check in those worldspaces.

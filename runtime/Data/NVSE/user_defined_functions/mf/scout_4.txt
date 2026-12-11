@@ -14,6 +14,13 @@ float o45
 float o47
 float o48
 float o49
+float o54
+float o55
+float o56
+float o57
+float o58
+float o59
+float o60
 float fGar5
 float fGar6
 float fGar8
@@ -29,6 +36,13 @@ float fGar45
 float fGar47
 float fGar48
 float fGar49
+float fGar54
+float fGar55
+float fGar56
+float fGar57
+float fGar58
+float fGar59
+float fGar60
 float fTick
 float fExtraMen
 float fWorstAt
@@ -63,6 +77,13 @@ set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o49 to AuxVarGetFlt "_MF_O49" 0 player
+set o54 to AuxVarGetFlt "_MF_O54" 0 player
+set o55 to AuxVarGetFlt "_MF_O55" 0 player
+set o56 to AuxVarGetFlt "_MF_O56" 0 player
+set o57 to AuxVarGetFlt "_MF_O57" 0 player
+set o58 to AuxVarGetFlt "_MF_O58" 0 player
+set o59 to AuxVarGetFlt "_MF_O59" 0 player
+set o60 to AuxVarGetFlt "_MF_O60" 0 player
 set fGar5 to AuxVarGetFlt "_MF_G5" 0 player
 set fGar6 to AuxVarGetFlt "_MF_G6" 0 player
 set fGar8 to AuxVarGetFlt "_MF_G8" 0 player
@@ -78,6 +99,13 @@ set fGar45 to AuxVarGetFlt "_MF_G45" 0 player
 set fGar47 to AuxVarGetFlt "_MF_G47" 0 player
 set fGar48 to AuxVarGetFlt "_MF_G48" 0 player
 set fGar49 to AuxVarGetFlt "_MF_G49" 0 player
+set fGar54 to AuxVarGetFlt "_MF_G54" 0 player
+set fGar55 to AuxVarGetFlt "_MF_G55" 0 player
+set fGar56 to AuxVarGetFlt "_MF_G56" 0 player
+set fGar57 to AuxVarGetFlt "_MF_G57" 0 player
+set fGar58 to AuxVarGetFlt "_MF_G58" 0 player
+set fGar59 to AuxVarGetFlt "_MF_G59" 0 player
+set fGar60 to AuxVarGetFlt "_MF_G60" 0 player
 set fExtraMen to 0
 set fWorstAt to -1
 set fShort to -999
@@ -166,6 +194,21 @@ endif
 if o34 == 2 || o34 == 4 || o34 == 7 || o34 == 8
   if fGar34 > fNear35
     set fNear35 to fGar34
+  endif
+endif
+if o58 == 2 || o58 == 4 || o58 == 7 || o58 == 8
+  if fGar58 > fNear35
+    set fNear35 to fGar58
+  endif
+endif
+if o59 == 2 || o59 == 4 || o59 == 7 || o59 == 8
+  if fGar59 > fNear35
+    set fNear35 to fGar59
+  endif
+endif
+if o60 == 2 || o60 == 4 || o60 == 7 || o60 == 8
+  if fGar60 > fNear35
+    set fNear35 to fGar60
   endif
 endif
 if o11 == 1
@@ -311,6 +354,24 @@ if o47 == 0 || o47 == 2 || o47 == 4 || o47 == 7 || o47 == 8
       set fLightest to fWeigh
       set fPrice to fC
       set fTargetAt to 47
+      set fRoad to 0
+    endif
+  endif
+endif
+; Atomic Wrangler
+if o58 == 0 || o58 == 2 || o58 == 4 || o58 == 7 || o58 == 8
+  set fOk to 0
+  if o35 == 1
+    set fOk to 1
+  endif
+  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L58" 0 player
+    set fZ to AuxVarGetFlt "_MF_Z58" 0 player
+    set fC to fGar58 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 58
       set fRoad to 0
     endif
   endif

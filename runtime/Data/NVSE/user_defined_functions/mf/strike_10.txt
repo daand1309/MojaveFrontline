@@ -32,6 +32,9 @@ float o50
 float o51
 float o52
 float o53
+float o54
+float o55
+float o56
 float fP1
 float fP8
 float fP4
@@ -83,6 +86,9 @@ set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
 set o53 to AuxVarGetFlt "_MF_O53" 0 player
+set o54 to AuxVarGetFlt "_MF_O54" 0 player
+set o55 to AuxVarGetFlt "_MF_O55" 0 player
+set o56 to AuxVarGetFlt "_MF_O56" 0 player
 if AuxVarGetFlt "_MF_Raids" 0 player == 1
   set fChance to fChance * 2
 endif
@@ -337,6 +343,63 @@ if o53 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   AuxVarSetFlt "_MF_G53" (fG - fHit) 0 player
   set fLoss to fLoss + fHit
   WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Camp Guardian%r" fTick
+endif
+; Lucky 38
+if o54 == 1 && fP > 0 && fChance > 0
+  set fHit to 0
+  if o55 == 2 || o56 == 2
+    if GetRandomPercent < fChance * 1
+      set fHit to 1
+    endif
+  endif
+  if fHit == 1
+    set fG to AuxVarGetFlt "_MF_G54" 0 player
+    set fHit to 3 + GetRandomPercent / 34
+    set fKp to AuxVarGetFlt "_MF_Kp54" 0 player
+    set fEye to AuxVarGetFlt "_MF_Wp54" 0 player
+    if AuxVarGetFlt "_MF_Wp55" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp56" 0 player == 1
+      set fEye to 1
+    endif
+    set fZ to AuxVarGetFlt "_MF_Z54" 0 player
+    if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+      set fLoss to fLoss + fHit
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Lucky 38 is driven off%r" fTick
+    else
+      if fG - fHit < 4
+        set fHit to fG - 4
+      endif
+      if fHit < 0
+        set fHit to 0
+      endif
+      AuxVarSetFlt "_MF_G54" (fG - fHit) 0 player
+      set fFall to fFall + fHit
+      set fRaid to fRaid + 1
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Lucky 38%r" fTick
+      if GetRandomPercent < 25
+        set fHorror to fHorror + 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Lucky 38%r" fTick
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Lucky 38"
+        endif
+      endif
+    endif
+  endif
+endif
+if o54 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G54" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G54" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: NCR rangers hit Lucky 38%r" fTick
 endif
 AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + fRaid) 0 player
 AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fFall) 0 player

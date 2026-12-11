@@ -33,6 +33,10 @@ float o45
 float o47
 float o48
 float o50
+float o54
+float o55
+float o56
+float o57
 float fM
 float fLost1
 float fLost2
@@ -68,6 +72,10 @@ set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
+set o54 to AuxVarGetFlt "_MF_O54" 0 player
+set o55 to AuxVarGetFlt "_MF_O55" 0 player
+set o56 to AuxVarGetFlt "_MF_O56" 0 player
+set o57 to AuxVarGetFlt "_MF_O57" 0 player
 ; Camp McCarran
 set fG to AuxVarGetFlt "_MF_G5" 0 player
 if fG < 32 && o5 != 1 && o5 != 2

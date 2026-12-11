@@ -9,6 +9,9 @@ float o34
 float o35
 float o44
 float o47
+float o58
+float o59
+float o60
 float fGar5
 float fGar6
 float fGar8
@@ -19,6 +22,9 @@ float fGar34
 float fGar35
 float fGar44
 float fGar47
+float fGar58
+float fGar59
+float fGar60
 ref rP1
 ref rP2
 ref rP3
@@ -29,6 +35,8 @@ ref rP7
 ref rP8
 ref rP9
 ref rP10
+ref rP11
+ref rP12
 float fNear11
 float fNear26
 float fNear35
@@ -59,6 +67,8 @@ let rP7 := CompileScript "mf\place_7.txt"
 let rP8 := CompileScript "mf\place_8.txt"
 let rP9 := CompileScript "mf\place_9.txt"
 let rP10 := CompileScript "mf\place_10.txt"
+let rP11 := CompileScript "mf\place_11.txt"
+let rP12 := CompileScript "mf\place_12.txt"
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fAct to AuxVarGetFlt "_MF_S1Act" 0 player
 set fPlace to AuxVarGetFlt "_MF_S1Place" 0 player
@@ -73,6 +83,9 @@ set o34 to AuxVarGetFlt "_MF_O34" 0 player
 set o35 to AuxVarGetFlt "_MF_O35" 0 player
 set o44 to AuxVarGetFlt "_MF_O44" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
+set o58 to AuxVarGetFlt "_MF_O58" 0 player
+set o59 to AuxVarGetFlt "_MF_O59" 0 player
+set o60 to AuxVarGetFlt "_MF_O60" 0 player
 set fGar5 to AuxVarGetFlt "_MF_G5" 0 player
 set fGar6 to AuxVarGetFlt "_MF_G6" 0 player
 set fGar8 to AuxVarGetFlt "_MF_G8" 0 player
@@ -83,6 +96,9 @@ set fGar34 to AuxVarGetFlt "_MF_G34" 0 player
 set fGar35 to AuxVarGetFlt "_MF_G35" 0 player
 set fGar44 to AuxVarGetFlt "_MF_G44" 0 player
 set fGar47 to AuxVarGetFlt "_MF_G47" 0 player
+set fGar58 to AuxVarGetFlt "_MF_G58" 0 player
+set fGar59 to AuxVarGetFlt "_MF_G59" 0 player
+set fGar60 to AuxVarGetFlt "_MF_G60" 0 player
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 121
@@ -147,6 +163,8 @@ if o11 == 1 || o26 == 1 || o35 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       call rP8
       call rP9
       call rP10
+      call rP11
+      call rP12
       set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
       if fReturned > 0 && o11 == 1
         AuxVarSetFlt "_MF_G11" (AuxVarGetFlt "_MF_G11" 0 player + fReturned) 0 player
@@ -223,6 +241,8 @@ if o11 == 1 || o26 == 1 || o35 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
           call rP8
           call rP9
           call rP10
+          call rP11
+          call rP12
           set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
           if fReturned > 0 && o11 == 1
             AuxVarSetFlt "_MF_G11" (AuxVarGetFlt "_MF_G11" 0 player + fReturned) 0 player
@@ -326,6 +346,21 @@ if o11 == 1 || o26 == 1 || o35 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
         set fNear35 to fGar34
       endif
     endif
+    if o58 == 2 || o58 == 4 || o58 == 7 || o58 == 8
+      if fGar58 > fNear35
+        set fNear35 to fGar58
+      endif
+    endif
+    if o59 == 2 || o59 == 4 || o59 == 7 || o59 == 8
+      if fGar59 > fNear35
+        set fNear35 to fGar59
+      endif
+    endif
+    if o60 == 2 || o60 == 4 || o60 == 7 || o60 == 8
+      if fGar60 > fNear35
+        set fNear35 to fGar60
+      endif
+    endif
     if fMuddle == 1
       set fBest to 99999
       if o11 == 1 && fNear11 < fBest
@@ -405,6 +440,8 @@ if o11 == 1 || o26 == 1 || o35 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
     call rP8
     call rP9
     call rP10
+    call rP11
+    call rP12
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Heffernan sends %g men forward%r" fTick fMarching
   endif
   if fAct == 3
@@ -424,6 +461,8 @@ if o11 == 1 || o26 == 1 || o35 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       call rP8
       call rP9
       call rP10
+      call rP11
+      call rP12
     endif
   endif
 else

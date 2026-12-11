@@ -35,6 +35,9 @@ float o47
 float o48
 float o50
 float o51
+float o58
+float o59
+float o60
 float fP1
 float fP8
 float fP4
@@ -89,6 +92,9 @@ set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
+set o58 to AuxVarGetFlt "_MF_O58" 0 player
+set o59 to AuxVarGetFlt "_MF_O59" 0 player
+set o60 to AuxVarGetFlt "_MF_O60" 0 player
 if AuxVarGetFlt "_MF_Raids" 0 player == 1
   set fChance to fChance * 2
 endif
@@ -98,7 +104,7 @@ endif
 ; Freeside's East Gate
 if o35 == 1 && fP > 0 && fChance > 0
   set fHit to 0
-  if o6 == 2 || o11 == 2 || o26 == 2 || o34 == 2
+  if o6 == 2 || o11 == 2 || o26 == 2 || o34 == 2 || o58 == 2 || o59 == 2 || o60 == 2
     if GetRandomPercent < fChance * 1
       set fHit to 1
     endif
@@ -118,6 +124,15 @@ if o35 == 1 && fP > 0 && fChance > 0
       set fEye to 1
     endif
     if AuxVarGetFlt "_MF_Wp34" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp58" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp59" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp60" 0 player == 1
       set fEye to 1
     endif
     set fZ to AuxVarGetFlt "_MF_Z35" 0 player

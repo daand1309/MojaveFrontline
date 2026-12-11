@@ -15,6 +15,11 @@ float c10
 float c11
 float c12
 float c13
+float c14
+float c15
+float c16
+float c17
+float c18
 
 begin function {}
 set c1 to 0
@@ -30,6 +35,11 @@ set c10 to 0
 set c11 to 0
 set c12 to 0
 set c13 to 0
+set c14 to 0
+set c15 to 0
+set c16 to 0
+set c17 to 0
+set c18 to 0
 set fO to AuxVarGetFlt "_MF_O50" 0 player
 set fG to AuxVarGetFlt "_MF_G50" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "15A2E6"
@@ -88,6 +98,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] Remnants Bunker"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Remnants Bunker"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Remnants Bunker"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Remnants Bunker"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Remnants Bunker"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Remnants Bunker"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 50 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O51" 0 player
@@ -149,6 +179,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] REPCONN Test Site"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] REPCONN Test Site"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] REPCONN Test Site"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] REPCONN Test Site"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] REPCONN Test Site"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] REPCONN Test Site"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 51 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O52" 0 player
 set fG to AuxVarGetFlt "_MF_G52" 0 player
@@ -208,6 +258,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha HQ] Black Mountain"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Black Mountain"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Black Mountain"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Black Mountain"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Black Mountain"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Black Mountain"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 52 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O53" 0 player
@@ -269,7 +339,107 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Camp Guardian"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Camp Guardian"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Camp Guardian"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Camp Guardian"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Camp Guardian"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Camp Guardian"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 53 %g %g%r" fO fG
+set fO to AuxVarGetFlt "_MF_O54" 0 player
+set fG to AuxVarGetFlt "_MF_G54" 0 player
+set rM to GetFormFromMod "FalloutNV.esm" "13BB17"
+rM.SetMapMarkerVisible 1
+if fO == 0
+  rM.SetMapMarkerName "[---] Lucky 38"
+endif
+if fO == 1
+  rM.SetMapMarkerName "[NCR] Lucky 38"
+  set c1 to c1 + 1
+endif
+if fO == 2
+  rM.SetMapMarkerName "[Legion] Lucky 38"
+  set c2 to c2 + 1
+endif
+if fO == 3
+  rM.SetMapMarkerName "[House] Lucky 38"
+  set c3 to c3 + 1
+endif
+if fO == 4
+  rM.SetMapMarkerName "[Khans] Lucky 38"
+  set c4 to c4 + 1
+endif
+if fO == 5
+  rM.SetMapMarkerName "[Boomers] Lucky 38"
+  set c5 to c5 + 1
+endif
+if fO == 6
+  rM.SetMapMarkerName "[Independent] Lucky 38"
+  set c6 to c6 + 1
+endif
+if fO == 7
+  rM.SetMapMarkerName "[Powder Gangers] Lucky 38"
+  set c7 to c7 + 1
+endif
+if fO == 8
+  rM.SetMapMarkerName "[Fiends] Lucky 38"
+  set c8 to c8 + 1
+endif
+if fO == 9
+  rM.SetMapMarkerName "[Brotherhood] Lucky 38"
+  set c9 to c9 + 1
+endif
+if fO == 10
+  rM.SetMapMarkerName "[Followers] Lucky 38"
+  set c10 to c10 + 1
+endif
+if fO == 11
+  rM.SetMapMarkerName "[Remnants] Lucky 38"
+  set c11 to c11 + 1
+endif
+if fO == 12
+  rM.SetMapMarkerName "[Bright] Lucky 38"
+  set c12 to c12 + 1
+endif
+if fO == 13
+  rM.SetMapMarkerName "[Utobitha] Lucky 38"
+  set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Lucky 38"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Lucky 38"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Lucky 38"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Lucky 38"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Lucky 38"
+  set c18 to c18 + 1
+endif
+WriteStringToFile "mf_state.txt" 1 "R 54 %g %g%r" fO fG
 AuxVarSetFlt "*_MF_C1" (AuxVarGetFlt "*_MF_C1" 0 player + c1) 0 player
 AuxVarSetFlt "*_MF_C2" (AuxVarGetFlt "*_MF_C2" 0 player + c2) 0 player
 AuxVarSetFlt "*_MF_C3" (AuxVarGetFlt "*_MF_C3" 0 player + c3) 0 player
@@ -283,4 +453,9 @@ AuxVarSetFlt "*_MF_C10" (AuxVarGetFlt "*_MF_C10" 0 player + c10) 0 player
 AuxVarSetFlt "*_MF_C11" (AuxVarGetFlt "*_MF_C11" 0 player + c11) 0 player
 AuxVarSetFlt "*_MF_C12" (AuxVarGetFlt "*_MF_C12" 0 player + c12) 0 player
 AuxVarSetFlt "*_MF_C13" (AuxVarGetFlt "*_MF_C13" 0 player + c13) 0 player
+AuxVarSetFlt "*_MF_C14" (AuxVarGetFlt "*_MF_C14" 0 player + c14) 0 player
+AuxVarSetFlt "*_MF_C15" (AuxVarGetFlt "*_MF_C15" 0 player + c15) 0 player
+AuxVarSetFlt "*_MF_C16" (AuxVarGetFlt "*_MF_C16" 0 player + c16) 0 player
+AuxVarSetFlt "*_MF_C17" (AuxVarGetFlt "*_MF_C17" 0 player + c17) 0 player
+AuxVarSetFlt "*_MF_C18" (AuxVarGetFlt "*_MF_C18" 0 player + c18) 0 player
 end

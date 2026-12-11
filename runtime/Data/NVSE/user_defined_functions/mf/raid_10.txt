@@ -229,4 +229,53 @@ if fRd == 54
     endif
   endif
 endif
+; Lucky 38
+if fRd == 55
+  AuxVarSetFlt "*_MF_Rd" 0 0 player
+  set fMen to AuxVarGetFlt "*_MF_Men" 0 player
+  set fO to AuxVarGetFlt "_MF_O54" 0 player
+  AuxVarSetFlt "*_MF_Back" fMen 0 player
+  if fMen > 0
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
+      set fG to AuxVarGetFlt "_MF_G54" 0 player
+      set fHurt to 3 + GetRandomPercent / 34
+      set fKp to AuxVarGetFlt "_MF_Kp54" 0 player
+      set fEye to AuxVarGetFlt "_MF_Wp54" 0 player
+      if AuxVarGetFlt "_MF_Wp55" 0 player == 1
+        set fEye to 1
+      endif
+      if AuxVarGetFlt "_MF_Wp56" 0 player == 1
+        set fEye to 1
+      endif
+      set fZ to AuxVarGetFlt "_MF_Z54" 0 player
+      if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
+        AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Fall2" (AuxVarGetFlt "*_MF_Fall2" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on Lucky 38 is driven off%r" fTick
+      else
+        if fG - fHurt < 4
+          set fHurt to fG - 4
+        endif
+        if fHurt < 0
+          set fHurt to 0
+        endif
+        AuxVarSetFlt "_MF_G54" (fG - fHurt) 0 player
+        AuxVarSetFlt "*_MF_Back" (fMen - 2) 0 player
+        AuxVarSetFlt "*_MF_Raid" (AuxVarGetFlt "*_MF_Raid" 0 player + 1) 0 player
+        AuxVarSetFlt "*_MF_Fall1" (AuxVarGetFlt "*_MF_Fall1" 0 player + fHurt) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike Lucky 38%r" fTick
+      endif
+    endif
+    if fO == 0
+      AuxVarSetFlt "_MF_O54" 2 0 player
+      AuxVarSetFlt "_MF_G54" fMen 0 player
+      AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd54" (AuxVarGetFlt "_MF_Cd54" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc54" (AuxVarGetFlt "_MF_Hc54" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj54" 0 0 player
+      WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Lucky 38%r" fTick
+      WriteStringToFile "mf_war.log" 1 "%g 2 54 1%r" fTick
+    endif
+  endif
+endif
 end

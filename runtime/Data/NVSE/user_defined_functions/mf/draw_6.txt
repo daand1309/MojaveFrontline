@@ -15,6 +15,11 @@ float c10
 float c11
 float c12
 float c13
+float c14
+float c15
+float c16
+float c17
+float c18
 
 begin function {}
 set c1 to 0
@@ -30,6 +35,11 @@ set c10 to 0
 set c11 to 0
 set c12 to 0
 set c13 to 0
+set c14 to 0
+set c15 to 0
+set c16 to 0
+set c17 to 0
+set c18 to 0
 set fO to AuxVarGetFlt "_MF_O30" 0 player
 set fG to AuxVarGetFlt "_MF_G30" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0CDF03"
@@ -88,6 +98,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] Techatticup Mine"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Techatticup Mine"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Techatticup Mine"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Techatticup Mine"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Techatticup Mine"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Techatticup Mine"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 30 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O31" 0 player
@@ -149,6 +179,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Legion Raid Camp"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Legion Raid Camp"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Legion Raid Camp"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Legion Raid Camp"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Legion Raid Camp"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Legion Raid Camp"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 31 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O32" 0 player
 set fG to AuxVarGetFlt "_MF_G32" 0 player
@@ -208,6 +258,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] Cottonwood Cove"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Cottonwood Cove"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Cottonwood Cove"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Cottonwood Cove"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Cottonwood Cove"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Cottonwood Cove"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 32 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O33" 0 player
@@ -269,6 +339,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Jacobstown"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Jacobstown"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Jacobstown"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Jacobstown"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Jacobstown"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Jacobstown"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 33 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O34" 0 player
 set fG to AuxVarGetFlt "_MF_G34" 0 player
@@ -329,6 +419,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Westside South Entrance"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Westside South Entrance"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Westside South Entrance"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Westside South Entrance"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Westside South Entrance"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Westside South Entrance"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 34 %g %g%r" fO fG
 AuxVarSetFlt "*_MF_C1" (AuxVarGetFlt "*_MF_C1" 0 player + c1) 0 player
 AuxVarSetFlt "*_MF_C2" (AuxVarGetFlt "*_MF_C2" 0 player + c2) 0 player
@@ -343,4 +453,9 @@ AuxVarSetFlt "*_MF_C10" (AuxVarGetFlt "*_MF_C10" 0 player + c10) 0 player
 AuxVarSetFlt "*_MF_C11" (AuxVarGetFlt "*_MF_C11" 0 player + c11) 0 player
 AuxVarSetFlt "*_MF_C12" (AuxVarGetFlt "*_MF_C12" 0 player + c12) 0 player
 AuxVarSetFlt "*_MF_C13" (AuxVarGetFlt "*_MF_C13" 0 player + c13) 0 player
+AuxVarSetFlt "*_MF_C14" (AuxVarGetFlt "*_MF_C14" 0 player + c14) 0 player
+AuxVarSetFlt "*_MF_C15" (AuxVarGetFlt "*_MF_C15" 0 player + c15) 0 player
+AuxVarSetFlt "*_MF_C16" (AuxVarGetFlt "*_MF_C16" 0 player + c16) 0 player
+AuxVarSetFlt "*_MF_C17" (AuxVarGetFlt "*_MF_C17" 0 player + c17) 0 player
+AuxVarSetFlt "*_MF_C18" (AuxVarGetFlt "*_MF_C18" 0 player + c18) 0 player
 end

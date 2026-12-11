@@ -9,6 +9,8 @@ ref rP7
 ref rP8
 ref rP9
 ref rP10
+ref rP11
+ref rP12
 float fTick
 float fStage
 float fT
@@ -32,6 +34,8 @@ let rP7 := CompileScript "mf\place_7.txt"
 let rP8 := CompileScript "mf\place_8.txt"
 let rP9 := CompileScript "mf\place_9.txt"
 let rP10 := CompileScript "mf\place_10.txt"
+let rP11 := CompileScript "mf\place_11.txt"
+let rP12 := CompileScript "mf\place_12.txt"
 let rA3 := CompileScript "mf\act_3.txt"
 let rA4 := CompileScript "mf\act_4.txt"
 let rA5 := CompileScript "mf\act_5.txt"
@@ -79,6 +83,8 @@ call rP7
 call rP8
 call rP9
 call rP10
+call rP11
+call rP12
 set fT to 2
 set fHeld to AuxVarGetFlt "*_MF_C1" 0 player
 if fHeld >= 12

@@ -34,6 +34,10 @@ float o45
 float o47
 float o48
 float o50
+float o54
+float o55
+float o56
+float o57
 float fP1
 float fP8
 float fP4
@@ -87,6 +91,10 @@ set o45 to AuxVarGetFlt "_MF_O45" 0 player
 set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
+set o54 to AuxVarGetFlt "_MF_O54" 0 player
+set o55 to AuxVarGetFlt "_MF_O55" 0 player
+set o56 to AuxVarGetFlt "_MF_O56" 0 player
+set o57 to AuxVarGetFlt "_MF_O57" 0 player
 if AuxVarGetFlt "_MF_Raids" 0 player == 1
   set fChance to fChance * 2
 endif
@@ -180,7 +188,7 @@ endif
 ; The Strip
 if o6 == 1 && fP > 0 && fChance > 0
   set fHit to 0
-  if o11 == 2 || o26 == 2 || o34 == 2 || o35 == 2
+  if o11 == 2 || o26 == 2 || o34 == 2 || o35 == 2 || o54 == 2 || o55 == 2 || o56 == 2 || o57 == 2
     if GetRandomPercent < fChance * 1
       set fHit to 1
     endif
@@ -200,6 +208,18 @@ if o6 == 1 && fP > 0 && fChance > 0
       set fEye to 1
     endif
     if AuxVarGetFlt "_MF_Wp35" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp54" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp55" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp56" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp57" 0 player == 1
       set fEye to 1
     endif
     set fZ to AuxVarGetFlt "_MF_Z6" 0 player

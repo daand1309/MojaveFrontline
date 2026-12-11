@@ -14,6 +14,8 @@ ref rtick_7
 ref rtick_8
 ref rtick_9
 ref rtick_10
+ref rtick_11
+ref rtick_12
 ref rdraw_0
 ref rdraw_1
 ref rdraw_2
@@ -25,6 +27,8 @@ ref rdraw_7
 ref rdraw_8
 ref rdraw_9
 ref rdraw_10
+ref rdraw_11
+ref rdraw_12
 ref rinit_0
 ref rinit_1
 ref rinit_2
@@ -36,6 +40,8 @@ ref rinit_7
 ref rinit_8
 ref rinit_9
 ref rinit_10
+ref rinit_11
+ref rinit_12
 ref rsupply_0
 ref rsupply_1
 ref rsupply_2
@@ -47,6 +53,8 @@ ref rsupply_7
 ref rsupply_8
 ref rsupply_9
 ref rsupply_10
+ref rsupply_11
+ref rsupply_12
 ref rstrike_0
 ref rstrike_1
 ref rstrike_2
@@ -58,6 +66,8 @@ ref rstrike_7
 ref rstrike_8
 ref rstrike_9
 ref rstrike_10
+ref rstrike_11
+ref rstrike_12
 ref rbuild_0
 ref rbuild_1
 ref rbuild_2
@@ -69,6 +79,8 @@ ref rbuild_7
 ref rbuild_8
 ref rbuild_9
 ref rbuild_10
+ref rbuild_11
+ref rbuild_12
 ref rcourier
 ref rroutes
 ref rsites
@@ -131,6 +143,8 @@ let rtick_7 := CompileScript "mf\tick_7.txt"
 let rtick_8 := CompileScript "mf\tick_8.txt"
 let rtick_9 := CompileScript "mf\tick_9.txt"
 let rtick_10 := CompileScript "mf\tick_10.txt"
+let rtick_11 := CompileScript "mf\tick_11.txt"
+let rtick_12 := CompileScript "mf\tick_12.txt"
 let rdraw_0 := CompileScript "mf\draw_0.txt"
 let rdraw_1 := CompileScript "mf\draw_1.txt"
 let rdraw_2 := CompileScript "mf\draw_2.txt"
@@ -142,6 +156,8 @@ let rdraw_7 := CompileScript "mf\draw_7.txt"
 let rdraw_8 := CompileScript "mf\draw_8.txt"
 let rdraw_9 := CompileScript "mf\draw_9.txt"
 let rdraw_10 := CompileScript "mf\draw_10.txt"
+let rdraw_11 := CompileScript "mf\draw_11.txt"
+let rdraw_12 := CompileScript "mf\draw_12.txt"
 let rinit_0 := CompileScript "mf\init_0.txt"
 let rinit_1 := CompileScript "mf\init_1.txt"
 let rinit_2 := CompileScript "mf\init_2.txt"
@@ -153,6 +169,8 @@ let rinit_7 := CompileScript "mf\init_7.txt"
 let rinit_8 := CompileScript "mf\init_8.txt"
 let rinit_9 := CompileScript "mf\init_9.txt"
 let rinit_10 := CompileScript "mf\init_10.txt"
+let rinit_11 := CompileScript "mf\init_11.txt"
+let rinit_12 := CompileScript "mf\init_12.txt"
 let rsupply_0 := CompileScript "mf\supply_0.txt"
 let rsupply_1 := CompileScript "mf\supply_1.txt"
 let rsupply_2 := CompileScript "mf\supply_2.txt"
@@ -164,6 +182,8 @@ let rsupply_7 := CompileScript "mf\supply_7.txt"
 let rsupply_8 := CompileScript "mf\supply_8.txt"
 let rsupply_9 := CompileScript "mf\supply_9.txt"
 let rsupply_10 := CompileScript "mf\supply_10.txt"
+let rsupply_11 := CompileScript "mf\supply_11.txt"
+let rsupply_12 := CompileScript "mf\supply_12.txt"
 let rstrike_0 := CompileScript "mf\strike_0.txt"
 let rstrike_1 := CompileScript "mf\strike_1.txt"
 let rstrike_2 := CompileScript "mf\strike_2.txt"
@@ -175,6 +195,8 @@ let rstrike_7 := CompileScript "mf\strike_7.txt"
 let rstrike_8 := CompileScript "mf\strike_8.txt"
 let rstrike_9 := CompileScript "mf\strike_9.txt"
 let rstrike_10 := CompileScript "mf\strike_10.txt"
+let rstrike_11 := CompileScript "mf\strike_11.txt"
+let rstrike_12 := CompileScript "mf\strike_12.txt"
 let rbuild_0 := CompileScript "mf\build_0.txt"
 let rbuild_1 := CompileScript "mf\build_1.txt"
 let rbuild_2 := CompileScript "mf\build_2.txt"
@@ -186,6 +208,8 @@ let rbuild_7 := CompileScript "mf\build_7.txt"
 let rbuild_8 := CompileScript "mf\build_8.txt"
 let rbuild_9 := CompileScript "mf\build_9.txt"
 let rbuild_10 := CompileScript "mf\build_10.txt"
+let rbuild_11 := CompileScript "mf\build_11.txt"
+let rbuild_12 := CompileScript "mf\build_12.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rsites := CompileScript "mf\sites.txt"
@@ -253,6 +277,8 @@ if fVer == 0
   call rinit_8
   call rinit_9
   call rinit_10
+  call rinit_11
+  call rinit_12
   AuxVarSetFlt "_MF_Day" 0 0 player
   AuxVarSetFlt "_MF_Next1" 0 0 player
   AuxVarSetFlt "_MF_Next2" 0 0 player
@@ -268,7 +294,7 @@ endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   AuxVarSetFlt "*_MF_Hello" 0 0 player
   if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-    MessageExAlt 6 "Mojave Frontlines is running: 54 places. F10: war report"
+    MessageExAlt 6 "Mojave Frontlines is running: 61 places. F10: war report"
   endif
 endif
 if AuxVarGetFlt "_MF_Ruin" 0 player == 0
@@ -311,6 +337,8 @@ if fNow >= fNext
   call rsupply_8
   call rsupply_9
   call rsupply_10
+  call rsupply_11
+  call rsupply_12
   call rtick_0
   call rtick_1
   call rtick_2
@@ -322,6 +350,8 @@ if fNow >= fNext
   call rtick_8
   call rtick_9
   call rtick_10
+  call rtick_11
+  call rtick_12
   call rstrike_0
   call rstrike_1
   call rstrike_2
@@ -333,6 +363,8 @@ if fNow >= fNext
   call rstrike_8
   call rstrike_9
   call rstrike_10
+  call rstrike_11
+  call rstrike_12
   call rbuild_0
   call rbuild_1
   call rbuild_2
@@ -344,6 +376,8 @@ if fNow >= fNext
   call rbuild_8
   call rbuild_9
   call rbuild_10
+  call rbuild_11
+  call rbuild_12
   call rhunt_0
   call rhunt_1
   call rhunt_2
@@ -370,6 +404,11 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   AuxVarSetFlt "*_MF_C11" 0 0 player
   AuxVarSetFlt "*_MF_C12" 0 0 player
   AuxVarSetFlt "*_MF_C13" 0 0 player
+  AuxVarSetFlt "*_MF_C14" 0 0 player
+  AuxVarSetFlt "*_MF_C15" 0 0 player
+  AuxVarSetFlt "*_MF_C16" 0 0 player
+  AuxVarSetFlt "*_MF_C17" 0 0 player
+  AuxVarSetFlt "*_MF_C18" 0 0 player
   call rdraw_0
   call rdraw_1
   call rdraw_2
@@ -381,6 +420,8 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rdraw_8
   call rdraw_9
   call rdraw_10
+  call rdraw_11
+  call rdraw_12
   call rforts_0
   call rforts_1
   call rforts_2

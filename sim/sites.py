@@ -41,4 +41,8 @@ SITES = {
     "Allied Technologies Offices": ("research_facility", 1), "Follower's Outpost": ("civilian_settlement", 3),
     "Remnants Bunker": ("hidden_bunker", 2), "REPCONN Test Site": ("research_facility", 2),
     "Black Mountain": ("natural_stronghold", 3), "Camp Guardian": ("ruined_building", 0),
+    # appended later (tools/gen_runtime.py STRIP): the Strip's casinos and Freeside's powers
+    "Lucky 38": ("casino_headquarters", 5), "Gomorrah": ("casino_headquarters", 4), "The Tops": ("casino_headquarters", 4),
+    "Ultra-Luxe": ("casino_headquarters", 4), "Atomic Wrangler": ("trading_settlement", 2),
+    "Silver Rush": ("specialist_installation", 2), "King's School of Impersonation": ("fortified_community", 2),
 }

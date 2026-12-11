@@ -186,4 +186,48 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L53" 0 player <= fTick
     endif
   endif
 endif
+; Lucky 38
+set fO to AuxVarGetFlt "_MF_O54" 0 player
+set fQ to AuxVarGetFlt "*_MF_Q54" 0 player
+if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L54" 0 player <= fTick
+  set fPj to AuxVarGetFlt "_MF_Pj54" 0 player
+  set fDv to AuxVarGetFlt "_MF_Dv54" 0 player
+  set fCd to AuxVarGetFlt "_MF_Cd54" 0 player
+  if fO == 1
+    set fSup to AuxVarGetFlt "_MF_Sup1" 0 player
+  else
+    set fSup to AuxVarGetFlt "_MF_Sup2" 0 player
+  endif
+  if fPj > 0
+    if fQ > 0.8
+      set fPj to fPj - 1
+      AuxVarSetFlt "_MF_Pj54" fPj 0 player
+      if fPj == 0
+        AuxVarSetFlt "_MF_Dv54" (fDv + 1) 0 player
+        AuxVarSetFlt "_MF_Hs54" (fTick) 0 player
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "Lucky 38 is built up"
+        endif
+      endif
+    endif
+  else
+    if fCd < 80 && fSup >= 150
+      AuxVarSetFlt "_MF_Cd54" (fCd + 20) 0 player
+      set fPrice to 15
+    endif
+    if fCd >= 80 && fDv < 5 && fQ > 0.8 && fSup >= 180 && GetRandomPercent < 12
+      AuxVarSetFlt "_MF_Pj54" 4 0 player
+      set fPrice to 30
+    endif
+    if fPrice > 0
+      if fO == 1
+        AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player + (0 - fPrice)) 0 player
+      endif
+      if fO == 2
+        AuxVarSetFlt "_MF_Sup2" (AuxVarGetFlt "_MF_Sup2" 0 player + (0 - fPrice)) 0 player
+      endif
+      set fPrice to 0
+    endif
+  endif
+endif
 end

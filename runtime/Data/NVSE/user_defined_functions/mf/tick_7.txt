@@ -34,6 +34,9 @@ float o47
 float o48
 float o50
 float o51
+float o58
+float o59
+float o60
 float fM
 float fLost1
 float fLost2
@@ -70,6 +73,9 @@ set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
+set o58 to AuxVarGetFlt "_MF_O58" 0 player
+set o59 to AuxVarGetFlt "_MF_O59" 0 player
+set o60 to AuxVarGetFlt "_MF_O60" 0 player
 ; Freeside's East Gate
 set fG to AuxVarGetFlt "_MF_G35" 0 player
 if fG < 16 && o35 != 1 && o35 != 2
@@ -112,6 +118,33 @@ if fTick >= fLock && GetRandomPercent < fChance
     set iAtk to 7
   endif
   if o34 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o58 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o58 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o58 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o59 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o59 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o59 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 8
+  endif
+  if o60 == 4 && o35 != 4 && p4 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 4
+  endif
+  if o60 == 7 && o35 != 7 && p7 > 0 && (iAtk == 0 || GetRandomPercent < 50)
+    set iAtk to 7
+  endif
+  if o60 == 8 && o35 != 8 && p8 > 0 && (iAtk == 0 || GetRandomPercent < 50)
     set iAtk to 8
   endif
 endif

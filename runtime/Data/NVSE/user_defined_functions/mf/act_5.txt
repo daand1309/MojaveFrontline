@@ -35,6 +35,8 @@ ref rP7
 ref rP8
 ref rP9
 ref rP10
+ref rP11
+ref rP12
 float fNear15
 float fNear19
 float fNear20
@@ -65,6 +67,8 @@ let rP7 := CompileScript "mf\place_7.txt"
 let rP8 := CompileScript "mf\place_8.txt"
 let rP9 := CompileScript "mf\place_9.txt"
 let rP10 := CompileScript "mf\place_10.txt"
+let rP11 := CompileScript "mf\place_11.txt"
+let rP12 := CompileScript "mf\place_12.txt"
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fAct to AuxVarGetFlt "_MF_S1Act" 0 player
 set fPlace to AuxVarGetFlt "_MF_S1Place" 0 player
@@ -159,6 +163,8 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       call rP8
       call rP9
       call rP10
+      call rP11
+      call rP12
       set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
       if fReturned > 0 && o15 == 1
         AuxVarSetFlt "_MF_G15" (AuxVarGetFlt "_MF_G15" 0 player + fReturned) 0 player
@@ -235,6 +241,8 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
           call rP8
           call rP9
           call rP10
+          call rP11
+          call rP12
           set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
           if fReturned > 0 && o15 == 1
             AuxVarSetFlt "_MF_G15" (AuxVarGetFlt "_MF_G15" 0 player + fReturned) 0 player
@@ -402,6 +410,8 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
     call rP8
     call rP9
     call rP10
+    call rP11
+    call rP12
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Jinx sends %g men forward%r" fTick fMarching
   endif
   if fAct == 3
@@ -421,6 +431,8 @@ if o15 == 1 || o19 == 1 || o20 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
       call rP8
       call rP9
       call rP10
+      call rP11
+      call rP12
     endif
   endif
 else

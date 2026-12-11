@@ -15,6 +15,11 @@ float c10
 float c11
 float c12
 float c13
+float c14
+float c15
+float c16
+float c17
+float c18
 
 begin function {}
 set c1 to 0
@@ -30,6 +35,11 @@ set c10 to 0
 set c11 to 0
 set c12 to 0
 set c13 to 0
+set c14 to 0
+set c15 to 0
+set c16 to 0
+set c17 to 0
+set c18 to 0
 set fO to AuxVarGetFlt "_MF_O0" 0 player
 set fG to AuxVarGetFlt "_MF_G0" 0 player
 set rM to GetFormFromMod "FalloutNV.esm" "0CDF46"
@@ -88,6 +98,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha CP] Primm"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas CP] Primm"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove CP] Primm"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen CP] Primm"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings CP] Primm"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs CP] Primm"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 0 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O1" 0 player
@@ -149,6 +179,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha CP] Nipton"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas CP] Nipton"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove CP] Nipton"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen CP] Nipton"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings CP] Nipton"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs CP] Nipton"
+  set c18 to c18 + 1
+endif
 if AuxVarGetFlt "_MF_Ruin" 0 player == 0
   rM.SetMapMarkerName "[NCR] Nipton"
 else
@@ -193,6 +243,21 @@ else
   endif
   if fO == 13
     rM.SetMapMarkerName "[Utobitha] Nipton (destroyed)"
+  endif
+  if fO == 14
+    rM.SetMapMarkerName "[Omertas] Nipton (destroyed)"
+  endif
+  if fO == 15
+    rM.SetMapMarkerName "[White Glove] Nipton (destroyed)"
+  endif
+  if fO == 16
+    rM.SetMapMarkerName "[Chairmen] Nipton (destroyed)"
+  endif
+  if fO == 17
+    rM.SetMapMarkerName "[Kings] Nipton (destroyed)"
+  endif
+  if fO == 18
+    rM.SetMapMarkerName "[Van Graffs] Nipton (destroyed)"
   endif
 endif
 WriteStringToFile "mf_state.txt" 1 "R 1 %g %g%r" fO fG
@@ -255,6 +320,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha] Camp Searchlight"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Camp Searchlight"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Camp Searchlight"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Camp Searchlight"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Camp Searchlight"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Camp Searchlight"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 2 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O3" 0 player
 set fG to AuxVarGetFlt "_MF_G3" 0 player
@@ -314,6 +399,26 @@ endif
 if fO == 13
   rM.SetMapMarkerName "[Utobitha] Camp Forlorn Hope"
   set c13 to c13 + 1
+endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas] Camp Forlorn Hope"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove] Camp Forlorn Hope"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen] Camp Forlorn Hope"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings] Camp Forlorn Hope"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs] Camp Forlorn Hope"
+  set c18 to c18 + 1
 endif
 WriteStringToFile "mf_state.txt" 1 "R 3 %g %g%r" fO fG
 set fO to AuxVarGetFlt "_MF_O4" 0 player
@@ -375,6 +480,26 @@ if fO == 13
   rM.SetMapMarkerName "[Utobitha CP] Novac"
   set c13 to c13 + 1
 endif
+if fO == 14
+  rM.SetMapMarkerName "[Omertas CP] Novac"
+  set c14 to c14 + 1
+endif
+if fO == 15
+  rM.SetMapMarkerName "[White Glove CP] Novac"
+  set c15 to c15 + 1
+endif
+if fO == 16
+  rM.SetMapMarkerName "[Chairmen CP] Novac"
+  set c16 to c16 + 1
+endif
+if fO == 17
+  rM.SetMapMarkerName "[Kings CP] Novac"
+  set c17 to c17 + 1
+endif
+if fO == 18
+  rM.SetMapMarkerName "[Van Graffs CP] Novac"
+  set c18 to c18 + 1
+endif
 WriteStringToFile "mf_state.txt" 1 "R 4 %g %g%r" fO fG
 AuxVarSetFlt "*_MF_C1" (AuxVarGetFlt "*_MF_C1" 0 player + c1) 0 player
 AuxVarSetFlt "*_MF_C2" (AuxVarGetFlt "*_MF_C2" 0 player + c2) 0 player
@@ -389,4 +514,9 @@ AuxVarSetFlt "*_MF_C10" (AuxVarGetFlt "*_MF_C10" 0 player + c10) 0 player
 AuxVarSetFlt "*_MF_C11" (AuxVarGetFlt "*_MF_C11" 0 player + c11) 0 player
 AuxVarSetFlt "*_MF_C12" (AuxVarGetFlt "*_MF_C12" 0 player + c12) 0 player
 AuxVarSetFlt "*_MF_C13" (AuxVarGetFlt "*_MF_C13" 0 player + c13) 0 player
+AuxVarSetFlt "*_MF_C14" (AuxVarGetFlt "*_MF_C14" 0 player + c14) 0 player
+AuxVarSetFlt "*_MF_C15" (AuxVarGetFlt "*_MF_C15" 0 player + c15) 0 player
+AuxVarSetFlt "*_MF_C16" (AuxVarGetFlt "*_MF_C16" 0 player + c16) 0 player
+AuxVarSetFlt "*_MF_C17" (AuxVarGetFlt "*_MF_C17" 0 player + c17) 0 player
+AuxVarSetFlt "*_MF_C18" (AuxVarGetFlt "*_MF_C18" 0 player + c18) 0 player
 end

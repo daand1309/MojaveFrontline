@@ -452,6 +452,111 @@ if fFx == 54
     endif
   endif
 endif
+; Lucky 38
+if fSay == 55
+  AuxVarSetFlt "*_MF_Say" 0 0 player
+  WriteStringToFile "mf_ops.log" 1 "tick %g: objective Lucky 38%r" fTick
+  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "Objective: Lucky 38"
+    endif
+  endif
+endif
+if fBt == 55
+  AuxVarSetFlt "*_MF_Bt" 0 0 player
+  set fMen to AuxVarGetFlt "*_MF_Men" 0 player
+  set fO to AuxVarGetFlt "_MF_O54" 0 player
+  set fG to AuxVarGetFlt "_MF_G54" 0 player
+  if fO == fFac
+    AuxVarSetFlt "*_MF_Back" fMen 0 player
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Lucky 38 is already ours, the order is stale%r" fTick
+  else
+    if fMen > 0
+      set fAtk to fMen * AuxVarGetFlt "*_MF_Pw" 0 player * (80 + GetRandomPercent * 2 / 5) / 100
+      set fAtk to fAtk * (75 + AuxVarGetFlt "*_MF_Am" 0 player / 2) / 100
+      set fZ to AuxVarGetFlt "_MF_Z54" 0 player
+      set fM to AuxVarGetFlt "*_MF_Q54" 0 player
+      set fDef to fG * (1 + fZ * 0.18) * fM * (90 + GetRandomPercent / 5) / 100
+      set fFoe to fO
+      if fAtk > fDef
+        set fWin to 1
+        set fLostD to fG
+        AuxVarSetFlt "_MF_O54" fFac 0 player
+        AuxVarSetFlt "_MF_L54" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd54" (AuxVarGetFlt "_MF_Cd54" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc54" (AuxVarGetFlt "_MF_Hc54" 0 player + 1) 0 player
+        AuxVarSetFlt "_MF_Pj54" 0 0 player
+        set fG to fMen * (70 + GetRandomPercent / 5) / 100
+        if fG < 1
+          set fG to 1
+        endif
+        AuxVarSetFlt "_MF_G54" fG 0 player
+        set fLostA to fMen - fG
+        if fZ > 0
+          AuxVarSetFlt "_MF_Z54" (fZ - 1) 0 player
+        endif
+        if fFac == 1
+          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Lucky 38"
+          endif
+        endif
+        if fFac == 2
+          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Lucky 38"
+          endif
+        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Lucky 38 is taken%r" fTick
+        WriteStringToFile "mf_war.log" 1 "%g %g 54 1%r" fTick fFac
+      else
+        set fFail to 1
+        set fLostD to fG
+        set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100
+        if fG < 4
+          set fG to 4
+        endif
+        set fLostD to fLostD - fG
+        AuxVarSetFlt "_MF_G54" fG 0 player
+        set fT to fMen * (50 + GetRandomPercent / 5) / 100
+        AuxVarSetFlt "*_MF_Back" fT 0 player
+        set fLostA to fMen - fT
+        if fFac == 1
+          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+            MessageExAlt 6 "NCR is thrown back at Lucky 38"
+          endif
+        endif
+        if fFac == 2
+          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+            MessageExAlt 6 "Legion is thrown back at Lucky 38"
+          endif
+        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Lucky 38 failed%r" fTick
+        WriteStringToFile "mf_war.log" 1 "%g %g 54 0%r" fTick fFac
+      endif
+    endif
+  endif
+endif
+if fFx == 55
+  AuxVarSetFlt "*_MF_Fx" 0 0 player
+  set fMen to AuxVarGetFlt "*_MF_Add" 0 player
+  set fO to AuxVarGetFlt "_MF_O54" 0 player
+  if fO == fFac
+    if fMen < 0
+      set fZ to AuxVarGetFlt "_MF_Z54" 0 player
+      if fZ < 5
+        AuxVarSetFlt "_MF_Z54" (fZ + 1) 0 player
+        set fBuilt to 1
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Lucky 38 is fortified%r" fTick
+      endif
+    else
+      set fG to AuxVarGetFlt "_MF_G54" 0 player
+      AuxVarSetFlt "_MF_G54" (fG + fMen) 0 player
+    endif
+  else
+    if fMen > 0
+      set fUnsent to fMen
+    endif
+  endif
+endif
 if fFac == 1
   if fWin == 1
     AuxVarSetFlt "*_MF_Won1" (AuxVarGetFlt "*_MF_Won1" 0 player + 1) 0 player

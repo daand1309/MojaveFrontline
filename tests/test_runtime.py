@@ -1,4 +1,5 @@
 """The committed game scripts match the generator and their blocks are balanced."""
+import json
 import sys
 import re
 import unittest
@@ -527,3 +528,33 @@ class TestSoldiersLiveOffscreen(unittest.TestCase):
             for line in g.works_script(group).splitlines():
                 if "GetDead" in line:
                     self.assertTrue(line.strip().startswith("if rProp.GetDead"))
+
+
+class TestStripAndFreeside(unittest.TestCase):
+    def test_new_places_are_appended_and_every_family_is_a_faction(self) -> None:
+        base = [r["name"] for r in json.loads((g.ROOT / "research/geography/regions.json").read_text())]
+        self.assertEqual([r["name"] for r in g.REGIONS[:g.BASE_PLACES]], base)     # saves index places by position
+        owners = {r["name"]: r["owner"] for r in g.REGIONS[g.BASE_PLACES:]}
+        self.assertEqual(owners["Gomorrah"], 14)      # Omertas
+        self.assertEqual(owners["Ultra-Luxe"], 15)    # White Glove Society
+        self.assertEqual(owners["The Tops"], 16)      # Chairmen
+        self.assertEqual(owners["King's School of Impersonation"], 17)
+        self.assertEqual(owners["Silver Rush"], 18)   # Van Graffs
+        self.assertEqual(owners["Lucky 38"], 3)       # House
+        for f in range(14, 19):
+            self.assertIn(f, g.FACTIONS)
+            self.assertIn(f, g.SAFE)                  # the families hold and defend; nobody can wipe them out
+
+    def test_old_campaign_gets_the_new_places_without_touching_the_old_ones(self) -> None:
+        game = Game(seed=1)
+        game.aux["_MF_SiteInit"] = 1                  # a save from before the Strip was added
+        for i in range(g.BASE_PLACES, len(g.REGIONS)):
+            game.aux.pop(f"_MF_O{i}", None)
+        game.aux["_MF_Dv0"] = 5
+        game.run("sites")
+        self.assertEqual(game.aux["_MF_Dv0"], 5)
+        self.assertEqual(game.aux[f"_MF_O{g.BASE_PLACES + 1}"], 14)
+        self.assertEqual(game.aux["_MF_SiteInit"], 2)
+
+    def test_report_fits_the_message_limit(self) -> None:
+        self.assertLessEqual(len(g.FACTIONS) + 1, 20)  # fPhase plus one count per faction in one MessageBoxEx

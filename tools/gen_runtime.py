@@ -21,6 +21,27 @@ from army_group import LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, S
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
+BASE_PLACES = len(REGIONS)        # places 0-53 are in every save; later ones are appended, never inserted
+# The Strip and Freeside: each casino and Freeside's powers as a place of its own. Markers are the casinos' outside doors
+# (found in FalloutNV.esm; they sit in the TheStripWorldNew and FreesideWorld worldspaces, not WastelandNV).
+# name, marker, fort, garrison, holder, neighbours
+STRIP = [("Lucky 38", "13BB17", 5, 24, 3, ["Gomorrah", "The Tops"]),
+         ("Gomorrah", "13BB1D", 3, 20, 14, ["Lucky 38", "The Tops", "Ultra-Luxe"]),
+         ("The Tops", "13BADC", 3, 20, 16, ["Lucky 38", "Gomorrah", "Ultra-Luxe"]),
+         ("Ultra-Luxe", "13BABD", 3, 16, 15, ["Gomorrah", "The Tops"]),
+         ("Atomic Wrangler", "112780", 1, 12, 6, ["Silver Rush", "King's School of Impersonation", "Freeside's East Gate"]),
+         ("Silver Rush", "111510", 2, 12, 18, ["Atomic Wrangler", "Freeside's East Gate"]),
+         ("King's School of Impersonation", "11150F", 2, 16, 17, ["Atomic Wrangler", "Freeside's East Gate"])]
+for _n, (_name, _marker, _fort, _garrison, _holder, _near) in enumerate(STRIP):
+    _strip = REGIONS[6]
+    REGIONS.append({"name": _name, "marker": _marker, "u": round(_strip["u"] + 0.002 * (_n % 4), 4),
+                    "v": round(_strip["v"] + 0.002 * (_n // 4), 4), "fort": _fort, "garrison": _garrison,
+                    "owner": _holder, "hq": 0, "cp": False, "near": _near, "ground": [0, 0, 40]})
+_by_name = {_r["name"]: _i for _i, _r in enumerate(REGIONS)}
+for _r in REGIONS[BASE_PLACES:]:
+    _r["near"] = [_by_name[_x] for _x in _r["near"]]
+REGIONS[6]["near"] = REGIONS[6]["near"] + [_by_name[n] for n in ("Lucky 38", "Gomorrah", "The Tops", "Ultra-Luxe")]
+REGIONS[35]["near"] = REGIONS[35]["near"] + [_by_name[n] for n in ("Atomic Wrangler", "Silver Rush", "King's School of Impersonation")]
 FORTS = json.loads((ROOT / "research/geography/forts.json").read_text())     # tools/forts.py
 POSTS = json.loads((ROOT / "research/geography/posts.json").read_text())     # tools/forts.py
 WAYPOINTS = json.loads((ROOT / "research/geography/patrols.json").read_text())   # tools/forts.py
@@ -32,6 +53,8 @@ FACTIONS = {
     7: ("Powder Gangers", "powder_ganger", 18), 8: ("Fiends", None, 24),
     9: ("Brotherhood", "brotherhood_of_steel", 0), 10: ("Followers", "followers_apocalypse", 0),
     11: ("Remnants", None, 0), 12: ("Bright", None, 0), 13: ("Utobitha", None, 0),
+    14: ("Omertas", None, 0), 15: ("White Glove", None, 0), 16: ("Chairmen", None, 0), 17: ("Kings", None, 0),
+    18: ("Van Graffs", None, 0),       # the Strip's families and Freeside's powers: separate factions that hold and defend
 }
 ATTACKERS = [f for f, v in FACTIONS.items() if v[2]]
 NCR = 1
@@ -89,7 +112,7 @@ FAILED_ATTACK = 4      # garrison lost when a defence holds
 VERSION = 7            # additive changes only: a save from an older version is migrated, never restarted
 # these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
 # leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
-SAFE = (3, 5, 9, 10, 11, 12)
+SAFE = (3, 5, 9, 10, 11, 12, 14, 15, 16, 17, 18)
 # how many places a faction may take beyond its starting number before it stops pushing (no steamroll)
 CAP_EXTRA = {1: 3, 2: 14, 4: 5, 7: 4, 8: 4}
 PHASES = ["standstill", "skirmishes", "open war"]
@@ -789,12 +812,18 @@ def build_chunk(slots) -> str:
 
 
 def sites() -> str:
-    """One-time setup of per-site state; a save that already has it is left alone, so old campaigns keep their war."""
-    L = ['if AuxVarGetFlt "_MF_SiteInit" 0 player == 0']
+    """One-time setup of per-place state. A save that already has a place's state is left alone; places added later
+    (BASE_PLACES on) start from the map the first time they are seen, so old campaigns keep their war."""
+    L = ['set fInit to AuxVarGetFlt "_MF_SiteInit" 0 player']
     for i, r in enumerate(REGIONS):
-        L += [put(f"_MF_Dv{i}", SITES[r["name"]][1]), put(f"_MF_Cd{i}", 100), put(f"_MF_Hc{i}", 0)]
-    L += [put("_MF_SiteInit", 1), "endif"]
-    return function([], L)
+        known = 1 if i < BASE_PLACES else 2         # SiteInit 1 = the original places, 2 = all
+        body = [put(f"_MF_Dv{i}", SITES[r["name"]][1]), put(f"_MF_Cd{i}", 100), put(f"_MF_Hc{i}", 0)]
+        if i >= BASE_PLACES:
+            body += [put(f"_MF_O{i}", r["owner"]), put(f"_MF_G{i}", r["garrison"]), put(f"_MF_Z{i}", r["fort"]),
+                     put(f"_MF_L{i}", 0), put(f"_MF_Kp{i}", 0), put(f"_MF_Wp{i}", 0)]
+        L += when(f"fInit < {known}", body)
+    L += [put("_MF_SiteInit", 2)]
+    return function(["float fInit"], L)
 
 
 def when(condition: str, body: list[str], other: list[str] | None = None) -> list[str]:
