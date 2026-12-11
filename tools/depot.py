@@ -21,6 +21,7 @@ from render3d import FIGURE, KINDS, scene                                       
 
 DEPOT, SITE, CART = OUT.with_name("depot.json"), "Camp McCarran", "10A713"
 TROOPER = f"{PLUGIN}:000B00"
+GATE = [(r[1], r[2]) for r in json.loads(OUT.with_name("works.json").read_text())["Camp McCarran"]["Kp"]]   # checkpoint props
 
 
 def build() -> dict:
@@ -40,6 +41,9 @@ def build() -> dict:
         found = fit(ground, centre, shapes, (int(want[0]), int(want[1])), [part(CART, angle=facing)], -87, None, taken)   # shortcut: one floor level for the whole depot
         if not found:
             print("no free spot, left out: wagon", n)
+            continue
+        if min(math.hypot(found[0] - x, found[1] - y) for x, y in GATE) < 650:
+            print("too close to the gate, left out: wagon", n)         # a cart parked in the road looked like a tent in the gate
             continue
         side = (math.cos(turn) * 170, -math.sin(turn) * 170)
         rows = [[CART, int(found[0]), int(found[1]), int(found[2] - centre[2]), facing]]

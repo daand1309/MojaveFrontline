@@ -70,13 +70,13 @@ if player.GetInWorldspace WastelandNV == 1
     set fBudget to fBudget - 9
     AuxVarSetFlt "*_MF_Near3" 1 0 player
   endif
-  ; Camp McCarran (9)
+  ; Camp McCarran (8)
   set fHere to AuxVarGetFlt "*_MF_Near5" 0 player
   AuxVarSetFlt "*_MF_Near5" 0 0 player
   set rM to GetFormFromMod "FalloutNV.esm" "0F3775"
   set fD to player.GetDistance rM
-  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 9
-    set fBudget to fBudget - 9
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 8
+    set fBudget to fBudget - 8
     AuxVarSetFlt "*_MF_Near5" 1 0 player
   endif
   ; Ranger Station Foxtrot (3)
