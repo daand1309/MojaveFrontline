@@ -138,6 +138,13 @@ ref r134
 ref r135
 ref r136
 ref r137
+ref r138
+ref r139
+ref r140
+ref r141
+ref r142
+ref r143
+ref r144
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -271,11 +278,18 @@ let r129 := CompileScript "mf\works_6.txt"
 let r130 := CompileScript "mf\works_7.txt"
 let r131 := CompileScript "mf\works_8.txt"
 let r132 := CompileScript "mf\works_9.txt"
-let r133 := CompileScript "mf\recall.txt"
-let r134 := CompileScript "mf\officers_0.txt"
-let r135 := CompileScript "mf\officers_1.txt"
-let r136 := CompileScript "mf\officers_2.txt"
-let r137 := CompileScript "mf\officers_3.txt"
+let r133 := CompileScript "mf\works_10.txt"
+let r134 := CompileScript "mf\works_11.txt"
+let r135 := CompileScript "mf\works_12.txt"
+let r136 := CompileScript "mf\works_13.txt"
+let r137 := CompileScript "mf\works_14.txt"
+let r138 := CompileScript "mf\works_15.txt"
+let r139 := CompileScript "mf\works_16.txt"
+let r140 := CompileScript "mf\recall.txt"
+let r141 := CompileScript "mf\officers_0.txt"
+let r142 := CompileScript "mf\officers_1.txt"
+let r143 := CompileScript "mf\officers_2.txt"
+let r144 := CompileScript "mf\officers_3.txt"
 set iGood to 0
 if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19
   set iGood to iGood + 1
@@ -295,10 +309,13 @@ endif
 if r100 && r101 && r102 && r103 && r104 && r105 && r106 && r107 && r108 && r109 && r110 && r111 && r112 && r113 && r114 && r115 && r116 && r117 && r118 && r119
   set iGood to iGood + 1
 endif
-if r120 && r121 && r122 && r123 && r124 && r125 && r126 && r127 && r128 && r129 && r130 && r131 && r132 && r133 && r134 && r135 && r136 && r137
+if r120 && r121 && r122 && r123 && r124 && r125 && r126 && r127 && r128 && r129 && r130 && r131 && r132 && r133 && r134 && r135 && r136 && r137 && r138 && r139
   set iGood to iGood + 1
 endif
-if iGood == 7
+if r140 && r141 && r142 && r143 && r144
+  set iGood to iGood + 1
+endif
+if iGood == 8
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
   AuxVarSetFlt "*_MF_Hello" 1 0 player
   AuxVarSetFlt "_MF_Phase" 0 0 player

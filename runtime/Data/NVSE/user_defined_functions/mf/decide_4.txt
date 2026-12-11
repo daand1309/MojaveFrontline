@@ -105,6 +105,10 @@ if fAct > 0
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix sits on the report%r" fTick
   endif
+  if fTick < AuxVarGetFlt "_MF_Gone14" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix is short an officer: the report is slow%r" fTick
+  endif
   set rOff to GetFormFromMod "FalloutNV.esm" "12B512"
   if GetDeadCount rOff > 0
     set fT to fT + 4

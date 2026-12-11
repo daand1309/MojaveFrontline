@@ -78,12 +78,21 @@ class TestGeneratedScripts(unittest.TestCase):
             self.assertEqual([g.REGIONS[i]["name"] for i in places], spots)
 
     def test_everyone_stationed_can_be_sent_back(self) -> None:
-        self.assertEqual(g.recall().count("MoveTo"), len(g.POSTS) + 15)
+        built = sum(g.recall(n).count("MoveTo") for n in range(len(g.RECALL_PARTS)))
+        self.assertEqual(built, len(g.POSTS) + 15)
 
     def test_sergeants_lead_the_patrols(self) -> None:
         for team in g.PATROLS.values():
             self.assertTrue(team[0].startswith("Sergeant ") and len(team) == 3, team)
         self.assertEqual(g.patrol().count("rNpc.SetLinkedReference"), 6)
+
+    def test_companies_have_soldiers_and_walking_lieutenants(self) -> None:
+        for site, ring in g.GARRISON["rings"].items():
+            men = [r for r in g.GARRISON["props"][site] if r[0].startswith(g.PLUGIN)]
+            self.assertGreaterEqual(len(men), 2 * len(ring["who"]), site)
+        walked = sum(g.rings(n).count("rNpc.SetLinkedReference") for n in range(len(g.RING_PARTS)))
+        self.assertEqual(walked, sum(len(r["who"]) for r in g.GARRISON["rings"].values()))
+        self.assertEqual(g.POSTS["Captain Conley"][-1], "1437B9")      # indoors at Mojave Outpost
 
     def test_every_fortification_is_built(self) -> None:
         built = sum(g.forts(n).count("PlaceAtMe") for n in range(len(g.FORT_PARTS)))
@@ -316,6 +325,17 @@ class TestMenu(unittest.TestCase):
             for before, line in zip(lines, lines[1:]):
                 if line.strip().startswith("MessageExAlt 6 "):
                     self.assertIn("_MF_Quiet", before, name)
+
+
+class TestOfficerHunters(unittest.TestCase):
+    def test_both_sides_lose_officers_and_orders_slow(self) -> None:
+        game = Game(seed=2).play(60)
+        self.assertGreater(game.said("an NCR ranger team kills an officer"), 0)
+        self.assertGreater(game.said("the frumentarii kills an officer"), 0)
+        self.assertGreater(game.said("is short an officer"), 0)
+        off = Game(seed=2)
+        off.aux["_MF_Raids"] = 2
+        self.assertEqual(off.play(30).said("kills an officer"), 0)
 
 
 class TestCovertWar(unittest.TestCase):

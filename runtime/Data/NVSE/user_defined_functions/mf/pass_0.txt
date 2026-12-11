@@ -88,6 +88,10 @@ if GetRandomPercent * 7 / 5 > 25
   set fT to fT + 2 + GetRandomPercent / 34
   WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Moore sits on the directive%r" fTick
 endif
+if fTick < AuxVarGetFlt "_MF_Gone0" 0 player
+  set fT to fT + 4
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Moore is short an officer: the directive is slow%r" fTick
+endif
 set rOff to GetFormFromMod "FalloutNV.esm" "1206FC"
 if GetDeadCount rOff > 0
   set fT to fT + 4
@@ -125,6 +129,10 @@ if fCo == 0
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch sits on the order%r" fTick
   endif
+  if fTick < AuxVarGetFlt "_MF_Gone1" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Finch is short an officer: the order is slow%r" fTick
+  endif
   set rOff to GetFormFromMod "MojaveFrontlines.esp" "000849"
   if GetDeadCount rOff > 0
     set fT to fT + 4
@@ -160,6 +168,10 @@ if fCo == 1
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman sits on the order%r" fTick
   endif
+  if fTick < AuxVarGetFlt "_MF_Gone2" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman is short an officer: the order is slow%r" fTick
+  endif
   set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084A"
   if GetDeadCount rOff > 0
     set fT to fT + 4
@@ -194,6 +206,10 @@ if fCo == 2
   if GetRandomPercent * 7 / 5 > 28
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles sits on the order%r" fTick
+  endif
+  if fTick < AuxVarGetFlt "_MF_Gone3" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gilles is short an officer: the order is slow%r" fTick
   endif
   set rOff to GetFormFromMod "FalloutNV.esm" "12AC9E"
   if GetDeadCount rOff > 0

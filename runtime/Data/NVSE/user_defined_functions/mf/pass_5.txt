@@ -68,6 +68,10 @@ if GetRandomPercent * 7 / 5 > 94
   set fT to fT + 2 + GetRandomPercent / 34
   WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sits on the directive%r" fTick
 endif
+if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
+  set fT to fT + 4
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is short an officer: the directive is slow%r" fTick
+endif
 set rOff to GetFormFromMod "FalloutNV.esm" "11F90F"
 if GetDeadCount rOff > 0
   set fT to fT + 4
@@ -109,6 +113,10 @@ if fCo == 0
   if GetRandomPercent * 7 / 5 > 83
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: the Nelson decanus sits on the order%r" fTick
+  endif
+  if fTick < AuxVarGetFlt "_MF_Gone17" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the Nelson decanus is short an officer: the order is slow%r" fTick
   endif
 endif
 AuxVarSetFlt "_MF_S5St" 3 0 player

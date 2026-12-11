@@ -102,6 +102,17 @@ WORKS_FILE = ROOT / "research/geography/works.json"                          # t
 WORKS = json.loads(WORKS_FILE.read_text()) if WORKS_FILE.exists() else {}
 
 
+GARRISON_FILE = ROOT / "research/geography/garrison.json"                    # tools/garrison.py
+GARRISON = (json.loads(GARRISON_FILE.read_text()) if GARRISON_FILE.exists()
+            else {"posts": {}, "props": {}, "rings": {}})
+POSTS.update(GARRISON["posts"])
+for _site, _rows in GARRISON["props"].items():
+    if _rows:
+        WORKS.setdefault(_site, {})["Gn"] = _rows       # the company's tent and troopers: spawned like its works
+RINGS_PER_FILE = 6
+RING_PARTS = [f"rings_{n}" for n in range((len(GARRISON["rings"]) + RINGS_PER_FILE - 1) // RINGS_PER_FILE)]
+
+
 def chunks():
     return [range(i, min(i + CHUNK, len(REGIONS))) for i in range(0, len(REGIONS), CHUNK)]
 
@@ -109,6 +120,7 @@ def chunks():
 FORT_CHUNK = 22                # objects per fort script: a compiled script has a size cap
 FORT_PARTS = [f"forts_{n}" for n in range((max(map(len, FORTS.values())) + FORT_CHUNK - 1) // FORT_CHUNK)]
 INDEX = {r["name"]: i for i, r in enumerate(REGIONS)}
+RECALL_PARTS = [f"recall_{n}" for n in range(4)]    # 25 people each; a test checks they all fit
 
 
 def work_groups() -> list:
@@ -283,7 +295,8 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike") for n in count]
-    parts += ["courier", "routes", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall", *OFFICER_PARTS, "patrol"]
+    parts += ["courier", "routes", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+              *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
@@ -317,6 +330,7 @@ def war_main() -> str:
     L += ["  call rroutes", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
     L += [f"  call rtick_{n}" for n in count]
     L += [f"  call rstrike_{n}" for n in count]
+    L += [f"  call r{p}" for p in HUNT_PARTS]
     L += ["  call rcmd_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
@@ -331,7 +345,9 @@ def war_main() -> str:
         keys = ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")
         L += [f'  set f{key} to AuxVarGetFlt "_MF_{key}{f}" 0 player' for key in keys]
         L += [f'  WriteStringToFile "mf_state.txt" 1 "F {f} %g %g %g %g %g %g %g%r" ' + " ".join(f"f{k}" for k in keys)]
-    L += ["  call rrecall", "  if rpatrol", "    call rpatrol", "  endif"]
+    L += [f"  call r{p}" for p in RECALL_PARTS]
+    for p in ("patrol", *RING_PARTS):                                       # the war runs without them
+        L += [f"  if r{p}", f"    call r{p}", "  endif"]
     L.append("endif")
     return function(variables, L)
 
@@ -687,6 +703,51 @@ def officer_form(name: str) -> str | None:
     return f'GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"'
 
 
+# Officer hunters: Oliver's rangers and Caesar's frumentarii, two teams each. A kill leaves that command short an
+# officer for a while, so its orders crawl. A rule of the war only: no one in the world is touched, because the
+# Legion's officers are the game's own quest characters.
+HUNTERS = {NCR: ("an NCR ranger team", "1300A9"), LEGION: ("the frumentarii", "121FEF")}    # name, who sends them
+HUNT_TEAMS = 2
+HUNT_ODDS = 4             # percent per team per war tick: about one kill every three days for each side
+HUNT_LOSS = 3             # percent that the team does not come back
+HUNT_RESPAWN = 16         # ticks until a new team is ready
+OFFICER_GONE = 12         # ticks until the dead officer is replaced
+OFFICER_MORALE = 3
+COMMANDERS = {f: [n for colonel, companies in ORG[f][1] for n in (colonel, *(c for c, _ in companies))
+                  if n != "Captain Jinx"] for f in CHAIN}              # a friend of the author is left alone
+GONE = {n: x for x, n in enumerate(n for f in CHAIN for n in COMMANDERS[f])}
+HUNT_PARTS = [f"hunt_{n}" for n in range(len(CHAIN))]
+
+
+def hunt(part: int) -> str:
+    faction = CHAIN[part]
+    foe = next(f for f in CHAIN if f != faction)
+    team_name, leader = HUNTERS[faction]
+    targets = COMMANDERS[foe]
+    L = [f'set fTick to {aux("_MF_Tick")}', f'set rOff to GetFormFromMod "FalloutNV.esm" "{leader}"']
+    teams = []
+    for team in range(HUNT_TEAMS):
+        ready = f"_MF_Hunt{faction}{team}"
+        kill = ["set fPick to GetRandomPercent"]
+        for k, who in enumerate(targets):
+            mark = f"_MF_Gone{GONE[who]}"
+            low, high = 100 * k // len(targets), 100 * (k + 1) // len(targets)
+            kill += when(f"fPick >= {low} && fPick < {high} && fTick >= {aux(mark)}",
+                         [put(mark, f"(fTick + {OFFICER_GONE})"),
+                          f'set fMor to {aux(f"_MF_Mor{foe}")} - {OFFICER_MORALE}',
+                          *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), put(f"_MF_Mor{foe}", "fMor"),
+                          ops_line(f"{team_name} kills an officer on the staff of {who}"),
+                          f'MessageExAlt 6 "{team_name.capitalize()} kills an officer on the staff of {who}"'])
+        teams += when(f"fTick >= {aux(ready)}",
+                      ["set fChance to GetRandomPercent",
+                       *when(f"fChance < {HUNT_ODDS}", kill),
+                       *when(f"fChance >= {HUNT_ODDS} && fChance < {HUNT_ODDS + HUNT_LOSS}",
+                             [put(ready, f"(fTick + {HUNT_RESPAWN})"),
+                              ops_line(f"{team_name} does not come back")])])
+    L += when(f'{aux("_MF_Phase")} > 0 && {aux("_MF_Raids")} != 2', when("GetDeadCount rOff == 0", teams))
+    return function(["float fTick", "float fChance", "float fPick", "float fMor", "ref rOff"], L)
+
+
 def delay(faction: int, officer: str, task: str) -> list[str]:
     """Set fT to the war ticks one link of the chain takes (see War.delay in sim/command.py)."""
     L = [f"set fT to {DOCTRINE[faction]['hop']}", f'set fHeld to {aux(f"*_MF_C{faction}")}']
@@ -698,6 +759,9 @@ def delay(faction: int, officer: str, task: str) -> list[str]:
                     ["set fT to fT + 4", ops_line(f"a Legion runner never arrives with {task}, another is sent")])]
     L += when(f"GetRandomPercent * 7 / 5 > {SKILL.get(officer, 80)}",
               ["set fT to fT + 2 + GetRandomPercent / 34", ops_line(f"{officer} sits on {task}")])
+    if officer in GONE:
+        L += when(f'fTick < {aux(f"_MF_Gone{GONE[officer]}")}',
+                  [f"set fT to fT + {STALL}", ops_line(f"{officer} is short an officer: {task} is slow")])
     if officer_form(officer) is None:
         return L
     L += [f"set rOff to {officer_form(officer)}"]
@@ -1234,7 +1298,7 @@ OFFICER_CHUNK = 25
 OFFICER_PARTS = [f"officers_{n}" for n in range((len(NEW_OFFICERS) + OFFICER_CHUNK - 1) // OFFICER_CHUNK)]
 
 
-OFFICER_VERSION = 8      # raise when posts change: officers already in a save are moved
+OFFICER_VERSION = 9      # raise when posts change: officers already in a save are moved
 
 
 def place_officers(part: int) -> str:
@@ -1252,8 +1316,11 @@ def place_officers(part: int) -> str:
                 ground[post][2] + 40]          # a little above, so nobody clips in
         face = []
         if name in POSTS:                      # stationed by name: command post or road block
-            site, *spot, angle = POSTS[name]
+            site, dx, dy, dz, angle, *indoors = POSTS[name]
+            spot = [dx, dy, dz]
             post, face = site, [f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ"]
+        if name not in POSTS:
+            indoors = []
         L += [f"set rBase to {officer_form(name)}",
               f'if rBase && AuxVarGetFlt "_MF_Npc{n}" 0 player < {OFFICER_VERSION} && GetDeadCount rBase == 0',
               f'  set rOld to AuxVarGetRef "_MF_Officer{n}" 0 player',
@@ -1264,6 +1331,7 @@ def place_officers(part: int) -> str:
               f"    set fX to {spot[0]}",
               f"    set fY to {spot[1]}",
               f"    set fPosZ to {spot[2]}",
+              *(f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{d}"' for d in indoors if name in POSTS),
               "    rNpc.MoveTo rMarker fX fY fPosZ", *face,
               f'    AuxVarSetFlt "_MF_Npc{n}" {OFFICER_VERSION} 0 player',
               f'    AuxVarSetRef "_MF_Officer{n}" rNpc 0 player', "  endif", "endif"]
@@ -1313,8 +1381,9 @@ def works_script(group: int) -> str:
     for i, kind, rows in work_groups()[group]:
         key = f"_MF_Work{i}{kind}"
         built = f'AuxVarGetFlt "{key}" 0 player'
+        ordered = "" if kind == "Gn" else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1'
         L += ["set fWant to 0",
-              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {NCR} && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1',
+              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {NCR}{ordered}',
                     [f"set fWant to {WORKS_VERSION}"]),
               f"if {built} != fWant"]
         for n in range(len(rows)):
@@ -1323,7 +1392,8 @@ def works_script(group: int) -> str:
                   f'    AuxVarErase "{key}_{n}" -1 player', "  endif"]
         L += ["  if fWant > 0", f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"']
         for n, (form, dx, dy, dz, angle) in enumerate(rows):
-            L += [f'    set rBase to GetFormFromMod "FalloutNV.esm" "{form}"',
+            mod, _, formid = form.rpartition(":")
+            L += [f'    set rBase to GetFormFromMod "{mod or "FalloutNV.esm"}" "{formid}"',
                   "    set rProp to rMarker.PlaceAtMe rBase 1",
                   f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
                   "    rProp.MoveTo rMarker fX fY fPosZ", f"    set fTurn to {angle}", "    rProp.SetAngle Z fTurn",
@@ -1334,21 +1404,28 @@ def works_script(group: int) -> str:
                      "ref rMarker", "ref rBase", "ref rProp"], L)
 
 
-def recall() -> str:
+RECALL_PER_FILE = 25
+
+
+def stationed() -> list:
+    """(aux key, site, dx, dy, dz, angle[, indoor anchor]) for everyone who has a post to return to."""
+    number = {name: n for n, (name, _) in enumerate(NEW_OFFICERS)}
+    people = [(f"_MF_Officer{number[who]}", *post) for who, post in POSTS.items()]
+    return people + [(f"_MF_Fort{f}_{n}", name, dx, dy, dz, angle)
+                     for f, (name, props) in enumerate(FORTS.items())
+                     for n, (form, dx, dy, dz, angle) in enumerate(props) if form.startswith(PLUGIN)]
+
+
+def recall(part: int) -> str:
     """Send stationed people back to their posts after a fight has moved them. Only when the player is far
     enough away not to see it; near the player they idle where they are."""
     marker = {r["name"]: r["marker"] for r in REGIONS}
-    number = {name: n for n, (name, _) in enumerate(NEW_OFFICERS)}
-    people = [(f"_MF_Officer{number[who]}", *post) for who, post in POSTS.items()]
-    people += [(f"_MF_Fort{f}_{n}", name, dx, dy, dz, angle)
-               for f, (name, props) in enumerate(FORTS.items())
-               for n, (form, dx, dy, dz, angle) in enumerate(props) if form.startswith(PLUGIN)]
     L = []
-    for key, site, dx, dy, dz, angle in people:
+    for key, site, dx, dy, dz, angle, *indoors in stationed()[part * RECALL_PER_FILE:(part + 1) * RECALL_PER_FILE]:
         L += [f'set rNpc to AuxVarGetRef "{key}" 0 player',
               "if rNpc",
               "  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000",
-              f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{marker[site]}"',
+              f'    set rMarker to GetFormFromMod "FalloutNV.esm" "{indoors[0] if indoors else marker[site]}"',
               f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
               "    rNpc.MoveTo rMarker fX fY fPosZ", f"    set fPosZ to {angle}", "    rNpc.SetAngle Z fPosZ",
               "  endif", "endif"]
@@ -1386,6 +1463,31 @@ def patrol() -> str:
     L.append("endif")
     points = max(map(len, WAYPOINTS.values()))
     return function(["ref rMarker", "ref rBase", "ref rNpc", *(f"ref rW{n}" for n in range(points)),
+                     "float fX", "float fY", "float fPosZ"], L)
+
+
+def rings(part: int) -> str:
+    """The lieutenants' rounds at each company place. Links are not kept in saves, like the patrols' above."""
+    number = {name: n for n, (name, _) in enumerate(NEW_OFFICERS)}
+    L = []
+    for site, ring in list(GARRISON["rings"].items())[part * RINGS_PER_FILE:(part + 1) * RINGS_PER_FILE]:
+        i, route = INDEX[site], ring["route"]
+        L += [f'if AuxVarGetFlt "_MF_O{i}" 0 player == {NCR}',
+              f'  set rMarker to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
+              '  set rBase to GetFormFromMod "FalloutNV.esm" "00003B"']
+        for n, (dx, dy, dz) in enumerate(route):
+            L += [f'  set rW{n} to AuxVarGetRef "_MF_Ring{i}x{n}" 0 player',
+                  f"  if rW{n} == 0", f"    set rW{n} to rMarker.PlaceAtMe rBase 1",
+                  f"    set fX to {dx}", f"    set fY to {dy}", f"    set fPosZ to {dz}",
+                  f"    rW{n}.MoveTo rMarker fX fY fPosZ",
+                  f'    AuxVarSetRef "_MF_Ring{i}x{n}" rW{n} 0 player', "  endif"]
+        L += [f"  rW{n}.SetLinkedReference rW{(n + 1) % len(route)}" for n in range(len(route))]
+        for k, who in enumerate(ring["who"]):
+            L += [f'  set rNpc to AuxVarGetRef "_MF_Officer{number[who]}" 0 player',
+                  "  if rNpc", f"    rNpc.SetLinkedReference rW{k % len(route)}",     # spread round the ring
+                  "    rNpc.EvaluatePackage", "  endif"]
+        L.append("endif")
+    return function(["ref rMarker", "ref rBase", "ref rNpc", "ref rW0", "ref rW1", "ref rW2", "ref rW3",
                      "float fX", "float fY", "float fPosZ"], L)
 
 
@@ -1443,7 +1545,9 @@ SCRIPTS = {
     "user_defined_functions/mf/routes.txt": routes,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: works_script(n)) for n, p in enumerate(WORK_PARTS)},
-    "user_defined_functions/mf/recall.txt": recall,
+    **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: recall(n)) for n, p in enumerate(RECALL_PARTS)},
+    **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: rings(n)) for n, p in enumerate(RING_PARTS)},
+    **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: hunt(n)) for n, p in enumerate(HUNT_PARTS)},
     "user_defined_functions/mf/patrol.txt": patrol,
     "plugins/scripts/ln_mf_patrol.txt": loader("patrol", ["patrol"], []),
     **{f"user_defined_functions/mf/officers_{n}.txt": (lambda n=n: place_officers(n)) for n in range(len(OFFICER_PARTS))},

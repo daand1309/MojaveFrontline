@@ -151,6 +151,10 @@ if fAct > 0
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett sits on the report%r" fTick
   endif
+  if fTick < AuxVarGetFlt "_MF_Gone7" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is short an officer: the report is slow%r" fTick
+  endif
   set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
   if GetDeadCount rOff > 0
     set fT to fT + 4

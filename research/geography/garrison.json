@@ -1,0 +1,1488 @@
+{
+ "posts": {
+  "Sergeant Castaneda": [
+   "Bitter Springs",
+   686,
+   44,
+   -28,
+   90
+  ],
+  "Captain Gorman": [
+   "Boulder City",
+   -331,
+   -442,
+   -3128,
+   180
+  ],
+  "Sergeant Edgerton": [
+   "Boulder City",
+   765,
+   113,
+   -3107,
+   90
+  ],
+  "Colonel Everett": [
+   "Camp Forlorn Hope",
+   192,
+   1,
+   -5,
+   270,
+   "13FD69"
+  ],
+  "Captain Acosta": [
+   "Camp Forlorn Hope",
+   302,
+   1,
+   -5,
+   270,
+   "13FD69"
+  ],
+  "Sergeant Bravo": [
+   "Camp Forlorn Hope",
+   573,
+   443,
+   -1815,
+   29
+  ],
+  "Sergeant Culpepper": [
+   "Camp Forlorn Hope",
+   339,
+   -648,
+   -1841,
+   150
+  ],
+  "Sergeant Forsythe": [
+   "Camp Forlorn Hope",
+   -856,
+   -217,
+   -1839,
+   270
+  ],
+  "Sergeant Dudley": [
+   "Camp Golf",
+   840,
+   42,
+   -285,
+   90
+  ],
+  "Captain Abbott": [
+   "Camp McCarran",
+   -844,
+   -727,
+   -97,
+   180
+  ],
+  "Sergeant Albright": [
+   "Camp McCarran",
+   -158,
+   50,
+   -91,
+   90
+  ],
+  "Captain Caffrey": [
+   "Camp Searchlight",
+   -354,
+   -1581,
+   -182,
+   180
+  ],
+  "Sergeant Faulkner": [
+   "Camp Searchlight",
+   507,
+   519,
+   -115,
+   45
+  ],
+  "Sergeant Bennett": [
+   "Camp Searchlight",
+   -272,
+   -432,
+   -175,
+   225
+  ],
+  "Captain Berryman": [
+   "HELIOS One",
+   180,
+   12,
+   -16,
+   272,
+   "0D7F0C"
+  ],
+  "Sergeant Higgins": [
+   "HELIOS One",
+   473,
+   455,
+   -41,
+   45
+  ],
+  "Sergeant Cortland": [
+   "HELIOS One",
+   -573,
+   -450,
+   -76,
+   225
+  ],
+  "Colonel Gatlin": [
+   "Mojave Outpost",
+   0,
+   193,
+   0,
+   180,
+   "1437B9"
+  ],
+  "Captain Conley": [
+   "Mojave Outpost",
+   0,
+   303,
+   0,
+   180,
+   "1437B9"
+  ],
+  "Sergeant Coleman": [
+   "Mojave Outpost",
+   402,
+   691,
+   -9,
+   29
+  ],
+  "Sergeant Escobar": [
+   "Mojave Outpost",
+   479,
+   -618,
+   -9,
+   150
+  ],
+  "Sergeant Harding": [
+   "Mojave Outpost",
+   -811,
+   -41,
+   -9,
+   270
+  ],
+  "Captain Heffernan": [
+   "NCR Sharecropper Farms",
+   -318,
+   -151,
+   -515,
+   180
+  ],
+  "Sergeant Gifford": [
+   "NCR Sharecropper Farms",
+   499,
+   509,
+   -476,
+   45
+  ],
+  "Sergeant Burgess": [
+   "NCR Sharecropper Farms",
+   -438,
+   -571,
+   -539,
+   225
+  ],
+  "Captain Devlin": [
+   "Primm",
+   -792,
+   -1105,
+   -30,
+   180
+  ],
+  "Sergeant Barlow": [
+   "Primm",
+   282,
+   523,
+   -48,
+   29
+  ],
+  "Sergeant Childress": [
+   "Primm",
+   289,
+   -629,
+   -12,
+   150
+  ],
+  "Sergeant Eastman": [
+   "Primm",
+   -744,
+   82,
+   -41,
+   270
+  ],
+  "Sergeant Bachman": [
+   "Ranger Station Alpha",
+   700,
+   -69,
+   -84,
+   90
+  ],
+  "Sergeant Granger": [
+   "Ranger Station Bravo",
+   926,
+   -90,
+   -187,
+   90
+  ],
+  "Sergeant Bonilla": [
+   "Ranger Station Charlie",
+   868,
+   185,
+   -264,
+   90
+  ],
+  "Sergeant Hagan": [
+   "Ranger Station Delta",
+   858,
+   -99,
+   -405,
+   90
+  ],
+  "Sergeant Hazlett": [
+   "Ranger Station Echo",
+   876,
+   -101,
+   -421,
+   90
+  ],
+  "Sergeant Dobbins": [
+   "Ranger Station Foxtrot",
+   734,
+   -36,
+   -368,
+   90
+  ],
+  "Sergeant Holman": [
+   "Sloan",
+   824,
+   -1,
+   143,
+   90
+  ]
+ },
+ "props": {
+  "Bitter Springs": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    646,
+    44,
+    -28,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    702,
+    -132,
+    -28,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    686,
+    4,
+    -28,
+    90
+   ]
+  ],
+  "Boulder City": [
+   [
+    "128F25",
+    -211,
+    -442,
+    -3132,
+    90
+   ],
+   [
+    "015832",
+    -211,
+    -442,
+    -3108,
+    0
+   ],
+   [
+    "02942E",
+    -211,
+    -442,
+    -3069,
+    0
+   ],
+   [
+    "08D33E",
+    -11,
+    -292,
+    -3128,
+    90
+   ],
+   [
+    "0F2174",
+    -11,
+    -592,
+    -3111,
+    0
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    725,
+    113,
+    -3110,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    634,
+    -248,
+    -3128,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    765,
+    73,
+    -3110,
+    90
+   ]
+  ],
+  "Camp Forlorn Hope": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    509,
+    1044,
+    -1837,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    573,
+    403,
+    -1832,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    447,
+    165,
+    -1837,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    473,
+    -601,
+    -1827,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    227,
+    -682,
+    -1853,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    123,
+    -387,
+    -1831,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -823,
+    -259,
+    -1836,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -1047,
+    50,
+    -1832,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -823,
+    -299,
+    -1834,
+    270
+   ]
+  ],
+  "Camp Golf": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    704,
+    141,
+    -266,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    873,
+    -192,
+    -305,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    560,
+    41,
+    -253,
+    90
+   ]
+  ],
+  "Camp McCarran": [
+   [
+    "128F25",
+    -724,
+    -727,
+    -101,
+    90
+   ],
+   [
+    "015832",
+    -724,
+    -727,
+    -77,
+    0
+   ],
+   [
+    "02942E",
+    -724,
+    -727,
+    -38,
+    0
+   ],
+   [
+    "08D33E",
+    -524,
+    -577,
+    -97,
+    90
+   ],
+   [
+    "0F2174",
+    -524,
+    -877,
+    -80,
+    0
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -198,
+    50,
+    -91,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    96,
+    -425,
+    -84,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -158,
+    10,
+    -90,
+    90
+   ]
+  ],
+  "Camp Searchlight": [
+   [
+    "128F25",
+    -234,
+    -1581,
+    -186,
+    90
+   ],
+   [
+    "015832",
+    -234,
+    -1581,
+    -162,
+    0
+   ],
+   [
+    "02942E",
+    -234,
+    -1581,
+    -123,
+    0
+   ],
+   [
+    "08D33E",
+    -34,
+    -1431,
+    -182,
+    90
+   ],
+   [
+    "0F2174",
+    -34,
+    -1731,
+    -165,
+    0
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    395,
+    558,
+    -113,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    735,
+    331,
+    -116,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    431,
+    365,
+    -117,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -234,
+    -681,
+    -187,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -549,
+    -174,
+    -115,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -272,
+    -472,
+    -180,
+    225
+   ]
+  ],
+  "HELIOS One": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    433,
+    455,
+    -44,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    473,
+    415,
+    -36,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    473,
+    495,
+    -48,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -613,
+    -450,
+    -77,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -573,
+    -490,
+    -75,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -573,
+    -410,
+    -77,
+    225
+   ]
+  ],
+  "Mojave Outpost": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    177,
+    742,
+    -9,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    448,
+    505,
+    -7,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    408,
+    505,
+    -7,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    452,
+    -527,
+    -9,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    253,
+    -680,
+    -13,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    236,
+    -490,
+    -9,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -851,
+    -41,
+    -9,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -773,
+    130,
+    -5,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -602,
+    -40,
+    -9,
+    270
+   ]
+  ],
+  "NCR Sharecropper Farms": [
+   [
+    "128F25",
+    -198,
+    -151,
+    -519,
+    90
+   ],
+   [
+    "015832",
+    -198,
+    -151,
+    -495,
+    0
+   ],
+   [
+    "02942E",
+    -198,
+    -151,
+    -456,
+    0
+   ],
+   [
+    "08D33E",
+    2,
+    -1,
+    -515,
+    90
+   ],
+   [
+    "0F2174",
+    2,
+    -301,
+    -498,
+    0
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    403,
+    655,
+    -486,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    524,
+    349,
+    -463,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    459,
+    509,
+    -478,
+    45
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -478,
+    -571,
+    -539,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -657,
+    -407,
+    -532,
+    225
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -438,
+    -611,
+    -538,
+    225
+   ]
+  ],
+  "Primm": [
+   [
+    "128F25",
+    -672,
+    -1105,
+    -34,
+    90
+   ],
+   [
+    "015832",
+    -672,
+    -1105,
+    -10,
+    0
+   ],
+   [
+    "02942E",
+    -672,
+    -1105,
+    29,
+    0
+   ],
+   [
+    "08D33E",
+    -472,
+    -955,
+    -30,
+    90
+   ],
+   [
+    "0F2174",
+    -472,
+    -1255,
+    -13,
+    0
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    241,
+    778,
+    -36,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    548,
+    505,
+    -19,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    242,
+    523,
+    -42,
+    29
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    458,
+    -406,
+    -33,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    249,
+    -629,
+    -12,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    322,
+    -448,
+    -12,
+    150
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -719,
+    -181,
+    -31,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -784,
+    82,
+    -46,
+    270
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    -644,
+    -98,
+    -31,
+    270
+   ]
+  ],
+  "Ranger Station Alpha": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    663,
+    219,
+    -84,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    748,
+    -199,
+    -84,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    604,
+    5,
+    -84,
+    90
+   ]
+  ],
+  "Ranger Station Bravo": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    836,
+    209,
+    -188,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    926,
+    -130,
+    -176,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    513,
+    -10,
+    -188,
+    90
+   ]
+  ],
+  "Ranger Station Charlie": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    814,
+    217,
+    -263,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    1019,
+    -151,
+    -263,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    774,
+    217,
+    -263,
+    90
+   ]
+  ],
+  "Ranger Station Delta": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    838,
+    359,
+    -417,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    693,
+    -123,
+    -394,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    441,
+    -8,
+    -382,
+    90
+   ]
+  ],
+  "Ranger Station Echo": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    737,
+    141,
+    -410,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    836,
+    -101,
+    -440,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    737,
+    101,
+    -423,
+    90
+   ]
+  ],
+  "Ranger Station Foxtrot": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    693,
+    228,
+    -368,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    739,
+    -192,
+    -368,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    694,
+    -36,
+    -368,
+    90
+   ]
+  ],
+  "Sloan": [
+   [
+    "MojaveFrontlines.esp:000B00",
+    824,
+    142,
+    48,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    676,
+    -26,
+    77,
+    90
+   ],
+   [
+    "MojaveFrontlines.esp:000B00",
+    636,
+    -26,
+    69,
+    90
+   ]
+  ]
+ },
+ "rings": {
+  "Bitter Springs": {
+   "route": [
+    [
+     -1006,
+     894,
+     -36
+    ],
+    [
+     841,
+     952,
+     -33
+    ],
+    [
+     871,
+     -955,
+     -25
+    ],
+    [
+     -939,
+     -807,
+     -41
+    ]
+   ],
+   "who": [
+    "Lieutenant Bradshaw"
+   ]
+  },
+  "Boulder City": {
+   "route": [
+    [
+     -1010,
+     1246,
+     -3093
+    ],
+    [
+     845,
+     1041,
+     -3060
+    ],
+    [
+     874,
+     -867,
+     -3105
+    ],
+    [
+     -899,
+     -687,
+     -3119
+    ]
+   ],
+   "who": [
+    "Lieutenant Danforth"
+   ]
+  },
+  "Camp Forlorn Hope": {
+   "route": [
+    [
+     -961,
+     1042,
+     -1816
+    ],
+    [
+     909,
+     842,
+     -1843
+    ],
+    [
+     916,
+     -802,
+     -1864
+    ],
+    [
+     -564,
+     -857,
+     -1811
+    ]
+   ],
+   "who": [
+    "Lieutenant Balderas",
+    "Lieutenant Chamberlain",
+    "Lieutenant Dunphy"
+   ]
+  },
+  "Camp Golf": {
+   "route": [
+    [
+     -821,
+     1018,
+     -186
+    ],
+    [
+     957,
+     892,
+     -253
+    ],
+    [
+     836,
+     -970,
+     -347
+    ],
+    [
+     -873,
+     -897,
+     -219
+    ]
+   ],
+   "who": [
+    "Lieutenant Creighton"
+   ]
+  },
+  "Camp McCarran": {
+   "route": [
+    [
+     -872,
+     989,
+     -87
+    ],
+    [
+     -265,
+     689,
+     -87
+    ],
+    [
+     -62,
+     -546,
+     -93
+    ],
+    [
+     -941,
+     -972,
+     -88
+    ]
+   ],
+   "who": [
+    "Lieutenant Henley"
+   ]
+  },
+  "Camp Searchlight": {
+   "route": [
+    [
+     -852,
+     784,
+     -119
+    ],
+    [
+     971,
+     811,
+     -108
+    ],
+    [
+     936,
+     -935,
+     -175
+    ],
+    [
+     -1052,
+     -838,
+     -182
+    ]
+   ],
+   "who": [
+    "Lieutenant Donnelly",
+    "Lieutenant Ireland"
+   ]
+  },
+  "HELIOS One": {
+   "route": [
+    [
+     -914,
+     874,
+     -91
+    ],
+    [
+     1071,
+     869,
+     -67
+    ],
+    [
+     755,
+     -848,
+     -211
+    ],
+    [
+     -1054,
+     -1101,
+     -83
+    ]
+   ],
+   "who": [
+    "Lieutenant Griffith",
+    "Lieutenant Cardenas"
+   ]
+  },
+  "Mojave Outpost": {
+   "route": [
+    [
+     -855,
+     953,
+     -13
+    ],
+    [
+     937,
+     843,
+     -1
+    ],
+    [
+     687,
+     -567,
+     -11
+    ],
+    [
+     -859,
+     -863,
+     0
+    ]
+   ],
+   "who": [
+    "Lieutenant Bustos",
+    "Lieutenant Demarco",
+    "Lieutenant Garland"
+   ]
+  },
+  "NCR Sharecropper Farms": {
+   "route": [
+    [
+     -822,
+     918,
+     -544
+    ],
+    [
+     881,
+     877,
+     -509
+    ],
+    [
+     943,
+     -845,
+     -453
+    ],
+    [
+     -934,
+     -818,
+     -539
+    ]
+   ],
+   "who": [
+    "Lieutenant Fairchild",
+    "Lieutenant Beck"
+   ]
+  },
+  "Primm": {
+   "route": [
+    [
+     -916,
+     933,
+     -31
+    ],
+    [
+     968,
+     913,
+     -13
+    ],
+    [
+     866,
+     -926,
+     -8
+    ],
+    [
+     -1027,
+     -911,
+     -38
+    ]
+   ],
+   "who": [
+    "Lieutenant Horton",
+    "Lieutenant Brisco",
+    "Lieutenant Dabney"
+   ]
+  },
+  "Ranger Station Alpha": {
+   "route": [
+    [
+     -704,
+     932,
+     -69
+    ],
+    [
+     913,
+     944,
+     -109
+    ],
+    [
+     814,
+     -978,
+     -82
+    ],
+    [
+     -700,
+     -767,
+     -52
+    ]
+   ],
+   "who": [
+    "Lieutenant Holbrook"
+   ]
+  },
+  "Ranger Station Bravo": {
+   "route": [
+    [
+     -973,
+     879,
+     -183
+    ],
+    [
+     900,
+     1011,
+     -159
+    ],
+    [
+     853,
+     -880,
+     -160
+    ],
+    [
+     -891,
+     -1097,
+     -192
+    ]
+   ],
+   "who": [
+    "Lieutenant Flanagan"
+   ]
+  },
+  "Ranger Station Charlie": {
+   "route": [
+    [
+     -910,
+     768,
+     -214
+    ],
+    [
+     729,
+     910,
+     -261
+    ],
+    [
+     948,
+     -941,
+     -280
+    ],
+    [
+     -907,
+     -837,
+     -258
+    ]
+   ],
+   "who": [
+    "Lieutenant Arellano"
+   ]
+  },
+  "Ranger Station Delta": {
+   "route": [
+    [
+     -750,
+     867,
+     -174
+    ],
+    [
+     900,
+     815,
+     -366
+    ],
+    [
+     834,
+     -875,
+     -414
+    ],
+    [
+     -917,
+     -1056,
+     -439
+    ]
+   ],
+   "who": [
+    "Lieutenant Fuentes"
+   ]
+  },
+  "Ranger Station Echo": {
+   "route": [
+    [
+     -967,
+     932,
+     -325
+    ],
+    [
+     911,
+     604,
+     -262
+    ],
+    [
+     1192,
+     -849,
+     -392
+    ],
+    [
+     -706,
+     -759,
+     -228
+    ]
+   ],
+   "who": [
+    "Lieutenant Goddard"
+   ]
+  },
+  "Ranger Station Foxtrot": {
+   "route": [
+    [
+     -737,
+     749,
+     -254
+    ],
+    [
+     975,
+     986,
+     -378
+    ],
+    [
+     457,
+     -957,
+     -360
+    ],
+    [
+     -1004,
+     -915,
+     -308
+    ]
+   ],
+   "who": [
+    "Lieutenant Conway"
+   ]
+  },
+  "Sloan": {
+   "route": [
+    [
+     -900,
+     891,
+     0
+    ],
+    [
+     803,
+     614,
+     -11
+    ],
+    [
+     819,
+     -804,
+     191
+    ],
+    [
+     -876,
+     -919,
+     -13
+    ]
+   ],
+   "who": [
+    "Lieutenant Hammond"
+   ]
+  }
+ }
+}

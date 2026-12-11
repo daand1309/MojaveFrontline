@@ -105,6 +105,10 @@ if fAct > 0
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sits on the report%r" fTick
   endif
+  if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is short an officer: the report is slow%r" fTick
+  endif
   set rOff to GetFormFromMod "FalloutNV.esm" "11F90F"
   if GetDeadCount rOff > 0
     set fT to fT + 4

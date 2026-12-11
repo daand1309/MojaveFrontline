@@ -19,6 +19,9 @@ BASE = 0x0A46E8                                # NCRTrooperAAMMelee
 IDLE_PACKAGE = 0x129114
 # vanilla DefaultPatrolCasualLinkedRef: walks the markers linked from the actor (the war scripts link them)
 PATROL_PACKAGE = 0x17153E
+# vanilla DefaultStayAtCurrentLocation: stands where it was put, so company staff and guards do not sit about
+STAND_PACKAGE = 0x003939
+TROOPER = 0xB00                                # one record for every guard; FormID fixed, garrison.json names it
 WALKERS = {name for team in PATROLS.values() for name in team}
 VERSION = 15                                   # record form version used by New Vegas
 
@@ -41,11 +44,20 @@ GEAR = {"Colonel": [OFFICER_ARMOUR, BERET], "Major": [OFFICER_ARMOUR, BERET], "C
         "Sergeant": [0x0EE691, 0x0EE68F]}              # First Sgt. Astor: bandoleer armour, helmet
 
 
+def routine(name: str) -> int:
+    officer = name in {n for n, _ in NEW_OFFICERS}
+    if name in WALKERS or officer and name.startswith("Lieutenant"):
+        return PATROL_PACKAGE
+    if name == "NCR Trooper" or officer and name.startswith(("Colonel", "Captain", "Sergeant")) and name != "Captain Jinx":
+        return STAND_PACKAGE
+    return IDLE_PACKAGE
+
+
 def dress(base: list, name: str) -> list:
     """The base record with the rank's clothing; an unlisted rank keeps the trooper's."""
     base = [(t, d) for t, d in base if t != "PKID"]     # replace the trooper's routines with idling at the post
     after = next(i for i, (t, _) in enumerate(base) if t == "AIDT") + 1
-    base.insert(after, ("PKID", struct.pack("<I", PATROL_PACKAGE if name in WALKERS else IDLE_PACKAGE)))
+    base.insert(after, ("PKID", struct.pack("<I", routine(name))))
     gear = GEAR.get(name.split()[0])
     if not gear:
         return base
@@ -87,6 +99,7 @@ def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
     npcs = b""
     people = [(0x800 + n, f"MFOfficer{n}", name) for n, (name, _) in enumerate(NEW_OFFICERS)]
     people += [(0xA00 + n, f"MFSoldier{n}", name) for n, name in enumerate(SOLDIERS)]
+    people += [(TROOPER, "MFTrooper", "NCR Trooper")]
     for formid, edid, name in people:
         new = {"EDID": f"{edid}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
         npcs += record("NPC_", 0x01000000 + formid,

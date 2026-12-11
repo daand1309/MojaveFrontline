@@ -98,3 +98,9 @@ sometimes lost) and has inferior arms.
 
 - Not yet seen compiling or running in the game.
 - The Strip, the Boomers and other neutrals are never targeted. Only the NCR and the Legion have a chain of command.
+
+## Officer hunters
+Oliver has two NCR ranger teams, Caesar two squads of frumentarii. Each war tick a ready team may kill an officer on
+an enemy commander's staff: that command's orders are slower for 3 days and its army loses a little morale. A team
+that does not come back is replaced after 4 days. Needs a living leader, skirmishes or war, and raids not set to Off.
+A rule of the war only: no squad appears in the world, because the Legion's officers are the game's quest characters.

@@ -161,3 +161,9 @@ MCM 1.5 + UIO 2.30 installed. Page "Mojave Frontlines": war phase, war report, w
 71 headless tests pass; the translator cannot check MCM's commands. Check in game: mf_load.log says "menu loaded".
 
 2026-12-11: user confirmed the menu page works in game.
+
+## 2026-12-11 — company soldiers and officer hunters (NOT yet run in game)
+Each company place: captain indoors (Mojave Outpost HQ, Forlorn Hope Command Center, HELIOS plant) or in a command
+tent, every sergeant standing guard with three troopers, lieutenants walking a ring. Spots fitted to the meshes by
+tools/garrison.py. No walking mesh found near Aerotech Office Park or Crimson Caravan Company: unchanged there.
+Officer hunters: war rules only. 73 headless tests pass.

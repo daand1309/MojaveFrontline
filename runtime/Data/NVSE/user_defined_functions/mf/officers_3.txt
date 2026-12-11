@@ -9,7 +9,7 @@ float fPosZ
 
 begin function {}
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00084B"
-if rBase && AuxVarGetFlt "_MF_Npc75" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc75" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer75" 0 player
   if rOld
     rOld.MarkForDelete
@@ -17,16 +17,18 @@ if rBase && AuxVarGetFlt "_MF_Npc75" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0F33C4"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -165
-    set fY to 110
-    set fPosZ to -456
+    set fX to -318
+    set fY to -151
+    set fPosZ to -515
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc75" 8 0 player
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc75" 9 0 player
     AuxVarSetRef "_MF_Officer75" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00084C"
-if rBase && AuxVarGetFlt "_MF_Npc76" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc76" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer76" 0 player
   if rOld
     rOld.MarkForDelete
@@ -34,16 +36,19 @@ if rBase && AuxVarGetFlt "_MF_Npc76" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to 406
-    set fY to -274
-    set fPosZ to -1801
+    set fX to 302
+    set fY to 1
+    set fPosZ to -5
+    set rMarker to GetFormFromMod "FalloutNV.esm" "13FD69"
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc76" 8 0 player
+    set fPosZ to 270
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc76" 9 0 player
     AuxVarSetRef "_MF_Officer76" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00084D"
-if rBase && AuxVarGetFlt "_MF_Npc77" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc77" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer77" 0 player
   if rOld
     rOld.MarkForDelete
@@ -51,16 +56,19 @@ if rBase && AuxVarGetFlt "_MF_Npc77" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDEFD"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -165
-    set fY to 110
-    set fPosZ to -36
+    set fX to 180
+    set fY to 12
+    set fPosZ to -16
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0D7F0C"
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc77" 8 0 player
+    set fPosZ to 272
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc77" 9 0 player
     AuxVarSetRef "_MF_Officer77" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00084E"
-if rBase && AuxVarGetFlt "_MF_Npc78" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc78" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer78" 0 player
   if rOld
     rOld.MarkForDelete
@@ -68,16 +76,18 @@ if rBase && AuxVarGetFlt "_MF_Npc78" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF02"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -165
-    set fY to 110
-    set fPosZ to -95
+    set fX to -354
+    set fY to -1581
+    set fPosZ to -182
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc78" 8 0 player
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc78" 9 0 player
     AuxVarSetRef "_MF_Officer78" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "00084F"
-if rBase && AuxVarGetFlt "_MF_Npc79" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc79" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer79" 0 player
   if rOld
     rOld.MarkForDelete
@@ -85,16 +95,19 @@ if rBase && AuxVarGetFlt "_MF_Npc79" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to 516
-    set fY to -274
-    set fPosZ to -1801
+    set fX to 192
+    set fY to 1
+    set fPosZ to -5
+    set rMarker to GetFormFromMod "FalloutNV.esm" "13FD69"
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc79" 8 0 player
+    set fPosZ to 270
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc79" 9 0 player
     AuxVarSetRef "_MF_Officer79" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000850"
-if rBase && AuxVarGetFlt "_MF_Npc80" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc80" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer80" 0 player
   if rOld
     rOld.MarkForDelete
@@ -102,16 +115,19 @@ if rBase && AuxVarGetFlt "_MF_Npc80" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF4F"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -357
-    set fY to 7
-    set fPosZ to 27
+    set fX to 0
+    set fY to 303
+    set fPosZ to 0
+    set rMarker to GetFormFromMod "FalloutNV.esm" "1437B9"
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc80" 8 0 player
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc80" 9 0 player
     AuxVarSetRef "_MF_Officer80" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000851"
-if rBase && AuxVarGetFlt "_MF_Npc81" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc81" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer81" 0 player
   if rOld
     rOld.MarkForDelete
@@ -119,16 +135,18 @@ if rBase && AuxVarGetFlt "_MF_Npc81" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF46"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to 55
-    set fY to 110
-    set fPosZ to -8
+    set fX to -792
+    set fY to -1105
+    set fPosZ to -30
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc81" 8 0 player
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc81" 9 0 player
     AuxVarSetRef "_MF_Officer81" rNpc 0 player
   endif
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000852"
-if rBase && AuxVarGetFlt "_MF_Npc82" 0 player < 8 && GetDeadCount rBase == 0
+if rBase && AuxVarGetFlt "_MF_Npc82" 0 player < 9 && GetDeadCount rBase == 0
   set rOld to AuxVarGetRef "_MF_Officer82" 0 player
   if rOld
     rOld.MarkForDelete
@@ -136,11 +154,14 @@ if rBase && AuxVarGetFlt "_MF_Npc82" 0 player < 8 && GetDeadCount rBase == 0
   set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF4F"
   set rNpc to rMarker.PlaceAtMe rBase 1
   if rNpc
-    set fX to -247
-    set fY to 7
-    set fPosZ to 27
+    set fX to 0
+    set fY to 193
+    set fPosZ to 0
+    set rMarker to GetFormFromMod "FalloutNV.esm" "1437B9"
     rNpc.MoveTo rMarker fX fY fPosZ
-    AuxVarSetFlt "_MF_Npc82" 8 0 player
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+    AuxVarSetFlt "_MF_Npc82" 9 0 player
     AuxVarSetRef "_MF_Officer82" rNpc 0 player
   endif
 endif

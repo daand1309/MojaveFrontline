@@ -75,12 +75,27 @@ ref rworks_6
 ref rworks_7
 ref rworks_8
 ref rworks_9
-ref rrecall
+ref rworks_10
+ref rworks_11
+ref rworks_12
+ref rworks_13
+ref rworks_14
+ref rworks_15
+ref rworks_16
+ref rrecall_0
+ref rrecall_1
+ref rrecall_2
+ref rrecall_3
 ref rofficers_0
 ref rofficers_1
 ref rofficers_2
 ref rofficers_3
 ref rpatrol
+ref rrings_0
+ref rrings_1
+ref rrings_2
+ref rhunt_0
+ref rhunt_1
 float fMan
 float fWait
 float fPool
@@ -163,12 +178,27 @@ let rworks_6 := CompileScript "mf\works_6.txt"
 let rworks_7 := CompileScript "mf\works_7.txt"
 let rworks_8 := CompileScript "mf\works_8.txt"
 let rworks_9 := CompileScript "mf\works_9.txt"
-let rrecall := CompileScript "mf\recall.txt"
+let rworks_10 := CompileScript "mf\works_10.txt"
+let rworks_11 := CompileScript "mf\works_11.txt"
+let rworks_12 := CompileScript "mf\works_12.txt"
+let rworks_13 := CompileScript "mf\works_13.txt"
+let rworks_14 := CompileScript "mf\works_14.txt"
+let rworks_15 := CompileScript "mf\works_15.txt"
+let rworks_16 := CompileScript "mf\works_16.txt"
+let rrecall_0 := CompileScript "mf\recall_0.txt"
+let rrecall_1 := CompileScript "mf\recall_1.txt"
+let rrecall_2 := CompileScript "mf\recall_2.txt"
+let rrecall_3 := CompileScript "mf\recall_3.txt"
 let rofficers_0 := CompileScript "mf\officers_0.txt"
 let rofficers_1 := CompileScript "mf\officers_1.txt"
 let rofficers_2 := CompileScript "mf\officers_2.txt"
 let rofficers_3 := CompileScript "mf\officers_3.txt"
 let rpatrol := CompileScript "mf\patrol.txt"
+let rrings_0 := CompileScript "mf\rings_0.txt"
+let rrings_1 := CompileScript "mf\rings_1.txt"
+let rrings_2 := CompileScript "mf\rings_2.txt"
+let rhunt_0 := CompileScript "mf\hunt_0.txt"
+let rhunt_1 := CompileScript "mf\hunt_1.txt"
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   call rofficers_0
   call rofficers_1
@@ -269,6 +299,8 @@ if fNow >= fNext
   call rstrike_8
   call rstrike_9
   call rstrike_10
+  call rhunt_0
+  call rhunt_1
   call rcmd_hq
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
@@ -316,6 +348,13 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   call rworks_7
   call rworks_8
   call rworks_9
+  call rworks_10
+  call rworks_11
+  call rworks_12
+  call rworks_13
+  call rworks_14
+  call rworks_15
+  call rworks_16
   set fMan to AuxVarGetFlt "_MF_Man1" 0 player
   set fWait to AuxVarGetFlt "_MF_Wait1" 0 player
   set fPool to AuxVarGetFlt "_MF_Pool1" 0 player
@@ -332,9 +371,21 @@ if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
   set fCut to AuxVarGetFlt "_MF_Cut2" 0 player
   set fDead to AuxVarGetFlt "_MF_Dead2" 0 player
   WriteStringToFile "mf_state.txt" 1 "F 2 %g %g %g %g %g %g %g%r" fMan fWait fPool fSup fMor fCut fDead
-  call rrecall
+  call rrecall_0
+  call rrecall_1
+  call rrecall_2
+  call rrecall_3
   if rpatrol
     call rpatrol
+  endif
+  if rrings_0
+    call rrings_0
+  endif
+  if rrings_1
+    call rrings_1
+  endif
+  if rrings_2
+    call rrings_2
   endif
 endif
 end

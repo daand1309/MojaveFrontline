@@ -66,183 +66,243 @@ if rNpc
     rNpc.SetAngle Z fPosZ
   endif
 endif
-set rNpc to AuxVarGetRef "_MF_Fort0_59" 0 player
+set rNpc to AuxVarGetRef "_MF_Officer20" 0 player
 if rNpc
   if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1230
-    set fY to 930
-    set fPosZ to -479
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_60" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1470
-    set fY to 1170
-    set fPosZ to -477
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_61" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1230
-    set fY to 860
-    set fPosZ to -477
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_62" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to 1230
-    set fY to 930
-    set fPosZ to -483
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF0A"
+    set fX to 686
+    set fY to 44
+    set fPosZ to -28
     rNpc.MoveTo rMarker fX fY fPosZ
     set fPosZ to 90
     rNpc.SetAngle Z fPosZ
   endif
 endif
-set rNpc to AuxVarGetRef "_MF_Fort0_63" 0 player
+set rNpc to AuxVarGetRef "_MF_Officer74" 0 player
 if rNpc
   if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to 1230
-    set fY to 1170
-    set fPosZ to -480
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_64" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1230
-    set fY to -1070
-    set fPosZ to -479
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_65" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1230
-    set fY to -830
-    set fPosZ to -484
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_66" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1230
-    set fY to -1140
-    set fPosZ to -479
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 270
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_67" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to 1230
-    set fY to -1070
-    set fPosZ to -483
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_68" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to 1230
-    set fY to -830
-    set fPosZ to -482
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_69" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1850
-    set fY to 100
-    set fPosZ to -428
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_70" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1750
-    set fY to 100
-    set fPosZ to -428
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_71" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -1650
-    set fY to 100
-    set fPosZ to -428
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 90
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_72" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to 140
-    set fY to 1950
-    set fPosZ to -987
-    rNpc.MoveTo rMarker fX fY fPosZ
-    set fPosZ to 0
-    rNpc.SetAngle Z fPosZ
-  endif
-endif
-set rNpc to AuxVarGetRef "_MF_Fort0_73" 0 player
-if rNpc
-  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
-    set rMarker to GetFormFromMod "FalloutNV.esm" "0E7795"
-    set fX to -120
-    set fY to -1900
-    set fPosZ to -941
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF06"
+    set fX to -331
+    set fY to -442
+    set fPosZ to -3128
     rNpc.MoveTo rMarker fX fY fPosZ
     set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer14" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF06"
+    set fX to 765
+    set fY to 113
+    set fPosZ to -3107
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 90
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer79" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "13FD69"
+    set fX to 192
+    set fY to 1
+    set fPosZ to -5
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 270
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer76" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "13FD69"
+    set fX to 302
+    set fY to 1
+    set fPosZ to -5
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 270
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer44" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
+    set fX to 573
+    set fY to 443
+    set fPosZ to -1815
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 29
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer46" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
+    set fX to 339
+    set fY to -648
+    set fPosZ to -1841
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 150
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer48" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF08"
+    set fX to -856
+    set fY to -217
+    set fPosZ to -1839
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 270
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer22" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF05"
+    set fX to 840
+    set fY to 42
+    set fPosZ to -285
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 90
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer1" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0F3775"
+    set fX to -844
+    set fY to -727
+    set fPosZ to -97
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer26" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0F3775"
+    set fX to -158
+    set fY to 50
+    set fPosZ to -91
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 90
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer78" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF02"
+    set fX to -354
+    set fY to -1581
+    set fPosZ to -182
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer56" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF02"
+    set fX to 507
+    set fY to 519
+    set fPosZ to -115
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 45
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer60" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF02"
+    set fX to -272
+    set fY to -432
+    set fPosZ to -175
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 225
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer77" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0D7F0C"
+    set fX to 180
+    set fY to 12
+    set fPosZ to -16
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 272
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer50" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDEFD"
+    set fX to 473
+    set fY to 455
+    set fPosZ to -41
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 45
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer54" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDEFD"
+    set fX to -573
+    set fY to -450
+    set fPosZ to -76
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 225
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer82" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "1437B9"
+    set fX to 0
+    set fY to 193
+    set fPosZ to 0
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer80" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "1437B9"
+    set fX to 0
+    set fY to 303
+    set fPosZ to 0
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 180
+    rNpc.SetAngle Z fPosZ
+  endif
+endif
+set rNpc to AuxVarGetRef "_MF_Officer62" 0 player
+if rNpc
+  if rNpc.GetDead == 0 && rNpc.IsInCombat == 0 && player.GetDistance rNpc > 5000
+    set rMarker to GetFormFromMod "FalloutNV.esm" "0CDF4F"
+    set fX to 402
+    set fY to 691
+    set fPosZ to -9
+    rNpc.MoveTo rMarker fX fY fPosZ
+    set fPosZ to 29
     rNpc.SetAngle Z fPosZ
   endif
 endif

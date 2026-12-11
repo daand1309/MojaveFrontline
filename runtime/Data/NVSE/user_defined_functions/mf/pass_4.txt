@@ -65,6 +65,10 @@ if GetRandomPercent * 7 / 5 > 71
   set fT to fT + 2 + GetRandomPercent / 34
   WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix sits on the directive%r" fTick
 endif
+if fTick < AuxVarGetFlt "_MF_Gone14" 0 player
+  set fT to fT + 4
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix is short an officer: the directive is slow%r" fTick
+endif
 set rOff to GetFormFromMod "FalloutNV.esm" "12B512"
 if GetDeadCount rOff > 0
   set fT to fT + 4
@@ -106,6 +110,10 @@ if fCo == 0
   if GetRandomPercent * 7 / 5 > 90
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Decanus Severus sits on the order%r" fTick
+  endif
+  if fTick < AuxVarGetFlt "_MF_Gone15" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Decanus Severus is short an officer: the order is slow%r" fTick
   endif
   set rOff to GetFormFromMod "FalloutNV.esm" "12B513"
   if GetDeadCount rOff > 0
