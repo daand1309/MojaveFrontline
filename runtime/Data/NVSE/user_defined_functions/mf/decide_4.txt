@@ -99,7 +99,7 @@ if fAct > 0
   set fT to fT + 2
   if GetRandomPercent < 12
     set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the report; another is sent%r" fTick
+    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the report, another is sent%r" fTick
   endif
   if GetRandomPercent * 7 / 5 > 71
     set fT to fT + 2 + GetRandomPercent / 34

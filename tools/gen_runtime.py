@@ -6,6 +6,7 @@ split into files of CHUNK places: the game needs no arrays, and a compiled scrip
 at 16 KB.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -178,8 +179,36 @@ def cap(f: int) -> int:
     return sum(r["owner"] == f for r in REGIONS) + CAP_EXTRA[f]
 
 
+# The game refused every script that declared these (2026-12-11): some or all clash with its own names.
+# ln_mf_probe.txt logs which, so this can be narrowed.
+RENAME = {"fSpare": "fExtraMen", "fExp": "fWorstAt", "fTgt": "fTargetAt", "fCost": "fPrice", "fW": "fWeigh",
+          "fBestW": "fLightest", "fWorks": "fDidBuild", "fSent": "fMarching", "fKeep": "fStay", "fBack": "fReturned",
+          "fMine": "fOwnMen", "fBotch": "fMuddle"}
+RENAMED = re.compile(r"\b(?:%s|[gh]\d+)\b" % "|".join(RENAME))
+PROBES = [*RENAME, "g3", "h3"]
+
+
+def renamed(name: str) -> str:
+    return RENAME.get(name) or {"g": "fGar", "h": "fNear"}[name[0]] + name[1:]
+
+
 def function(variables: list[str], body: list[str], params: str = "") -> str:
-    return "\n".join([HEADER, *variables, "", "begin function {%s}" % params, *body, "end"]) + "\n"
+    text = "\n".join([HEADER, *variables, "", "begin function {%s}" % params, *body, "end"]) + "\n"
+    return RENAMED.sub(lambda m: renamed(m[0]), text)
+
+
+def probe(name: str) -> str:
+    return "\n".join([HEADER, f"float {name}", "", "begin function {}", f"set {name} to 1", "end"]) + "\n"
+
+
+def probe_loader() -> str:
+    """Records which of the suspect variable names the game accepts (mf_probe.log)."""
+    L = [HEADER, "ref r"]
+    for name in PROBES:
+        L += [f'let r := CompileScript "mf\\probe_{name}.txt"', "if r",
+              f'  WriteStringToFile "mf_probe.log" 1 "{name} ok%r"', "else",
+              f'  WriteStringToFile "mf_probe.log" 1 "{name} REFUSED%r"', "endif"]
+    return "\n".join(L) + "\n"
 
 
 def discover() -> list[str]:
@@ -606,7 +635,7 @@ def delay(faction: int, officer: str, task: str) -> list[str]:
     if faction == LEGION:
         L += [f"set fT to fT + {RUNNER}",
               *when(f"GetRandomPercent < {RUNNER_CAUGHT}",
-                    ["set fT to fT + 4", ops_line(f"a Legion runner never arrives with {task}; another is sent")])]
+                    ["set fT to fT + 4", ops_line(f"a Legion runner never arrives with {task}, another is sent")])]
     L += when(f"GetRandomPercent * 7 / 5 > {SKILL.get(officer, 80)}",
               ["set fT to fT + 2 + GetRandomPercent / 34", ops_line(f"{officer} sits on {task}")])
     if officer_form(officer) is None:
@@ -973,7 +1002,7 @@ def act(unit: int) -> str:
         attack += when(f"o{i} == {faction} && g{i} > {hold(faction, i)}", send)
     attack += [put("*_MF_Bt", "(fPlace + 1)"), put("*_MF_Men", "fForce"), put("*_MF_Back", 0),
                put("*_MF_Pw", f'({aux(f"*_MF_P{faction}")} / {FACTIONS[faction][2]})'),
-               put("*_MF_Am", aux(f"_MF_Mor{faction}")), *apply,
+               put("*_MF_Am", f'({aux(f"_MF_Mor{faction}")})'), *apply,
                f'set fBack to {aux("*_MF_Back")}']
     for i in own:                                            # survivors fall back to the first place still held
         attack += when(f"fBack > 0 && o{i} == {faction}",
@@ -989,12 +1018,12 @@ def act(unit: int) -> str:
         send_all = [f'set fSent to {aux(pool)}', "set fForce to fForce + fSent", put(pool, 0),
                     ops_line(f"a wave of %g recruits goes in behind {captain}", " fSent")]
         attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = send_all
-        pw = attack.index(put("*_MF_Am", aux(f"_MF_Mor{faction}")))
+        pw = attack.index(put("*_MF_Am", f'({aux(f"_MF_Mor{faction}")})'))
         attack[pw:0] = [put("*_MF_Pw", f'({aux("*_MF_Pw")} * {RECRUIT * TECH:.2f})')]
     else:                                          # road posts hold their garrisons, so the recruits make the numbers
         stiffen = [f'set fSent to {aux(pool)} / 2', "set fForce to fForce + fSent", put(pool, f"({aux(pool)} - fSent)"),
                    ops_line(f"%g recruits march with {captain}", " fSent")]
-        attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = when(road, [], stiffen)
+        attack[attack.index(put("*_MF_Bt", "(fPlace + 1)")):0] = when(road, ["set fMarching to 0"], stiffen)
     march = [add(stores, -ATTACK_SUPPLIES), *attack]
     nerve = when("GetRandomPercent < fMor + 25", march,                       # the morale check
                  [ops_line(f"{captain}'s company refuses to move")])
@@ -1345,6 +1374,8 @@ SCRIPTS = {
         "SetOnKeyDownEventHandler r0 1 68",          # 68 = F10
         "SetOnKeyDownEventHandler r1 1 87"]),        # 87 = F11
     "user_defined_functions/mf/war_tick.txt": war_main,
+    "plugins/scripts/ln_mf_probe.txt": probe_loader,
+    **{f"user_defined_functions/mf/probe_{n}.txt": (lambda n=n: probe(n)) for n in PROBES},
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
     "user_defined_functions/mf/courier.txt": courier,

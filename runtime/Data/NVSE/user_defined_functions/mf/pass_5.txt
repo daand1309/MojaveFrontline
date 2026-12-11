@@ -62,7 +62,7 @@ endif
 set fT to fT + 2
 if GetRandomPercent < 12
   set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the directive; another is sent%r" fTick
+  WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the directive, another is sent%r" fTick
 endif
 if GetRandomPercent * 7 / 5 > 94
   set fT to fT + 2 + GetRandomPercent / 34
@@ -104,7 +104,7 @@ if fCo == 0
   set fT to fT + 2
   if GetRandomPercent < 12
     set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the order; another is sent%r" fTick
+    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the order, another is sent%r" fTick
   endif
   if GetRandomPercent * 7 / 5 > 83
     set fT to fT + 2 + GetRandomPercent / 34

@@ -1,5 +1,6 @@
 """The committed game scripts match the generator and their blocks are balanced."""
 import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -284,6 +285,23 @@ class TestRaids(unittest.TestCase):
         (off_bare, hit_bare), (off_dug, hit_dug) = raided(0), raided(5)
         self.assertGreater(off_bare, 0)
         self.assertGreater(off_dug / (off_dug + hit_dug), off_bare / (off_bare + hit_bare))
+
+
+class TestWhatTheGameRefused(unittest.TestCase):
+    """Constructs that stopped scripts compiling in the real game."""
+
+    def test_no_semicolon_in_text_and_no_bare_command_as_an_argument(self) -> None:
+        for name, build in g.SCRIPTS.items():
+            for line in build().split("\n"):
+                self.assertFalse(re.search(r'"[^"]*;[^"]*"', line), (name, line))
+                self.assertFalse(re.search(r'^\s*AuxVarSetFlt "[^"]+" AuxVarGetFlt ', line), (name, line))
+
+    def test_no_empty_branch(self) -> None:
+        for name, build in g.SCRIPTS.items():
+            lines = [line.strip() for line in build().split("\n") if line.strip()]
+            for line, after in zip(lines, lines[1:]):
+                if line == "else" or line.startswith(("if ", "elseif ")):
+                    self.assertNotIn(after.split()[0], ("else", "elseif", "endif"), (name, line))
 
 
 class TestCovertWar(unittest.TestCase):

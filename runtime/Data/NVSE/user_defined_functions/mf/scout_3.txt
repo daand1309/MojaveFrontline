@@ -17,40 +17,40 @@ float o47
 float o48
 float o49
 float o50
-float g5
-float g6
-float g7
-float g10
-float g11
-float g12
-float g13
-float g15
-float g26
-float g33
-float g34
-float g35
-float g37
-float g38
-float g47
-float g48
-float g49
-float g50
+float fGar5
+float fGar6
+float fGar7
+float fGar10
+float fGar11
+float fGar12
+float fGar13
+float fGar15
+float fGar26
+float fGar33
+float fGar34
+float fGar35
+float fGar37
+float fGar38
+float fGar47
+float fGar48
+float fGar49
+float fGar50
 float fTick
-float fSpare
-float fExp
+float fExtraMen
+float fWorstAt
 float fShort
-float fTgt
-float fCost
+float fTargetAt
+float fPrice
 float fC
 float fOk
 float fZ
-float fW
-float fBestW
+float fWeigh
+float fLightest
 float fRoad
-float fWorks
-float h5
-float h12
-float h10
+float fDidBuild
+float fNear5
+float fNear12
+float fNear10
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
@@ -72,124 +72,124 @@ set o47 to AuxVarGetFlt "_MF_O47" 0 player
 set o48 to AuxVarGetFlt "_MF_O48" 0 player
 set o49 to AuxVarGetFlt "_MF_O49" 0 player
 set o50 to AuxVarGetFlt "_MF_O50" 0 player
-set g5 to AuxVarGetFlt "_MF_G5" 0 player
-set g6 to AuxVarGetFlt "_MF_G6" 0 player
-set g7 to AuxVarGetFlt "_MF_G7" 0 player
-set g10 to AuxVarGetFlt "_MF_G10" 0 player
-set g11 to AuxVarGetFlt "_MF_G11" 0 player
-set g12 to AuxVarGetFlt "_MF_G12" 0 player
-set g13 to AuxVarGetFlt "_MF_G13" 0 player
-set g15 to AuxVarGetFlt "_MF_G15" 0 player
-set g26 to AuxVarGetFlt "_MF_G26" 0 player
-set g33 to AuxVarGetFlt "_MF_G33" 0 player
-set g34 to AuxVarGetFlt "_MF_G34" 0 player
-set g35 to AuxVarGetFlt "_MF_G35" 0 player
-set g37 to AuxVarGetFlt "_MF_G37" 0 player
-set g38 to AuxVarGetFlt "_MF_G38" 0 player
-set g47 to AuxVarGetFlt "_MF_G47" 0 player
-set g48 to AuxVarGetFlt "_MF_G48" 0 player
-set g49 to AuxVarGetFlt "_MF_G49" 0 player
-set g50 to AuxVarGetFlt "_MF_G50" 0 player
-set fSpare to 0
-set fExp to -1
+set fGar5 to AuxVarGetFlt "_MF_G5" 0 player
+set fGar6 to AuxVarGetFlt "_MF_G6" 0 player
+set fGar7 to AuxVarGetFlt "_MF_G7" 0 player
+set fGar10 to AuxVarGetFlt "_MF_G10" 0 player
+set fGar11 to AuxVarGetFlt "_MF_G11" 0 player
+set fGar12 to AuxVarGetFlt "_MF_G12" 0 player
+set fGar13 to AuxVarGetFlt "_MF_G13" 0 player
+set fGar15 to AuxVarGetFlt "_MF_G15" 0 player
+set fGar26 to AuxVarGetFlt "_MF_G26" 0 player
+set fGar33 to AuxVarGetFlt "_MF_G33" 0 player
+set fGar34 to AuxVarGetFlt "_MF_G34" 0 player
+set fGar35 to AuxVarGetFlt "_MF_G35" 0 player
+set fGar37 to AuxVarGetFlt "_MF_G37" 0 player
+set fGar38 to AuxVarGetFlt "_MF_G38" 0 player
+set fGar47 to AuxVarGetFlt "_MF_G47" 0 player
+set fGar48 to AuxVarGetFlt "_MF_G48" 0 player
+set fGar49 to AuxVarGetFlt "_MF_G49" 0 player
+set fGar50 to AuxVarGetFlt "_MF_G50" 0 player
+set fExtraMen to 0
+set fWorstAt to -1
 set fShort to -999
-set fTgt to -1
-set fCost to 99999
-set fBestW to 99999
+set fTargetAt to -1
+set fPrice to 99999
+set fLightest to 99999
 set fRoad to 0
-set h5 to 0
+set fNear5 to 0
 if o11 == 2 || o11 == 4 || o11 == 7 || o11 == 8
-  if g11 > h5
-    set h5 to g11
+  if fGar11 > fNear5
+    set fNear5 to fGar11
   endif
 endif
 if o12 == 2 || o12 == 4 || o12 == 7 || o12 == 8
-  if g12 > h5
-    set h5 to g12
+  if fGar12 > fNear5
+    set fNear5 to fGar12
   endif
 endif
 if o47 == 2 || o47 == 4 || o47 == 7 || o47 == 8
-  if g47 > h5
-    set h5 to g47
+  if fGar47 > fNear5
+    set fNear5 to fGar47
   endif
 endif
 if o48 == 2 || o48 == 4 || o48 == 7 || o48 == 8
-  if g48 > h5
-    set h5 to g48
+  if fGar48 > fNear5
+    set fNear5 to fGar48
   endif
 endif
-set h12 to 0
+set fNear12 to 0
 if o5 == 2 || o5 == 4 || o5 == 7 || o5 == 8
-  if g5 > h12
-    set h12 to g5
+  if fGar5 > fNear12
+    set fNear12 to fGar5
   endif
 endif
 if o11 == 2 || o11 == 4 || o11 == 7 || o11 == 8
-  if g11 > h12
-    set h12 to g11
+  if fGar11 > fNear12
+    set fNear12 to fGar11
   endif
 endif
 if o48 == 2 || o48 == 4 || o48 == 7 || o48 == 8
-  if g48 > h12
-    set h12 to g48
+  if fGar48 > fNear12
+    set fNear12 to fGar48
   endif
 endif
 if o49 == 2 || o49 == 4 || o49 == 7 || o49 == 8
-  if g49 > h12
-    set h12 to g49
+  if fGar49 > fNear12
+    set fNear12 to fGar49
   endif
 endif
-set h10 to 0
+set fNear10 to 0
 if o7 == 2 || o7 == 4 || o7 == 7 || o7 == 8
-  if g7 > h10
-    set h10 to g7
+  if fGar7 > fNear10
+    set fNear10 to fGar7
   endif
 endif
 if o33 == 2 || o33 == 4 || o33 == 7 || o33 == 8
-  if g33 > h10
-    set h10 to g33
+  if fGar33 > fNear10
+    set fNear10 to fGar33
   endif
 endif
 if o34 == 2 || o34 == 4 || o34 == 7 || o34 == 8
-  if g34 > h10
-    set h10 to g34
+  if fGar34 > fNear10
+    set fNear10 to fGar34
   endif
 endif
 if o37 == 2 || o37 == 4 || o37 == 7 || o37 == 8
-  if g37 > h10
-    set h10 to g37
+  if fGar37 > fNear10
+    set fNear10 to fGar37
   endif
 endif
 if o50 == 2 || o50 == 4 || o50 == 7 || o50 == 8
-  if g50 > h10
-    set h10 to g50
+  if fGar50 > fNear10
+    set fNear10 to fGar50
   endif
 endif
 if o5 == 1
-  if g5 > 32
-    set fSpare to fSpare + g5 - 32
+  if fGar5 > 32
+    set fExtraMen to fExtraMen + fGar5 - 32
   endif
-  if h5 - g5 + 8 > fShort
-    set fShort to h5 - g5 + 8
-    set fExp to 5
+  if fNear5 - fGar5 + 8 > fShort
+    set fShort to fNear5 - fGar5 + 8
+    set fWorstAt to 5
   endif
 endif
 if o12 == 1
-  if g12 > 8
-    set fSpare to fSpare + g12 - 8
+  if fGar12 > 8
+    set fExtraMen to fExtraMen + fGar12 - 8
   endif
-  if h12 - g12 > fShort
-    set fShort to h12 - g12
-    set fExp to 12
+  if fNear12 - fGar12 > fShort
+    set fShort to fNear12 - fGar12
+    set fWorstAt to 12
   endif
 endif
 if o10 == 1
-  if g10 > 8
-    set fSpare to fSpare + g10 - 8
+  if fGar10 > 8
+    set fExtraMen to fExtraMen + fGar10 - 8
   endif
-  if h10 - g10 > fShort
-    set fShort to h10 - g10
-    set fExp to 10
+  if fNear10 - fGar10 > fShort
+    set fShort to fNear10 - fGar10
+    set fWorstAt to 10
   endif
 endif
 ; Camp McCarran
@@ -197,12 +197,12 @@ if o5 == 0 || o5 == 2 || o5 == 4 || o5 == 7 || o5 == 8
   set fOk to 1
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L5" 0 player
     set fZ to AuxVarGetFlt "_MF_Z5" 0 player
-    set fC to g5 * (1 + fZ * 0.18)
-    set fW to fC * 0.1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 5
+    set fC to fGar5 * (1 + fZ * 0.18)
+    set fWeigh to fC * 0.1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 5
       set fRoad to 1
     endif
   endif
@@ -215,12 +215,12 @@ if o7 == 0 || o7 == 2 || o7 == 4 || o7 == 7 || o7 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L7" 0 player && AuxVarGetFlt "*_MF_B4" 0 player == 1
     set fZ to AuxVarGetFlt "_MF_Z7" 0 player
-    set fC to g7 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 7
+    set fC to fGar7 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 7
       set fRoad to 0
     endif
   endif
@@ -230,12 +230,12 @@ if o10 == 0 || o10 == 2 || o10 == 4 || o10 == 7 || o10 == 8
   set fOk to 1
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L10" 0 player
     set fZ to AuxVarGetFlt "_MF_Z10" 0 player
-    set fC to g10 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 10
+    set fC to fGar10 * (1 + fZ * 0.18)
+    set fWeigh to fC * 0.5
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 10
       set fRoad to 0
     endif
   endif
@@ -251,12 +251,12 @@ if o11 == 0 || o11 == 2 || o11 == 4 || o11 == 7 || o11 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L11" 0 player
     set fZ to AuxVarGetFlt "_MF_Z11" 0 player
-    set fC to g11 * (1 + fZ * 0.18)
-    set fW to fC * 0.5
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 11
+    set fC to fGar11 * (1 + fZ * 0.18)
+    set fWeigh to fC * 0.5
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 11
       set fRoad to 0
     endif
   endif
@@ -266,12 +266,12 @@ if o12 == 0 || o12 == 2 || o12 == 4 || o12 == 7 || o12 == 8
   set fOk to 1
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L12" 0 player
     set fZ to AuxVarGetFlt "_MF_Z12" 0 player
-    set fC to g12 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 12
+    set fC to fGar12 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 12
       set fRoad to 0
     endif
   endif
@@ -284,12 +284,12 @@ if o33 == 0 || o33 == 2 || o33 == 4 || o33 == 7 || o33 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L33" 0 player
     set fZ to AuxVarGetFlt "_MF_Z33" 0 player
-    set fC to g33 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 33
+    set fC to fGar33 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 33
       set fRoad to 0
     endif
   endif
@@ -302,12 +302,12 @@ if o34 == 0 || o34 == 2 || o34 == 4 || o34 == 7 || o34 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L34" 0 player
     set fZ to AuxVarGetFlt "_MF_Z34" 0 player
-    set fC to g34 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 34
+    set fC to fGar34 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 34
       set fRoad to 0
     endif
   endif
@@ -320,12 +320,12 @@ if o37 == 0 || o37 == 2 || o37 == 4 || o37 == 7 || o37 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L37" 0 player
     set fZ to AuxVarGetFlt "_MF_Z37" 0 player
-    set fC to g37 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 37
+    set fC to fGar37 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 37
       set fRoad to 0
     endif
   endif
@@ -338,12 +338,12 @@ if o47 == 0 || o47 == 2 || o47 == 4 || o47 == 7 || o47 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L47" 0 player && AuxVarGetFlt "*_MF_B8" 0 player == 1
     set fZ to AuxVarGetFlt "_MF_Z47" 0 player
-    set fC to g47 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 47
+    set fC to fGar47 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 47
       set fRoad to 0
     endif
   endif
@@ -359,53 +359,53 @@ if o48 == 0 || o48 == 2 || o48 == 4 || o48 == 7 || o48 == 8
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L48" 0 player
     set fZ to AuxVarGetFlt "_MF_Z48" 0 player
-    set fC to g48 * (1 + fZ * 0.18)
-    set fW to fC * 1
-    if fW < fBestW
-      set fBestW to fW
-      set fCost to fC
-      set fTgt to 48
+    set fC to fGar48 * (1 + fZ * 0.18)
+    set fWeigh to fC * 1
+    if fWeigh < fLightest
+      set fLightest to fWeigh
+      set fPrice to fC
+      set fTargetAt to 48
       set fRoad to 0
     endif
   endif
 endif
-set fWorks to 0
+set fDidBuild to 0
 if AuxVarGetFlt "_MF_Sup1" 0 player >= 50 && GetRandomPercent < 28
-  if fWorks == 0 && o5 == 1 && AuxVarGetFlt "_MF_Kp5" 0 player == 0
-    set fWorks to 1
+  if fDidBuild == 0 && o5 == 1 && AuxVarGetFlt "_MF_Kp5" 0 player == 0
+    set fDidBuild to 1
     AuxVarSetFlt "_MF_Kp5" 1 0 player
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott sets up a checkpoint at Camp McCarran%r" fTick
   endif
-  if fWorks == 0 && o10 == 1 && AuxVarGetFlt "_MF_Kp10" 0 player == 0
-    set fWorks to 1
+  if fDidBuild == 0 && o10 == 1 && AuxVarGetFlt "_MF_Kp10" 0 player == 0
+    set fDidBuild to 1
     AuxVarSetFlt "_MF_Kp10" 1 0 player
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 10) 0 player
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott sets up a checkpoint at Ranger Station Foxtrot%r" fTick
   endif
-  if fWorks == 0 && o5 == 1 && h5 > 0 && AuxVarGetFlt "_MF_Wp5" 0 player == 0
-    set fWorks to 1
+  if fDidBuild == 0 && o5 == 1 && fNear5 > 0 && AuxVarGetFlt "_MF_Wp5" 0 player == 0
+    set fDidBuild to 1
     AuxVarSetFlt "_MF_Wp5" 1 0 player
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott sets up a watch post at Camp McCarran%r" fTick
   endif
-  if fWorks == 0 && o12 == 1 && h12 > 0 && AuxVarGetFlt "_MF_Wp12" 0 player == 0
-    set fWorks to 1
+  if fDidBuild == 0 && o12 == 1 && fNear12 > 0 && AuxVarGetFlt "_MF_Wp12" 0 player == 0
+    set fDidBuild to 1
     AuxVarSetFlt "_MF_Wp12" 1 0 player
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott sets up a watch post at Aerotech Office Park%r" fTick
   endif
-  if fWorks == 0 && o10 == 1 && h10 > 0 && AuxVarGetFlt "_MF_Wp10" 0 player == 0
-    set fWorks to 1
+  if fDidBuild == 0 && o10 == 1 && fNear10 > 0 && AuxVarGetFlt "_MF_Wp10" 0 player == 0
+    set fDidBuild to 1
     AuxVarSetFlt "_MF_Wp10" 1 0 player
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Abbott sets up a watch post at Ranger Station Foxtrot%r" fTick
   endif
 endif
-AuxVarSetFlt "*_MF_R3S" fSpare 0 player
-AuxVarSetFlt "*_MF_R3E" fExp 0 player
+AuxVarSetFlt "*_MF_R3S" fExtraMen 0 player
+AuxVarSetFlt "*_MF_R3E" fWorstAt 0 player
 AuxVarSetFlt "*_MF_R3D" fShort 0 player
-AuxVarSetFlt "*_MF_R3T" fTgt 0 player
-AuxVarSetFlt "*_MF_R3C" fCost 0 player
+AuxVarSetFlt "*_MF_R3T" fTargetAt 0 player
+AuxVarSetFlt "*_MF_R3C" fPrice 0 player
 AuxVarSetFlt "*_MF_R3L" fRoad 0 player
 end

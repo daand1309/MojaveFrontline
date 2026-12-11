@@ -145,3 +145,8 @@ watch post checked by render only.
 
 ## 2026-12-11 — covert war and rebalance (NOT yet seen in game)
 68 tests pass (headless). Figures in research/factions/CAMPAIGNS.md.
+
+## 2026-12-11 — first launch of the commander war FAILED to compile
+30 of 142 scripts were refused (act_*, scout_*, the Legion decide/pass). Causes fixed: a command passed as an
+argument without parentheses (act), a semicolon inside message text (Legion), and suspected variable-name clashes
+(scout; ln_mf_probe.txt records which). 70 headless tests pass. NOT yet confirmed in game.

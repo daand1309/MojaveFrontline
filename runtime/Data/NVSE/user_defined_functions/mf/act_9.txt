@@ -7,36 +7,36 @@ float o21
 float o23
 float o31
 float o41
-float g0
-float g1
-float g2
-float g4
-float g21
-float g23
-float g31
-float g41
+float fGar0
+float fGar1
+float fGar2
+float fGar4
+float fGar21
+float fGar23
+float fGar31
+float fGar41
 ref rP0
 ref rP4
 ref rP6
 ref rP7
 ref rP8
 ref rP10
-float h23
-float h1
-float h31
+float fNear23
+float fNear1
+float fNear31
 float fTick
 float fAct
 float fPlace
 float fShort
-float fMine
-float fBotch
+float fOwnMen
+float fMuddle
 float fForce
-float fSpare
-float fBack
+float fExtraMen
+float fReturned
 float fPool
-float fSent
+float fMarching
 float fBest
-float fKeep
+float fStay
 float fSup
 float fMor
 
@@ -59,85 +59,86 @@ set o21 to AuxVarGetFlt "_MF_O21" 0 player
 set o23 to AuxVarGetFlt "_MF_O23" 0 player
 set o31 to AuxVarGetFlt "_MF_O31" 0 player
 set o41 to AuxVarGetFlt "_MF_O41" 0 player
-set g0 to AuxVarGetFlt "_MF_G0" 0 player
-set g1 to AuxVarGetFlt "_MF_G1" 0 player
-set g2 to AuxVarGetFlt "_MF_G2" 0 player
-set g4 to AuxVarGetFlt "_MF_G4" 0 player
-set g21 to AuxVarGetFlt "_MF_G21" 0 player
-set g23 to AuxVarGetFlt "_MF_G23" 0 player
-set g31 to AuxVarGetFlt "_MF_G31" 0 player
-set g41 to AuxVarGetFlt "_MF_G41" 0 player
-set fBotch to 0
+set fGar0 to AuxVarGetFlt "_MF_G0" 0 player
+set fGar1 to AuxVarGetFlt "_MF_G1" 0 player
+set fGar2 to AuxVarGetFlt "_MF_G2" 0 player
+set fGar4 to AuxVarGetFlt "_MF_G4" 0 player
+set fGar21 to AuxVarGetFlt "_MF_G21" 0 player
+set fGar23 to AuxVarGetFlt "_MF_G23" 0 player
+set fGar31 to AuxVarGetFlt "_MF_G31" 0 player
+set fGar41 to AuxVarGetFlt "_MF_G41" 0 player
+set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 116
-  set fBotch to 1
+  set fMuddle to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley botches the order%r" fTick
 endif
 if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5))
   if fAct == 2
     if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
       set fForce to 0
-      if o23 == 1 && g23 > 16
-        set fSpare to g23 - 16
-        if fBotch == 1
-          set fSpare to fSpare / 2
+      if o23 == 1 && fGar23 > 16
+        set fExtraMen to fGar23 - 16
+        if fMuddle == 1
+          set fExtraMen to fExtraMen / 2
         endif
-        set fForce to fForce + fSpare
-        AuxVarSetFlt "_MF_G23" (g23 - fSpare) 0 player
+        set fForce to fForce + fExtraMen
+        AuxVarSetFlt "_MF_G23" (fGar23 - fExtraMen) 0 player
       endif
-      if o1 == 1 && g1 > 16
-        set fSpare to g1 - 16
-        if fBotch == 1
-          set fSpare to fSpare / 2
+      if o1 == 1 && fGar1 > 16
+        set fExtraMen to fGar1 - 16
+        if fMuddle == 1
+          set fExtraMen to fExtraMen / 2
         endif
-        set fForce to fForce + fSpare
-        AuxVarSetFlt "_MF_G1" (g1 - fSpare) 0 player
+        set fForce to fForce + fExtraMen
+        AuxVarSetFlt "_MF_G1" (fGar1 - fExtraMen) 0 player
       endif
-      if o31 == 1 && g31 > 8
-        set fSpare to g31 - 8
-        if fBotch == 1
-          set fSpare to fSpare / 2
+      if o31 == 1 && fGar31 > 8
+        set fExtraMen to fGar31 - 8
+        if fMuddle == 1
+          set fExtraMen to fExtraMen / 2
         endif
-        set fForce to fForce + fSpare
-        AuxVarSetFlt "_MF_G31" (g31 - fSpare) 0 player
+        set fForce to fForce + fExtraMen
+        AuxVarSetFlt "_MF_G31" (fGar31 - fExtraMen) 0 player
       endif
       if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
-        set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
-        set fForce to fForce + fSent
+        set fMarching to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+        set fForce to fForce + fMarching
         AuxVarSetFlt "_MF_Wait1" 0 0 player
         AuxVarSetFlt "_MF_Pool1" 0 0 player
-        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Conley to reopen the road%r" fTick fSent
+        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Conley to reopen the road%r" fTick fMarching
       endif
       if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
+        set fMarching to 0
       else
-        set fSent to AuxVarGetFlt "_MF_Pool1" 0 player / 2
-        set fForce to fForce + fSent
-        AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
-        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Conley%r" fTick fSent
+        set fMarching to AuxVarGetFlt "_MF_Pool1" 0 player / 2
+        set fForce to fForce + fMarching
+        AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fMarching) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Conley%r" fTick fMarching
       endif
       AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
       AuxVarSetFlt "*_MF_Men" fForce 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P1" 0 player / 34) 0 player
-      AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor1" 0 player 0 player
+      AuxVarSetFlt "*_MF_Am" (AuxVarGetFlt "_MF_Mor1" 0 player) 0 player
       call rP0
       call rP4
       call rP6
       call rP7
       call rP8
       call rP10
-      set fBack to AuxVarGetFlt "*_MF_Back" 0 player
-      if fBack > 0 && o23 == 1
-        AuxVarSetFlt "_MF_G23" (AuxVarGetFlt "_MF_G23" 0 player + fBack) 0 player
-        set fBack to 0
+      set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
+      if fReturned > 0 && o23 == 1
+        AuxVarSetFlt "_MF_G23" (AuxVarGetFlt "_MF_G23" 0 player + fReturned) 0 player
+        set fReturned to 0
       endif
-      if fBack > 0 && o1 == 1
-        AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player + fBack) 0 player
-        set fBack to 0
+      if fReturned > 0 && o1 == 1
+        AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player + fReturned) 0 player
+        set fReturned to 0
       endif
-      if fBack > 0 && o31 == 1
-        AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player + fBack) 0 player
-        set fBack to 0
+      if fReturned > 0 && o31 == 1
+        AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player + fReturned) 0 player
+        set fReturned to 0
       endif
     else
       set fSup to AuxVarGetFlt "_MF_Sup1" 0 player
@@ -148,67 +149,68 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
         if GetRandomPercent < fMor + 25
           AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 40) 0 player
           set fForce to 0
-          if o23 == 1 && g23 > 16
-            set fSpare to g23 - 16
-            if fBotch == 1
-              set fSpare to fSpare / 2
+          if o23 == 1 && fGar23 > 16
+            set fExtraMen to fGar23 - 16
+            if fMuddle == 1
+              set fExtraMen to fExtraMen / 2
             endif
-            set fForce to fForce + fSpare
-            AuxVarSetFlt "_MF_G23" (g23 - fSpare) 0 player
+            set fForce to fForce + fExtraMen
+            AuxVarSetFlt "_MF_G23" (fGar23 - fExtraMen) 0 player
           endif
-          if o1 == 1 && g1 > 16
-            set fSpare to g1 - 16
-            if fBotch == 1
-              set fSpare to fSpare / 2
+          if o1 == 1 && fGar1 > 16
+            set fExtraMen to fGar1 - 16
+            if fMuddle == 1
+              set fExtraMen to fExtraMen / 2
             endif
-            set fForce to fForce + fSpare
-            AuxVarSetFlt "_MF_G1" (g1 - fSpare) 0 player
+            set fForce to fForce + fExtraMen
+            AuxVarSetFlt "_MF_G1" (fGar1 - fExtraMen) 0 player
           endif
-          if o31 == 1 && g31 > 8
-            set fSpare to g31 - 8
-            if fBotch == 1
-              set fSpare to fSpare / 2
+          if o31 == 1 && fGar31 > 8
+            set fExtraMen to fGar31 - 8
+            if fMuddle == 1
+              set fExtraMen to fExtraMen / 2
             endif
-            set fForce to fForce + fSpare
-            AuxVarSetFlt "_MF_G31" (g31 - fSpare) 0 player
+            set fForce to fForce + fExtraMen
+            AuxVarSetFlt "_MF_G31" (fGar31 - fExtraMen) 0 player
           endif
           if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
-            set fSent to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
-            set fForce to fForce + fSent
+            set fMarching to AuxVarGetFlt "_MF_Wait1" 0 player + AuxVarGetFlt "_MF_Pool1" 0 player
+            set fForce to fForce + fMarching
             AuxVarSetFlt "_MF_Wait1" 0 0 player
             AuxVarSetFlt "_MF_Pool1" 0 0 player
-            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Conley to reopen the road%r" fTick fSent
+            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits join Captain Conley to reopen the road%r" fTick fMarching
           endif
           if fPlace == 23 || fPlace == 1 || fPlace == 2 || fPlace == 4 || fPlace == 18 || fPlace == 19 || fPlace == 15 || fPlace == 5
+            set fMarching to 0
           else
-            set fSent to AuxVarGetFlt "_MF_Pool1" 0 player / 2
-            set fForce to fForce + fSent
-            AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
-            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Conley%r" fTick fSent
+            set fMarching to AuxVarGetFlt "_MF_Pool1" 0 player / 2
+            set fForce to fForce + fMarching
+            AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fMarching) 0 player
+            WriteStringToFile "mf_ops.log" 1 "tick %g: %g recruits march with Captain Conley%r" fTick fMarching
           endif
           AuxVarSetFlt "*_MF_Bt" (fPlace + 1) 0 player
           AuxVarSetFlt "*_MF_Men" fForce 0 player
           AuxVarSetFlt "*_MF_Back" 0 0 player
           AuxVarSetFlt "*_MF_Pw" (AuxVarGetFlt "*_MF_P1" 0 player / 34) 0 player
-          AuxVarSetFlt "*_MF_Am" AuxVarGetFlt "_MF_Mor1" 0 player 0 player
+          AuxVarSetFlt "*_MF_Am" (AuxVarGetFlt "_MF_Mor1" 0 player) 0 player
           call rP0
           call rP4
           call rP6
           call rP7
           call rP8
           call rP10
-          set fBack to AuxVarGetFlt "*_MF_Back" 0 player
-          if fBack > 0 && o23 == 1
-            AuxVarSetFlt "_MF_G23" (AuxVarGetFlt "_MF_G23" 0 player + fBack) 0 player
-            set fBack to 0
+          set fReturned to AuxVarGetFlt "*_MF_Back" 0 player
+          if fReturned > 0 && o23 == 1
+            AuxVarSetFlt "_MF_G23" (AuxVarGetFlt "_MF_G23" 0 player + fReturned) 0 player
+            set fReturned to 0
           endif
-          if fBack > 0 && o1 == 1
-            AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player + fBack) 0 player
-            set fBack to 0
+          if fReturned > 0 && o1 == 1
+            AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player + fReturned) 0 player
+            set fReturned to 0
           endif
-          if fBack > 0 && o31 == 1
-            AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player + fBack) 0 player
-            set fBack to 0
+          if fReturned > 0 && o31 == 1
+            AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player + fReturned) 0 player
+            set fReturned to 0
           endif
         else
           WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley's company refuses to move%r" fTick
@@ -217,138 +219,138 @@ if o23 == 1 || o1 == 1 || o31 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
     endif
   endif
   if fAct == 1
-    set h23 to 0
+    set fNear23 to 0
     if o0 == 2 || o0 == 4 || o0 == 7 || o0 == 8
-      if g0 > h23
-        set h23 to g0
+      if fGar0 > fNear23
+        set fNear23 to fGar0
       endif
     endif
     if o1 == 2 || o1 == 4 || o1 == 7 || o1 == 8
-      if g1 > h23
-        set h23 to g1
+      if fGar1 > fNear23
+        set fNear23 to fGar1
       endif
     endif
     if o41 == 2 || o41 == 4 || o41 == 7 || o41 == 8
-      if g41 > h23
-        set h23 to g41
+      if fGar41 > fNear23
+        set fNear23 to fGar41
       endif
     endif
-    set h1 to 0
+    set fNear1 to 0
     if o0 == 2 || o0 == 4 || o0 == 7 || o0 == 8
-      if g0 > h1
-        set h1 to g0
+      if fGar0 > fNear1
+        set fNear1 to fGar0
       endif
     endif
     if o23 == 2 || o23 == 4 || o23 == 7 || o23 == 8
-      if g23 > h1
-        set h1 to g23
+      if fGar23 > fNear1
+        set fNear1 to fGar23
       endif
     endif
     if o31 == 2 || o31 == 4 || o31 == 7 || o31 == 8
-      if g31 > h1
-        set h1 to g31
+      if fGar31 > fNear1
+        set fNear1 to fGar31
       endif
     endif
-    set h31 to 0
+    set fNear31 to 0
     if o1 == 2 || o1 == 4 || o1 == 7 || o1 == 8
-      if g1 > h31
-        set h31 to g1
+      if fGar1 > fNear31
+        set fNear31 to fGar1
       endif
     endif
     if o2 == 2 || o2 == 4 || o2 == 7 || o2 == 8
-      if g2 > h31
-        set h31 to g2
+      if fGar2 > fNear31
+        set fNear31 to fGar2
       endif
     endif
     if o4 == 2 || o4 == 4 || o4 == 7 || o4 == 8
-      if g4 > h31
-        set h31 to g4
+      if fGar4 > fNear31
+        set fNear31 to fGar4
       endif
     endif
     if o21 == 2 || o21 == 4 || o21 == 7 || o21 == 8
-      if g21 > h31
-        set h31 to g21
+      if fGar21 > fNear31
+        set fNear31 to fGar21
       endif
     endif
-    if fBotch == 1
+    if fMuddle == 1
       set fBest to 99999
-      if o23 == 1 && h23 < fBest
-        set fBest to h23
+      if o23 == 1 && fNear23 < fBest
+        set fBest to fNear23
         set fPlace to 23
       endif
-      if o1 == 1 && h1 < fBest
-        set fBest to h1
+      if o1 == 1 && fNear1 < fBest
+        set fBest to fNear1
         set fPlace to 1
       endif
-      if o31 == 1 && h31 < fBest
-        set fBest to h31
+      if o31 == 1 && fNear31 < fBest
+        set fBest to fNear31
         set fPlace to 31
       endif
     endif
     set fPool to AuxVarGetFlt "_MF_Pool1" 0 player
-    set fKeep to 0
+    set fStay to 0
     if fPlace == 23 && AuxVarGetFlt "*_MF_X23" 0 player == 1
-      set fKeep to 1
+      set fStay to 1
     endif
     if fPlace == 1 && AuxVarGetFlt "*_MF_X1" 0 player == 1
-      set fKeep to 1
+      set fStay to 1
     endif
     if fPlace == 31 && AuxVarGetFlt "*_MF_X31" 0 player == 1
-      set fKeep to 1
+      set fStay to 1
     endif
-    if fKeep == 1
+    if fStay == 1
       set fPool to 0
     endif
-    set fSent to 8
-    if fShort > fSent
-      set fSent to fShort
+    set fMarching to 8
+    if fShort > fMarching
+      set fMarching to fShort
     endif
-    if fSent > fPool
-      set fSent to fPool
+    if fMarching > fPool
+      set fMarching to fPool
     endif
-    AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fSent) 0 player
+    AuxVarSetFlt "_MF_Pool1" (AuxVarGetFlt "_MF_Pool1" 0 player - fMarching) 0 player
     if o23 == 1 && fPlace != 23
-      set fKeep to 16
-      if h23 > fKeep
-        set fKeep to h23
+      set fStay to 16
+      if fNear23 > fStay
+        set fStay to fNear23
       endif
-      if g23 > fKeep
-        set fSent to fSent + g23 - fKeep
-        AuxVarSetFlt "_MF_G23" fKeep 0 player
+      if fGar23 > fStay
+        set fMarching to fMarching + fGar23 - fStay
+        AuxVarSetFlt "_MF_G23" fStay 0 player
       endif
     endif
     if o1 == 1 && fPlace != 1
-      set fKeep to 16
-      if h1 > fKeep
-        set fKeep to h1
+      set fStay to 16
+      if fNear1 > fStay
+        set fStay to fNear1
       endif
-      if g1 > fKeep
-        set fSent to fSent + g1 - fKeep
-        AuxVarSetFlt "_MF_G1" fKeep 0 player
+      if fGar1 > fStay
+        set fMarching to fMarching + fGar1 - fStay
+        AuxVarSetFlt "_MF_G1" fStay 0 player
       endif
     endif
     if o31 == 1 && fPlace != 31
-      set fKeep to 8
-      if h31 > fKeep
-        set fKeep to h31
+      set fStay to 8
+      if fNear31 > fStay
+        set fStay to fNear31
       endif
-      if g31 > fKeep
-        set fSent to fSent + g31 - fKeep
-        AuxVarSetFlt "_MF_G31" fKeep 0 player
+      if fGar31 > fStay
+        set fMarching to fMarching + fGar31 - fStay
+        AuxVarSetFlt "_MF_G31" fStay 0 player
       endif
     endif
     AuxVarSetFlt "*_MF_Fx" (fPlace + 1) 0 player
-    AuxVarSetFlt "*_MF_Add" fSent 0 player
+    AuxVarSetFlt "*_MF_Add" fMarching 0 player
     call rP0
     call rP4
     call rP6
     call rP7
     call rP8
     call rP10
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sends %g men forward%r" fTick fSent
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley sends %g men forward%r" fTick fMarching
   endif
   if fAct == 3
-    if fBotch == 1 || AuxVarGetFlt "_MF_Pool1" 0 player < 10 || AuxVarGetFlt "_MF_Sup1" 0 player < 60
+    if fMuddle == 1 || AuxVarGetFlt "_MF_Pool1" 0 player < 10 || AuxVarGetFlt "_MF_Sup1" 0 player < 60
       WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley gets no fortifying done%r" fTick
     else
       AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 20) 0 player
