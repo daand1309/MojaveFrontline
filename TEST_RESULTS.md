@@ -168,3 +168,16 @@ tent, every sergeant standing guard with three troopers, lieutenants walking a r
 tools/garrison.py. No walking mesh found near Aerotech Office Park or Crimson Caravan Company: unchanged there.
 Officer hunters: war rules only. 73 headless tests pass.
 Added: four Legion decani at the Legion posts; hunters may kill only characters this mod added. NOT run in game.
+
+## Construction balance check (2026-12-11, headless generated scripts, not the game)
+20 seeds (not 50) x 180 days, building off vs on (BUILD_CHANCE 0 vs 12), means per campaign:
+
+| | owner changes | NCR places at end | Legion places at end | total development | NCR supplies | Legion supplies |
+|---|---|---|---|---|---|---|
+| off | 44.8 | 19.4 | 7.0 | 110.0 | 6 | 295 |
+| on | 41.0 | 19.5 | 7.0 | 121.1 | 4 | 283 |
+
+Reading: building adds about 11 development levels across the map and does not shift who holds what. The NCR is
+already near zero supplies in both runs, so it rarely builds; the Legion builds most. Conquests (~45 per 180 days)
+are still above the ~65 target noted earlier being too high only if that target stands; unchanged by this work.
+Not covered: 270-day runs, per-faction variance, 30 more seeds.
