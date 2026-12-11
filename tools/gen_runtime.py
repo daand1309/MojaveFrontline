@@ -70,6 +70,10 @@ RUIN = "Nipton"
 RUIN_RANGE = 8000        # game units from the map marker
 RUIN_SHOCK = 10          # NCR morale lost when word arrives
 MAIN_HOST = {"The Fort": 120, "Legate's Camp": 80}   # Lanius's army, waiting across the river
+# NCR Logistics Corps (mod interpretation): its convoys move the supplies. _MF_Lcl counts convoys lost (0 = full
+# strength, so saves without it are unharmed). Each lost convoy cuts deliveries LC_LOSS percent. Raids on the road
+# and the gauntlet destroy them; the depot at McCarran, while held, replaces LC_REPLACE a day.
+LC_MAX, LC_LOSS, LC_REPLACE, LC_BURN, LC_CHOKE = 12, 4, 1, 1, 0.5
 BURNED = 3             # NCR supplies lost to a Legion strike on the road, even one that is beaten off
 TERROR = 5             # extra NCR morale lost when it is the Legion that takes a place from them
 CAPTIVES = 20          # Legion manpower gained for each place it takes...
@@ -950,8 +954,16 @@ def ledger(faction: int) -> list[str]:
     L = [f'set f{key} to {aux(f"_MF_{key}{faction}")}' for key in keys]
     L += [f'set fHeld to {aux(f"*_MF_C{faction}")}', f'set fFld to {aux(f"*_MF_Fld{faction}")}']
     L += when("fHeld < 1", ["set fHeld to 1"])
+    if faction == NCR:
+        L += [f'set fLc to {aux("_MF_Lcl")}',
+              *when(f'{aux(f"*_MF_U{depot}")} == {NCR}', [f"set fLc to fLc - {LC_REPLACE}"]),
+              *when("fLc < 0", ["set fLc to 0"]), *when(f"fLc > {LC_MAX}", [f"set fLc to {LC_MAX}"])]
     L += [f'set fChoke to {aux(f"*_MF_Choke{faction}")}', f"set fFlow to 100 - fChoke * {CHOKE}",
           *when("fFlow < 20", ["set fFlow to 20"]),
+          *(["set fLc to fLc + fChoke * %s" % LC_CHOKE, *when(f"fLc > {LC_MAX}", [f"set fLc to {LC_MAX}"]),
+             put("_MF_Lcl", "fLc"),
+             *when(f"fLc >= {LC_MAX // 2}", [ops_line("the NCR Logistics Corps is short of wagons: convoys are thin")])]
+            if faction == NCR else []),
           *when("fChoke > 0", [ops_line(f"{short} convoys run the gauntlet: %g road posts in enemy hands", " fChoke")])]
     L += [f"set fMan to fMan + {res['replace']}",
           *when(f"fMan > {res['cap']}", [f"set fMan to {res['cap']}"])]
@@ -961,7 +973,8 @@ def ledger(faction: int) -> list[str]:
               *when(f'{aux("_MF_Phase")} == 0', ["set fT to 0"]),          # no call-up until there is a war
               "set fMan to fMan - fT",
               "set fWait to fWait + fT",
-              f"set fSup to fSup + {res['delivery']} * (fHeld - fCut) / fHeld * fFlow / 100"]
+              f"set fSup to fSup + {res['delivery']} * (fHeld - fCut) / fHeld * fFlow / 100" + (
+                  f" * (100 - fLc * {LC_LOSS}) / 100" if faction == NCR else "")]
     L += when(f'{aux(f"*_MF_U{gate}")} == {faction}', arrive,
               ["set fSup to fSup + 5", ops_line(f"{short}: {res['gate']} is lost, nothing gets in")])
     march = ["set fT to fWait", *when(f"fT > {income}", [f"set fT to {income}"]),
@@ -999,7 +1012,9 @@ def legion_methods() -> list[str]:
     L = [f'set fBurn to {aux("*_MF_Burn")}', f'set fTerror to {aux("*_MF_Terror")}', f'set fWon to {aux(f"*_MF_Won{LEGION}")}']
     L += when("fBurn > 0",
               [f'set fSup to {aux(f"_MF_Sup{NCR}")} - fBurn * {BURNED}', *when("fSup < 0", ["set fSup to 0"]),
-               put(f"_MF_Sup{NCR}", "fSup"), ops_line("Legion raiders burn NCR supplies on the road")])
+               put(f"_MF_Sup{NCR}", "fSup"), ops_line("Legion raiders burn NCR supplies on the road"),
+               f'set fLc to {aux("_MF_Lcl")} + fBurn * {LC_BURN}', *when(f"fLc > {LC_MAX}", [f"set fLc to {LC_MAX}"]),
+               put("_MF_Lcl", "fLc")])
     L += when("fTerror > 0",
               [f'set fMor to {aux(f"_MF_Mor{NCR}")} - fTerror * {TERROR}',
                *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), put(f"_MF_Mor{NCR}", "fMor"),
@@ -1352,7 +1367,7 @@ def cmd_hq() -> str:
     """Once a war tick: recruits arrive, messages move, and each leader holds council when it is due."""
     variables = [f"float {v}" for v in ("fTick", "fT", "fMan", "fWait", "fPool", "fSup", "fMor", "fCut", "fHeld",
                                         "fFld", "fWon", "fLost", "fBeat", "fFall", "fBurn", "fTerror",
-                                        "fRaid", "fChoke", "fFlow", "fHorror")]
+                                        "fRaid", "fChoke", "fFlow", "fHorror", "fLc")]
     variables += [f"ref rS{u}" for u in range(len(UNITS))]
     variables += [f"ref r{kind}{k}" for kind in ("D", "M") for k in range(len(COMMANDS))]
     L = [f'let rS{u} := CompileScript "mf\\scout_{u}.txt"' for u in range(len(UNITS))]

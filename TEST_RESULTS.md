@@ -181,3 +181,7 @@ Reading: building adds about 11 development levels across the map and does not s
 already near zero supplies in both runs, so it rarely builds; the Legion builds most. Conquests (~45 per 180 days)
 are still above the ~65 target noted earlier being too high only if that target stands; unchanged by this work.
 Not covered: 270-day runs, per-faction variance, 30 more seeds.
+
+### NCR Logistics Corps (convoys lost cut deliveries 4% each, headless, 20 seeds x 180 days)
+Owner changes 41.4, NCR places 18.2 (was 19.5 without the corps), Legion 7.1, development 120.8, NCR supplies 2.
+The corps costs the NCR about one place on average; the south road matters more. Not seen in game.

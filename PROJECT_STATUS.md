@@ -17,5 +17,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - NCR and Legion raise development levels with surplus supplies (`build_N`); 20-seed check shows no change to who holds what.
 - Per-site state in the runtime: development, condition, capture count (`mf/sites.txt`); set once, never overwrites an existing campaign. Headless-tested only, not installed.
 
+- NCR Logistics Corps: a rule, not units. Convoys (`_MF_Lcl` lost, 0-12) are destroyed by road raids and the Nipton/Novac gauntlet and replaced by the McCarran depot; each loss cuts NCR deliveries 4%. Headless-tested only.
+
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

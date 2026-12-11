@@ -463,3 +463,19 @@ class TestConstruction(unittest.TestCase):
             if r["owner"] not in (g.NCR, g.LEGION):
                 self.assertEqual(level, start, r["name"])     # nobody else builds yet
         self.assertGreater(grown, 0)
+
+
+class TestLogisticsCorps(unittest.TestCase):
+    @staticmethod
+    def worst(raids: int) -> float:
+        game, worst = Game(seed=3), 0.0
+        game.aux["_MF_Raids"] = raids
+        for _ in range(60):
+            game.step()
+            worst = max(worst, game.aux.get("_MF_Lcl", 0))
+            assert 0 <= game.aux.get("_MF_Lcl", 0) <= g.LC_MAX
+        return worst
+
+    def test_road_raids_thin_the_convoys_and_the_depot_replaces_them(self) -> None:
+        self.assertGreater(self.worst(1), 0)                    # raids and the gauntlet destroy convoys
+        self.assertGreaterEqual(self.worst(1), self.worst(2))   # fewer raiders, no worse

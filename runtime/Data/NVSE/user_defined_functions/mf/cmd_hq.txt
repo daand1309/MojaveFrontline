@@ -19,6 +19,7 @@ float fRaid
 float fChoke
 float fFlow
 float fHorror
+float fLc
 ref rS0
 ref rS1
 ref rS2
@@ -88,6 +89,11 @@ if fBurn > 0
   endif
   AuxVarSetFlt "_MF_Sup1" fSup 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders burn NCR supplies on the road%r" fTick
+  set fLc to AuxVarGetFlt "_MF_Lcl" 0 player + fBurn * 1
+  if fLc > 12
+    set fLc to 12
+  endif
+  AuxVarSetFlt "_MF_Lcl" fLc 0 player
 endif
 if fTerror > 0
   set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - fTerror * 5
@@ -183,10 +189,28 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   if fHeld < 1
     set fHeld to 1
   endif
+  set fLc to AuxVarGetFlt "_MF_Lcl" 0 player
+  if AuxVarGetFlt "*_MF_U5" 0 player == 1
+    set fLc to fLc - 1
+  endif
+  if fLc < 0
+    set fLc to 0
+  endif
+  if fLc > 12
+    set fLc to 12
+  endif
   set fChoke to AuxVarGetFlt "*_MF_Choke1" 0 player
   set fFlow to 100 - fChoke * 30
   if fFlow < 20
     set fFlow to 20
+  endif
+  set fLc to fLc + fChoke * 0.5
+  if fLc > 12
+    set fLc to 12
+  endif
+  AuxVarSetFlt "_MF_Lcl" fLc 0 player
+  if fLc >= 6
+    WriteStringToFile "mf_ops.log" 1 "tick %g: the NCR Logistics Corps is short of wagons: convoys are thin%r" fTick
   endif
   if fChoke > 0
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR convoys run the gauntlet: %g road posts in enemy hands%r" fTick fChoke
@@ -208,7 +232,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     endif
     set fMan to fMan - fT
     set fWait to fWait + fT
-    set fSup to fSup + 50 * (fHeld - fCut) / fHeld * fFlow / 100
+    set fSup to fSup + 50 * (fHeld - fCut) / fHeld * fFlow / 100 * (100 - fLc * 4) / 100
   else
     set fSup to fSup + 5
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR: Mojave Outpost is lost, nothing gets in%r" fTick
