@@ -73,7 +73,7 @@ MAIN_HOST = {"The Fort": 120, "Legate's Camp": 80}   # Lanius's army, waiting ac
 # NCR Logistics Corps (mod interpretation): its convoys move the supplies. _MF_Lcl counts convoys lost (0 = full
 # strength, so saves without it are unharmed). Each lost convoy cuts deliveries LC_LOSS percent. Raids on the road
 # and the gauntlet destroy them; the depot at McCarran, while held, replaces LC_REPLACE a day.
-LC_MAX, LC_LOSS, LC_REPLACE, LC_BURN, LC_CHOKE = 12, 4, 1, 1, 0.5
+LC_MAX, LC_LOSS, LC_REPLACE, LC_BURN, LC_CHOKE = 12, 4, 2, 1, 0.5
 BURNED = 3             # NCR supplies lost to a Legion strike on the road, even one that is beaten off
 TERROR = 5             # extra NCR morale lost when it is the Legion that takes a place from them
 CAPTIVES = 20          # Legion manpower gained for each place it takes...

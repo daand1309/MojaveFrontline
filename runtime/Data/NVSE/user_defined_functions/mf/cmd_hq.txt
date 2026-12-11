@@ -191,7 +191,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   endif
   set fLc to AuxVarGetFlt "_MF_Lcl" 0 player
   if AuxVarGetFlt "*_MF_U5" 0 player == 1
-    set fLc to fLc - 1
+    set fLc to fLc - 2
   endif
   if fLc < 0
     set fLc to 0

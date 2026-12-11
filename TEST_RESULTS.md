@@ -185,3 +185,12 @@ Not covered: 270-day runs, per-faction variance, 30 more seeds.
 ### NCR Logistics Corps (convoys lost cut deliveries 4% each, headless, 20 seeds x 180 days)
 Owner changes 41.4, NCR places 18.2 (was 19.5 without the corps), Legion 7.1, development 120.8, NCR supplies 2.
 The corps costs the NCR about one place on average; the south road matters more. Not seen in game.
+
+### Tuned Logistics Corps (generated scripts, 50 seeds x 180 days; headless, not the game)
+The first corps setting (burn 1/replace 1) destroyed nearly every convoy (mean peak 11.7 of 12 lost). Burn 0.5 barely
+touched them (peak 1.9). Final: burn 1, replace 2/day, choke 0.5. Means: owner changes 41.8, NCR places 18.9
+(min 17, max 22), Legion 7.0 (6-8), development 120.5, peak convoys lost 6.9 (2-12).
+Findings NOT fixed: by day 180 the NCR is out of manpower and supplies in most seeds (mean 16.7 men, 2.5 supplies,
+morale at the floor of 20), while the Legion keeps nearly 1,200 men and 290 supplies unspent. That predates the corps
+(building off: NCR supplies 6). A 270-day, 30-seed run with the first corps setting showed the same shape (NCR supplies 0,
+Legion morale falling to 51 mean). Territory stays stable, so the war is a stalemate of one exhausted and one idle army.
