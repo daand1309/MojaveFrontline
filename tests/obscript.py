@@ -106,6 +106,7 @@ class Game:
         self.aux["_MF_Tick"] = self.tick
         self.run("courier")
         self.run("routes")
+        self.run("sites")
         for n in range(len(g.chunks())):
             self.run(f"supply_{n}")
         for n in range(len(g.chunks())):

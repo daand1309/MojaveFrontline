@@ -14,5 +14,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - `sim/sites.py`: type and starting development level for all 54 places (mod interpretation, not canon).
 - Save migration: the `_MF_Ver` bump no longer restarts the war. Only a save with no version initialises. Not yet tried on a copied save in game.
 
+- Per-site state in the runtime: development, condition, capture count (`mf/sites.txt`); set once, never overwrites an existing campaign. Headless-tested only, not installed.
+
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

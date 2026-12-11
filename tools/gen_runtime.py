@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
+from sim.sites import SITES                    # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from army_group import LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
@@ -186,7 +187,7 @@ MORALE_FLOOR = 20        # an army that is beaten and starved still stands where
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
+         + ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
 
 
 def cap(f: int) -> int:
@@ -297,7 +298,7 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike") for n in count]
-    parts += ["courier", "routes", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+    parts += ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
@@ -335,7 +336,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
     L += ["  if rcourier", "    call rcourier", "  endif"]
-    L += ["  call rroutes", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
+    L += ["  call rroutes", "  call rsites", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
     L += [f"  call rtick_{n}" for n in count]
     L += [f"  call rstrike_{n}" for n in count]
     L += [f"  call r{p}" for p in HUNT_PARTS]
@@ -405,6 +406,7 @@ def tick_chunk(slots) -> str:
                   f"    set o{i} to iAtk",
                   f'    AuxVarSetFlt "_MF_O{i}" iAtk 0 player',
                   f'    AuxVarSetFlt "_MF_L{i}" (fTick + {OCCUPATION_TICKS}) 0 player',
+                  *("    " + x for x in site_hit(i)),
                   f"    set fG to {base}"]
             for f in FREE:
                 short, emblem, _ = FACTIONS[f]
@@ -567,7 +569,7 @@ def raid_chunk(slots) -> str:
         beaten = [put("*_MF_Back", "(fMen - fHurt)"), add(f"*_MF_Fall{LEGION}", "fHurt"),
                   ops_line(f"the raid on {name} is driven off")]
         hit += when(DEFENCE, beaten, bled)
-        move_in = [put(f"_MF_O{i}", LEGION), put(f"_MF_G{i}", "fMen"), put("*_MF_Back", 0),
+        move_in = [put(f"_MF_O{i}", LEGION), put(f"_MF_G{i}", "fMen"), put("*_MF_Back", 0), *site_hit(i),
                    ops_line(f"the Legion moves into empty {name}"),
                    f'WriteStringToFile "mf_war.log" 1 "%g {LEGION} {i} 1%r" fTick']
         L += [f"; {name}", *when(f"fRd == {i + 1}",
@@ -692,6 +694,21 @@ def aux(name: str) -> str:
 
 def put(name: str, value) -> str:
     return f'AuxVarSetFlt "{name}" {value} 0 player'
+
+
+def site_hit(i: int) -> list[str]:
+    """A place changing hands scars it: condition keeps 60%, and the capture is counted (history)."""
+    return [put(f"_MF_Cd{i}", f'(AuxVarGetFlt "_MF_Cd{i}" 0 player * 0.6)'),
+            put(f"_MF_Hc{i}", f'(AuxVarGetFlt "_MF_Hc{i}" 0 player + 1)')]
+
+
+def sites() -> str:
+    """One-time setup of per-site state; a save that already has it is left alone, so old campaigns keep their war."""
+    L = ['if AuxVarGetFlt "_MF_SiteInit" 0 player == 0']
+    for i, r in enumerate(REGIONS):
+        L += [put(f"_MF_Dv{i}", SITES[r["name"]][1]), put(f"_MF_Cd{i}", 100), put(f"_MF_Hc{i}", 0)]
+    L += [put("_MF_SiteInit", 1), "endif"]
+    return function([], L)
 
 
 def when(condition: str, body: list[str], other: list[str] | None = None) -> list[str]:
@@ -1258,7 +1275,7 @@ def place_chunk(slots) -> str:
             short, emblem, _ = FACTIONS[f]
             taken += when(f"fFac == {f}", [f'MessageExAlt 6 "{ICON.format(emblem)}|{short} takes {name}"'])
             held += when(f"fFac == {f}", [f'MessageExAlt 6 "{short} is thrown back at {name}"'])
-        win = ["set fWin to 1", "set fLostD to fG", put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"),
+        win = ["set fWin to 1", "set fLostD to fG", put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"), *site_hit(i),
                "set fG to fMen * (70 + GetRandomPercent / 5) / 100", *when("fG < 1", ["set fG to 1"]),
                put(f"_MF_G{i}", "fG"), "set fLostA to fMen - fG", *when("fZ > 0", [put(f"_MF_Z{i}", "(fZ - 1)")]),
                *taken,
@@ -1579,6 +1596,7 @@ SCRIPTS = {
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
     "user_defined_functions/mf/routes.txt": routes,
+    "user_defined_functions/mf/sites.txt": sites,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: works_script(n)) for n, p in enumerate(WORK_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: recall(n)) for n, p in enumerate(RECALL_PARTS)},

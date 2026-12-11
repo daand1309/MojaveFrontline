@@ -149,6 +149,8 @@ if iAtk > 0
     set o53 to iAtk
     AuxVarSetFlt "_MF_O53" iAtk 0 player
     AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_Cd53" (AuxVarGetFlt "_MF_Cd53" 0 player * 0.6) 0 player
+    AuxVarSetFlt "_MF_Hc53" (AuxVarGetFlt "_MF_Hc53" 0 player + 1) 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0

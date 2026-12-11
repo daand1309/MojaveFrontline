@@ -56,6 +56,8 @@ if fRd == 46
       AuxVarSetFlt "_MF_O45" 2 0 player
       AuxVarSetFlt "_MF_G45" fMen 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd45" (AuxVarGetFlt "_MF_Cd45" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc45" (AuxVarGetFlt "_MF_Hc45" 0 player + 1) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Nellis Array%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 45 1%r" fTick
     endif
@@ -105,6 +107,8 @@ if fRd == 47
       AuxVarSetFlt "_MF_O46" 2 0 player
       AuxVarSetFlt "_MF_G46" fMen 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd46" (AuxVarGetFlt "_MF_Cd46" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc46" (AuxVarGetFlt "_MF_Hc46" 0 player + 1) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Hidden Valley%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 46 1%r" fTick
     endif
@@ -157,6 +161,8 @@ if fRd == 48
       AuxVarSetFlt "_MF_O47" 2 0 player
       AuxVarSetFlt "_MF_G47" fMen 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd47" (AuxVarGetFlt "_MF_Cd47" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc47" (AuxVarGetFlt "_MF_Hc47" 0 player + 1) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty South Vegas Ruins East Entrance%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 47 1%r" fTick
     endif
@@ -209,6 +215,8 @@ if fRd == 49
       AuxVarSetFlt "_MF_O48" 2 0 player
       AuxVarSetFlt "_MF_G48" fMen 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd48" (AuxVarGetFlt "_MF_Cd48" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc48" (AuxVarGetFlt "_MF_Hc48" 0 player + 1) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Allied Technologies Offices%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 48 1%r" fTick
     endif
@@ -258,6 +266,8 @@ if fRd == 50
       AuxVarSetFlt "_MF_O49" 2 0 player
       AuxVarSetFlt "_MF_G49" fMen 0 player
       AuxVarSetFlt "*_MF_Back" 0 0 player
+      AuxVarSetFlt "_MF_Cd49" (AuxVarGetFlt "_MF_Cd49" 0 player * 0.6) 0 player
+      AuxVarSetFlt "_MF_Hc49" (AuxVarGetFlt "_MF_Hc49" 0 player + 1) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Follower's Outpost%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 49 1%r" fTick
     endif

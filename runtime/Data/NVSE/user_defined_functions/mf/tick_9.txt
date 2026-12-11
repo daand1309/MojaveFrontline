@@ -148,6 +148,8 @@ if iAtk > 0
     set o47 to iAtk
     AuxVarSetFlt "_MF_O47" iAtk 0 player
     AuxVarSetFlt "_MF_L47" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_Cd47" (AuxVarGetFlt "_MF_Cd47" 0 player * 0.6) 0 player
+    AuxVarSetFlt "_MF_Hc47" (AuxVarGetFlt "_MF_Hc47" 0 player + 1) 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0
@@ -256,6 +258,8 @@ if iAtk > 0
     set o48 to iAtk
     AuxVarSetFlt "_MF_O48" iAtk 0 player
     AuxVarSetFlt "_MF_L48" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_Cd48" (AuxVarGetFlt "_MF_Cd48" 0 player * 0.6) 0 player
+    AuxVarSetFlt "_MF_Hc48" (AuxVarGetFlt "_MF_Hc48" 0 player + 1) 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0

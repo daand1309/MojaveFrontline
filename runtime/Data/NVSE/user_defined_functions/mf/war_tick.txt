@@ -60,6 +60,7 @@ ref rstrike_9
 ref rstrike_10
 ref rcourier
 ref rroutes
+ref rsites
 ref rcmd_hq
 ref rforts_0
 ref rforts_1
@@ -165,6 +166,7 @@ let rstrike_9 := CompileScript "mf\strike_9.txt"
 let rstrike_10 := CompileScript "mf\strike_10.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
+let rsites := CompileScript "mf\sites.txt"
 let rcmd_hq := CompileScript "mf\cmd_hq.txt"
 let rforts_0 := CompileScript "mf\forts_0.txt"
 let rforts_1 := CompileScript "mf\forts_1.txt"
@@ -275,6 +277,7 @@ if fNow >= fNext
     call rcourier
   endif
   call rroutes
+  call rsites
   call rsupply_0
   call rsupply_1
   call rsupply_2

@@ -63,6 +63,8 @@ if fBt == 41
         set fLostD to fG
         AuxVarSetFlt "_MF_O40" fFac 0 player
         AuxVarSetFlt "_MF_L40" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd40" (AuxVarGetFlt "_MF_Cd40" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc40" (AuxVarGetFlt "_MF_Hc40" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -165,6 +167,8 @@ if fBt == 42
         set fLostD to fG
         AuxVarSetFlt "_MF_O41" fFac 0 player
         AuxVarSetFlt "_MF_L41" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd41" (AuxVarGetFlt "_MF_Cd41" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc41" (AuxVarGetFlt "_MF_Hc41" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -267,6 +271,8 @@ if fBt == 43
         set fLostD to fG
         AuxVarSetFlt "_MF_O42" fFac 0 player
         AuxVarSetFlt "_MF_L42" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd42" (AuxVarGetFlt "_MF_Cd42" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc42" (AuxVarGetFlt "_MF_Hc42" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -369,6 +375,8 @@ if fBt == 44
         set fLostD to fG
         AuxVarSetFlt "_MF_O43" fFac 0 player
         AuxVarSetFlt "_MF_L43" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd43" (AuxVarGetFlt "_MF_Cd43" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc43" (AuxVarGetFlt "_MF_Hc43" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -471,6 +479,8 @@ if fBt == 45
         set fLostD to fG
         AuxVarSetFlt "_MF_O44" fFac 0 player
         AuxVarSetFlt "_MF_L44" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd44" (AuxVarGetFlt "_MF_Cd44" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc44" (AuxVarGetFlt "_MF_Hc44" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1

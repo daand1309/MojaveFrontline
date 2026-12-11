@@ -66,6 +66,8 @@ if fBt == 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O0" fFac 0 player
         AuxVarSetFlt "_MF_L0" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd0" (AuxVarGetFlt "_MF_Cd0" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc0" (AuxVarGetFlt "_MF_Hc0" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -171,6 +173,8 @@ if fBt == 2
         set fLostD to fG
         AuxVarSetFlt "_MF_O1" fFac 0 player
         AuxVarSetFlt "_MF_L1" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd1" (AuxVarGetFlt "_MF_Cd1" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc1" (AuxVarGetFlt "_MF_Hc1" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -276,6 +280,8 @@ if fBt == 3
         set fLostD to fG
         AuxVarSetFlt "_MF_O2" fFac 0 player
         AuxVarSetFlt "_MF_L2" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd2" (AuxVarGetFlt "_MF_Cd2" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc2" (AuxVarGetFlt "_MF_Hc2" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -381,6 +387,8 @@ if fBt == 4
         set fLostD to fG
         AuxVarSetFlt "_MF_O3" fFac 0 player
         AuxVarSetFlt "_MF_L3" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd3" (AuxVarGetFlt "_MF_Cd3" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc3" (AuxVarGetFlt "_MF_Hc3" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -486,6 +494,8 @@ if fBt == 5
         set fLostD to fG
         AuxVarSetFlt "_MF_O4" fFac 0 player
         AuxVarSetFlt "_MF_L4" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_Cd4" (AuxVarGetFlt "_MF_Cd4" 0 player * 0.6) 0 player
+        AuxVarSetFlt "_MF_Hc4" (AuxVarGetFlt "_MF_Hc4" 0 player + 1) 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1

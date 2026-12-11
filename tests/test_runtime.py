@@ -427,3 +427,21 @@ class TestManpowerChart(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSiteState(unittest.TestCase):
+    def test_capture_scars_a_place_and_is_remembered(self) -> None:
+        game = Game(seed=2).play(60)
+        places = range(len(g.REGIONS))
+        taken = [i for i in places if game.aux.get(f"_MF_Hc{i}", 0) > 0]
+        self.assertTrue(taken)
+        for i in places:
+            self.assertEqual(game.aux[f"_MF_Cd{i}"] < 100, i in taken)
+            self.assertEqual(game.aux[f"_MF_Dv{i}"], g.SITES[g.REGIONS[i]["name"]][1])
+
+    def test_site_setup_never_overwrites_a_running_campaign(self) -> None:
+        game = Game(seed=1)
+        game.step()
+        game.aux["_MF_Dv0"] = 5
+        game.step()
+        self.assertEqual(game.aux["_MF_Dv0"], 5)
