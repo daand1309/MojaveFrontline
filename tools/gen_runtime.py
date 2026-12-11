@@ -75,7 +75,7 @@ CAPTIVES = 20          # Legion manpower gained for each place it takes...
 CAPTIVE_RECRUITS = 8   # ...and how many of them are put under arms at once
 CHUNK = 5
 FAILED_ATTACK = 4      # garrison lost when a defence holds
-VERSION = 6            # a save from another version starts the war over from the map
+VERSION = 7            # additive changes only: a save from an older version is migrated, never restarted
 # these never attack and their homes cannot be taken. An attacker's HQ can only be taken once all its
 # leaders are dead, so no faction the courier can still side with is wiped out (soft lock).
 SAFE = (3, 5, 9, 10, 11, 12)
@@ -304,7 +304,13 @@ def war_main() -> str:
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
           'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
-          f"if fVer != {VERSION}",
+          # a save with no version is a new campaign; an older one keeps its war (new keys read as 0 = their default)
+          "if fVer != 0 && fVer != " + str(VERSION),
+          '  AuxVarSetFlt "_MF_PrevVer" fVer 0 player',          # shortcut: additive keys only; a key whose meaning changes needs a real step here
+          f'  AuxVarSetFlt "_MF_Ver" {VERSION} 0 player',
+          '  AuxVarSetFlt "*_MF_Dirty" 1 0 player',
+          "endif",
+          "if fVer == 0",
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
           '  AuxVarSetFlt "_MF_Tick" 0 0 player']
     L += [f"  call rinit_{n}" for n in count]

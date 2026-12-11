@@ -210,7 +210,12 @@ if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   call rofficers_3
 endif
 set fVer to AuxVarGetFlt "_MF_Ver" 0 player
-if fVer != 6
+if fVer != 0 && fVer != 7
+  AuxVarSetFlt "_MF_PrevVer" fVer 0 player
+  AuxVarSetFlt "_MF_Ver" 7 0 player
+  AuxVarSetFlt "*_MF_Dirty" 1 0 player
+endif
+if fVer == 0
   AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
   AuxVarSetFlt "_MF_Tick" 0 0 player
   call rinit_0
@@ -233,7 +238,7 @@ if fVer != 6
   AuxVarSetFlt "_MF_S3St" 0 0 player
   AuxVarSetFlt "_MF_S4St" 0 0 player
   AuxVarSetFlt "_MF_S5St" 0 0 player
-  AuxVarSetFlt "_MF_Ver" 6 0 player
+  AuxVarSetFlt "_MF_Ver" 7 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1

@@ -1,22 +1,18 @@
 # PROJECT STATUS — MOJAVE FRONTLINES
 
-**Updated:** 2026-12-10 · **Branch:** `manager/claude-sonnet-development` · **Stage:** Phase 0, closing
+**Updated:** 2026-12-11 · **Branch:** `manager/claude-sonnet-development` · Full audit and backlog: `reports/AUDIT_2026-12-11.md`
 
-## Done
-- Repository recovered (`reports/REPOSITORY_RECOVERY.md`); Papyrus plan superseded (D-010).
-- Reference kernel logic fixes; 14 tests pass. Faction FormIDs verified against the ESM.
-- Runtime path read from xNVSE/JIP source; probe script written.
+Evidence levels used everywhere: planned · designed · Python-tested · generated · headless-tested (`tests/obscript.py`) · compiled in game (mf_load.log) · seen in game · user-confirmed.
 
-## Not done
-- Proven in game: Script Runner and aux-variable persistence. No runtime kernel, world objects or UI yet.
-- Decomp capability audit, route atlas, mod survey, independent review.
+## Confirmed by the user in game
+War runs (ticks, report, F7/F10/F11); MCM page (Raids, Quiet, etc.).
 
-## Known problems
-- Territory ping-pongs (R-13, T-008). Existed before this session.
-- Protected-commander list is provisional (D-012).
+## Installed, NOT yet seen in game
+Soldiers and rings at companies, indoor captains, Legion decani, officer hunters, checkpoints.
 
-## Next
-1. War slice runs in game (confirmed). Next: show soldiers where regions are held and fought over.
-- All 53 mapped places are war regions (`research/geography/regions.json`); not yet run in game.
-2. Occupation lock is in; ~65 conquests per 180 days is still high.
-3. Port supply, morale and commanders.
+## Added this session (Python/headless only)
+- `sim/sites.py`: type and starting development level for all 54 places (mod interpretation, not canon).
+- Save migration: the `_MF_Ver` bump no longer restarts the war. Only a save with no version initialises. Not yet tried on a copied save in game.
+
+## Not built (see backlog)
+Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.
