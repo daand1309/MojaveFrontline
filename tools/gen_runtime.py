@@ -391,6 +391,7 @@ def war_main() -> str:
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
+          'WriteStringToFile "mf_alive.txt" 0 "1%r"',            # heartbeat: the map page greys out when this stops changing
           'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
           # a save with no version is a new campaign; an older one keeps its war (new keys read as 0 = their default)
           "if fVer != 0 && fVer != " + str(VERSION),

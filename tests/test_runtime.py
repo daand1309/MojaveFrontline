@@ -597,3 +597,22 @@ class TestLoaderFiles(unittest.TestCase):
         names = re.findall(r'CompileScript "mf\\([a-z_0-9]+)\.txt"', files)
         self.assertGreater(len(names), 100)
         self.assertEqual([n for n in names if f"user_defined_functions/mf/{n}.txt" not in g.SCRIPTS], [])
+
+
+class TestMapServer(unittest.TestCase):
+    def test_map_clears_without_a_heartbeat_and_reads_holders_with_one(self) -> None:
+        import os
+        import tempfile
+        import time
+        from pathlib import Path
+        import map_server
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            self.assertFalse(map_server.state(d)["alive"])                      # nothing written: no save
+            (d / "mf_state.txt").write_text("T 8 1.5 2\n\nR 0 1 24\n\nR 1 2 16\n")
+            (d / "mf_alive.txt").write_text("1")
+            got = map_server.state(d)
+            self.assertEqual((got["alive"], got["tick"], got["holders"][0]), (True, 8, ["NCR", 24]))
+            old = time.time() - map_server.STALE - 5
+            os.utime(d / "mf_alive.txt", (old, old))
+            self.assertFalse(map_server.state(d)["alive"])                      # heartbeat stopped: menu or quit
