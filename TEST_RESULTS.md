@@ -159,3 +159,5 @@ the checkpoints look in the world, performance.
 ## 2026-12-11 — Mod Configuration Menu page (NOT yet run in game)
 MCM 1.5 + UIO 2.30 installed. Page "Mojave Frontlines": war phase, war report, war messages, raids/gangs/rangers.
 71 headless tests pass; the translator cannot check MCM's commands. Check in game: mf_load.log says "menu loaded".
+
+2026-12-11: user confirmed the menu page works in game.
