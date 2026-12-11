@@ -194,3 +194,12 @@ Findings NOT fixed: by day 180 the NCR is out of manpower and supplies in most s
 morale at the floor of 20), while the Legion keeps nearly 1,200 men and 290 supplies unspent. That predates the corps
 (building off: NCR supplies 6). A 270-day, 30-seed run with the first corps setting showed the same shape (NCR supplies 0,
 Legion morale falling to 51 mean). Territory stays stable, so the war is a stalemate of one exhausted and one idle army.
+
+### Economy tuning (generated scripts, headless, not the game)
+Changed: NCR deliveries 50 -> 58 a day, NCR replacements 10 -> 12 a day, Legion income 10 -> 14 a day (sim/command.py, shared
+with the Python sim). Tried NCR 70/14 first: the NCR then took ~24 places and built heavily (rejected as dominating).
+50 seeds x 180 days, before -> after: NCR places 18.9 -> 20.3 (16-25), Legion 7.0 -> 7.7 (7-10), NCR supplies 2.5 -> 15.7,
+NCR morale 20.8 -> 28.6 (no longer pinned at the floor), Legion men left 1,192 -> 988 and supplies 292 -> 167 (it now spends).
+30 seeds x 270 days: NCR 18.9 places (14-22), Legion 8.0 (7-11), owner changes 64, NCR supplies 2.6 and morale 21.7, Legion
+supplies 47 and morale 35. Both armies are strained by day 270, which fits an overstretched NCR and a hard-pressed Legion, but the
+NCR is again near the supply floor late on. Not run: the earlier 50-seed Python sim (sim/engine.py) after the income change beyond the unit tests.

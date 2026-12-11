@@ -211,8 +211,8 @@ ROUTES = {f: [(INDEX[p], None if q is None else INDEX[q]) for p, q in route] for
 # gate: where men and stores enter the Mojave. depot: where recruits must get to before they can be used.
 # manpower: men waiting at home; replace: new ones a day there; rest: the morale an army settles back to
 RESOURCES = {
-    NCR: {"cap": 600, "gate": "Mojave Outpost", "depot": "Camp McCarran", "manpower": 600, "replace": 10, "supplies": 150,
-          "delivery": 50, "morale": 55, "rest": 50},
+    NCR: {"cap": 600, "gate": "Mojave Outpost", "depot": "Camp McCarran", "manpower": 600, "replace": 12, "supplies": 150,
+          "delivery": 58, "morale": 55, "rest": 50},
     LEGION: {"cap": 1200, "gate": "The Fort", "depot": "The Fort", "manpower": 900, "replace": 12, "supplies": 150,
              "delivery": 45, "morale": 70, "rest": 70},
 }

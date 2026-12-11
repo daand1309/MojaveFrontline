@@ -28,7 +28,7 @@ DOCTRINE = {
     # hop: ticks per link of the chain; council: ticks between leader decisions; skill: officer quality range
     # income: new men per day; odds: strength advantage wanted before attacking
     NCR: {"hop": 2, "council": 8, "skill": (15, 55), "income": 12, "odds": 1.1},
-    LEGION: {"hop": 1, "council": 4, "skill": (70, 95), "income": 10, "odds": 1.2},
+    LEGION: {"hop": 1, "council": 4, "skill": (70, 95), "income": 14, "odds": 1.2},
 }
 
 # (region commander, [(captain, the three places of the company's sector)])

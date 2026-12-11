@@ -215,7 +215,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   if fChoke > 0
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR convoys run the gauntlet: %g road posts in enemy hands%r" fTick fChoke
   endif
-  set fMan to fMan + 10
+  set fMan to fMan + 12
   if fMan > 600
     set fMan to 600
   endif
@@ -232,7 +232,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     endif
     set fMan to fMan - fT
     set fWait to fWait + fT
-    set fSup to fSup + 50 * (fHeld - fCut) / fHeld * fFlow / 100 * (100 - fLc * 4) / 100
+    set fSup to fSup + 58 * (fHeld - fCut) / fHeld * fFlow / 100 * (100 - fLc * 4) / 100
   else
     set fSup to fSup + 5
     WriteStringToFile "mf_ops.log" 1 "tick %g: NCR: Mojave Outpost is lost, nothing gets in%r" fTick
@@ -303,7 +303,7 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
     set fMan to 1200
   endif
   if AuxVarGetFlt "*_MF_U27" 0 player == 2
-    set fT to 10 * fFlow / 100
+    set fT to 14 * fFlow / 100
     if fT > 60 - fWait
       set fT to 60 - fWait
     endif
@@ -322,8 +322,8 @@ if fTick >= AuxVarGetFlt "_MF_Day" 0 player
   endif
   if AuxVarGetFlt "*_MF_U27" 0 player == 2
     set fT to fWait
-    if fT > 10
-      set fT to 10
+    if fT > 14
+      set fT to 14
     endif
     if fT > 160 - fPool
       set fT to 160 - fPool
