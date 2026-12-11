@@ -40,18 +40,24 @@ if fStage > 0 && fTick >= AuxVarGetFlt "_MF_S0Due" 0 player
 if fStage == 1
 if fAct == 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Moore to defend%r" fTick
-  MessageExAlt 6 "General Oliver orders Colonel Moore to defend"
+  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+    MessageExAlt 6 "General Oliver orders Colonel Moore to defend"
+  endif
 endif
 if fAct == 2
   WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Moore to attack%r" fTick
-  MessageExAlt 6 "General Oliver orders Colonel Moore to attack"
+  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+    MessageExAlt 6 "General Oliver orders Colonel Moore to attack"
+  endif
 endif
 if fAct == 3
   WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Moore to fortify%r" fTick
 endif
 if fAct == 4
   WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Moore to raid%r" fTick
-  MessageExAlt 6 "General Oliver orders Colonel Moore to raid"
+  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+    MessageExAlt 6 "General Oliver orders Colonel Moore to raid"
+  endif
 endif
 AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
 if fAct != 3 && 1 == 1

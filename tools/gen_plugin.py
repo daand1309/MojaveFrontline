@@ -92,7 +92,11 @@ def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
         npcs += record("NPC_", 0x01000000 + formid,
                        b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in dress(base, name)))
     group = b"GRUP" + struct.pack("<I4sIII", len(npcs) + 24, b"NPC_", 0, 0, 0) + npcs
-    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + 1, 0xA00 + len(SOLDIERS)))
+    item = record("MISC", 0x01000C00,       # our name in the Mod Configuration Menu's list; never placed
+                  sub("EDID", b"MFMenuEntry\0") + sub("OBND", bytes(12)) + sub("FULL", b"Mojave Frontlines\0")
+                  + sub("DATA", struct.pack("<if", 0, 0.0)))
+    group += b"GRUP" + struct.pack("<I4sIII", len(item) + 24, b"MISC", 0, 0, 0) + item
+    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + 3, 0xC01))
             + sub("CNAM", b"Mojave Frontlines\0") + sub("MAST", b"FalloutNV.esm\0") + sub("DATA", bytes(8)))
     return record("TES4", 0, head) + group
 

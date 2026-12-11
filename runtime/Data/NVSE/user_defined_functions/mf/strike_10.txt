@@ -83,6 +83,12 @@ set o50 to AuxVarGetFlt "_MF_O50" 0 player
 set o51 to AuxVarGetFlt "_MF_O51" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
 set o53 to AuxVarGetFlt "_MF_O53" 0 player
+if AuxVarGetFlt "_MF_Raids" 0 player == 1
+  set fChance to fChance * 2
+endif
+if AuxVarGetFlt "_MF_Raids" 0 player == 2
+  set fChance to 0
+endif
 ; Remnants Bunker
 if o50 == 1 && fP > 0 && fChance > 0
   set fHit to 0
@@ -126,7 +132,9 @@ if o50 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Remnants Bunker%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at Remnants Bunker"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Remnants Bunker"
+        endif
       endif
     endif
   endif
@@ -187,7 +195,9 @@ if o51 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at REPCONN Test Site%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at REPCONN Test Site"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at REPCONN Test Site"
+        endif
       endif
     endif
   endif
@@ -248,7 +258,9 @@ if o52 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Black Mountain%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at Black Mountain"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Black Mountain"
+        endif
       endif
     endif
   endif
@@ -306,7 +318,9 @@ if o53 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Camp Guardian%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at Camp Guardian"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Camp Guardian"
+        endif
       endif
     endif
   endif

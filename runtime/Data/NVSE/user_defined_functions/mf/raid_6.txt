@@ -19,7 +19,7 @@ if fRd == 31
   set fO to AuxVarGetFlt "_MF_O30" 0 player
   AuxVarSetFlt "*_MF_Back" fMen 0 player
   if fMen > 0
-    if fO == 1
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
       set fG to AuxVarGetFlt "_MF_G30" 0 player
       set fHurt to 3 + GetRandomPercent / 34
       set fKp to AuxVarGetFlt "_MF_Kp30" 0 player
@@ -71,7 +71,7 @@ if fRd == 32
   set fO to AuxVarGetFlt "_MF_O31" 0 player
   AuxVarSetFlt "*_MF_Back" fMen 0 player
   if fMen > 0
-    if fO == 1
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
       set fG to AuxVarGetFlt "_MF_G31" 0 player
       set fHurt to 3 + GetRandomPercent / 34
       set fKp to AuxVarGetFlt "_MF_Kp31" 0 player
@@ -123,7 +123,7 @@ if fRd == 33
   set fO to AuxVarGetFlt "_MF_O32" 0 player
   AuxVarSetFlt "*_MF_Back" fMen 0 player
   if fMen > 0
-    if fO == 1
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
       set fG to AuxVarGetFlt "_MF_G32" 0 player
       set fHurt to 3 + GetRandomPercent / 34
       set fKp to AuxVarGetFlt "_MF_Kp32" 0 player
@@ -172,7 +172,7 @@ if fRd == 34
   set fO to AuxVarGetFlt "_MF_O33" 0 player
   AuxVarSetFlt "*_MF_Back" fMen 0 player
   if fMen > 0
-    if fO == 1
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
       set fG to AuxVarGetFlt "_MF_G33" 0 player
       set fHurt to 3 + GetRandomPercent / 34
       set fKp to AuxVarGetFlt "_MF_Kp33" 0 player
@@ -221,7 +221,7 @@ if fRd == 35
   set fO to AuxVarGetFlt "_MF_O34" 0 player
   AuxVarSetFlt "*_MF_Back" fMen 0 player
   if fMen > 0
-    if fO == 1
+    if fO == 1 && AuxVarGetFlt "_MF_Raids" 0 player != 2
       set fG to AuxVarGetFlt "_MF_G34" 0 player
       set fHurt to 3 + GetRandomPercent / 34
       set fKp to AuxVarGetFlt "_MF_Kp34" 0 player

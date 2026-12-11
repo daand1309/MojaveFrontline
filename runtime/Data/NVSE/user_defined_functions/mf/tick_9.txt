@@ -150,13 +150,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L47" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes South Vegas Ruins East Entrance"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes South Vegas Ruins East Entrance"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes South Vegas Ruins East Entrance"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes South Vegas Ruins East Entrance"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes South Vegas Ruins East Entrance"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes South Vegas Ruins East Entrance"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 47 1%r" fTick iAtk
   else
@@ -252,13 +258,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L48" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Allied Technologies Offices"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Allied Technologies Offices"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Allied Technologies Offices"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Allied Technologies Offices"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Allied Technologies Offices"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Allied Technologies Offices"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 48 1%r" fTick iAtk
   else

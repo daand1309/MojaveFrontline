@@ -22,13 +22,19 @@ endif
 if fPhase != AuxVarGetFlt "_MF_Phase" 0 player
   AuxVarSetFlt "_MF_Phase" fPhase 0 player
   if fPhase == 0
-    MessageExAlt 6 "Mojave Frontlines: standstill"
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "Mojave Frontlines: standstill"
+    endif
   endif
   if fPhase == 1
-    MessageExAlt 6 "Mojave Frontlines: skirmishes"
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "Mojave Frontlines: skirmishes"
+    endif
   endif
   if fPhase == 2
-    MessageExAlt 6 "Mojave Frontlines: open war"
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "Mojave Frontlines: open war"
+    endif
   endif
 endif
 if fPhase == 0

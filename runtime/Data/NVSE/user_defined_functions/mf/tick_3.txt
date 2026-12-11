@@ -139,13 +139,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L15" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes 188 Trading Post"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes 188 Trading Post"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes 188 Trading Post"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes 188 Trading Post"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes 188 Trading Post"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes 188 Trading Post"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 15 1%r" fTick iAtk
   else
@@ -250,13 +256,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L16" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Boulder City"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Boulder City"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Boulder City"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Boulder City"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Boulder City"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Boulder City"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 16 1%r" fTick iAtk
   else
@@ -352,13 +364,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L17" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Delta"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Delta"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Delta"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Delta"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Ranger Station Delta"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Ranger Station Delta"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 17 1%r" fTick iAtk
   else
@@ -445,13 +463,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L18" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes HELIOS One"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes HELIOS One"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes HELIOS One"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes HELIOS One"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes HELIOS One"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes HELIOS One"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 18 1%r" fTick iAtk
   else
@@ -538,13 +562,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L19" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes El Dorado Substation"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes El Dorado Substation"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes El Dorado Substation"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes El Dorado Substation"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes El Dorado Substation"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes El Dorado Substation"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 19 1%r" fTick iAtk
   else

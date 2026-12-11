@@ -143,13 +143,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L40" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp North"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp North"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp North"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp North"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Powder Ganger Camp North"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Powder Ganger Camp North"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 40 1%r" fTick iAtk
   else
@@ -254,13 +260,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L41" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp South"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp South"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp South"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp South"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Powder Ganger Camp South"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Powder Ganger Camp South"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 41 1%r" fTick iAtk
   else
@@ -347,13 +359,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L42" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp East"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp East"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp East"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp East"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Powder Ganger Camp East"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Powder Ganger Camp East"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 42 1%r" fTick iAtk
   else
@@ -458,13 +476,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L43" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp West"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp West"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp West"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp West"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Powder Ganger Camp West"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Powder Ganger Camp West"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 43 1%r" fTick iAtk
   else

@@ -159,13 +159,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L20" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Sloan"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Sloan"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Sloan"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Sloan"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Sloan"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Sloan"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 20 1%r" fTick iAtk
   else
@@ -252,13 +258,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L21" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Charlie"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Charlie"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Charlie"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Charlie"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Ranger Station Charlie"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Ranger Station Charlie"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 21 1%r" fTick iAtk
   else
@@ -345,13 +357,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L22" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Echo"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Ranger Station Echo"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Echo"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Ranger Station Echo"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Ranger Station Echo"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Ranger Station Echo"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 22 1%r" fTick iAtk
   else
@@ -453,13 +471,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L24" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Bitter Springs"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Bitter Springs"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Bitter Springs"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Bitter Springs"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Bitter Springs"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Bitter Springs"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 24 1%r" fTick iAtk
   else

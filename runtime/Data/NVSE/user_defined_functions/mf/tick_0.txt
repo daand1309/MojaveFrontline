@@ -151,13 +151,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L0" (fTick + 28) 0 player
     set fG to 24
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Primm"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Primm"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Primm"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Primm"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Primm"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Primm"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 0 1%r" fTick iAtk
   else
@@ -241,13 +247,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L1" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Nipton"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Nipton"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Nipton"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Nipton"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Nipton"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Nipton"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 1 1%r" fTick iAtk
   else
@@ -334,13 +346,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L2" (fTick + 28) 0 player
     set fG to 24
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Searchlight"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Searchlight"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Searchlight"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Searchlight"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Camp Searchlight"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Camp Searchlight"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 2 1%r" fTick iAtk
   else
@@ -436,13 +454,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L3" (fTick + 28) 0 player
     set fG to 32
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Forlorn Hope"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Forlorn Hope"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Forlorn Hope"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Forlorn Hope"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Camp Forlorn Hope"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Camp Forlorn Hope"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 3 1%r" fTick iAtk
   else
@@ -547,13 +571,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L4" (fTick + 28) 0 player
     set fG to 24
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Novac"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Novac"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Novac"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Novac"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Novac"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Novac"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 4 1%r" fTick iAtk
   else

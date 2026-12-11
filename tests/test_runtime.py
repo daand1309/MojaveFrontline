@@ -304,6 +304,20 @@ class TestWhatTheGameRefused(unittest.TestCase):
                     self.assertNotIn(after.split()[0], ("else", "elseif", "endif"), (name, line))
 
 
+class TestMenu(unittest.TestCase):
+    def test_raid_setting_off_stops_raids_and_news_can_be_silenced(self) -> None:
+        game = Game(seed=3)
+        game.aux["_MF_Raids"] = 2
+        for _ in range(30):
+            game.step()
+        self.assertFalse([line for line in game.log if "raiders strike" in line or "harass" in line])
+        for name, build in g.SCRIPTS.items():
+            lines = build().split("\n")
+            for before, line in zip(lines, lines[1:]):
+                if line.strip().startswith("MessageExAlt 6 "):
+                    self.assertIn("_MF_Quiet", before, name)
+
+
 class TestCovertWar(unittest.TestCase):
     def test_gangs_rangers_and_terror_bleed_without_taking_ground(self) -> None:
         war = Game(1).play(60)

@@ -71,6 +71,12 @@ set o19 to AuxVarGetFlt "_MF_O19" 0 player
 set o28 to AuxVarGetFlt "_MF_O28" 0 player
 set o49 to AuxVarGetFlt "_MF_O49" 0 player
 set o52 to AuxVarGetFlt "_MF_O52" 0 player
+if AuxVarGetFlt "_MF_Raids" 0 player == 1
+  set fChance to fChance * 2
+endif
+if AuxVarGetFlt "_MF_Raids" 0 player == 2
+  set fChance to 0
+endif
 ; 188 Trading Post
 if o15 == 1 && fP > 0 && fChance > 0
   set fHit to 0
@@ -125,7 +131,9 @@ if o15 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at 188 Trading Post%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at 188 Trading Post"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at 188 Trading Post"
+        endif
       endif
     endif
   endif
@@ -197,7 +205,9 @@ if o16 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Boulder City%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at Boulder City"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Boulder City"
+        endif
       endif
     endif
   endif
@@ -258,7 +268,9 @@ if o17 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Ranger Station Delta%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at Ranger Station Delta"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at Ranger Station Delta"
+        endif
       endif
     endif
   endif
@@ -324,7 +336,9 @@ if o18 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at HELIOS One%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at HELIOS One"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at HELIOS One"
+        endif
       endif
     endif
   endif
@@ -390,7 +404,9 @@ if o19 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at El Dorado Substation%r" fTick
-        MessageExAlt 6 "The Legion leaves crosses at El Dorado Substation"
+        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+          MessageExAlt 6 "The Legion leaves crosses at El Dorado Substation"
+        endif
       endif
     endif
   endif

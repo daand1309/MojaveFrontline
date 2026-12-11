@@ -204,7 +204,9 @@ if fVer != 6
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   AuxVarSetFlt "*_MF_Hello" 0 0 player
-  MessageExAlt 6 "Mojave Frontlines is running: 54 places. F10: war report"
+  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+    MessageExAlt 6 "Mojave Frontlines is running: 54 places. F10: war report"
+  endif
 endif
 if AuxVarGetFlt "_MF_Ruin" 0 player == 0
   set rRuin to GetFormFromMod "FalloutNV.esm" "0CDF13"

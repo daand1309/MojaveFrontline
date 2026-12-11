@@ -151,13 +151,19 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
     set fG to 16
     if iAtk == 4
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Guardian"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Camp Guardian"
+      endif
     endif
     if iAtk == 7
-      MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Guardian"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Camp Guardian"
+      endif
     endif
     if iAtk == 8
-      MessageExAlt 6 "Fiends takes Camp Guardian"
+      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+        MessageExAlt 6 "Fiends takes Camp Guardian"
+      endif
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 53 1%r" fTick iAtk
   else

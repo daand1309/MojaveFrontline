@@ -193,7 +193,78 @@ def renamed(name: str) -> str:
 
 def function(variables: list[str], body: list[str], params: str = "") -> str:
     text = "\n".join([HEADER, *variables, "", "begin function {%s}" % params, *body, "end"]) + "\n"
-    return RENAMED.sub(lambda m: renamed(m[0]), text)
+    return RENAMED.sub(lambda m: renamed(m[0]), NEWS.sub(quietable, text))
+
+
+NEWS = re.compile(r"^( *)(MessageExAlt 6 .*)$", re.M)       # war news; failures and menu replies use other times
+
+
+def quietable(m) -> str:
+    return f'{m[1]}if {aux("_MF_Quiet")} == 0\n{m[1]}  {m[2]}\n{m[1]}endif'
+
+
+# The page in the Mod Configuration Menu. Protocol read from MCM 1.5's own scripts: choosing a mod clears
+# the page and sets _Reset; a click sets _ActiveOption and _NewValue. Every setting is a click-to-cycle button.
+MCM = "The Mod Configuration Menu.esp"
+MENU_ENTRY = "000C00"       # the MISC item in our plugin that stands for us in MCM's list
+RAIDS = ["Normal", "Heavy", "Off"]      # stored as 0, 1, 2 so that an old save means Normal
+MENU_ROWS = ["War phase", "War report", "War messages", "Raids, gangs and rangers"]
+
+
+def menu() -> str:
+    variables = ["ref rEntry", "ref rCall", "float fDraw", "float fPick", "float fState"]
+    want, quiet, raids = "*_MF_Want", "_MF_Quiet", "_MF_Raids"
+
+    def item(row: int, label: str) -> list[str]:
+        return [f'SetMCMString 1 {row} "_textOff" "{label}"', f'SetMCMString 1 {row} "_textOn" "{label}"',
+                f'SetMCMFloat 1 {row} "_value" 0']
+
+    build = []
+    for row, title in enumerate(MENU_ROWS, 1):
+        build += [f'SetMCMString 1 {row} "_title" "{title}"', f'SetMCMFloat 1 {row} "_type" 4',
+                  f'SetMCMFloat 1 {row} "_enable" 1']
+    build += ['SetMCMFloat 0 0 "_Reset" 0', "set fDraw to 1"]
+
+    pick = ['set fPick to GetMCMFloat 0 0 "_ActiveOption"', 'SetMCMFloat 0 0 "_NewValue" 0', "set fDraw to 1",
+            *when("fPick == 1", ['let rCall := CompileScript "mf\\war_phase.txt"', "call rCall 0"]),
+            *when("fPick == 2", [put(want, 1)]),
+            *when("fPick == 3", [f"set fState to 1 - {aux(quiet)}", put(quiet, "fState")]),
+            *when("fPick == 4", [f"set fState to {aux(raids)} + 1", *when("fState > 2", ["set fState to 0"]),
+                                 put(raids, "fState")])]
+
+    draw = [f'set fState to {aux("*_MF_Force")}']
+    for n, label in enumerate(["Follows your quests", *PHASES]):
+        draw += when(f"fState == {n}", item(1, label))
+    draw += when(f"{aux(want)} == 1", item(2, "Opens when you leave"), item(2, "Show"))
+    draw += when(f"{aux(quiet)} == 1", item(3, "OFF"), item(3, "ON"))
+    draw += [f"set fState to {aux(raids)}"]
+    for n, label in enumerate(RAIDS):
+        draw += when(f"fState == {n}", item(4, label))
+
+    page = [*when('GetMCMFloat 0 0 "_Reset"', build, when('GetMCMFloat 0 0 "_NewValue"', pick)),
+            *when("fDraw == 1", draw)]
+    L = ["if MenuMode 1013",
+         f'  set rEntry to GetFormFromMod "{PLUGIN}" "{MENU_ENTRY}"',
+         *("  " + line for line in when('GetMCMFloat 0 0 "_ActiveMod" == GetSourceModIndex rEntry', page)),
+         "else",
+         *("  " + line for line in when(f"MenuMode == 0 && {aux(want)} == 1",
+                                        [put(want, 0), 'let rCall := CompileScript "mf\\war_report.txt"',
+                                         "call rCall 0"])),
+         "endif"]
+    return function(variables, L)
+
+
+def menu_loader() -> str:
+    """Without MCM its commands do not exist, so nothing is compiled and nothing is reported."""
+    return "\n".join([HEADER, "ref r0", "ref rList", "ref rEntry",
+        f'if IsModLoaded "{MCM}" && IsModLoaded "{PLUGIN}"',
+        '  let r0 := CompileScript "mf\\war_menu.txt"', "  if r0",
+        f'    set rList to GetFormFromMod "{MCM}" "000AE6"',                 # MCM's list of mods
+        f'    set rEntry to GetFormFromMod "{PLUGIN}" "{MENU_ENTRY}"',
+        "    if ListGetFormIndex rList rEntry < 0", "      ListAddForm rList rEntry", "    endif",
+        "    SetGameMainLoopCallback r0 1 6 3",
+        '    WriteStringToFile "mf_load.log" 1 "menu loaded%r"', "  else",
+        '    WriteStringToFile "mf_load.log" 1 "menu FAILED to compile%r"', "  endif", "endif"]) + "\n"
 
 
 def discover() -> list[str]:
@@ -427,6 +498,9 @@ def strike_chunk(slots) -> str:
         body += when("fHit == 1", [*hurt, *when(DEFENCE, beaten, bled)])
         L += [f"; {name}", *when(f"o{i} == {NCR} && fP > 0 && fChance > 0", body)]
         L += covert(i)
+    first = next(n for n, line in enumerate(L) if line.startswith("; "))
+    L[first:first] = [*when(f'{aux("_MF_Raids")} == 1', ["set fChance to fChance * 2"]),      # the menu's setting
+                      *when(f'{aux("_MF_Raids")} == 2', ["set fChance to 0"])]
     L += [f'AuxVarSetFlt "{key}" (AuxVarGetFlt "{key}" 0 player + {value}) 0 player' for key, value in
           (("*_MF_Raid", "fRaid"), (f"*_MF_Fall{NCR}", "fFall"), ("*_MF_Burn", "fBurn"),
            (f"*_MF_Fall{LEGION}", "fLoss"), ("*_MF_Horror", "fHorror"))]
@@ -475,7 +549,8 @@ def raid_chunk(slots) -> str:
         L += [f"; {name}", *when(f"fRd == {i + 1}",
                                  [put("*_MF_Rd", 0), f'set fMen to {aux("*_MF_Men")}', f'set fO to {aux(f"_MF_O{i}")}',
                                   put("*_MF_Back", "fMen"),
-                                  *when("fMen > 0", [*when(f"fO == {NCR}", hit), *when("fO == 0", move_in)])])]
+                                  *when("fMen > 0", [*when(f'fO == {NCR} && {aux("_MF_Raids")} != 2', hit),     # menu: raids off
+                                                    *when("fO == 0", move_in)])])]
     return function([f"float {v}" for v in ("fTick", "fRd", "fMen", "fO", "fG", "fHurt", "fZ", "fKp", "fEye")], L)
 
 
@@ -1361,6 +1436,8 @@ SCRIPTS = {
     "user_defined_functions/mf/war_tick.txt": war_main,
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,
+    "user_defined_functions/mf/war_menu.txt": menu,
+    "plugins/scripts/ln_mf_menu.txt": menu_loader,
     "user_defined_functions/mf/courier.txt": courier,
     "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
     "user_defined_functions/mf/routes.txt": routes,
