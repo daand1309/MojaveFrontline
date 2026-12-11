@@ -479,3 +479,12 @@ class TestLogisticsCorps(unittest.TestCase):
     def test_road_raids_thin_the_convoys_and_the_depot_replaces_them(self) -> None:
         self.assertGreater(self.worst(1), 0)                    # raids and the gauntlet destroy convoys
         self.assertGreaterEqual(self.worst(1), self.worst(2))   # fewer raiders, no worse
+
+
+class TestDepotWagons(unittest.TestCase):
+    def test_wagons_show_while_convoys_survive_and_leave_with_them(self) -> None:
+        mc = g.INDEX["Camp McCarran"]
+        self.assertEqual(set(g.DEPOT_GROUPS), {k for k in g.WORKS["Camp McCarran"] if k.startswith("Lc")})
+        text = "".join(g.works_script(n) for n in range(len(g.WORK_PARTS)))
+        for kind, limit in g.DEPOT_GROUPS.items():
+            self.assertIn(f'_MF_O{mc}" 0 player == {g.NCR} && AuxVarGetFlt "_MF_Lcl" 0 player < {limit}', text)

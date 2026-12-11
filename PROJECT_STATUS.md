@@ -19,5 +19,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - NCR Logistics Corps: a rule, not units. Convoys (`_MF_Lcl` lost, 0-12) are destroyed by road raids and the Nipton/Novac gauntlet and replaced by the McCarran depot; each loss cuts NCR deliveries 4%. Headless-tested only.
 
+- Logistics Corps wagons: up to 6 NVWoodCart statics (game form 10A713) with NCR Trooper drivers around Camp McCarran (`tools/depot.py`); groups of two disappear as convoys are lost. Layout fitted to meshes; not generated into the game or seen there.
+
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

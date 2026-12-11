@@ -116,6 +116,11 @@ for _site, _rows in GARRISON["props"].items():
         WORKS.setdefault(_site, {})["Gn"] = _rows       # the company's tent and troopers: spawned like its works
 for _site, _rows in GARRISON.get("legion", {}).items():
     WORKS.setdefault(_site, {})["Lg"] = _rows           # our Legion decanus, there while the Legion holds it
+DEPOT_FILE = ROOT / "research/geography/depot.json"                          # tools/depot.py
+DEPOT_SITE = "Camp McCarran"
+DEPOT_GROUPS = {"Lc1": 13, "Lc2": 8, "Lc3": 4}      # a group of wagons shows while fewer than this many convoys are lost
+if DEPOT_FILE.exists():
+    WORKS.setdefault(DEPOT_SITE, {}).update(json.loads(DEPOT_FILE.read_text()))
 RINGS_PER_FILE = 6
 RING_PARTS = [f"rings_{n}" for n in range((len(GARRISON["rings"]) + RINGS_PER_FILE - 1) // RINGS_PER_FILE)]
 
@@ -1479,7 +1484,8 @@ def works_script(group: int) -> str:
     for i, kind, rows in work_groups()[group]:
         key = f"_MF_Work{i}{kind}"
         built = f'AuxVarGetFlt "{key}" 0 player'
-        ordered = "" if kind == "Gn" else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1'
+        ordered = ("" if kind == "Gn" else f' && AuxVarGetFlt "_MF_Lcl" 0 player < {DEPOT_GROUPS[kind]}' if kind in DEPOT_GROUPS
+                   else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1')
         owner = LEGION if kind == "Lg" else NCR
         L += ["set fWant to 0",
               *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {owner}{ordered}',
