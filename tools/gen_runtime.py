@@ -121,6 +121,8 @@ DEPOT_SITE = "Camp McCarran"
 DEPOT_GROUPS = {"Lc1": 13, "Lc2": 8, "Lc3": 4}      # a group of wagons shows while fewer than this many convoys are lost
 if DEPOT_FILE.exists():
     WORKS.setdefault(DEPOT_SITE, {}).update(json.loads(DEPOT_FILE.read_text()))
+POOLED = {"Gn", "Lg", *DEPOT_GROUPS}      # kinds that hold generic soldiers; named officers are never pooled
+SOLDIER_CAP, POOL_RADIUS, POOL_HOLD, POOL_EVERY = 40, 9000, 2500, 300    # soldiers alive at once; units; extra reach once in; frames
 RINGS_PER_FILE = 6
 RING_PARTS = [f"rings_{n}" for n in range((len(GARRISON["rings"]) + RINGS_PER_FILE - 1) // RINGS_PER_FILE)]
 
@@ -133,6 +135,36 @@ FORT_CHUNK = 22                # objects per fort script: a compiled script has 
 FORT_PARTS = [f"forts_{n}" for n in range((max(map(len, FORTS.values())) + FORT_CHUNK - 1) // FORT_CHUNK)]
 INDEX = {r["name"]: i for i, r in enumerate(REGIONS)}
 RECALL_PARTS = [f"recall_{n}" for n in range(4)]    # 25 people each; a test checks they all fit
+
+
+def pool_sites() -> list:
+    """(place index, generic soldiers there) for every place whose soldiers are pooled."""
+    men = {}
+    for name, kinds in WORKS.items():
+        n = sum(r[0].startswith(PLUGIN) for kind, rows in kinds.items() if kind in POOLED for r in rows)
+        if n:
+            men[INDEX[name]] = n
+    return sorted(men.items())
+
+
+def pool_main() -> str:
+    """Every few seconds: pick the places near the player, within a fixed number of soldiers, and let the works
+    scripts spawn or clear each place. Far places are cleared, so only a few dozen are ever alive."""
+    parts = list(WORK_PARTS)
+    V = ["float fD", "float fBudget", "float fHere", "ref rM"] + [f"ref r{p}" for p in parts]
+    L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
+    sites = pool_sites()
+    L += ["if player.GetInWorldspace WastelandNV == 1",        # indoors the last choice stands
+          f"  set fBudget to {SOLDIER_CAP}"]
+    for i, n in sites:
+        near = f'AuxVarGetFlt "*_MF_Near{i}" 0 player'
+        L += [f"  ; {REGIONS[i]['name']} ({n})", f'  set fHere to {near}', f'  AuxVarSetFlt "*_MF_Near{i}" 0 0 player',
+              f'  set rM to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
+              "  set fD to player.GetDistance rM",
+              f"  if fD > 1 && fD < {POOL_RADIUS} + fHere * {POOL_HOLD} && fBudget >= {n}",
+              f"    set fBudget to fBudget - {n}", f'    AuxVarSetFlt "*_MF_Near{i}" 1 0 player', "  endif"]
+    L += ["endif", *(f"call r{p}" for p in parts)]
+    return function(V, L)
 
 
 def work_groups() -> list:
@@ -1487,6 +1519,8 @@ def works_script(group: int) -> str:
         ordered = ("" if kind == "Gn" else f' && AuxVarGetFlt "_MF_Lcl" 0 player < {DEPOT_GROUPS[kind]}' if kind in DEPOT_GROUPS
                    else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1')
         owner = LEGION if kind == "Lg" else NCR
+        if kind in POOLED:       # generic soldiers only exist while the player is near and the pool has room
+            ordered += f' && AuxVarGetFlt "*_MF_Near{i}" 0 player == 1'
         L += ["set fWant to 0",
               *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {owner}{ordered}',
                     [f"set fWant to {WORKS_VERSION}"]),
@@ -1640,6 +1674,8 @@ SCRIPTS = {
     "plugins/scripts/ln_mf_ui.txt": loader("ui", ["war_report", "war_phase"], [
         "SetOnKeyDownEventHandler r0 1 68",          # 68 = F10
         "SetOnKeyDownEventHandler r1 1 87"]),        # 87 = F11
+    "plugins/scripts/ln_mf_pool.txt": loader("pool", ["pool_main", *WORK_PARTS], [f"SetGameMainLoopCallback r0 1 {POOL_EVERY} 1"]),
+    "user_defined_functions/mf/pool_main.txt": pool_main,
     "user_defined_functions/mf/war_tick.txt": war_main,
     "user_defined_functions/mf/war_report.txt": report,
     "user_defined_functions/mf/war_phase.txt": force_phase,

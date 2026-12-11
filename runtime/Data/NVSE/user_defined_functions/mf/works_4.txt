@@ -10,7 +10,7 @@ ref rProp
 
 begin function {}
 set fWant to 0
-if AuxVarGetFlt "_MF_O3" 0 player == 1
+if AuxVarGetFlt "_MF_O3" 0 player == 1 && AuxVarGetFlt "*_MF_Near3" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work3Gn" 0 player != fWant

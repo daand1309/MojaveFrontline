@@ -488,3 +488,16 @@ class TestDepotWagons(unittest.TestCase):
         text = "".join(g.works_script(n) for n in range(len(g.WORK_PARTS)))
         for kind, limit in g.DEPOT_GROUPS.items():
             self.assertIn(f'_MF_O{mc}" 0 player == {g.NCR} && AuxVarGetFlt "_MF_Lcl" 0 player < {limit}', text)
+
+
+class TestSoldierPool(unittest.TestCase):
+    def test_pool_is_capped_and_only_generic_soldiers_are_pooled(self) -> None:
+        sites = g.pool_sites()
+        self.assertGreater(sum(n for _, n in sites), g.SOLDIER_CAP)          # the cap really bites
+        self.assertLessEqual(max(n for _, n in sites), g.SOLDIER_CAP)         # and every place can fit alone
+        text = g.pool_main()
+        self.assertEqual(text.count("fBudget - "), len(sites))
+        works = "".join(g.works_script(n) for n in range(len(g.WORK_PARTS)))
+        pooled = sum(len(r) > 0 for k in g.WORKS.values() for kind, r in k.items() if kind in g.POOLED)
+        self.assertEqual(works.count('"*_MF_Near'), pooled)                # each pooled group is gated
+        self.assertNotIn("Officer", text)                                  # named officers are never pooled

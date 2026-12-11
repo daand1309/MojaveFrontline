@@ -54,7 +54,7 @@ if AuxVarGetFlt "_MF_Work30Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work30Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O30" 0 player == 2 && AuxVarGetFlt "_MF_Lg30" 0 player == 1
+if AuxVarGetFlt "_MF_O30" 0 player == 2 && AuxVarGetFlt "_MF_Lg30" 0 player == 1 && AuxVarGetFlt "*_MF_Near30" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work30Lg" 0 player != fWant
@@ -125,7 +125,7 @@ if AuxVarGetFlt "_MF_Work31Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work31Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O31" 0 player == 2 && AuxVarGetFlt "_MF_Lg31" 0 player == 1
+if AuxVarGetFlt "_MF_O31" 0 player == 2 && AuxVarGetFlt "_MF_Lg31" 0 player == 1 && AuxVarGetFlt "*_MF_Near31" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work31Lg" 0 player != fWant
@@ -196,7 +196,7 @@ if AuxVarGetFlt "_MF_Work32Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work32Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O32" 0 player == 2 && AuxVarGetFlt "_MF_Lg32" 0 player == 1
+if AuxVarGetFlt "_MF_O32" 0 player == 2 && AuxVarGetFlt "_MF_Lg32" 0 player == 1 && AuxVarGetFlt "*_MF_Near32" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work32Lg" 0 player != fWant

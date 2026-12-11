@@ -28,7 +28,7 @@ def translate(source: str) -> str:
         line = raw.split(";")[0].strip() if '"' not in raw else raw.strip()
         if not line or line.startswith((";", "begin function")) or line == "end":
             continue
-        line = re.sub(r"player\.GetDistance \w+", "9999", re.sub(r"\b\w+\.GetDead\b", "0", line))
+        line = re.sub(r"player\.GetInWorldspace \w+", "1", re.sub(r"player\.GetDistance \w+", "9999", re.sub(r"\b\w+\.GetDead\b", "0", line)))
         word = line.split()[0]
         if word in ("float", "int", "ref"):
             out.append(f"v[{line.split()[1]!r}] = 0")

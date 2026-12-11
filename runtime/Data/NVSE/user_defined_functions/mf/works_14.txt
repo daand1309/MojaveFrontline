@@ -200,7 +200,7 @@ if AuxVarGetFlt "_MF_Work24Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work24Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O24" 0 player == 1
+if AuxVarGetFlt "_MF_O24" 0 player == 1 && AuxVarGetFlt "*_MF_Near24" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work24Gn" 0 player != fWant

@@ -10,7 +10,7 @@ ref rProp
 
 begin function {}
 set fWant to 0
-if AuxVarGetFlt "_MF_O5" 0 player == 1 && AuxVarGetFlt "_MF_Lcl" 0 player < 8
+if AuxVarGetFlt "_MF_O5" 0 player == 1 && AuxVarGetFlt "_MF_Lcl" 0 player < 8 && AuxVarGetFlt "*_MF_Near5" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work5Lc2" 0 player != fWant
@@ -88,7 +88,7 @@ if AuxVarGetFlt "_MF_Work5Lc2" 0 player != fWant
   AuxVarSetFlt "_MF_Work5Lc2" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O5" 0 player == 1 && AuxVarGetFlt "_MF_Lcl" 0 player < 4
+if AuxVarGetFlt "_MF_O5" 0 player == 1 && AuxVarGetFlt "_MF_Lcl" 0 player < 4 && AuxVarGetFlt "*_MF_Near5" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work5Lc3" 0 player != fWant
@@ -356,7 +356,7 @@ if AuxVarGetFlt "_MF_Work10Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work10Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O10" 0 player == 1
+if AuxVarGetFlt "_MF_O10" 0 player == 1 && AuxVarGetFlt "*_MF_Near10" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work10Gn" 0 player != fWant

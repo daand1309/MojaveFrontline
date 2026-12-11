@@ -54,7 +54,7 @@ if AuxVarGetFlt "_MF_Work21Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work21Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O21" 0 player == 1
+if AuxVarGetFlt "_MF_O21" 0 player == 1 && AuxVarGetFlt "*_MF_Near21" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work21Gn" 0 player != fWant
@@ -288,7 +288,7 @@ if AuxVarGetFlt "_MF_Work22Wp" 0 player != fWant
   AuxVarSetFlt "_MF_Work22Wp" fWant 0 player
 endif
 set fWant to 0
-if AuxVarGetFlt "_MF_O22" 0 player == 1
+if AuxVarGetFlt "_MF_O22" 0 player == 1 && AuxVarGetFlt "*_MF_Near22" 0 player == 1
   set fWant to 2
 endif
 if AuxVarGetFlt "_MF_Work22Gn" 0 player != fWant
