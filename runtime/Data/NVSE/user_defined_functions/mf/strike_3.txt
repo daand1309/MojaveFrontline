@@ -138,6 +138,13 @@ if o15 == 1 && fP > 0 && fChance > 0
     endif
   endif
 endif
+if o15 != 0
+  set fG to AuxVarGetFlt "_MF_Cd15" 0 player + 10
+  if fG > 100
+    set fG to 100
+  endif
+  AuxVarSetFlt "_MF_Cd15" fG 0 player
+endif
 if o15 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G15" 0 player
   set fHit to 3 + GetRandomPercent / 34
@@ -342,6 +349,32 @@ if o18 == 1 && fP > 0 && fChance > 0
       endif
     endif
   endif
+endif
+if o18 == 1 && GetRandomPercent < fChance * 1
+  set fG to AuxVarGetFlt "_MF_G18" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 12
+    set fHit to fG - 12
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G18" (fG - fHit) 0 player
+  set fFall to fFall + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Black Mountain mutants raid HELIOS One%r" fTick
+endif
+if o18 == 2 && GetRandomPercent < fChance * 1
+  set fG to AuxVarGetFlt "_MF_G18" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G18" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Black Mountain mutants raid HELIOS One%r" fTick
 endif
 if o18 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G18" 0 player

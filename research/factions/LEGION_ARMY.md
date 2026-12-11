@@ -11,7 +11,7 @@ the decani are mod design.
 | Main host at The Fort and the Legate's Camp | 200 | waits to attack the Dam |
 | Mojave detachment in the field | 64 | the war |
 | Reserve across the river | 900 (+12 a day, at most 1200) | feeds the gate |
-| Recruits massed at The Fort | 0, up to 160 | raiding parties and replacements; 150 make a wave |
+| Recruits massed at The Fort | 0, up to 160 | raiding parties and replacements; 100 make a wave |
 | **Total** | **1164** | |
 
 F10 and the dashboard show these as the war runs: men at home, waiting, recruits and fallen.

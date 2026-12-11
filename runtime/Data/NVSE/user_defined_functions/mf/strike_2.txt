@@ -329,6 +329,13 @@ if o12 == 1 && fP8 > 0 && GetRandomPercent < fChance * 1
   set fFall to fFall + fHit
   WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends harass Aerotech Office Park%r" fTick
 endif
+if o12 != 0
+  set fG to AuxVarGetFlt "_MF_Cd12" 0 player + 10
+  if fG > 100
+    set fG to 100
+  endif
+  AuxVarSetFlt "_MF_Cd12" fG 0 player
+endif
 if o12 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G12" 0 player
   set fHit to 3 + GetRandomPercent / 34
@@ -409,6 +416,13 @@ if o13 == 1 && fP8 > 0 && GetRandomPercent < fChance * 1
   AuxVarSetFlt "_MF_G13" (fG - fHit) 0 player
   set fFall to fFall + fHit
   WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends harass Camp Golf%r" fTick
+endif
+if o13 != 0
+  set fG to AuxVarGetFlt "_MF_Cd13" 0 player + 10
+  if fG > 100
+    set fG to 100
+  endif
+  AuxVarSetFlt "_MF_Cd13" fG 0 player
 endif
 if o13 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G13" 0 player

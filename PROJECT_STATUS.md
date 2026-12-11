@@ -27,5 +27,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - Soldiers live offscreen: how many of a place's men appear equals its war garrison share (`_MF_G`), so raids, assaults and captures kill them while you are away; soldiers killed while a place is loaded are taken off its garrison when it is cleared. Which individuals die is by order, not tracked per person. Named officers stay persistent and are killed offscreen by the hunters. Headless text-tested only.
 
+- Minor factions in the war: Khans, Powder Gangers, Fiends attack; Boomers shell, Black Mountain raids, Followers mend; the rest defend only (see TEST_RESULTS.md). Headless only.
+
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

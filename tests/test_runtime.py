@@ -436,7 +436,8 @@ class TestSiteState(unittest.TestCase):
         taken = [i for i in places if game.aux.get(f"_MF_Hc{i}", 0) > 0]
         self.assertTrue(taken)
         for i in places:
-            self.assertEqual(game.aux[f"_MF_Cd{i}"] < 100, i in taken)
+            if game.aux[f"_MF_Cd{i}"] < 100:
+                self.assertIn(i, taken)       # only a capture scars; the Followers' relief can mend it again
             self.assertGreaterEqual(game.aux[f"_MF_Dv{i}"], g.SITES[g.REGIONS[i]["name"]][1])
 
     def test_site_setup_never_overwrites_a_running_campaign(self) -> None:

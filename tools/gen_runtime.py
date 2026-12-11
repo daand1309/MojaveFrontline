@@ -42,8 +42,8 @@ FREE = [f for f in ATTACKERS if f not in CHAIN]      # these pick on neighbours 
 STRIKE = 1             # a hit-and-run on an NCR place next to Legion ground; twice as often on the road
 INFILTRATE = 25        # percent of each attack chance Vulpes's frumentarii take against the road, while Vulpes lives
 VULPES = ["131F77", "1300E2", "122B99"]
-WAVE = 2.5             # the Legion only assaults to take ground with this many times the defence
-WAVE_MEN = 150         # ...and only once this many recruits have massed
+WAVE = 2.0             # the Legion only assaults to take ground with this many times the defence
+WAVE_MEN = 100         # ...and only once this many recruits have massed
 RUNNER = 2             # extra ticks per link: the Legion shuns radios, so every order goes on foot
 RUNNER_CAUGHT = 12     # percent of messages whose runner never arrives and has to be replaced
 TECH = 0.85            # Legion arms against the NCR's, in every fight
@@ -57,6 +57,12 @@ TERROR_CAPTIVES = 2    # recruits the Legion drags off from it
 HARASS = {8: ["Camp McCarran", "Aerotech Office Park", "NCR Sharecropper Farms", "Crimson Caravan Company", "Camp Golf"],
           4: ["Ranger Station Foxtrot", "Bitter Springs", "Ranger Station Bravo"],
           7: ["Sloan", "Primm", "Mojave Outpost"]}
+# Minor factions that fight as themselves without a field army (no leader record is verified for Utobitha, so it cannot
+# be a full attacker): they bleed whichever army holds a place next to their home. name, places, odds (x phase chance).
+GUARDS = {5: ("the Boomers shell", ["Crimson Caravan Company"], 2),
+          13: ("Black Mountain mutants raid", ["HELIOS One"], 1)}
+RELIEF = {10: "Follower's Outpost"}     # the Followers mend the condition of every place next to their outpost
+RELIEF_GAIN = 10
 HARASS_ODDS = 1        # times the phase's attack chance, per place per war tick
 RANGER_ODDS = 2        # the same, for each Legion post outside the main host
 GANG_ASSAULT = 30      # percent of a gang's chances to storm an NCR post that it actually takes
@@ -590,6 +596,14 @@ def covert(i: int) -> list[str]:
         if name in places:
             L += when(f"o{i} == {NCR} && fP{gang} > 0 && GetRandomPercent < fChance * {HARASS_ODDS}",
                       strike(raid_floor(i), "fFall", f"{FACTIONS[gang][0]} harass"))
+    for _guard, (text, places, odds) in GUARDS.items():
+        if name in places:
+            for army, fallen in ((NCR, "fFall"), (LEGION, "fLoss")):
+                L += when(f"o{i} == {army} && GetRandomPercent < fChance * {odds}", strike(raid_floor(i) if army == NCR else 4, fallen, text))
+    for _helper, home in RELIEF.items():
+        if i in REGIONS[INDEX[home]]["near"]:
+            L += when(f"o{i} != 0", [f'set fG to AuxVarGetFlt "_MF_Cd{i}" 0 player + {RELIEF_GAIN}',
+                                     *when("fG > 100", ["set fG to 100"]), put(f"_MF_Cd{i}", "fG")])
     if name not in MAIN_HOST:
         L += when(f"o{i} == {LEGION} && fP{NCR} > 0 && GetRandomPercent < fChance * {RANGER_ODDS}",
                   strike(4, "fLoss", "NCR rangers hit"))

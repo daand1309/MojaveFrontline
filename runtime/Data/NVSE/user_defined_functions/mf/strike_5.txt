@@ -245,6 +245,32 @@ if o26 == 1 && fP8 > 0 && GetRandomPercent < fChance * 1
   set fFall to fFall + fHit
   WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends harass Crimson Caravan Company%r" fTick
 endif
+if o26 == 1 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G26" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 12
+    set fHit to fG - 12
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G26" (fG - fHit) 0 player
+  set fFall to fFall + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: the Boomers shell Crimson Caravan Company%r" fTick
+endif
+if o26 == 2 && GetRandomPercent < fChance * 2
+  set fG to AuxVarGetFlt "_MF_G26" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 4
+    set fHit to fG - 4
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G26" (fG - fHit) 0 player
+  set fLoss to fLoss + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: the Boomers shell Crimson Caravan Company%r" fTick
+endif
 if o26 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G26" 0 player
   set fHit to 3 + GetRandomPercent / 34

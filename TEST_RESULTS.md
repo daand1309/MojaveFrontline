@@ -203,3 +203,13 @@ NCR morale 20.8 -> 28.6 (no longer pinned at the floor), Legion men left 1,192 -
 30 seeds x 270 days: NCR 18.9 places (14-22), Legion 8.0 (7-11), owner changes 64, NCR supplies 2.6 and morale 21.7, Legion
 supplies 47 and morale 35. Both armies are strained by day 270, which fits an overstretched NCR and a hard-pressed Legion, but the
 NCR is again near the supply floor late on. Not run: the earlier 50-seed Python sim (sim/engine.py) after the income change beyond the unit tests.
+
+### Five campaigns, minor factions as themselves (generated scripts, headless, 180 days each; not the game)
+Who acts: Khans, Powder Gangers and Fiends field attackers (each took 1-22 places per campaign). New this change, no field army:
+the Boomers shell NCR/Legion ground beside Nellis (8-36 hits), Black Mountain mutants raid HELIOS One (14-66 before tuning, 14-31 after
+cutting to one place), the Followers mend condition of places next to their outpost. House, Brotherhood, Remnants and Bright only
+defend (and cannot be wiped out); Utobitha could not be a full attacker because no leader record was found in the ESM.
+Tuning after each campaign: seed 1 showed Black Mountain over-active -> one target place; seeds 2-3 showed the Legion taking only
+2-3 places with 1,050 men idle -> wave ratio 2.5 -> 2.0 and wave size 150 -> 100 (Legion then took 3-5 and spent its supplies);
+seeds 4-5 needed no change. 50 seeds after: NCR 19.2 places (14-24), Legion 8.7 (7-11), owner changes 38, NCR morale 26.6,
+Legion men left 818 and morale 49.8. The NCR still hits zero supplies in some seeds.
