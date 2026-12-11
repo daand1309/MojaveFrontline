@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
-from army_group import NEW_OFFICERS, PLUGIN                                             # noqa: E402
+from army_group import LEGION_DECANI, NEW_OFFICERS, PLUGIN                              # noqa: E402
 from atlas import DEFAULT_GAME                                                          # noqa: E402
 from esm import records, text                                                           # noqa: E402
 from forts import (OFFICER_TENT, OUT, Ground, fit, keep_clear, part, person,            # noqa: E402
@@ -126,6 +126,22 @@ def build() -> dict:
             out["rings"][site] = {"route": route, "who": rank("Lieutenant")}
         out["props"][site] = rows
         print(site, len(rows), "pieces and men", flush=True)
+    out["legion"] = {}
+    for n, (name, site) in enumerate(LEGION_DECANI):
+        centre, items = scene(site)
+        near = mesh[(np.abs(mesh[:, :2] - centre[:2]) < 1800).all(1)] - centre
+        if not len(near):
+            print("no walking mesh, left out:", site)
+            continue
+        near = near[np.abs(near[:, 2] - np.median(near[:, 2])) <= 200]
+        spot = near[np.argmin(np.linalg.norm(near[:, :2] - (0, -400), axis=1))]
+        form = f"{PLUGIN}:{0xC10 + n:06X}"
+        shapes[form] = FIGURE
+        found = fit(Ground(items), centre, shapes, (int(spot[0]), int(spot[1])), person(form, 180), int(spot[2]),
+                    None, keep_clear(centre, items, []))
+        if found:
+            out["legion"][site] = [[form, int(found[0]), int(found[1]), int(round(found[2] - centre[2] + 4)), 180]]
+            print(site, name, flush=True)
     return out
 
 

@@ -4,10 +4,67 @@ float fChance
 float fPick
 float fMor
 ref rOff
+ref rVic
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set rOff to GetFormFromMod "FalloutNV.esm" "1300A9"
+set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone14" 0 player && AuxVarGetFlt "_MF_Slain_Work32Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work32Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone14" 0 player && AuxVarGetFlt "_MF_Slain_Work31Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work31Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone15" 0 player && AuxVarGetFlt "_MF_Slain_Work32Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work32Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone15" 0 player && AuxVarGetFlt "_MF_Slain_Work31Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work31Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone16" 0 player && AuxVarGetFlt "_MF_Slain_Work29Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work29Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone16" 0 player && AuxVarGetFlt "_MF_Slain_Work30Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work30Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone17" 0 player && AuxVarGetFlt "_MF_Slain_Work29Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work29Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
+set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+if rVic
+  if rVic.GetDead && fTick >= AuxVarGetFlt "_MF_Gone17" 0 player && AuxVarGetFlt "_MF_Slain_Work30Lg_0" 0 player == 1
+    AuxVarSetFlt "_MF_Slain_Work30Lg_0" 0 0 player
+    rVic.Resurrect
+  endif
+endif
 if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player != 2
   if GetDeadCount rOff == 0
     if fTick >= AuxVarGetFlt "_MF_Hunt10" 0 player
@@ -16,6 +73,20 @@ if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player !=
         set fPick to GetRandomPercent
         if fPick >= 0 && fPick < 25 && fTick >= AuxVarGetFlt "_MF_Gone14" 0 player
           AuxVarSetFlt "_MF_Gone14" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work32Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work31Lg_0" 1 0 player
+            endif
+          endif
           set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
@@ -28,6 +99,20 @@ if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player !=
         endif
         if fPick >= 25 && fPick < 50 && fTick >= AuxVarGetFlt "_MF_Gone15" 0 player
           AuxVarSetFlt "_MF_Gone15" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work32Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work31Lg_0" 1 0 player
+            endif
+          endif
           set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
@@ -40,6 +125,20 @@ if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player !=
         endif
         if fPick >= 50 && fPick < 75 && fTick >= AuxVarGetFlt "_MF_Gone16" 0 player
           AuxVarSetFlt "_MF_Gone16" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work29Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work30Lg_0" 1 0 player
+            endif
+          endif
           set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
@@ -52,6 +151,20 @@ if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player !=
         endif
         if fPick >= 75 && fPick < 100 && fTick >= AuxVarGetFlt "_MF_Gone17" 0 player
           AuxVarSetFlt "_MF_Gone17" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work29Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work30Lg_0" 1 0 player
+            endif
+          endif
           set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
@@ -65,64 +178,6 @@ if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player !=
       endif
       if fChance >= 4 && fChance < 7
         AuxVarSetFlt "_MF_Hunt10" (fTick + 16) 0 player
-        WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team does not come back%r" fTick
-      endif
-    endif
-    if fTick >= AuxVarGetFlt "_MF_Hunt11" 0 player
-      set fChance to GetRandomPercent
-      if fChance < 4
-        set fPick to GetRandomPercent
-        if fPick >= 0 && fPick < 25 && fTick >= AuxVarGetFlt "_MF_Gone14" 0 player
-          AuxVarSetFlt "_MF_Gone14" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor2" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Aurelius of Phoenix%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Aurelius of Phoenix"
-          endif
-        endif
-        if fPick >= 25 && fPick < 50 && fTick >= AuxVarGetFlt "_MF_Gone15" 0 player
-          AuxVarSetFlt "_MF_Gone15" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor2" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Decanus Severus%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Decanus Severus"
-          endif
-        endif
-        if fPick >= 50 && fPick < 75 && fTick >= AuxVarGetFlt "_MF_Gone16" 0 player
-          AuxVarSetFlt "_MF_Gone16" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor2" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Dead Sea%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Dead Sea"
-          endif
-        endif
-        if fPick >= 75 && fPick < 100 && fTick >= AuxVarGetFlt "_MF_Gone17" 0 player
-          AuxVarSetFlt "_MF_Gone17" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor2" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of the Nelson decanus%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of the Nelson decanus"
-          endif
-        endif
-      endif
-      if fChance >= 4 && fChance < 7
-        AuxVarSetFlt "_MF_Hunt11" (fTick + 16) 0 player
         WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team does not come back%r" fTick
       endif
     endif

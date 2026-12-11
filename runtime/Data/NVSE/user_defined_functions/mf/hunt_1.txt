@@ -4,366 +4,125 @@ float fChance
 float fPick
 float fMor
 ref rOff
+ref rVic
 
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
-set rOff to GetFormFromMod "FalloutNV.esm" "121FEF"
+set rOff to GetFormFromMod "FalloutNV.esm" "1300A9"
 if AuxVarGetFlt "_MF_Phase" 0 player > 0 && AuxVarGetFlt "_MF_Raids" 0 player != 2
   if GetDeadCount rOff == 0
-    if fTick >= AuxVarGetFlt "_MF_Hunt20" 0 player
+    if fTick >= AuxVarGetFlt "_MF_Hunt11" 0 player
       set fChance to GetRandomPercent
       if fChance < 4
         set fPick to GetRandomPercent
-        if fPick >= 0 && fPick < 7 && fTick >= AuxVarGetFlt "_MF_Gone0" 0 player
-          AuxVarSetFlt "_MF_Gone0" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
+        if fPick >= 0 && fPick < 25 && fTick >= AuxVarGetFlt "_MF_Gone14" 0 player
+          AuxVarSetFlt "_MF_Gone14" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work32Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work31Lg_0" 1 0 player
+            endif
+          endif
+          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
           endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Moore%r" fTick
+          AuxVarSetFlt "_MF_Mor2" fMor 0 player
+          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Aurelius of Phoenix%r" fTick
           if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Moore"
+            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Aurelius of Phoenix"
           endif
         endif
-        if fPick >= 7 && fPick < 14 && fTick >= AuxVarGetFlt "_MF_Gone1" 0 player
-          AuxVarSetFlt "_MF_Gone1" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
+        if fPick >= 25 && fPick < 50 && fTick >= AuxVarGetFlt "_MF_Gone15" 0 player
+          AuxVarSetFlt "_MF_Gone15" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work32Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work32Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work31Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work31Lg_0" 1 0 player
+            endif
+          endif
+          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
           endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Finch%r" fTick
+          AuxVarSetFlt "_MF_Mor2" fMor 0 player
+          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Decanus Severus%r" fTick
           if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Finch"
+            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Decanus Severus"
           endif
         endif
-        if fPick >= 14 && fPick < 21 && fTick >= AuxVarGetFlt "_MF_Gone2" 0 player
-          AuxVarSetFlt "_MF_Gone2" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
+        if fPick >= 50 && fPick < 75 && fTick >= AuxVarGetFlt "_MF_Gone16" 0 player
+          AuxVarSetFlt "_MF_Gone16" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work29Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work30Lg_0" 1 0 player
+            endif
+          endif
+          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
           endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Gorman%r" fTick
+          AuxVarSetFlt "_MF_Mor2" fMor 0 player
+          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of Dead Sea%r" fTick
           if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Gorman"
+            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of Dead Sea"
           endif
         endif
-        if fPick >= 21 && fPick < 28 && fTick >= AuxVarGetFlt "_MF_Gone3" 0 player
-          AuxVarSetFlt "_MF_Gone3" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
+        if fPick >= 75 && fPick < 100 && fTick >= AuxVarGetFlt "_MF_Gone17" 0 player
+          AuxVarSetFlt "_MF_Gone17" (fTick + 12) 0 player
+          set rVic to AuxVarGetRef "_MF_Work29Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work29Lg_0" 1 0 player
+            endif
+          endif
+          set rVic to AuxVarGetRef "_MF_Work30Lg_0" 0 player
+          if rVic
+            if rVic.GetDead == 0 && player.GetDistance rVic > 5000
+              rVic.Kill
+              AuxVarSetFlt "_MF_Slain_Work30Lg_0" 1 0 player
+            endif
+          endif
+          set fMor to AuxVarGetFlt "_MF_Mor2" 0 player - 3
           if fMor < 20
             set fMor to 20
           endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Gilles%r" fTick
+          AuxVarSetFlt "_MF_Mor2" fMor 0 player
+          WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team kills an officer on the staff of the Nelson decanus%r" fTick
           if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Gilles"
-          endif
-        endif
-        if fPick >= 28 && fPick < 35 && fTick >= AuxVarGetFlt "_MF_Gone4" 0 player
-          AuxVarSetFlt "_MF_Gone4" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Hsu%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Hsu"
-          endif
-        endif
-        if fPick >= 35 && fPick < 42 && fTick >= AuxVarGetFlt "_MF_Gone5" 0 player
-          AuxVarSetFlt "_MF_Gone5" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Abbott%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Abbott"
-          endif
-        endif
-        if fPick >= 42 && fPick < 50 && fTick >= AuxVarGetFlt "_MF_Gone6" 0 player
-          AuxVarSetFlt "_MF_Gone6" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Heffernan%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Heffernan"
-          endif
-        endif
-        if fPick >= 50 && fPick < 57 && fTick >= AuxVarGetFlt "_MF_Gone7" 0 player
-          AuxVarSetFlt "_MF_Gone7" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Everett%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Everett"
-          endif
-        endif
-        if fPick >= 57 && fPick < 64 && fTick >= AuxVarGetFlt "_MF_Gone8" 0 player
-          AuxVarSetFlt "_MF_Gone8" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Acosta%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Acosta"
-          endif
-        endif
-        if fPick >= 64 && fPick < 71 && fTick >= AuxVarGetFlt "_MF_Gone9" 0 player
-          AuxVarSetFlt "_MF_Gone9" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Berryman%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Berryman"
-          endif
-        endif
-        if fPick >= 71 && fPick < 78 && fTick >= AuxVarGetFlt "_MF_Gone10" 0 player
-          AuxVarSetFlt "_MF_Gone10" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Caffrey%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Caffrey"
-          endif
-        endif
-        if fPick >= 78 && fPick < 85 && fTick >= AuxVarGetFlt "_MF_Gone11" 0 player
-          AuxVarSetFlt "_MF_Gone11" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Gatlin%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Gatlin"
-          endif
-        endif
-        if fPick >= 85 && fPick < 92 && fTick >= AuxVarGetFlt "_MF_Gone12" 0 player
-          AuxVarSetFlt "_MF_Gone12" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Conley%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Conley"
-          endif
-        endif
-        if fPick >= 92 && fPick < 100 && fTick >= AuxVarGetFlt "_MF_Gone13" 0 player
-          AuxVarSetFlt "_MF_Gone13" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Devlin%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Devlin"
+            MessageExAlt 6 "An ncr ranger team kills an officer on the staff of the Nelson decanus"
           endif
         endif
       endif
       if fChance >= 4 && fChance < 7
-        AuxVarSetFlt "_MF_Hunt20" (fTick + 16) 0 player
-        WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii does not come back%r" fTick
-      endif
-    endif
-    if fTick >= AuxVarGetFlt "_MF_Hunt21" 0 player
-      set fChance to GetRandomPercent
-      if fChance < 4
-        set fPick to GetRandomPercent
-        if fPick >= 0 && fPick < 7 && fTick >= AuxVarGetFlt "_MF_Gone0" 0 player
-          AuxVarSetFlt "_MF_Gone0" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Moore%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Moore"
-          endif
-        endif
-        if fPick >= 7 && fPick < 14 && fTick >= AuxVarGetFlt "_MF_Gone1" 0 player
-          AuxVarSetFlt "_MF_Gone1" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Finch%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Finch"
-          endif
-        endif
-        if fPick >= 14 && fPick < 21 && fTick >= AuxVarGetFlt "_MF_Gone2" 0 player
-          AuxVarSetFlt "_MF_Gone2" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Gorman%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Gorman"
-          endif
-        endif
-        if fPick >= 21 && fPick < 28 && fTick >= AuxVarGetFlt "_MF_Gone3" 0 player
-          AuxVarSetFlt "_MF_Gone3" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Gilles%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Gilles"
-          endif
-        endif
-        if fPick >= 28 && fPick < 35 && fTick >= AuxVarGetFlt "_MF_Gone4" 0 player
-          AuxVarSetFlt "_MF_Gone4" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Hsu%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Hsu"
-          endif
-        endif
-        if fPick >= 35 && fPick < 42 && fTick >= AuxVarGetFlt "_MF_Gone5" 0 player
-          AuxVarSetFlt "_MF_Gone5" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Abbott%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Abbott"
-          endif
-        endif
-        if fPick >= 42 && fPick < 50 && fTick >= AuxVarGetFlt "_MF_Gone6" 0 player
-          AuxVarSetFlt "_MF_Gone6" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Heffernan%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Heffernan"
-          endif
-        endif
-        if fPick >= 50 && fPick < 57 && fTick >= AuxVarGetFlt "_MF_Gone7" 0 player
-          AuxVarSetFlt "_MF_Gone7" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Everett%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Everett"
-          endif
-        endif
-        if fPick >= 57 && fPick < 64 && fTick >= AuxVarGetFlt "_MF_Gone8" 0 player
-          AuxVarSetFlt "_MF_Gone8" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Acosta%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Acosta"
-          endif
-        endif
-        if fPick >= 64 && fPick < 71 && fTick >= AuxVarGetFlt "_MF_Gone9" 0 player
-          AuxVarSetFlt "_MF_Gone9" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Berryman%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Berryman"
-          endif
-        endif
-        if fPick >= 71 && fPick < 78 && fTick >= AuxVarGetFlt "_MF_Gone10" 0 player
-          AuxVarSetFlt "_MF_Gone10" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Caffrey%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Caffrey"
-          endif
-        endif
-        if fPick >= 78 && fPick < 85 && fTick >= AuxVarGetFlt "_MF_Gone11" 0 player
-          AuxVarSetFlt "_MF_Gone11" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Colonel Gatlin%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Colonel Gatlin"
-          endif
-        endif
-        if fPick >= 85 && fPick < 92 && fTick >= AuxVarGetFlt "_MF_Gone12" 0 player
-          AuxVarSetFlt "_MF_Gone12" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Conley%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Conley"
-          endif
-        endif
-        if fPick >= 92 && fPick < 100 && fTick >= AuxVarGetFlt "_MF_Gone13" 0 player
-          AuxVarSetFlt "_MF_Gone13" (fTick + 12) 0 player
-          set fMor to AuxVarGetFlt "_MF_Mor1" 0 player - 3
-          if fMor < 20
-            set fMor to 20
-          endif
-          AuxVarSetFlt "_MF_Mor1" fMor 0 player
-          WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii kills an officer on the staff of Captain Devlin%r" fTick
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "The frumentarii kills an officer on the staff of Captain Devlin"
-          endif
-        endif
-      endif
-      if fChance >= 4 && fChance < 7
-        AuxVarSetFlt "_MF_Hunt21" (fTick + 16) 0 player
-        WriteStringToFile "mf_ops.log" 1 "tick %g: the frumentarii does not come back%r" fTick
+        AuxVarSetFlt "_MF_Hunt11" (fTick + 16) 0 player
+        WriteStringToFile "mf_ops.log" 1 "tick %g: an NCR ranger team does not come back%r" fTick
       endif
     endif
   endif

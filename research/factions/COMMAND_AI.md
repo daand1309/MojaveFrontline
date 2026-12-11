@@ -103,4 +103,6 @@ sometimes lost) and has inferior arms.
 Oliver has two NCR ranger teams, Caesar two squads of frumentarii. Each war tick a ready team may kill an officer on
 an enemy commander's staff: that command's orders are slower for 3 days and its army loses a little morale. A team
 that does not come back is replaced after 4 days. Needs a living leader, skirmishes or war, and raids not set to Off.
-A rule of the war only: no squad appears in the world, because the Legion's officers are the game's quest characters.
+When the player is more than 5000 units away, one of our own officers on that staff also dies: an NCR platoon
+lieutenant, or a Legion decanus (Cassius, Titus, Marius, Brutus). Never a character from the game itself; a test
+checks it. The same person comes back after 3 days. No hunter squad is seen yet.

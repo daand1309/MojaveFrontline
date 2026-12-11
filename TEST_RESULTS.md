@@ -167,3 +167,4 @@ Each company place: captain indoors (Mojave Outpost HQ, Forlorn Hope Command Cen
 tent, every sergeant standing guard with three troopers, lieutenants walking a ring. Spots fitted to the meshes by
 tools/garrison.py. No walking mesh found near Aerotech Office Park or Crimson Caravan Company: unchanged there.
 Officer hunters: war rules only. 73 headless tests pass.
+Added: four Legion decani at the Legion posts; hunters may kill only characters this mod added. NOT run in game.

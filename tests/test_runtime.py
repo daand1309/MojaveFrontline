@@ -338,6 +338,28 @@ class TestOfficerHunters(unittest.TestCase):
         self.assertEqual(off.play(30).said("kills an officer"), 0)
 
 
+    def test_hunters_cannot_touch_anyone_a_quest_needs(self) -> None:
+        ours = re.compile(r"_MF_(Officer\d+|Work\d+Lg_0)$")
+        killed = 0
+        for n in range(len(g.HUNT_PARTS)):
+            holds = None
+            for line in g.hunt(n).split("\n"):
+                if m := re.match(r'\s*set rVic to AuxVarGetRef "([^"]+)"', line):
+                    holds = m[1]
+                    self.assertRegex(holds, ours)           # only a ref this mod placed
+                elif act := re.match(r"\s*(\w+)\.(\w+)$", line):
+                    self.assertEqual((act[1], act[2] in ("Kill", "Resurrect")), ("rVic", True), line)
+                    killed += act[2] == "Kill"
+        self.assertGreater(killed, 0)
+        officers = dict(g.NEW_OFFICERS)
+        for commanders in g.COMMANDERS.values():
+            for who in commanders:
+                for key in g.victim(who):
+                    if m := re.match(r"_MF_Officer(\d+)", key):
+                        self.assertTrue(g.NEW_OFFICERS[int(m[1])][0].startswith("Lieutenant"), key)
+        self.assertTrue(all(g.victim(who) for who in g.COMMANDERS[g.LEGION]))
+
+
 class TestCovertWar(unittest.TestCase):
     def test_gangs_rangers_and_terror_bleed_without_taking_ground(self) -> None:
         war = Game(1).play(60)

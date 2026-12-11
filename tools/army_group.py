@@ -54,6 +54,11 @@ OFFICERS = {
     "Sergeant Andrews": "137121",
 }
 PLUGIN = "MojaveFrontlines.esp"
+# our own Legion officers, so the hunters have someone to kill that no quest needs. FormID 0xC10 + position.
+LEGION_DECANI = [("Decanus Cassius", "Cottonwood Cove"), ("Decanus Titus", "Legion Raid Camp"),
+                 ("Decanus Marius", "Nelson"), ("Decanus Brutus", "Techatticup Mine")]
+
+
 def places() -> set:
     return {r["name"] for r in json.loads((ROOT / "research/geography/regions.json").read_text()) if r["owner"] == 1}
 

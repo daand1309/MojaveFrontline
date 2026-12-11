@@ -1484,5 +1484,43 @@
     "Lieutenant Hammond"
    ]
   }
+ },
+ "legion": {
+  "Cottonwood Cove": [
+   [
+    "MojaveFrontlines.esp:000C10",
+    -112,
+    -406,
+    -1350,
+    180
+   ]
+  ],
+  "Legion Raid Camp": [
+   [
+    "MojaveFrontlines.esp:000C11",
+    110,
+    -431,
+    -666,
+    180
+   ]
+  ],
+  "Nelson": [
+   [
+    "MojaveFrontlines.esp:000C12",
+    -58,
+    -334,
+    -231,
+    180
+   ]
+  ],
+  "Techatticup Mine": [
+   [
+    "MojaveFrontlines.esp:000C13",
+    -27,
+    -420,
+    -541,
+    180
+   ]
+  ]
  }
 }

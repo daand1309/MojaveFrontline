@@ -28,6 +28,7 @@ def translate(source: str) -> str:
         line = raw.split(";")[0].strip() if '"' not in raw else raw.strip()
         if not line or line.startswith((";", "begin function")) or line == "end":
             continue
+        line = re.sub(r"player\.GetDistance \w+", "9999", re.sub(r"\b\w+\.GetDead\b", "0", line))
         word = line.split()[0]
         if word in ("float", "int", "ref"):
             out.append(f"v[{line.split()[1]!r}] = 0")
@@ -49,6 +50,10 @@ def translate(source: str) -> str:
             out.append(f"{pad}run(v[{m[1]!r}])")
         elif m := re.fullmatch(r'set (\w+) to GetFormFromMod "[^"]+" "(\w+)"', line):
             out.append(f"{pad}v[{m[1]!r}] = {m[2]!r}")
+        elif m := re.fullmatch(r"set (\w+) to AuxVarGetRef .+", line):
+            out.append(f"{pad}v[{m[1]!r}] = 0")             # no world in the headless war: nobody is placed
+        elif re.fullmatch(r"\w+\.(Kill|Resurrect)", line):
+            out.append(f"{pad}pass")
         elif m := re.fullmatch(r"set (\w+) to (.+)", line):
             out.append(f"{pad}v[{m[1]!r}] = {names_to_v(expression(m[2]))}")
         elif m := re.fullmatch(r'AuxVarSetFlt "([^"]+)" (.+) 0 player', line):

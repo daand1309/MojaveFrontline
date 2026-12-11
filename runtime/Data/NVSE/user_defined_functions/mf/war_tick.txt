@@ -96,6 +96,8 @@ ref rrings_1
 ref rrings_2
 ref rhunt_0
 ref rhunt_1
+ref rhunt_2
+ref rhunt_3
 float fMan
 float fWait
 float fPool
@@ -199,6 +201,8 @@ let rrings_1 := CompileScript "mf\rings_1.txt"
 let rrings_2 := CompileScript "mf\rings_2.txt"
 let rhunt_0 := CompileScript "mf\hunt_0.txt"
 let rhunt_1 := CompileScript "mf\hunt_1.txt"
+let rhunt_2 := CompileScript "mf\hunt_2.txt"
+let rhunt_3 := CompileScript "mf\hunt_3.txt"
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   call rofficers_0
   call rofficers_1
@@ -301,6 +305,8 @@ if fNow >= fNext
   call rstrike_10
   call rhunt_0
   call rhunt_1
+  call rhunt_2
+  call rhunt_3
   call rcmd_hq
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1

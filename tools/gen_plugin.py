@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from army_group import NEW_OFFICERS, PATROLS, PLUGIN, SOLDIERS    # noqa: E402
+from army_group import LEGION_DECANI, NEW_OFFICERS, PATROLS, PLUGIN, SOLDIERS    # noqa: E402
 from atlas import DEFAULT_GAME                 # noqa: E402
 from esm import subrecords                     # noqa: E402
 
@@ -21,6 +21,7 @@ IDLE_PACKAGE = 0x129114
 PATROL_PACKAGE = 0x17153E
 # vanilla DefaultStayAtCurrentLocation: stands where it was put, so company staff and guards do not sit about
 STAND_PACKAGE = 0x003939
+DECANUS_BASE = 0x16580D                       # VLegionaryWastelandDecanusT2: Legion gear and faction, no script
 TROOPER = 0xB00                                # one record for every guard; FormID fixed, garrison.json names it
 WALKERS = {name for team in PATROLS.values() for name in team}
 VERSION = 15                                   # record form version used by New Vegas
@@ -48,7 +49,7 @@ def routine(name: str) -> int:
     officer = name in {n for n, _ in NEW_OFFICERS}
     if name in WALKERS or officer and name.startswith("Lieutenant"):
         return PATROL_PACKAGE
-    if name == "NCR Trooper" or officer and name.startswith(("Colonel", "Captain", "Sergeant")) and name != "Captain Jinx":
+    if name.startswith("Decanus ") or name == "NCR Trooper" or officer and name.startswith(("Colonel", "Captain", "Sergeant")) and name != "Captain Jinx":
         return STAND_PACKAGE
     return IDLE_PACKAGE
 
@@ -66,7 +67,7 @@ def dress(base: list, name: str) -> list:
     return kept[:at] + [("CNTO", struct.pack("<Ii", form, 1)) for form in gear] + kept[at:]
 
 
-def base_record(esm: Path) -> list:
+def base_record(esm: Path, wanted: int = BASE) -> list:
     """The base NPC's subrecords, in file order."""
     with open(esm, "rb") as fh:
         while header := fh.read(24):
@@ -75,7 +76,7 @@ def base_record(esm: Path) -> list:
                 body, i = fh.read(size - 24), 0
                 while i < len(body):
                     rsize, flags, formid = struct.unpack_from("<III", body, i + 4)
-                    if formid == BASE:
+                    if formid == wanted:
                         data = body[i + 24:i + 24 + rsize]
                         if flags & 0x40000:      # same handling as esm.records
                             data = zlib.decompressobj(-15).decompress(data[6:])
@@ -104,12 +105,20 @@ def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
         new = {"EDID": f"{edid}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
         npcs += record("NPC_", 0x01000000 + formid,
                        b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in dress(base, name)))
+    decanus = base_record(esm, DECANUS_BASE)
+    for n, (name, _) in enumerate(LEGION_DECANI):
+        new = {"EDID": f"MFDecanus{n}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
+        own = [(t, d) for t, d in decanus if t != "PKID"]               # their routines are replaced by standing
+        at = next(i for i, (t, _) in enumerate(own) if t == "AIDT") + 1
+        own.insert(at, ("PKID", struct.pack("<I", STAND_PACKAGE)))
+        npcs += record("NPC_", 0x01000C10 + n,
+                       b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in own))
     group = b"GRUP" + struct.pack("<I4sIII", len(npcs) + 24, b"NPC_", 0, 0, 0) + npcs
     item = record("MISC", 0x01000C00,       # our name in the Mod Configuration Menu's list; never placed
                   sub("EDID", b"MFMenuEntry\0") + sub("OBND", bytes(12)) + sub("FULL", b"Mojave Frontlines\0")
                   + sub("DATA", struct.pack("<if", 0, 0.0)))
     group += b"GRUP" + struct.pack("<I4sIII", len(item) + 24, b"MISC", 0, 0, 0) + item
-    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + 3, 0xC01))
+    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + len(LEGION_DECANI) + 3, 0xC10 + len(LEGION_DECANI)))
             + sub("CNAM", b"Mojave Frontlines\0") + sub("MAST", b"FalloutNV.esm\0") + sub("DATA", bytes(8)))
     return record("TES4", 0, head) + group
 

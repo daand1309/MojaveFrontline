@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from army_group import NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
+from army_group import LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
@@ -109,6 +109,8 @@ POSTS.update(GARRISON["posts"])
 for _site, _rows in GARRISON["props"].items():
     if _rows:
         WORKS.setdefault(_site, {})["Gn"] = _rows       # the company's tent and troopers: spawned like its works
+for _site, _rows in GARRISON.get("legion", {}).items():
+    WORKS.setdefault(_site, {})["Lg"] = _rows           # our Legion decanus, there while the Legion holds it
 RINGS_PER_FILE = 6
 RING_PARTS = [f"rings_{n}" for n in range((len(GARRISON["rings"]) + RINGS_PER_FILE - 1) // RINGS_PER_FILE)]
 
@@ -716,24 +718,51 @@ OFFICER_MORALE = 3
 COMMANDERS = {f: [n for colonel, companies in ORG[f][1] for n in (colonel, *(c for c, _ in companies))
                   if n != "Captain Jinx"] for f in CHAIN}              # a friend of the author is left alone
 GONE = {n: x for x, n in enumerate(n for f in CHAIN for n in COMMANDERS[f])}
-HUNT_PARTS = [f"hunt_{n}" for n in range(len(CHAIN))]
+HUNT_PARTS = [f"hunt_{n}" for n in range(len(CHAIN) * HUNT_TEAMS)]     # one team a file: compiled size cap
+
+
+def victim(commander: str) -> list[str]:
+    """Aux keys of the people a hunter may kill for this commander. Only characters this mod added: the platoon
+    lieutenant at his first post, or our Legion decani on his ground. Never a character from the game itself."""
+    faction, places = next((f, [p for c, ps in companies if commander in (colonel, c) for p in ps])
+                           for f in CHAIN for colonel, companies in ORG[f][1]
+                           if commander in (colonel, *(c for c, _ in companies)))
+    if faction == LEGION:
+        posts = {site: i for i, (_, site) in enumerate(LEGION_DECANI)}
+        return [f"_MF_Work{INDEX[p]}Lg_0" for p in places if p in posts and p in GARRISON.get("legion", {})]
+    for place in places:
+        for n, (name, post) in enumerate(NEW_OFFICERS):
+            if post == place and name.startswith("Lieutenant"):
+                return [f"_MF_Officer{n}"]
+    return []
 
 
 def hunt(part: int) -> str:
-    faction = CHAIN[part]
+    faction, team = CHAIN[part // HUNT_TEAMS], part % HUNT_TEAMS
     foe = next(f for f in CHAIN if f != faction)
     team_name, leader = HUNTERS[faction]
     targets = COMMANDERS[foe]
     L = [f'set fTick to {aux("_MF_Tick")}', f'set rOff to GetFormFromMod "FalloutNV.esm" "{leader}"']
     teams = []
-    for team in range(HUNT_TEAMS):
+    for who in targets if team == 0 else []:        # a dead officer's post is filled again
+        mark = f"_MF_Gone{GONE[who]}"
+        for key in victim(who):              # shortcut: the same person comes back, standing in for the replacement
+            L += [f'set rVic to AuxVarGetRef "{key}" 0 player',
+                  *when("rVic", when(f"rVic.GetDead && fTick >= {aux(mark)} && {aux('_MF_Slain' + key[3:])} == 1",
+                                     [put("_MF_Slain" + key[3:], 0), "rVic.Resurrect"]))]
+    for team in (team,):
         ready = f"_MF_Hunt{faction}{team}"
         kill = ["set fPick to GetRandomPercent"]
         for k, who in enumerate(targets):
             mark = f"_MF_Gone{GONE[who]}"
             low, high = 100 * k // len(targets), 100 * (k + 1) // len(targets)
+            dies = []
+            for key in victim(who):          # only out of the player's sight; the body is found later
+                dies += [f'set rVic to AuxVarGetRef "{key}" 0 player',
+                         *when("rVic", when("rVic.GetDead == 0 && player.GetDistance rVic > 5000",
+                                            ["rVic.Kill", put("_MF_Slain" + key[3:], 1)]))]
             kill += when(f"fPick >= {low} && fPick < {high} && fTick >= {aux(mark)}",
-                         [put(mark, f"(fTick + {OFFICER_GONE})"),
+                         [put(mark, f"(fTick + {OFFICER_GONE})"), *dies,
                           f'set fMor to {aux(f"_MF_Mor{foe}")} - {OFFICER_MORALE}',
                           *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), put(f"_MF_Mor{foe}", "fMor"),
                           ops_line(f"{team_name} kills an officer on the staff of {who}"),
@@ -745,7 +774,7 @@ def hunt(part: int) -> str:
                              [put(ready, f"(fTick + {HUNT_RESPAWN})"),
                               ops_line(f"{team_name} does not come back")])])
     L += when(f'{aux("_MF_Phase")} > 0 && {aux("_MF_Raids")} != 2', when("GetDeadCount rOff == 0", teams))
-    return function(["float fTick", "float fChance", "float fPick", "float fMor", "ref rOff"], L)
+    return function(["float fTick", "float fChance", "float fPick", "float fMor", "ref rOff", "ref rVic"], L)
 
 
 def delay(faction: int, officer: str, task: str) -> list[str]:
@@ -1382,8 +1411,9 @@ def works_script(group: int) -> str:
         key = f"_MF_Work{i}{kind}"
         built = f'AuxVarGetFlt "{key}" 0 player'
         ordered = "" if kind == "Gn" else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1'
+        owner = LEGION if kind == "Lg" else NCR
         L += ["set fWant to 0",
-              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {NCR}{ordered}',
+              *when(f'AuxVarGetFlt "_MF_O{i}" 0 player == {owner}{ordered}',
                     [f"set fWant to {WORKS_VERSION}"]),
               f"if {built} != fWant"]
         for n in range(len(rows)):
