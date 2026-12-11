@@ -23,5 +23,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - Soldier pool: generic soldiers (company guards, Legion decani, depot drivers) exist only for places within 9000 units of the player (+2500 once in), at most 40 alive at once, checked every 300 frames (`pool_main`, `ln_mf_pool.txt`). Named officers are never pooled. Dead soldiers return when a place streams back in. Headless text-tested only; GetInWorldspace/GetDistance behaviour unverified in game.
 
+- F8 shows the chain of command in game: one line per command (colonel, captains, places) with the number of officers currently short. A message readout, not a graphic. Not seen in game.
+
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

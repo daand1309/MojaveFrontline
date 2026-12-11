@@ -1647,6 +1647,21 @@ def report() -> str:
     return function(variables, L, "iKey")
 
 
+def chain() -> str:
+    """F8: the chain of command as it stands, one line per command; an officer the hunters killed shows as vacant."""
+    L = [f'set fTick to {aux("_MF_Tick")}']
+    for k, (f, colonel, units) in enumerate(COMMANDS):
+        L += [f"set fVac to 0"]
+        names = [colonel] + [captain for captain, _ in units]
+        text = f"{FACTIONS[f][0]}: {colonel}"
+        for name in names:
+            if name in GONE:
+                L += when(f'fTick < {aux(f"_MF_Gone{GONE[name]}")}', ["set fVac to fVac + 1"])
+        text += " commands " + ", ".join(f"{c} ({REGIONS[INDEX[ps[0]]]['name']})" for c, ps in units)
+        L += [f'MessageExAlt 12 "{text}, officers short: %g" fVac']
+    return function(["float fTick", "float fVac"], L)
+
+
 def loader(name: str, files: list[str], register: list[str]):
     """A Script Runner file that compiles its function files; registers the first only if all compiled."""
     def build() -> str:
@@ -1671,9 +1686,11 @@ SCRIPTS = {
         'AuxVarSetFlt "*_MF_Hello" 1 0 player',
         'AuxVarSetFlt "_MF_Phase" 0 0 player',
         "SetGameMainLoopCallback r0 1 60 1"]),       # every 60 frames, gameplay only
-    "plugins/scripts/ln_mf_ui.txt": loader("ui", ["war_report", "war_phase"], [
+    "plugins/scripts/ln_mf_ui.txt": loader("ui", ["war_report", "war_phase", "war_chain"], [
         "SetOnKeyDownEventHandler r0 1 68",          # 68 = F10
-        "SetOnKeyDownEventHandler r1 1 87"]),        # 87 = F11
+        "SetOnKeyDownEventHandler r1 1 87",          # 87 = F11
+        "SetOnKeyDownEventHandler r2 1 66"]),        # 66 = F8, not bound in the vanilla game
+    "user_defined_functions/mf/war_chain.txt": chain,
     "plugins/scripts/ln_mf_pool.txt": loader("pool", ["pool_main", *WORK_PARTS], [f"SetGameMainLoopCallback r0 1 {POOL_EVERY} 1"]),
     "user_defined_functions/mf/pool_main.txt": pool_main,
     "user_defined_functions/mf/war_tick.txt": war_main,

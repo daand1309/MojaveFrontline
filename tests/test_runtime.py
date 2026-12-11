@@ -501,3 +501,14 @@ class TestSoldierPool(unittest.TestCase):
         pooled = sum(len(r) > 0 for k in g.WORKS.values() for kind, r in k.items() if kind in g.POOLED)
         self.assertEqual(works.count('"*_MF_Near'), pooled)                # each pooled group is gated
         self.assertNotIn("Officer", text)                                  # named officers are never pooled
+
+
+class TestChainOfCommand(unittest.TestCase):
+    def test_f8_lists_every_command_and_counts_vacancies(self) -> None:
+        text = g.chain()
+        self.assertEqual(text.count("MessageExAlt 12"), len(g.COMMANDS))
+        for _, colonel, units in g.COMMANDS:
+            self.assertIn(colonel, text)
+            self.assertTrue(all(c in text for c, _ in units))
+        self.assertTrue(all(len(line) < 480 for line in text.splitlines()))
+        self.assertIn("SetOnKeyDownEventHandler r2 1 66", g.SCRIPTS["plugins/scripts/ln_mf_ui.txt"]())

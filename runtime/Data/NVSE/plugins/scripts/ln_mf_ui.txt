@@ -2,15 +2,18 @@
 int iGood
 ref r0
 ref r1
+ref r2
 let r0 := CompileScript "mf\war_report.txt"
 let r1 := CompileScript "mf\war_phase.txt"
+let r2 := CompileScript "mf\war_chain.txt"
 set iGood to 0
-if r0 && r1
+if r0 && r1 && r2
   set iGood to iGood + 1
 endif
 if iGood == 1
   SetOnKeyDownEventHandler r0 1 68
   SetOnKeyDownEventHandler r1 1 87
+  SetOnKeyDownEventHandler r2 1 66
   WriteStringToFile "mf_load.log" 1 "ui loaded%r"
 else
   WriteStringToFile "mf_load.log" 1 "ui FAILED to compile%r"
