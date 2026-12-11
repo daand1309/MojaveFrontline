@@ -174,6 +174,7 @@ ref r170
 ref r171
 ref r172
 ref r173
+ref r174
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -343,11 +344,12 @@ let r165 := CompileScript "mf\works_13.txt"
 let r166 := CompileScript "mf\works_14.txt"
 let r167 := CompileScript "mf\works_15.txt"
 let r168 := CompileScript "mf\works_16.txt"
-let r169 := CompileScript "mf\recall.txt"
-let r170 := CompileScript "mf\officers_0.txt"
-let r171 := CompileScript "mf\officers_1.txt"
-let r172 := CompileScript "mf\officers_2.txt"
-let r173 := CompileScript "mf\officers_3.txt"
+let r169 := CompileScript "mf\works_17.txt"
+let r170 := CompileScript "mf\recall.txt"
+let r171 := CompileScript "mf\officers_0.txt"
+let r172 := CompileScript "mf\officers_1.txt"
+let r173 := CompileScript "mf\officers_2.txt"
+let r174 := CompileScript "mf\officers_3.txt"
 set iGood to 0
 if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19
   set iGood to iGood + 1
@@ -373,7 +375,7 @@ endif
 if r140 && r141 && r142 && r143 && r144 && r145 && r146 && r147 && r148 && r149 && r150 && r151 && r152 && r153 && r154 && r155 && r156 && r157 && r158 && r159
   set iGood to iGood + 1
 endif
-if r160 && r161 && r162 && r163 && r164 && r165 && r166 && r167 && r168 && r169 && r170 && r171 && r172 && r173
+if r160 && r161 && r162 && r163 && r164 && r165 && r166 && r167 && r168 && r169 && r170 && r171 && r172 && r173 && r174
   set iGood to iGood + 1
 endif
 if iGood == 9

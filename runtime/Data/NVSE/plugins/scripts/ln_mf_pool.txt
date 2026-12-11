@@ -18,6 +18,7 @@ ref r14
 ref r15
 ref r16
 ref r17
+ref r18
 let r0 := CompileScript "mf\pool_main.txt"
 let r1 := CompileScript "mf\works_0.txt"
 let r2 := CompileScript "mf\works_1.txt"
@@ -36,8 +37,9 @@ let r14 := CompileScript "mf\works_13.txt"
 let r15 := CompileScript "mf\works_14.txt"
 let r16 := CompileScript "mf\works_15.txt"
 let r17 := CompileScript "mf\works_16.txt"
+let r18 := CompileScript "mf\works_17.txt"
 set iGood to 0
-if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17
+if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18
   set iGood to iGood + 1
 endif
 if iGood == 1

@@ -46,12 +46,12 @@ def doors() -> dict:
     return out
 
 
-def walking_mesh() -> np.ndarray:
+def walking_mesh(worldspace: str = "WastelandNV") -> np.ndarray:
     points, world = [], None
     for kind, _, subs in records(DEFAULT_GAME / "Data/FalloutNV.esm", {"WRLD"}):
         if kind == "WRLD":
             world = text(subs, "EDID")
-        elif kind == "NAVM" and world == "WastelandNV":
+        elif kind == "NAVM" and world == worldspace:
             v = np.frombuffer(subs["NVVX"][0], "<f4").reshape(-1, 3)
             t = np.frombuffer(subs["NVTR"][0], "<u2").reshape(-1, 8)[:, :3]
             points.append(v[t].mean(1))

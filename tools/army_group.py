@@ -55,6 +55,13 @@ OFFICERS = {
 }
 PLUGIN = "MojaveFrontlines.esp"
 # our own Legion officers, so the hunters have someone to kill that no quest needs. FormID 0xC10 + position.
+# Guards for the Strip's casinos and Freeside (mod-added, generic): plugin FormID, name, vanilla base NPC, faction it joins.
+# Bases are self-contained (no template, no script); "Casino Guard" 14EFEF and a Kings Gang Member 118392.
+CASINO_GUARDS = [(0xC20, "Omerta Guard", 0x14EFEF, 0x10C6F8), (0xC21, "Chairman Guard", 0x14EFEF, 0x117508),
+                 (0xC22, "White Glove Guard", 0x14EFEF, 0x116F10), (0xC23, "Van Graff Guard", 0x14EFEF, 0x118368),
+                 (0xC24, "Kings Guard", 0x118392, 0x111484)]
+CASINO_POSTS = {"Gomorrah": 0xC20, "The Tops": 0xC21, "Ultra-Luxe": 0xC22, "Silver Rush": 0xC23,
+                "King's School of Impersonation": 0xC24, "Atomic Wrangler": 0xC24}
 LEGION_DECANI = [("Decanus Cassius", "Cottonwood Cove"), ("Decanus Titus", "Legion Raid Camp"),
                  ("Decanus Marius", "Nelson"), ("Decanus Brutus", "Techatticup Mine")]
 

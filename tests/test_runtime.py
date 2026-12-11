@@ -569,3 +569,23 @@ class TestFamilies(unittest.TestCase):
             self.assertLessEqual(game.aux[f"_MF_G{i}"], r["garrison"] + 1, r["name"])      # nobody builds an army
             self.assertLessEqual(game.aux[f"_MF_Cd{i}"], 100)
         self.assertLessEqual(game.aux[f"_MF_Sup{g.NCR}"], g.SUPPLY_CAP)
+
+
+class TestCasinoGuards(unittest.TestCase):
+    def test_every_family_place_has_guards_that_join_its_faction(self) -> None:
+        from army_group import CASINO_GUARDS, CASINO_POSTS, LEGION_DECANI
+        ids = [f for f, *_ in CASINO_GUARDS]
+        self.assertEqual(len(set(ids)), len(ids))
+        self.assertGreater(min(ids), 0xC10 + len(LEGION_DECANI) - 1)         # never reuses an earlier plugin FormID
+        for place, form in CASINO_POSTS.items():
+            self.assertIn("Cg", g.WORKS[place], place)
+            self.assertTrue(all(r[0].endswith(f"{form:06X}") for r in g.WORKS[place]["Cg"]), place)
+        self.assertIn("Cg", g.POOLED)
+
+    def test_pool_looks_at_the_strip_only_when_the_player_is_there(self) -> None:
+        text = g.pool_main()
+        for world in ("WastelandNV", "TheStripWorldNew", "FreesideWorld"):
+            self.assertIn(f"player.GetInWorldspace {world} == 1", text)
+        strip = g.INDEX["Gomorrah"]
+        block = text.split("player.GetInWorldspace TheStripWorldNew == 1")[1].split("endif\n")[0:0] or text
+        self.assertEqual(text.count(f'"*_MF_Near{strip}" 1 0 player'), 1)    # chosen in one worldspace only

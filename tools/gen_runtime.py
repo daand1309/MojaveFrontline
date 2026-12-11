@@ -17,7 +17,7 @@ from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War  
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 from sim.sites import SITES, SITE_TYPES        # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from army_group import LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
+from army_group import CASINO_POSTS, LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
 REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
@@ -147,12 +147,20 @@ for _site, _rows in GARRISON["props"].items():
         WORKS.setdefault(_site, {})["Gn"] = _rows       # the company's tent and troopers: spawned like its works
 for _site, _rows in GARRISON.get("legion", {}).items():
     WORKS.setdefault(_site, {})["Lg"] = _rows           # our Legion decanus, there while the Legion holds it
+GUARD_FORMS = CASINO_POSTS
+CASINOS_FILE = ROOT / "research/geography/casinos.json"                      # tools/casinos.py
+if CASINOS_FILE.exists():
+    for _site, _rows in json.loads(CASINOS_FILE.read_text()).items():
+        if _rows:
+            WORKS.setdefault(_site, {})["Cg"] = _rows       # the family's guards, there while it holds the place
+WORLD_OF = {"Gomorrah": "TheStripWorldNew", "The Tops": "TheStripWorldNew", "Ultra-Luxe": "TheStripWorldNew",
+            "Silver Rush": "FreesideWorld", "King's School of Impersonation": "FreesideWorld", "Atomic Wrangler": "FreesideWorld"}
 DEPOT_FILE = ROOT / "research/geography/depot.json"                          # tools/depot.py
 DEPOT_SITE = "Camp McCarran"
 DEPOT_GROUPS = {"Lc1": 13, "Lc2": 8, "Lc3": 4}      # a group of wagons shows while fewer than this many convoys are lost
 if DEPOT_FILE.exists():
     WORKS.setdefault(DEPOT_SITE, {}).update(json.loads(DEPOT_FILE.read_text()))
-POOLED = {"Gn", "Lg", *DEPOT_GROUPS}      # kinds that hold generic soldiers; named officers are never pooled
+POOLED = {"Gn", "Lg", "Cg", *DEPOT_GROUPS}      # kinds that hold generic soldiers; named officers are never pooled
 SOLDIER_CAP, POOL_RADIUS, POOL_HOLD, POOL_EVERY = 40, 9000, 2500, 300    # soldiers alive at once; units; extra reach once in; frames
 RINGS_PER_FILE = 6
 RING_PARTS = [f"rings_{n}" for n in range((len(GARRISON["rings"]) + RINGS_PER_FILE - 1) // RINGS_PER_FILE)]
@@ -180,21 +188,28 @@ def pool_sites() -> list:
 
 def pool_main() -> str:
     """Every few seconds: pick the places near the player, within a fixed number of soldiers, and let the works
-    scripts spawn or clear each place. Far places are cleared, so only a few dozen are ever alive."""
+    scripts spawn or clear each place. Far places are cleared, so only a few dozen are ever alive. The Strip and
+    Freeside are worldspaces of their own: their places count only while the player is in that worldspace, and are
+    cleared while the player is in another known one. Anywhere else (an interior) the last choice stands."""
     parts = list(WORK_PARTS)
     V = ["float fD", "float fBudget", "float fHere", "ref rM"] + [f"ref r{p}" for p in parts]
     L = [f'let r{p} := CompileScript "mf\\{p}.txt"' for p in parts]
     sites = pool_sites()
-    L += ["if player.GetInWorldspace WastelandNV == 1",        # indoors the last choice stands
-          f"  set fBudget to {SOLDIER_CAP}"]
-    for i, n in sites:
-        near = f'AuxVarGetFlt "*_MF_Near{i}" 0 player'
-        L += [f"  ; {REGIONS[i]['name']} ({n})", f'  set fHere to {near}', f'  AuxVarSetFlt "*_MF_Near{i}" 0 0 player',
-              f'  set rM to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
-              "  set fD to player.GetDistance rM",
-              f"  if fD > 1 && fD < {POOL_RADIUS} + fHere * {POOL_HOLD} && fBudget >= {n}",
-              f"    set fBudget to fBudget - {n}", f'    AuxVarSetFlt "*_MF_Near{i}" 1 0 player', "  endif"]
-    L += ["endif", *(f"call r{p}" for p in parts)]
+    worlds = ["WastelandNV", *sorted(set(WORLD_OF.values()))]
+    for world in worlds:
+        L += [f"if player.GetInWorldspace {world} == 1", f"  set fBudget to {SOLDIER_CAP}"]
+        for i, n in sites:
+            if WORLD_OF.get(REGIONS[i]["name"], "WastelandNV") != world:
+                L += [f'  AuxVarSetFlt "*_MF_Near{i}" 0 0 player']       # far away in another worldspace
+                continue
+            near = f'AuxVarGetFlt "*_MF_Near{i}" 0 player'
+            L += [f"  ; {REGIONS[i]['name']} ({n})", f'  set fHere to {near}', f'  AuxVarSetFlt "*_MF_Near{i}" 0 0 player',
+                  f'  set rM to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
+                  "  set fD to player.GetDistance rM",
+                  f"  if fD > 1 && fD < {POOL_RADIUS} + fHere * {POOL_HOLD} && fBudget >= {n}",
+                  f"    set fBudget to fBudget - {n}", f'    AuxVarSetFlt "*_MF_Near{i}" 1 0 player', "  endif"]
+        L += ["endif"]
+    L += [f"call r{p}" for p in parts]
     return function(V, L)
 
 
@@ -1610,7 +1625,7 @@ def works_script(group: int) -> str:
         built = f'AuxVarGetFlt "{key}" 0 player'
         ordered = "" if kind == "Gn" else f' && AuxVarGetFlt "_MF_Lcl" 0 player < {DEPOT_GROUPS[kind]}' if kind in DEPOT_GROUPS \
             else f' && AuxVarGetFlt "_MF_{kind}{i}" 0 player == 1'
-        owner = LEGION if kind == "Lg" else NCR
+        owner = LEGION if kind == "Lg" else REGIONS[i]["owner"] if kind == "Cg" else NCR
         pooled = kind in POOLED
         if pooled:       # generic soldiers only exist while the player is near and the pool has room
             ordered += f' && AuxVarGetFlt "*_MF_Near{i}" 0 player == 1'

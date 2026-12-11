@@ -44,16 +44,17 @@ FIGURE = np.concatenate([box(-14, -9, 0, -3, 9, 62), box(3, -9, 0, 14, 9, 62), b
                          box(-9, -9, 110, 9, 9, 128)])
 
 
-@lru_cache(maxsize=1)
-def world():
-    """(base objects, land, placed objects, people, positions by form id) of the Mojave, read once."""
+@lru_cache(maxsize=None)
+def world(worldspace: str = "WastelandNV"):
+    """(base objects, land, placed objects, people, positions by form id) of one worldspace, read once.
+    The default is the Mojave; the Strip is TheStripWorldNew and Freeside FreesideWorld."""
     esm = DEFAULT_GAME / "Data/FalloutNV.esm"
     base = {f: (text(s, "EDID"), text(s, "MODL")) for _, f, s in records(esm, KINDS)}
     land, refs, people, spots, world_name, cell = {}, [], [], {}, None, None
     for rtype, formid, subs in records(esm, {"WRLD"}):
         if rtype == "WRLD":
             world_name = text(subs, "EDID")
-        elif world_name != "WastelandNV":
+        elif world_name != worldspace:
             continue
         elif rtype == "CELL":
             cell = struct.unpack_from("<ii", subs["XCLC"][0]) if "XCLC" in subs else None
@@ -70,11 +71,12 @@ def world():
     return base, land, refs, people, spots
 
 
-def scene(name: str):
-    """(marker position, [(kind, label, triangles in world space)])."""
-    marker = next(r for r in json.loads((ROOT / "research/geography/regions.json").read_text())
-                  if r["name"] == name)["marker"]
-    base, land, refs, people, spots = world()
+def scene(name: str, marker: str | None = None, worldspace: str = "WastelandNV"):
+    """(marker position, [(kind, label, triangles in world space)]). Places added later (the Strip's casinos)
+    pass their own marker and worldspace."""
+    marker = marker or next(r for r in json.loads((ROOT / "research/geography/regions.json").read_text())
+                            if r["name"] == name)["marker"]
+    base, land, refs, people, spots = world(worldspace)
     centre = np.array(spots[marker])
 
     near = lambda p: abs(p[0] - centre[0]) < RADIUS and abs(p[1] - centre[1]) < RADIUS

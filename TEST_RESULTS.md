@@ -233,3 +233,12 @@ no family garrison ends above its base. 50 seeds x 180 days: NCR 18.7 places, Le
 meaningful shift from before. Skim and contract roughly cancel (about -75 NCR supplies a campaign net in seed 2).
 Still not done: soldiers at the casinos and Freeside (the mesh tools only read the main wasteland worldspace), quest states,
 and the numbers are unseen in game.
+
+### Casino and Freeside guards (generated, fitted to meshes; not the game)
+`tools/render3d.py`, `tools/garrison.py` now read any worldspace; `tools/casinos.py` fitted 17 mod-added guards (3 each at
+Gomorrah, The Tops, Ultra-Luxe, Silver Rush, King's School; 2 at the Atomic Wrangler) in front of each outside door, facing outward,
+in TheStripWorldNew and FreesideWorld. Plugin records 0xC20-0xC24 (Omerta, Chairman, White Glove, Van Graff, Kings guards) are copies of
+two self-contained vanilla bases (Casino Guard 14EFEF, Kings Gang Member 118392) with their faction replaced by the family's and a
+standing routine. They are pooled like the garrisons; the pool looks at a worldspace only while the player is in it.
+Lucky 38 has no guards: no usable securitron base was found. Door facing uses a "side with walkable ground" guess.
+Unverified: spawning and distance checks in those worldspaces, that the guards look right, 50-seed balance not rerun (no war change).

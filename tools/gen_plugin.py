@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from army_group import LEGION_DECANI, NEW_OFFICERS, PATROLS, PLUGIN, SOLDIERS    # noqa: E402
+from army_group import CASINO_GUARDS, LEGION_DECANI, NEW_OFFICERS, PATROLS, PLUGIN, SOLDIERS    # noqa: E402
 from atlas import DEFAULT_GAME                 # noqa: E402
 from esm import subrecords                     # noqa: E402
 
@@ -49,7 +49,7 @@ def routine(name: str) -> int:
     officer = name in {n for n, _ in NEW_OFFICERS}
     if name in WALKERS or officer and name.startswith("Lieutenant"):
         return PATROL_PACKAGE
-    if name.startswith("Decanus ") or name == "NCR Trooper" or officer and name.startswith(("Colonel", "Captain", "Sergeant")) and name != "Captain Jinx":
+    if name.startswith("Decanus ") or name.endswith(" Guard") or name == "NCR Trooper" or officer and name.startswith(("Colonel", "Captain", "Sergeant")) and name != "Captain Jinx":
         return STAND_PACKAGE
     return IDLE_PACKAGE
 
@@ -113,12 +113,19 @@ def build(esm: Path = DEFAULT_GAME / "Data/FalloutNV.esm") -> bytes:
         own.insert(at, ("PKID", struct.pack("<I", STAND_PACKAGE)))
         npcs += record("NPC_", 0x01000C10 + n,
                        b"".join(sub(t, calm(d) if t == "AIDT" else new.get(t, d)) for t, d in own))
+    for formid, name, source, faction in CASINO_GUARDS:                 # generic guards that join their family's faction
+        new = {"EDID": f"MFGuard{formid:X}\0".encode(), "FULL": name.encode("cp1252") + b"\0"}
+        own = [(tag, d) for tag, d in base_record(esm, source) if tag not in ("PKID", "SNAM")]
+        at = next(i for i, (tag, _) in enumerate(own) if tag == "AIDT") + 1
+        own[at:at] = [("PKID", struct.pack("<I", STAND_PACKAGE)), ("SNAM", struct.pack("<IB3x", faction, 0))]
+        npcs += record("NPC_", 0x01000000 + formid,
+                       b"".join(sub(tag, calm(d) if tag == "AIDT" else new.get(tag, d)) for tag, d in own))
     group = b"GRUP" + struct.pack("<I4sIII", len(npcs) + 24, b"NPC_", 0, 0, 0) + npcs
     item = record("MISC", 0x01000C00,       # our name in the Mod Configuration Menu's list; never placed
                   sub("EDID", b"MFMenuEntry\0") + sub("OBND", bytes(12)) + sub("FULL", b"Mojave Frontlines\0")
                   + sub("DATA", struct.pack("<if", 0, 0.0)))
     group += b"GRUP" + struct.pack("<I4sIII", len(item) + 24, b"MISC", 0, 0, 0) + item
-    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + len(LEGION_DECANI) + 3, 0xC10 + len(LEGION_DECANI)))
+    head = (sub("HEDR", struct.pack("<fiI", 1.34, len(people) + len(LEGION_DECANI) + len(CASINO_GUARDS) + 3, 0xC25))
             + sub("CNAM", b"Mojave Frontlines\0") + sub("MAST", b"FalloutNV.esm\0") + sub("DATA", bytes(8)))
     return record("TES4", 0, head) + group
 

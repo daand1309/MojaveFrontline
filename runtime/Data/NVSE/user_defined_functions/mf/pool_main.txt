@@ -20,6 +20,7 @@ ref rworks_13
 ref rworks_14
 ref rworks_15
 ref rworks_16
+ref rworks_17
 
 begin function {}
 let rworks_0 := CompileScript "mf\works_0.txt"
@@ -39,6 +40,7 @@ let rworks_13 := CompileScript "mf\works_13.txt"
 let rworks_14 := CompileScript "mf\works_14.txt"
 let rworks_15 := CompileScript "mf\works_15.txt"
 let rworks_16 := CompileScript "mf\works_16.txt"
+let rworks_17 := CompileScript "mf\works_17.txt"
 if player.GetInWorldspace WastelandNV == 1
   set fBudget to 40
   ; Primm (9)
@@ -230,6 +232,120 @@ if player.GetInWorldspace WastelandNV == 1
     set fBudget to fBudget - 1
     AuxVarSetFlt "*_MF_Near32" 1 0 player
   endif
+  AuxVarSetFlt "*_MF_Near55" 0 0 player
+  AuxVarSetFlt "*_MF_Near56" 0 0 player
+  AuxVarSetFlt "*_MF_Near57" 0 0 player
+  AuxVarSetFlt "*_MF_Near58" 0 0 player
+  AuxVarSetFlt "*_MF_Near59" 0 0 player
+  AuxVarSetFlt "*_MF_Near60" 0 0 player
+endif
+if player.GetInWorldspace FreesideWorld == 1
+  set fBudget to 40
+  AuxVarSetFlt "*_MF_Near0" 0 0 player
+  AuxVarSetFlt "*_MF_Near2" 0 0 player
+  AuxVarSetFlt "*_MF_Near3" 0 0 player
+  AuxVarSetFlt "*_MF_Near5" 0 0 player
+  AuxVarSetFlt "*_MF_Near10" 0 0 player
+  AuxVarSetFlt "*_MF_Near11" 0 0 player
+  AuxVarSetFlt "*_MF_Near13" 0 0 player
+  AuxVarSetFlt "*_MF_Near14" 0 0 player
+  AuxVarSetFlt "*_MF_Near16" 0 0 player
+  AuxVarSetFlt "*_MF_Near17" 0 0 player
+  AuxVarSetFlt "*_MF_Near18" 0 0 player
+  AuxVarSetFlt "*_MF_Near20" 0 0 player
+  AuxVarSetFlt "*_MF_Near21" 0 0 player
+  AuxVarSetFlt "*_MF_Near22" 0 0 player
+  AuxVarSetFlt "*_MF_Near23" 0 0 player
+  AuxVarSetFlt "*_MF_Near24" 0 0 player
+  AuxVarSetFlt "*_MF_Near25" 0 0 player
+  AuxVarSetFlt "*_MF_Near29" 0 0 player
+  AuxVarSetFlt "*_MF_Near30" 0 0 player
+  AuxVarSetFlt "*_MF_Near31" 0 0 player
+  AuxVarSetFlt "*_MF_Near32" 0 0 player
+  AuxVarSetFlt "*_MF_Near55" 0 0 player
+  AuxVarSetFlt "*_MF_Near56" 0 0 player
+  AuxVarSetFlt "*_MF_Near57" 0 0 player
+  ; Atomic Wrangler (2)
+  set fHere to AuxVarGetFlt "*_MF_Near58" 0 player
+  AuxVarSetFlt "*_MF_Near58" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "112780"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 2
+    set fBudget to fBudget - 2
+    AuxVarSetFlt "*_MF_Near58" 1 0 player
+  endif
+  ; Silver Rush (3)
+  set fHere to AuxVarGetFlt "*_MF_Near59" 0 player
+  AuxVarSetFlt "*_MF_Near59" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "111510"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 3
+    set fBudget to fBudget - 3
+    AuxVarSetFlt "*_MF_Near59" 1 0 player
+  endif
+  ; King's School of Impersonation (3)
+  set fHere to AuxVarGetFlt "*_MF_Near60" 0 player
+  AuxVarSetFlt "*_MF_Near60" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "11150F"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 3
+    set fBudget to fBudget - 3
+    AuxVarSetFlt "*_MF_Near60" 1 0 player
+  endif
+endif
+if player.GetInWorldspace TheStripWorldNew == 1
+  set fBudget to 40
+  AuxVarSetFlt "*_MF_Near0" 0 0 player
+  AuxVarSetFlt "*_MF_Near2" 0 0 player
+  AuxVarSetFlt "*_MF_Near3" 0 0 player
+  AuxVarSetFlt "*_MF_Near5" 0 0 player
+  AuxVarSetFlt "*_MF_Near10" 0 0 player
+  AuxVarSetFlt "*_MF_Near11" 0 0 player
+  AuxVarSetFlt "*_MF_Near13" 0 0 player
+  AuxVarSetFlt "*_MF_Near14" 0 0 player
+  AuxVarSetFlt "*_MF_Near16" 0 0 player
+  AuxVarSetFlt "*_MF_Near17" 0 0 player
+  AuxVarSetFlt "*_MF_Near18" 0 0 player
+  AuxVarSetFlt "*_MF_Near20" 0 0 player
+  AuxVarSetFlt "*_MF_Near21" 0 0 player
+  AuxVarSetFlt "*_MF_Near22" 0 0 player
+  AuxVarSetFlt "*_MF_Near23" 0 0 player
+  AuxVarSetFlt "*_MF_Near24" 0 0 player
+  AuxVarSetFlt "*_MF_Near25" 0 0 player
+  AuxVarSetFlt "*_MF_Near29" 0 0 player
+  AuxVarSetFlt "*_MF_Near30" 0 0 player
+  AuxVarSetFlt "*_MF_Near31" 0 0 player
+  AuxVarSetFlt "*_MF_Near32" 0 0 player
+  ; Gomorrah (3)
+  set fHere to AuxVarGetFlt "*_MF_Near55" 0 player
+  AuxVarSetFlt "*_MF_Near55" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "13BB1D"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 3
+    set fBudget to fBudget - 3
+    AuxVarSetFlt "*_MF_Near55" 1 0 player
+  endif
+  ; The Tops (3)
+  set fHere to AuxVarGetFlt "*_MF_Near56" 0 player
+  AuxVarSetFlt "*_MF_Near56" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "13BADC"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 3
+    set fBudget to fBudget - 3
+    AuxVarSetFlt "*_MF_Near56" 1 0 player
+  endif
+  ; Ultra-Luxe (3)
+  set fHere to AuxVarGetFlt "*_MF_Near57" 0 player
+  AuxVarSetFlt "*_MF_Near57" 0 0 player
+  set rM to GetFormFromMod "FalloutNV.esm" "13BABD"
+  set fD to player.GetDistance rM
+  if fD > 1 && fD < 9000 + fHere * 2500 && fBudget >= 3
+    set fBudget to fBudget - 3
+    AuxVarSetFlt "*_MF_Near57" 1 0 player
+  endif
+  AuxVarSetFlt "*_MF_Near58" 0 0 player
+  AuxVarSetFlt "*_MF_Near59" 0 0 player
+  AuxVarSetFlt "*_MF_Near60" 0 0 player
 endif
 call rworks_0
 call rworks_1
@@ -248,4 +364,5 @@ call rworks_13
 call rworks_14
 call rworks_15
 call rworks_16
+call rworks_17
 end
