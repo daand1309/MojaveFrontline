@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
-from sim.sites import SITES                    # noqa: E402
+from sim.sites import SITES, SITE_TYPES        # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from army_group import LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
@@ -184,7 +184,7 @@ SUPPLY_CAP, ATTACK_SUPPLIES, FORTIFY_SUPPLIES = 300, 40, 20
 MORALE_LOW = 35          # below this no offensive is ordered
 POOL_CAP, WAIT_CAP = {NCR: 80, LEGION: 160}, 60      # recruits ready; men the gate can hold while they wait for the road
 MORALE_FLOOR = 20        # an army that is beaten and starved still stands where it is
-PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid") for n in range(len(chunks()))]
+PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
          + ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
@@ -297,7 +297,7 @@ def discover() -> list[str]:
 def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
-    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike") for n in count]
+    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build") for n in count]
     parts += ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
@@ -339,6 +339,7 @@ def war_main() -> str:
     L += ["  call rroutes", "  call rsites", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
     L += [f"  call rtick_{n}" for n in count]
     L += [f"  call rstrike_{n}" for n in count]
+    L += [f"  call rbuild_{n}" for n in count]
     L += [f"  call r{p}" for p in HUNT_PARTS]
     L += ["  call rcmd_hq"]
     L += ["endif",
@@ -699,7 +700,37 @@ def put(name: str, value) -> str:
 def site_hit(i: int) -> list[str]:
     """A place changing hands scars it: condition keeps 60%, and the capture is counted (history)."""
     return [put(f"_MF_Cd{i}", f'(AuxVarGetFlt "_MF_Cd{i}" 0 player * 0.6)'),
-            put(f"_MF_Hc{i}", f'(AuxVarGetFlt "_MF_Hc{i}" 0 player + 1)')]
+            put(f"_MF_Hc{i}", f'(AuxVarGetFlt "_MF_Hc{i}" 0 player + 1)'), put(f"_MF_Pj{i}", 0)]
+
+
+BUILD_RESERVE, BUILD_COST, BUILD_TICKS, BUILD_CHANCE = 150, 30, 4, 12   # shortcut: untuned; needs the 50-seed balance run
+REPAIR_COST, REPAIR_BELOW, REPAIR_GAIN = 15, 80, 20
+
+
+def build_chunk(slots) -> str:
+    """Development projects for the two armies: spend surplus supplies, take BUILD_TICKS war ticks, stop while the place
+    is cut off (supply factor 0.75 or below), vanish if it is captured (site_hit). Repairs run first and are instant. Others do not build yet."""
+    L = ['set fTick to ' + aux("_MF_Tick")]
+    for i in slots:
+        r = REGIONS[i]; name = r["name"]; top = SITE_TYPES[SITES[name][0]]
+        L += [f"; {name}", f'set fO to {aux(f"_MF_O{i}")}', f'set fQ to {aux(f"*_MF_Q{i}")}',
+              *when(f"(fO == {NCR} || fO == {LEGION}) && {aux(f'_MF_L{i}')} <= fTick", [
+                  f'set fPj to {aux(f"_MF_Pj{i}")}', f'set fDv to {aux(f"_MF_Dv{i}")}', f'set fCd to {aux(f"_MF_Cd{i}")}',
+                  *("; the army's stores" and [f'if fO == {NCR}', f'  set fSup to {aux(f"_MF_Sup{NCR}")}', "else",
+                                              f'  set fSup to {aux(f"_MF_Sup{LEGION}")}', "endif"]),
+                  *when("fPj > 0", when("fQ > 0.8", [
+                      "set fPj to fPj - 1", put(f"_MF_Pj{i}", "fPj"),
+                      *when("fPj == 0", [put(f"_MF_Dv{i}", "(fDv + 1)"), put(f"_MF_Hs{i}", f"(fTick)"),
+                                         f'MessageExAlt 6 "{name} is built up"'])]),
+                       [*when(f"fCd < {REPAIR_BELOW} && fSup >= {BUILD_RESERVE}", [
+                           put(f"_MF_Cd{i}", f"(fCd + {REPAIR_GAIN})"), "set fCost to " + str(REPAIR_COST)]),
+                        *when(f"fCd >= {REPAIR_BELOW} && fDv < {top} && fQ > 0.8 && fSup >= {BUILD_RESERVE + BUILD_COST} "
+                              f"&& GetRandomPercent < {BUILD_CHANCE}",
+                              [put(f"_MF_Pj{i}", BUILD_TICKS), "set fCost to " + str(BUILD_COST)]),
+                        *when("fCost > 0", [*when(f"fO == {NCR}", [add(f"_MF_Sup{NCR}", "(0 - fCost)")]),
+                                            *when(f"fO == {LEGION}", [add(f"_MF_Sup{LEGION}", "(0 - fCost)")]),
+                                            "set fCost to 0"])])])]
+    return function([f"float {v}" for v in ("fTick", "fO", "fQ", "fPj", "fDv", "fCd", "fSup", "fCost")], L)
 
 
 def sites() -> str:
@@ -1616,7 +1647,7 @@ SCRIPTS = {
 for _n, _slots in enumerate(chunks()):
     for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("place", place_chunk),
                           ("supply", supply_chunk), ("strike", strike_chunk),
-                          ("raid", raid_chunk)):
+                          ("raid", raid_chunk), ("build", build_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
 if __name__ == "__main__":

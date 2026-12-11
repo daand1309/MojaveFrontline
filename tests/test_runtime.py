@@ -437,7 +437,7 @@ class TestSiteState(unittest.TestCase):
         self.assertTrue(taken)
         for i in places:
             self.assertEqual(game.aux[f"_MF_Cd{i}"] < 100, i in taken)
-            self.assertEqual(game.aux[f"_MF_Dv{i}"], g.SITES[g.REGIONS[i]["name"]][1])
+            self.assertGreaterEqual(game.aux[f"_MF_Dv{i}"], g.SITES[g.REGIONS[i]["name"]][1])
 
     def test_site_setup_never_overwrites_a_running_campaign(self) -> None:
         game = Game(seed=1)
@@ -445,3 +445,21 @@ class TestSiteState(unittest.TestCase):
         game.aux["_MF_Dv0"] = 5
         game.step()
         self.assertEqual(game.aux["_MF_Dv0"], 5)
+
+
+class TestConstruction(unittest.TestCase):
+    def test_armies_build_with_surplus_supplies_only_and_never_past_the_type_limit(self) -> None:
+        game = Game(seed=4)
+        for _ in range(240):
+            game.step()
+            for f in (g.NCR, g.LEGION):
+                self.assertGreaterEqual(game.aux.get(f"_MF_Sup{f}", 0), 0)
+        grown = 0
+        for i, r in enumerate(g.REGIONS):
+            kind, start = g.SITES[r["name"]]
+            level = game.aux[f"_MF_Dv{i}"]
+            self.assertLessEqual(level, g.SITE_TYPES[kind], r["name"])
+            grown += level > start
+            if r["owner"] not in (g.NCR, g.LEGION):
+                self.assertEqual(level, start, r["name"])     # nobody else builds yet
+        self.assertGreater(grown, 0)

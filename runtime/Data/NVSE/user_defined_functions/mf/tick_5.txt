@@ -131,6 +131,7 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L25" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_Cd25" (AuxVarGetFlt "_MF_Cd25" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc25" (AuxVarGetFlt "_MF_Hc25" 0 player + 1) 0 player
+    AuxVarSetFlt "_MF_Pj25" 0 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0
@@ -259,6 +260,7 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L26" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_Cd26" (AuxVarGetFlt "_MF_Cd26" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc26" (AuxVarGetFlt "_MF_Hc26" 0 player + 1) 0 player
+    AuxVarSetFlt "_MF_Pj26" 0 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0
@@ -378,6 +380,7 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L27" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_Cd27" (AuxVarGetFlt "_MF_Cd27" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc27" (AuxVarGetFlt "_MF_Hc27" 0 player + 1) 0 player
+    AuxVarSetFlt "_MF_Pj27" 0 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0
@@ -479,6 +482,7 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L28" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_Cd28" (AuxVarGetFlt "_MF_Cd28" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc28" (AuxVarGetFlt "_MF_Hc28" 0 player + 1) 0 player
+    AuxVarSetFlt "_MF_Pj28" 0 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0
@@ -580,6 +584,7 @@ if iAtk > 0
     AuxVarSetFlt "_MF_L29" (fTick + 28) 0 player
     AuxVarSetFlt "_MF_Cd29" (AuxVarGetFlt "_MF_Cd29" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc29" (AuxVarGetFlt "_MF_Hc29" 0 player + 1) 0 player
+    AuxVarSetFlt "_MF_Pj29" 0 0 player
     set fG to 16
     if iAtk == 4
       if AuxVarGetFlt "_MF_Quiet" 0 player == 0

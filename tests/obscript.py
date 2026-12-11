@@ -113,6 +113,8 @@ class Game:
             self.run(f"tick_{n}")
         for n in range(len(g.chunks())):
             self.run(f"strike_{n}")
+        for n in range(len(g.chunks())):
+            self.run(f"build_{n}")
         for name in g.HUNT_PARTS:
             self.run(name)
         self.run("cmd_hq")

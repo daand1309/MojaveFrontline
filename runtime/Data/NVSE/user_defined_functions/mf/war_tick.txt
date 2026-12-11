@@ -58,6 +58,17 @@ ref rstrike_7
 ref rstrike_8
 ref rstrike_9
 ref rstrike_10
+ref rbuild_0
+ref rbuild_1
+ref rbuild_2
+ref rbuild_3
+ref rbuild_4
+ref rbuild_5
+ref rbuild_6
+ref rbuild_7
+ref rbuild_8
+ref rbuild_9
+ref rbuild_10
 ref rcourier
 ref rroutes
 ref rsites
@@ -164,6 +175,17 @@ let rstrike_7 := CompileScript "mf\strike_7.txt"
 let rstrike_8 := CompileScript "mf\strike_8.txt"
 let rstrike_9 := CompileScript "mf\strike_9.txt"
 let rstrike_10 := CompileScript "mf\strike_10.txt"
+let rbuild_0 := CompileScript "mf\build_0.txt"
+let rbuild_1 := CompileScript "mf\build_1.txt"
+let rbuild_2 := CompileScript "mf\build_2.txt"
+let rbuild_3 := CompileScript "mf\build_3.txt"
+let rbuild_4 := CompileScript "mf\build_4.txt"
+let rbuild_5 := CompileScript "mf\build_5.txt"
+let rbuild_6 := CompileScript "mf\build_6.txt"
+let rbuild_7 := CompileScript "mf\build_7.txt"
+let rbuild_8 := CompileScript "mf\build_8.txt"
+let rbuild_9 := CompileScript "mf\build_9.txt"
+let rbuild_10 := CompileScript "mf\build_10.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rsites := CompileScript "mf\sites.txt"
@@ -311,6 +333,17 @@ if fNow >= fNext
   call rstrike_8
   call rstrike_9
   call rstrike_10
+  call rbuild_0
+  call rbuild_1
+  call rbuild_2
+  call rbuild_3
+  call rbuild_4
+  call rbuild_5
+  call rbuild_6
+  call rbuild_7
+  call rbuild_8
+  call rbuild_9
+  call rbuild_10
   call rhunt_0
   call rhunt_1
   call rhunt_2

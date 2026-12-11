@@ -67,6 +67,7 @@ if fRd == 11
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd10" (AuxVarGetFlt "_MF_Cd10" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc10" (AuxVarGetFlt "_MF_Hc10" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj10" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Ranger Station Foxtrot%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 10 1%r" fTick
     endif
@@ -130,6 +131,7 @@ if fRd == 12
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd11" (AuxVarGetFlt "_MF_Cd11" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc11" (AuxVarGetFlt "_MF_Hc11" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj11" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty NCR Sharecropper Farms%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 11 1%r" fTick
     endif
@@ -184,6 +186,7 @@ if fRd == 13
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd12" (AuxVarGetFlt "_MF_Cd12" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc12" (AuxVarGetFlt "_MF_Hc12" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj12" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Aerotech Office Park%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 12 1%r" fTick
     endif
@@ -238,6 +241,7 @@ if fRd == 14
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd13" (AuxVarGetFlt "_MF_Cd13" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc13" (AuxVarGetFlt "_MF_Hc13" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj13" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Camp Golf%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 13 1%r" fTick
     endif
@@ -289,6 +293,7 @@ if fRd == 15
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd14" (AuxVarGetFlt "_MF_Cd14" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc14" (AuxVarGetFlt "_MF_Hc14" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj14" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Ranger Station Alpha%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 14 1%r" fTick
     endif

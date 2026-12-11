@@ -67,6 +67,7 @@ if fRd == 1
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd0" (AuxVarGetFlt "_MF_Cd0" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc0" (AuxVarGetFlt "_MF_Hc0" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj0" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Primm%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 0 1%r" fTick
     endif
@@ -121,6 +122,7 @@ if fRd == 2
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd1" (AuxVarGetFlt "_MF_Cd1" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc1" (AuxVarGetFlt "_MF_Hc1" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj1" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Nipton%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 1 1%r" fTick
     endif
@@ -175,6 +177,7 @@ if fRd == 3
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd2" (AuxVarGetFlt "_MF_Cd2" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc2" (AuxVarGetFlt "_MF_Hc2" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj2" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Camp Searchlight%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 2 1%r" fTick
     endif
@@ -232,6 +235,7 @@ if fRd == 4
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd3" (AuxVarGetFlt "_MF_Cd3" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc3" (AuxVarGetFlt "_MF_Hc3" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj3" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Camp Forlorn Hope%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 3 1%r" fTick
     endif
@@ -292,6 +296,7 @@ if fRd == 5
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd4" (AuxVarGetFlt "_MF_Cd4" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc4" (AuxVarGetFlt "_MF_Hc4" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj4" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Novac%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 4 1%r" fTick
     endif

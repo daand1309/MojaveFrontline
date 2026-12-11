@@ -65,6 +65,7 @@ if fBt == 51
         AuxVarSetFlt "_MF_L50" (fTick + 28) 0 player
         AuxVarSetFlt "_MF_Cd50" (AuxVarGetFlt "_MF_Cd50" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc50" (AuxVarGetFlt "_MF_Hc50" 0 player + 1) 0 player
+        AuxVarSetFlt "_MF_Pj50" 0 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -169,6 +170,7 @@ if fBt == 52
         AuxVarSetFlt "_MF_L51" (fTick + 28) 0 player
         AuxVarSetFlt "_MF_Cd51" (AuxVarGetFlt "_MF_Cd51" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc51" (AuxVarGetFlt "_MF_Hc51" 0 player + 1) 0 player
+        AuxVarSetFlt "_MF_Pj51" 0 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -273,6 +275,7 @@ if fBt == 53
         AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
         AuxVarSetFlt "_MF_Cd52" (AuxVarGetFlt "_MF_Cd52" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc52" (AuxVarGetFlt "_MF_Hc52" 0 player + 1) 0 player
+        AuxVarSetFlt "_MF_Pj52" 0 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1
@@ -377,6 +380,7 @@ if fBt == 54
         AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
         AuxVarSetFlt "_MF_Cd53" (AuxVarGetFlt "_MF_Cd53" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc53" (AuxVarGetFlt "_MF_Hc53" 0 player + 1) 0 player
+        AuxVarSetFlt "_MF_Pj53" 0 0 player
         set fG to fMen * (70 + GetRandomPercent / 5) / 100
         if fG < 1
           set fG to 1

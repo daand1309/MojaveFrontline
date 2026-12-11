@@ -64,6 +64,7 @@ if fRd == 6
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd5" (AuxVarGetFlt "_MF_Cd5" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc5" (AuxVarGetFlt "_MF_Hc5" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj5" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Camp McCarran%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 5 1%r" fTick
     endif
@@ -118,6 +119,7 @@ if fRd == 7
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd6" (AuxVarGetFlt "_MF_Cd6" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc6" (AuxVarGetFlt "_MF_Hc6" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj6" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty The Strip%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 6 1%r" fTick
     endif
@@ -169,6 +171,7 @@ if fRd == 8
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd7" (AuxVarGetFlt "_MF_Cd7" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc7" (AuxVarGetFlt "_MF_Hc7" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj7" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Red Rock Canyon%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 7 1%r" fTick
     endif
@@ -220,6 +223,7 @@ if fRd == 9
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd8" (AuxVarGetFlt "_MF_Cd8" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc8" (AuxVarGetFlt "_MF_Hc8" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj8" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Nellis Air Force Base%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 8 1%r" fTick
     endif
@@ -277,6 +281,7 @@ if fRd == 10
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd9" (AuxVarGetFlt "_MF_Cd9" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc9" (AuxVarGetFlt "_MF_Hc9" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj9" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Hoover Dam%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 9 1%r" fTick
     endif

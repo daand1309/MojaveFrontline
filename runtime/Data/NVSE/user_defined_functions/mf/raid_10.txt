@@ -61,6 +61,7 @@ if fRd == 51
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd50" (AuxVarGetFlt "_MF_Cd50" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc50" (AuxVarGetFlt "_MF_Hc50" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj50" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Remnants Bunker%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 50 1%r" fTick
     endif
@@ -115,6 +116,7 @@ if fRd == 52
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd51" (AuxVarGetFlt "_MF_Cd51" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc51" (AuxVarGetFlt "_MF_Hc51" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj51" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty REPCONN Test Site%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 51 1%r" fTick
     endif
@@ -169,6 +171,7 @@ if fRd == 53
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd52" (AuxVarGetFlt "_MF_Cd52" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc52" (AuxVarGetFlt "_MF_Hc52" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj52" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Black Mountain%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 52 1%r" fTick
     endif
@@ -220,6 +223,7 @@ if fRd == 54
       AuxVarSetFlt "*_MF_Back" 0 0 player
       AuxVarSetFlt "_MF_Cd53" (AuxVarGetFlt "_MF_Cd53" 0 player * 0.6) 0 player
       AuxVarSetFlt "_MF_Hc53" (AuxVarGetFlt "_MF_Hc53" 0 player + 1) 0 player
+      AuxVarSetFlt "_MF_Pj53" 0 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion moves into empty Camp Guardian%r" fTick
       WriteStringToFile "mf_war.log" 1 "%g 2 53 1%r" fTick
     endif
