@@ -594,6 +594,6 @@ class TestCasinoGuards(unittest.TestCase):
 class TestLoaderFiles(unittest.TestCase):
     def test_every_file_the_war_loader_compiles_is_generated(self) -> None:
         files = g.SCRIPTS["plugins/scripts/ln_mf_war.txt"]()
-        names = re.findall(r'CompileScript "mf\\\\([a-z_0-9]+)\.txt"', files)
+        names = re.findall(r'CompileScript "mf\\([a-z_0-9]+)\.txt"', files)
         self.assertGreater(len(names), 100)
         self.assertEqual([n for n in names if f"user_defined_functions/mf/{n}.txt" not in g.SCRIPTS], [])
