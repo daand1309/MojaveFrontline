@@ -29,7 +29,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - Minor factions in the war: Khans, Powder Gangers, Fiends attack; Boomers shell, Black Mountain raids, Followers mend; the rest defend only (see TEST_RESULTS.md). Headless only.
 
-- The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they hold and defend only, with no visible soldiers yet. Headless only.
+- The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) but have no visible soldiers yet. Headless only.
 
 ## Not built (see backlog)
 Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.

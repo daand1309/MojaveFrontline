@@ -107,6 +107,7 @@ class Game:
         self.run("courier")
         self.run("routes")
         self.run("sites")
+        self.run("families")
         for n in range(len(g.chunks())):
             self.run(f"supply_{n}")
         for n in range(len(g.chunks())):

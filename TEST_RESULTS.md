@@ -223,3 +223,13 @@ Old saves: the new places are initialised once from the map; the original 54 kee
 The families hold their casinos in every campaign and cannot be wiped out; they do not attack or fight yet.
 Not done: soldiers or officers at the casinos (no layouts; they are in other worldspaces, so the pool and spawner are
 untried there), per-family behaviour, the casino quest states, the pool's distance check in those worldspaces.
+
+### Families and the Kings act (generated scripts, headless; not the game)
+New per-tick rules (`families`): Omertas skim NCR convoys (-3 supplies, only in phases with raids), Van Graffs sell arms to the NCR
+(+2), Chairmen security reinforces the Strip's garrison, White Glove patronage mends the casinos, the Kings mend and patrol Freeside.
+Fiends and Powder Gangers now also prey on the Strip and Freeside's edges, which the Chairmen and Kings answer. One 180-day
+campaign (seed 2): gangs prey on those edges 47 times, Omertas skim 63 times, Van Graffs deliver 57, Kings patrol 22, Chairmen 4;
+no family garrison ends above its base. 50 seeds x 180 days: NCR 18.7 places, Legion 8.9, owner changes 43.8, NCR supplies 12, no
+meaningful shift from before. Skim and contract roughly cancel (about -75 NCR supplies a campaign net in seed 2).
+Still not done: soldiers at the casinos and Freeside (the mesh tools only read the main wasteland worldspace), quest states,
+and the numbers are unseen in game.

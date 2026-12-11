@@ -84,6 +84,7 @@ ref rbuild_12
 ref rcourier
 ref rroutes
 ref rsites
+ref rfamilies
 ref rcmd_hq
 ref rforts_0
 ref rforts_1
@@ -213,6 +214,7 @@ let rbuild_12 := CompileScript "mf\build_12.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rsites := CompileScript "mf\sites.txt"
+let rfamilies := CompileScript "mf\families.txt"
 let rcmd_hq := CompileScript "mf\cmd_hq.txt"
 let rforts_0 := CompileScript "mf\forts_0.txt"
 let rforts_1 := CompileScript "mf\forts_1.txt"
@@ -326,6 +328,7 @@ if fNow >= fNext
   endif
   call rroutes
   call rsites
+  call rfamilies
   call rsupply_0
   call rsupply_1
   call rsupply_2

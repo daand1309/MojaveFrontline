@@ -39,9 +39,9 @@ float o55
 float o56
 float o57
 float fP1
-float fP8
 float fP4
 float fP7
+float fP8
 ref rOff
 
 begin function {}
@@ -55,9 +55,9 @@ set fBurn to 0
 set fLoss to 0
 set fHorror to 0
 set fP1 to AuxVarGetFlt "*_MF_P1" 0 player
-set fP8 to AuxVarGetFlt "*_MF_P8" 0 player
 set fP4 to AuxVarGetFlt "*_MF_P4" 0 player
 set fP7 to AuxVarGetFlt "*_MF_P7" 0 player
+set fP8 to AuxVarGetFlt "*_MF_P8" 0 player
 set rOff to GetFormFromMod "FalloutNV.esm" "131F77"
 if GetDeadCount rOff > 0
   set fVul to 0
@@ -246,6 +246,19 @@ if o6 == 1 && fP > 0 && fChance > 0
       endif
     endif
   endif
+endif
+if o6 != 0 && o6 != 8 && fP8 > 0 && GetRandomPercent < fChance * 1
+  set fG to AuxVarGetFlt "_MF_G6" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 6
+    set fHit to fG - 6
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G6" (fG - fHit) 0 player
+  set fFall to fFall + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends prey on The Strip%r" fTick
 endif
 if o6 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G6" 0 player

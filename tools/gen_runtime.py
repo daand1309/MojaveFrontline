@@ -86,6 +86,8 @@ GUARDS = {5: ("the Boomers shell", ["Crimson Caravan Company"], 2),
           13: ("Black Mountain mutants raid", ["HELIOS One"], 1)}
 RELIEF = {10: "Follower's Outpost"}     # the Followers mend the condition of every place next to their outpost
 RELIEF_GAIN = 10
+# Gangs also prey on the edges of the Strip and Freeside, whoever holds them: the Chairmen and the Kings answer (families()).
+OUTSKIRTS = {8: ["The Strip", "Atomic Wrangler", "Freeside's East Gate"], 7: ["Freeside's East Gate"]}
 HARASS_ODDS = 1        # times the phase's attack chance, per place per war tick
 RANGER_ODDS = 2        # the same, for each Legion post outside the main host
 GANG_ASSAULT = 30      # percent of a gang's chances to storm an NCR post that it actually takes
@@ -257,7 +259,7 @@ MORALE_FLOOR = 20        # an army that is beaten and starved still stands where
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
+         + ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, "recall"])
 
 
 def cap(f: int) -> int:
@@ -368,7 +370,7 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build") for n in count]
-    parts += ["courier", "routes", "sites", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+    parts += ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
@@ -406,7 +408,7 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_Next" (fNext + 6) 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player']
     L += ["  if rcourier", "    call rcourier", "  endif"]
-    L += ["  call rroutes", "  call rsites", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
+    L += ["  call rroutes", "  call rsites", "  call rfamilies", *(f"  call rsupply_{n}" for n in count)]      # who is cut off, before any fight
     L += [f"  call rtick_{n}" for n in count]
     L += [f"  call rstrike_{n}" for n in count]
     L += [f"  call rbuild_{n}" for n in count]
@@ -560,11 +562,11 @@ def strike_chunk(slots) -> str:
     needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
     road = dict(ROUTES[NCR])
     variables = [f"float {v}" for v in ("fTick", "fChance", "fP", "fVul", "fG", "fHit", "fRaid", "fFall", "fBurn", "fLoss", "fZ", "fKp", "fEye", "fHorror")]
-    variables += [f"float o{i}" for i in needed] + [f"float fP{g}" for g in (NCR, *HARASS)] + ["ref rOff"]
+    variables += [f"float o{i}" for i in needed] + [f"float fP{g}" for g in sorted({NCR, *HARASS, *OUTSKIRTS})] + ["ref rOff"]
     L = [f'set fTick to AuxVarGetFlt "_MF_Tick" 0 player', 'set fChance to AuxVarGetFlt "*_MF_Chance" 0 player',
          f'set fP to AuxVarGetFlt "*_MF_P{LEGION}" 0 player', "set fVul to 1", "set fRaid to 0", "set fFall to 0",
          "set fBurn to 0", "set fLoss to 0", "set fHorror to 0"]
-    L += [f'set fP{g} to AuxVarGetFlt "*_MF_P{g}" 0 player' for g in (NCR, *HARASS)]
+    L += [f'set fP{g} to AuxVarGetFlt "*_MF_P{g}" 0 player' for g in sorted({NCR, *HARASS, *OUTSKIRTS})]
     for form in VULPES:
         L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{form}"', "if GetDeadCount rOff > 0", "  set fVul to 0", "endif"]
     L += [f'set o{i} to AuxVarGetFlt "_MF_O{i}" 0 player' for i in needed]
@@ -619,6 +621,10 @@ def covert(i: int) -> list[str]:
         if name in places:
             L += when(f"o{i} == {NCR} && fP{gang} > 0 && GetRandomPercent < fChance * {HARASS_ODDS}",
                       strike(raid_floor(i), "fFall", f"{FACTIONS[gang][0]} harass"))
+    for gang, places in OUTSKIRTS.items():
+        if name in places:
+            L += when(f"o{i} != 0 && o{i} != {gang} && fP{gang} > 0 && GetRandomPercent < fChance * {HARASS_ODDS}",
+                      strike(6, "fFall", f"{FACTIONS[gang][0]} prey on"))
     for _guard, (text, places, odds) in GUARDS.items():
         if name in places:
             for army, fallen in ((NCR, "fFall"), (LEGION, "fLoss")):
@@ -809,6 +815,47 @@ def build_chunk(slots) -> str:
                                             *when(f"fO == {LEGION}", [add(f"_MF_Sup{LEGION}", "(0 - fCost)")]),
                                             "set fCost to 0"])])])]
     return function([f"float {v}" for v in ("fTick", "fO", "fQ", "fPj", "fDv", "fCd", "fSup", "fCost")], L)
+
+
+# The Strip's families and Freeside's powers. Rules, not armies: each acts the way the directive's doctrine says.
+# odds are percent per war tick (Omertas: times the phase's attack chance); effects are small and bounded.
+FAMILY_SKIM, FAMILY_CONTRACT, FAMILY_GUARD, FAMILY_PATRON, KINGS_MEND = 3, 8, 10, 10, 10
+
+
+def families() -> str:
+    """Once a war tick: Omertas skim NCR convoys, Van Graffs sell arms to the NCR, the Chairmen back the Strip's
+    garrison, White Glove patronage mends the casinos, the Kings look after Freeside. Each only while it holds its place."""
+    def at(name):
+        return INDEX[name]
+
+    def held(name, faction):
+        return f'AuxVarGetFlt "_MF_O{at(name)}" 0 player == {faction}'
+
+    strip = at("The Strip")
+    L = ['set fTick to ' + aux("_MF_Tick"), 'set fChance to ' + aux("*_MF_Chance")]
+    L += when(f'fChance > 0 && ({held("NCR Sharecropper Farms", NCR)} || {held("Crimson Caravan Company", NCR)}) && '
+              f'{held("Gomorrah", 14)} && GetRandomPercent < fChance * {FAMILY_SKIM}',
+              ['set fSup to ' + aux(f"_MF_Sup{NCR}") + " - 3", *when("fSup < 0", ["set fSup to 0"]), put(f"_MF_Sup{NCR}", "fSup"),
+               ops_line("Omertas smugglers skim an NCR convoy")])
+    L += when(f'{held("Silver Rush", 18)} && GetRandomPercent < {FAMILY_CONTRACT}',
+              ['set fSup to ' + aux(f"_MF_Sup{NCR}") + " + 2", *when(f"fSup > {SUPPLY_CAP}", [f"set fSup to {SUPPLY_CAP}"]),
+               put(f"_MF_Sup{NCR}", "fSup"), ops_line("a Van Graff arms contract reaches the NCR")])
+    L += when(f'{held("The Tops", 16)} && {held("The Strip", 3)} && GetRandomPercent < {FAMILY_GUARD}',
+              [f'set fG to {aux(f"_MF_G{strip}")}', *when(f"fG < {REGIONS[strip]['garrison']}", [put(f"_MF_G{strip}", "(fG + 1)"),
+               ops_line("Chairmen security reinforces the Strip")])])
+    for name in ("The Strip", "Lucky 38", "Gomorrah", "The Tops", "Ultra-Luxe"):
+        i = at(name)
+        L += when(f'{held("Ultra-Luxe", 15)} && GetRandomPercent < {FAMILY_PATRON}',
+                  [f'set fG to {aux(f"_MF_Cd{i}")}', *when("fG < 100", [f"set fG to fG + 5", *when("fG > 100", ["set fG to 100"]),
+                   put(f"_MF_Cd{i}", "fG")])])
+    for name in ("Freeside's East Gate", "Atomic Wrangler"):
+        i = at(name)
+        L += when(held("King's School of Impersonation", 17),
+                  [f'set fG to {aux(f"_MF_Cd{i}")} + {KINGS_MEND}', *when("fG > 100", ["set fG to 100"]), put(f"_MF_Cd{i}", "fG")])
+        L += when(f'{held("King\'s School of Impersonation", 17)} && GetRandomPercent < {FAMILY_GUARD}',
+                  [f'set fG to {aux(f"_MF_G{i}")}', *when(f"fG < {REGIONS[i]['garrison']}", [put(f"_MF_G{i}", "(fG + 1)"),
+                   ops_line("the Kings patrol Freeside")])])
+    return function(["float fTick", "float fChance", "float fSup", "float fG"], L)
 
 
 def sites() -> str:
@@ -1760,6 +1807,7 @@ SCRIPTS = {
     "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
     "user_defined_functions/mf/routes.txt": routes,
     "user_defined_functions/mf/sites.txt": sites,
+    "user_defined_functions/mf/families.txt": families,
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: works_script(n)) for n, p in enumerate(WORK_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: recall(n)) for n, p in enumerate(RECALL_PARTS)},

@@ -173,6 +173,7 @@ ref r169
 ref r170
 ref r171
 ref r172
+ref r173
 let r0 := CompileScript "mf\war_tick.txt"
 let r1 := CompileScript "mf\tick_0.txt"
 let r2 := CompileScript "mf\tick_1.txt"
@@ -319,33 +320,34 @@ let r142 := CompileScript "mf\pass_5.txt"
 let r143 := CompileScript "mf\courier.txt"
 let r144 := CompileScript "mf\routes.txt"
 let r145 := CompileScript "mf\sites.txt"
-let r146 := CompileScript "mf\cmd_hq.txt"
-let r147 := CompileScript "mf\forts_0.txt"
-let r148 := CompileScript "mf\forts_1.txt"
-let r149 := CompileScript "mf\forts_2.txt"
-let r150 := CompileScript "mf\forts_3.txt"
-let r151 := CompileScript "mf\works_0.txt"
-let r152 := CompileScript "mf\works_1.txt"
-let r153 := CompileScript "mf\works_2.txt"
-let r154 := CompileScript "mf\works_3.txt"
-let r155 := CompileScript "mf\works_4.txt"
-let r156 := CompileScript "mf\works_5.txt"
-let r157 := CompileScript "mf\works_6.txt"
-let r158 := CompileScript "mf\works_7.txt"
-let r159 := CompileScript "mf\works_8.txt"
-let r160 := CompileScript "mf\works_9.txt"
-let r161 := CompileScript "mf\works_10.txt"
-let r162 := CompileScript "mf\works_11.txt"
-let r163 := CompileScript "mf\works_12.txt"
-let r164 := CompileScript "mf\works_13.txt"
-let r165 := CompileScript "mf\works_14.txt"
-let r166 := CompileScript "mf\works_15.txt"
-let r167 := CompileScript "mf\works_16.txt"
-let r168 := CompileScript "mf\recall.txt"
-let r169 := CompileScript "mf\officers_0.txt"
-let r170 := CompileScript "mf\officers_1.txt"
-let r171 := CompileScript "mf\officers_2.txt"
-let r172 := CompileScript "mf\officers_3.txt"
+let r146 := CompileScript "mf\families.txt"
+let r147 := CompileScript "mf\cmd_hq.txt"
+let r148 := CompileScript "mf\forts_0.txt"
+let r149 := CompileScript "mf\forts_1.txt"
+let r150 := CompileScript "mf\forts_2.txt"
+let r151 := CompileScript "mf\forts_3.txt"
+let r152 := CompileScript "mf\works_0.txt"
+let r153 := CompileScript "mf\works_1.txt"
+let r154 := CompileScript "mf\works_2.txt"
+let r155 := CompileScript "mf\works_3.txt"
+let r156 := CompileScript "mf\works_4.txt"
+let r157 := CompileScript "mf\works_5.txt"
+let r158 := CompileScript "mf\works_6.txt"
+let r159 := CompileScript "mf\works_7.txt"
+let r160 := CompileScript "mf\works_8.txt"
+let r161 := CompileScript "mf\works_9.txt"
+let r162 := CompileScript "mf\works_10.txt"
+let r163 := CompileScript "mf\works_11.txt"
+let r164 := CompileScript "mf\works_12.txt"
+let r165 := CompileScript "mf\works_13.txt"
+let r166 := CompileScript "mf\works_14.txt"
+let r167 := CompileScript "mf\works_15.txt"
+let r168 := CompileScript "mf\works_16.txt"
+let r169 := CompileScript "mf\recall.txt"
+let r170 := CompileScript "mf\officers_0.txt"
+let r171 := CompileScript "mf\officers_1.txt"
+let r172 := CompileScript "mf\officers_2.txt"
+let r173 := CompileScript "mf\officers_3.txt"
 set iGood to 0
 if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19
   set iGood to iGood + 1
@@ -371,7 +373,7 @@ endif
 if r140 && r141 && r142 && r143 && r144 && r145 && r146 && r147 && r148 && r149 && r150 && r151 && r152 && r153 && r154 && r155 && r156 && r157 && r158 && r159
   set iGood to iGood + 1
 endif
-if r160 && r161 && r162 && r163 && r164 && r165 && r166 && r167 && r168 && r169 && r170 && r171 && r172
+if r160 && r161 && r162 && r163 && r164 && r165 && r166 && r167 && r168 && r169 && r170 && r171 && r172 && r173
   set iGood to iGood + 1
 endif
 if iGood == 9

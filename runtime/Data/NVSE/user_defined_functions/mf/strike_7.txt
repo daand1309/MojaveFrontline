@@ -39,9 +39,9 @@ float o58
 float o59
 float o60
 float fP1
-float fP8
 float fP4
 float fP7
+float fP8
 ref rOff
 
 begin function {}
@@ -55,9 +55,9 @@ set fBurn to 0
 set fLoss to 0
 set fHorror to 0
 set fP1 to AuxVarGetFlt "*_MF_P1" 0 player
-set fP8 to AuxVarGetFlt "*_MF_P8" 0 player
 set fP4 to AuxVarGetFlt "*_MF_P4" 0 player
 set fP7 to AuxVarGetFlt "*_MF_P7" 0 player
+set fP8 to AuxVarGetFlt "*_MF_P8" 0 player
 set rOff to GetFormFromMod "FalloutNV.esm" "131F77"
 if GetDeadCount rOff > 0
   set fVul to 0
@@ -159,6 +159,32 @@ if o35 == 1 && fP > 0 && fChance > 0
       endif
     endif
   endif
+endif
+if o35 != 0 && o35 != 8 && fP8 > 0 && GetRandomPercent < fChance * 1
+  set fG to AuxVarGetFlt "_MF_G35" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 6
+    set fHit to fG - 6
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G35" (fG - fHit) 0 player
+  set fFall to fFall + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends prey on Freeside's East Gate%r" fTick
+endif
+if o35 != 0 && o35 != 7 && fP7 > 0 && GetRandomPercent < fChance * 1
+  set fG to AuxVarGetFlt "_MF_G35" 0 player
+  set fHit to 3 + GetRandomPercent / 34
+  if fG - fHit < 6
+    set fHit to fG - 6
+  endif
+  if fHit < 0
+    set fHit to 0
+  endif
+  AuxVarSetFlt "_MF_G35" (fG - fHit) 0 player
+  set fFall to fFall + fHit
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers prey on Freeside's East Gate%r" fTick
 endif
 if o35 == 2 && fP1 > 0 && GetRandomPercent < fChance * 2
   set fG to AuxVarGetFlt "_MF_G35" 0 player

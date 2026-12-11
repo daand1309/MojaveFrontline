@@ -558,3 +558,14 @@ class TestStripAndFreeside(unittest.TestCase):
 
     def test_report_fits_the_message_limit(self) -> None:
         self.assertLessEqual(len(g.FACTIONS) + 1, 20)  # fPhase plus one count per faction in one MessageBoxEx
+
+
+class TestFamilies(unittest.TestCase):
+    def test_each_family_acts_as_itself_and_stays_bounded(self) -> None:
+        game = Game(seed=2).play(60)
+        for text in ("Omertas smugglers skim", "Van Graff arms contract", "Chairmen security reinforces", "the Kings patrol Freeside"):
+            self.assertGreater(game.said(text), 0, text)
+        for i, r in enumerate(g.REGIONS[g.BASE_PLACES:], g.BASE_PLACES):
+            self.assertLessEqual(game.aux[f"_MF_G{i}"], r["garrison"] + 1, r["name"])      # nobody builds an army
+            self.assertLessEqual(game.aux[f"_MF_Cd{i}"], 100)
+        self.assertLessEqual(game.aux[f"_MF_Sup{g.NCR}"], g.SUPPLY_CAP)
