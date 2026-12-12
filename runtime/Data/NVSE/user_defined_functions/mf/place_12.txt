@@ -62,7 +62,7 @@ if fBt == 61
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O60" fFac 0 player
-        AuxVarSetFlt "_MF_L60" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L60" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd60" (AuxVarGetFlt "_MF_Cd60" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc60" (AuxVarGetFlt "_MF_Hc60" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj60" 0 0 player

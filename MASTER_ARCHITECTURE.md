@@ -57,8 +57,9 @@ operations live ≤ 32. This bounds save size and per-tick cost.
 ## 5. Control model
 
 Per region: `control[faction] : int 0..100`. Owner = faction with control ≥ 50 and strictly
-greatest. Contested if two factions both ≥ 30. Conquest requires: winning an operation **and**
-occupation capacity (garrison committed ≥ region value) — a patrol passing through never flips it.
+greatest. Contested if two factions both ≥ 30. Conquest requires winning an operation; the reference
+simulation then spends 20% of committed strength securing the site and locks it against re-assault for
+14 in-game days. A patrol passing through never flips control. Runtime parity must be validated separately.
 
 ## 6. Persistence
 

@@ -62,7 +62,7 @@ if fBt == 51
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O50" fFac 0 player
-        AuxVarSetFlt "_MF_L50" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L50" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd50" (AuxVarGetFlt "_MF_Cd50" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc50" (AuxVarGetFlt "_MF_Hc50" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj50" 0 0 player
@@ -167,7 +167,7 @@ if fBt == 52
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O51" fFac 0 player
-        AuxVarSetFlt "_MF_L51" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L51" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd51" (AuxVarGetFlt "_MF_Cd51" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc51" (AuxVarGetFlt "_MF_Hc51" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj51" 0 0 player
@@ -272,7 +272,7 @@ if fBt == 53
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O52" fFac 0 player
-        AuxVarSetFlt "_MF_L52" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L52" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd52" (AuxVarGetFlt "_MF_Cd52" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc52" (AuxVarGetFlt "_MF_Hc52" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj52" 0 0 player
@@ -377,7 +377,7 @@ if fBt == 54
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O53" fFac 0 player
-        AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L53" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd53" (AuxVarGetFlt "_MF_Cd53" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc53" (AuxVarGetFlt "_MF_Hc53" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj53" 0 0 player
@@ -482,7 +482,7 @@ if fBt == 55
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O54" fFac 0 player
-        AuxVarSetFlt "_MF_L54" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L54" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd54" (AuxVarGetFlt "_MF_Cd54" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc54" (AuxVarGetFlt "_MF_Hc54" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj54" 0 0 player

@@ -8,7 +8,8 @@ import os
 from typing import Any
 
 from .core import (
-    CAP_EVENTS, CAP_OPS, CONTROL_CONTESTED, CONTROL_OWNER, OCCUPATION_TICKS, OP_MARCH_TICKS,
+    CAP_EVENTS, CAP_OPS, CONTROL_CONTESTED, CONTROL_OWNER, OCCUPATION_STRENGTH_COST,
+    OCCUPATION_TICKS, OP_MARCH_TICKS,
     SCHEMA_VERSION, Rng, new_state,
 )
 
@@ -222,6 +223,8 @@ class World:
                 reg["garrison"] = max(10, reg["value"] * 10)
                 reg["last_change"] = s["day"]
                 reg["locked_until"] = s["tick"] + OCCUPATION_TICKS
+                occupation_cost = op["committed"] * OCCUPATION_STRENGTH_COST
+                a["strength"] = round(max(0, a["strength"] - occupation_cost), 3)
                 text = f"{a['name']} takes {reg['name']}."
                 self.emit("conquest", text, reg["id"], (a["id"], d["id"]), 3)
                 if cmd:

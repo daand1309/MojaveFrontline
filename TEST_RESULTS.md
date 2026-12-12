@@ -28,8 +28,11 @@ longer wait: one tick per 6 game hours, four missed ticks caught up one per call
 **Not tested:** tick count across save/restart, cost per step with real work in it.
 
 ## 2026-12-10 — war slice and dashboard
-17 tests pass. Occupation lock (28 ticks) in `sim/`: 50 seeds x 180 days went from ~93 to ~65 conquests.
+17 tests pass. Original occupation lock (28 ticks / 7 days) in `sim/`: 50 seeds x 180 days went from ~93 to ~65 conquests.
 Dashboard served the starting map and five emblems. `ln_mf_war.txt` and `ln_mf_ui.txt`: **not yet run in game.**
+
+## 2026-12-12 — occupation delay and cost retuning (reference simulation)
+`python3 -m unittest discover -s tests -q`: **102 passed**. 50 seeds × 180 days with a 14-day re-assault lock and an additional occupation cost of 20% of the committed force: median **45 conquests** (range 38–50), down from median 65 with the 7-day lock alone. Median final NCR and Legion holdings were each 3 of 10 regions. This is Python-only balance evidence; generated runtime scripts carry the 14-day lock, but the game runtime has not yet been tuned to reproduce the reference kernel's strength cost.
 
 ## 2026-12-10 — war slice, first run in game: FAILED to compile
 `Max script expression length inside parenthesis (512 characters) exceeded` for both inline functions. Fixed by

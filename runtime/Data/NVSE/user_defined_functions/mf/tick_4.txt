@@ -156,7 +156,7 @@ if iAtk > 0
     endif
     set o20 to iAtk
     AuxVarSetFlt "_MF_O20" iAtk 0 player
-    AuxVarSetFlt "_MF_L20" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_L20" (fTick + 56) 0 player
     AuxVarSetFlt "_MF_Cd20" (AuxVarGetFlt "_MF_Cd20" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc20" (AuxVarGetFlt "_MF_Hc20" 0 player + 1) 0 player
     AuxVarSetFlt "_MF_Pj20" 0 0 player
@@ -258,7 +258,7 @@ if iAtk > 0
     endif
     set o21 to iAtk
     AuxVarSetFlt "_MF_O21" iAtk 0 player
-    AuxVarSetFlt "_MF_L21" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_L21" (fTick + 56) 0 player
     AuxVarSetFlt "_MF_Cd21" (AuxVarGetFlt "_MF_Cd21" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc21" (AuxVarGetFlt "_MF_Hc21" 0 player + 1) 0 player
     AuxVarSetFlt "_MF_Pj21" 0 0 player
@@ -360,7 +360,7 @@ if iAtk > 0
     endif
     set o22 to iAtk
     AuxVarSetFlt "_MF_O22" iAtk 0 player
-    AuxVarSetFlt "_MF_L22" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_L22" (fTick + 56) 0 player
     AuxVarSetFlt "_MF_Cd22" (AuxVarGetFlt "_MF_Cd22" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc22" (AuxVarGetFlt "_MF_Hc22" 0 player + 1) 0 player
     AuxVarSetFlt "_MF_Pj22" 0 0 player
@@ -477,7 +477,7 @@ if iAtk > 0
     endif
     set o24 to iAtk
     AuxVarSetFlt "_MF_O24" iAtk 0 player
-    AuxVarSetFlt "_MF_L24" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_L24" (fTick + 56) 0 player
     AuxVarSetFlt "_MF_Cd24" (AuxVarGetFlt "_MF_Cd24" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc24" (AuxVarGetFlt "_MF_Hc24" 0 player + 1) 0 player
     AuxVarSetFlt "_MF_Pj24" 0 0 player

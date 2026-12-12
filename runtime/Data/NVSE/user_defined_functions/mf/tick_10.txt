@@ -154,7 +154,7 @@ if iAtk > 0
     endif
     set o53 to iAtk
     AuxVarSetFlt "_MF_O53" iAtk 0 player
-    AuxVarSetFlt "_MF_L53" (fTick + 28) 0 player
+    AuxVarSetFlt "_MF_L53" (fTick + 56) 0 player
     AuxVarSetFlt "_MF_Cd53" (AuxVarGetFlt "_MF_Cd53" 0 player * 0.6) 0 player
     AuxVarSetFlt "_MF_Hc53" (AuxVarGetFlt "_MF_Hc53" 0 player + 1) 0 player
     AuxVarSetFlt "_MF_Pj53" 0 0 player

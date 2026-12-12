@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — occupation balance (reference simulation)
+- Increased the post-capture re-assault lock from 7 to 14 in-game days.
+- Added a 20% committed-strength cost when an operation captures a region.
+- Regenerated the runtime files to use the 14-day lock; strength-cost parity remains unverified in game.
+- Added regressions for occupation-cost accounting and lock expiry; all 102 tests pass.
+- 50-seed × 180-day Python run: median captures fell from 65 (7-day lock only) to 45; median final NCR/Legion holdings each 3/10.
+
 ## 2026-12-10 — v0.0.1 bootstrap
 - Project scaffold, control documentation, decision log, risk register.
 - Engine/faction research consolidated from `fnv_decomp` + wiki (`research/factions/LORE.md`).

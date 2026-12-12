@@ -9,7 +9,7 @@
 | T-005 | BACKLOG | - | Architecture review: save migration, determinism | `reports/REVIEW_ARCH_V01.md` |
 | T-006 | BACKLOG | - | Visual inspection | - |
 | T-007 | COMPLETE | user | Run `runtime/` probe in a game copy with xNVSE + JIP LN | `TEST_RESULTS.md` |
-| T-008 | READY | - | Occupation delay/cost so territory stops ping-ponging (R-13) | `sim/` |
+| T-008 | COMPLETE (Python-tested; runtime parity pending) | manager | 14-day occupation lock + 20% committed-strength occupation cost; 50-seed balance check | `sim/`, `TEST_RESULTS.md` |
 | T-009 | BACKLOG | - | FNV decomp capability audit (actors, cells, navmesh, UI, save) | `research/engine/` |
 | T-010 | BACKLOG | - | Mojave route atlas from ESM cells and navmeshes | `research/geography/` |
 | T-011 | BACKLOG | - | Quest-usage audit of named commanders (D-012) | `sim/data.py` |

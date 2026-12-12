@@ -8,7 +8,7 @@ import unittest
 
 from sim.data import dataset
 from sim.engine import World
-from sim.core import CAP_EVENTS
+from sim.core import CAP_EVENTS, OCCUPATION_TICKS
 
 
 def new_world(seed: int = 7) -> World:
@@ -125,13 +125,37 @@ class TestRegressions(unittest.TestCase):
         w.launch("NCR", "LEGION", "se_nipton", 100.0)
         self.assertIsNone(w.launch("NCR", "BOOMERS", "ne_nellis"))
 
-    def test_captured_region_is_not_retaken_at_once(self) -> None:
+    def test_capture_costs_committed_strength(self) -> None:
+        from unittest.mock import patch
+
+        def capture(cost: float) -> float:
+            with patch("sim.engine.OCCUPATION_STRENGTH_COST", cost):
+                w = new_world()
+                reg = w.r("se_nipton")
+                reg["control"], reg["garrison"] = {"LEGION": 55, "NCR": 40}, 8
+                w.launch("NCR", "LEGION", "se_nipton", 100.0)
+                w.tick(2)
+                self.assertEqual(reg["owner"], "NCR")
+                return w.f("NCR")["strength"]
+
+        with_cost = capture(0.20)
+        without_cost = capture(0.0)
+        self.assertAlmostEqual(without_cost - with_cost, 20.0, places=3)
+
+    def test_occupation_lock_lasts_fourteen_days(self) -> None:
         w = new_world()
         reg = w.r("se_nipton")
         reg["control"], reg["garrison"] = {"LEGION": 55, "NCR": 40}, 8
         w.launch("NCR", "LEGION", "se_nipton", 100.0)
         w.tick(2)
+        self.assertEqual(reg["locked_until"], w.s["tick"] + OCCUPATION_TICKS)
         self.assertIsNone(w.launch("LEGION", "NCR", "se_nipton"))
+
+        w.player_region = "se_nipton"
+        w.tick(OCCUPATION_TICKS - 1)
+        self.assertIsNone(w.launch("LEGION", "NCR", "se_nipton"))
+        w.tick(1)
+        self.assertIsNotNone(w.launch("LEGION", "NCR", "se_nipton"))
 
     def test_watched_battle_waits_even_after_reload(self) -> None:
         w = new_world()

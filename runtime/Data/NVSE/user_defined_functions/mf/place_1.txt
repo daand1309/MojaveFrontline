@@ -65,7 +65,7 @@ if fBt == 6
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O5" fFac 0 player
-        AuxVarSetFlt "_MF_L5" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L5" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd5" (AuxVarGetFlt "_MF_Cd5" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc5" (AuxVarGetFlt "_MF_Hc5" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj5" 0 0 player
@@ -170,7 +170,7 @@ if fBt == 7
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O6" fFac 0 player
-        AuxVarSetFlt "_MF_L6" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L6" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd6" (AuxVarGetFlt "_MF_Cd6" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc6" (AuxVarGetFlt "_MF_Hc6" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj6" 0 0 player
@@ -275,7 +275,7 @@ if fBt == 8
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O7" fFac 0 player
-        AuxVarSetFlt "_MF_L7" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L7" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd7" (AuxVarGetFlt "_MF_Cd7" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc7" (AuxVarGetFlt "_MF_Hc7" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj7" 0 0 player
@@ -380,7 +380,7 @@ if fBt == 9
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O8" fFac 0 player
-        AuxVarSetFlt "_MF_L8" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L8" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd8" (AuxVarGetFlt "_MF_Cd8" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc8" (AuxVarGetFlt "_MF_Hc8" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj8" 0 0 player
@@ -488,7 +488,7 @@ if fBt == 10
         set fWin to 1
         set fLostD to fG
         AuxVarSetFlt "_MF_O9" fFac 0 player
-        AuxVarSetFlt "_MF_L9" (fTick + 28) 0 player
+        AuxVarSetFlt "_MF_L9" (fTick + 56) 0 player
         AuxVarSetFlt "_MF_Cd9" (AuxVarGetFlt "_MF_Cd9" 0 player * 0.6) 0 player
         AuxVarSetFlt "_MF_Hc9" (AuxVarGetFlt "_MF_Hc9" 0 player + 1) 0 player
         AuxVarSetFlt "_MF_Pj9" 0 0 player

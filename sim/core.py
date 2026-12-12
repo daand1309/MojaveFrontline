@@ -29,8 +29,9 @@ CAP_FACTIONS = 32
 CONTROL_OWNER = 50
 CONTROL_CONTESTED = 30
 
-OP_MARCH_TICKS = 2         # order issued -> battle resolved
-OCCUPATION_TICKS = 28      # a captured region cannot be re-assaulted for 7 days
+OP_MARCH_TICKS = 2              # order issued -> battle resolved
+OCCUPATION_TICKS = 56           # a captured region cannot be re-assaulted for 14 days
+OCCUPATION_STRENGTH_COST = 0.20 # share of committed strength spent securing captured ground
 
 
 # --------------------------------------------------------------------------- rng
