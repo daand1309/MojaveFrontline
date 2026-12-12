@@ -401,6 +401,11 @@ def war_main() -> str:
     L += ['if AuxVarGetFlt "*_MF_Hello" 0 player == 1', *(f"  call r{p}" for p in OFFICER_PARTS), "endif",
           'WriteStringToFile "mf_alive.txt" 0 "1%r"',            # heartbeat: the map page greys out when this stops changing
           'set fVer to AuxVarGetFlt "_MF_Ver" 0 player',
+          # version 1 had only the first ten places: places 10 on were never set up, so that war starts over from the map
+          "if fVer == 1",
+          '  AuxVarSetFlt "_MF_Ver" 0 0 player',
+          "  set fVer to 0",
+          "endif",
           # a save with no version is a new campaign; an older one keeps its war (new keys read as 0 = their default)
           "if fVer != 0 && fVer != " + str(VERSION),
           '  AuxVarSetFlt "_MF_PrevVer" fVer 0 player',          # shortcut: additive keys only; a key whose meaning changes needs a real step here

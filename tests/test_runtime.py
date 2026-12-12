@@ -616,3 +616,12 @@ class TestMapServer(unittest.TestCase):
             old = time.time() - map_server.STALE - 5
             os.utime(d / "mf_alive.txt", (old, old))
             self.assertFalse(map_server.state(d)["alive"])                      # heartbeat stopped: menu or quit
+
+
+class TestOldestSave(unittest.TestCase):
+    def test_a_ten_place_save_starts_the_war_over(self) -> None:
+        text = g.SCRIPTS["user_defined_functions/mf/war_tick.txt"]()
+        head = text.split("if fVer == 0")[0]
+        self.assertIn("if fVer == 1", head)                   # reset to 0 before the new-campaign branch reads it
+        self.assertLess(head.index("if fVer == 1"), len(head))
+        self.assertIn('AuxVarSetFlt "_MF_Ver" 0 0 player', head)
