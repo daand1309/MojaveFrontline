@@ -1,10 +1,12 @@
-"""Generate the in-game war scripts from research/geography/regions.json:  python3 tools/gen_runtime.py
+"""Generate the in-game war scripts from the shared site map and command model.
 
-Phase 2 slice, simpler than the reference sim: one owner and garrison per place, no supply,
-morale or commanders, and the game's own random numbers. Scripts are unrolled per place and
-split into files of CHUNK places: the game needs no arrays, and a compiled script is capped
-at 16 KB.
+Run ``python3 tools/gen_runtime.py`` to write files or ``--check`` to compare without writing.
+Scripts model per-site control plus logistics, command, and other runtime systems. They are
+unrolled per place and split into files of CHUNK places because the game needs no arrays and a
+compiled script is capped at 16 KB. The generated runtime, ``sim.command``, and strategic
+``sim.engine`` are distinct models; tests of one are not evidence of in-game parity for another.
 """
+import argparse
 import json
 import re
 import sys
@@ -1975,8 +1977,41 @@ for _n, _slots in enumerate(chunks()):
                           ("raid", raid_chunk), ("build", build_chunk), ("intel", intel_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
-if __name__ == "__main__":
+def generated_file_mismatches(output: Path = OUT) -> list[str]:
+    """List missing, stale, or unexpected generated paths without writing to disk."""
+    expected = set(SCRIPTS)
+    actual = (
+        {path.relative_to(output).as_posix() for path in output.rglob("*") if path.is_file()}
+        if output.exists() else set()
+    )
+    mismatches = [f"missing: {path}" for path in sorted(expected - actual)]
+    mismatches.extend(f"unexpected: {path}" for path in sorted(actual - expected))
+    for path in sorted(expected & actual):
+        if (output / path).read_text() != SCRIPTS[path]():
+            mismatches.append(f"stale: {path}")
+    return mismatches
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check generated files without writing")
+    args = parser.parse_args(argv)
+    if args.check:
+        mismatches = generated_file_mismatches()
+        if mismatches:
+            print("Generated runtime files are out of sync:")
+            print("\n".join(mismatches))
+            return 1
+        print(len(REGIONS), "places,", len(SCRIPTS), "files in sync")
+        return 0
+
     for path, build in SCRIPTS.items():
-        (OUT / path).parent.mkdir(parents=True, exist_ok=True)
-        (OUT / path).write_text(build())
-    print(len(REGIONS), "places,", len(SCRIPTS), "files")
+        target = OUT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(build())
+    print(len(REGIONS), "places,", len(SCRIPTS), "files generated")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

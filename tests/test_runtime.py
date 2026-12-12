@@ -12,7 +12,26 @@ from obscript import Game  # noqa: E402
 
 
 class TestGeneratedScripts(unittest.TestCase):
+    def test_generator_check_finds_missing_stale_and_unexpected_files(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            mismatches = g.generated_file_mismatches(output)
+            self.assertIn("missing: " + next(iter(g.SCRIPTS)), mismatches)
+            path, build = next(iter(g.SCRIPTS.items()))
+            target = output / path
+            target.parent.mkdir(parents=True)
+            target.write_text(build())
+            self.assertNotIn("stale: " + path, g.generated_file_mismatches(output))
+            target.write_text(target.read_text() + "\n# stale\n")
+            self.assertIn("stale: " + path, g.generated_file_mismatches(output))
+            extra = output / "unexpected.txt"
+            extra.write_text("extra")
+            self.assertIn("unexpected: unexpected.txt", g.generated_file_mismatches(output))
+
     def test_in_sync_and_balanced(self) -> None:
+        self.assertEqual(g.generated_file_mismatches(), [])
         for name, build in g.SCRIPTS.items():
             text = (g.OUT / name).read_text()
             self.assertEqual(text, build(), f"{name}: run tools/gen_runtime.py")
@@ -614,13 +633,78 @@ class TestMapServer(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             self.assertFalse(map_server.state(d)["alive"])                      # nothing written: no save
-            (d / "mf_state.txt").write_text("T 8 1.5 2\n\nR 0 1 24\n\nR 1 2 16\n")
+            (d / "mf_state.txt").write_text("T 8 1.5 2\n\nR 0 1 24\nR torn partial\n\nR 1 2 16\n")
             (d / "mf_alive.txt").write_text("1")
             got = map_server.state(d)
+            self.assertEqual(set(got), {"alive", "tick", "holders"})  # preserve the existing state contract
             self.assertEqual((got["alive"], got["tick"], got["holders"][0]), (True, 8, ["NCR", 24]))
             old = time.time() - map_server.STALE - 5
             os.utime(d / "mf_alive.txt", (old, old))
             self.assertFalse(map_server.state(d)["alive"])                      # heartbeat stopped: menu or quit
+
+    def test_catalog_is_static_complete_and_keeps_command_layers_distinct(self) -> None:
+        import map_server
+        from sim.data import REGIONS as strategic_regions
+        from sim.geography import load_regions
+
+        catalog = map_server.catalog()
+        sites, _ = load_regions()
+        self.assertEqual(catalog["schema_version"], 1)
+        self.assertEqual(len(catalog["catalog_hash"]), 64)
+        self.assertEqual([row["index"] for row in catalog["sites"]], list(range(61)))
+        self.assertEqual({row["name"] for row in catalog["sites"]}, {row["name"] for row in sites})
+        self.assertEqual({row["id"] for row in catalog["strategic_regions"]},
+                         {row["id"] for row in strategic_regions})
+        for row in catalog["sites"]:
+            self.assertIn(row["strategic_region"]["basis"], {"anchor", "provisional"})
+            self.assertIn(row["strategic_region"]["id"], {r["id"] for r in strategic_regions})
+            self.assertTrue(row["ncr_colonel"])
+            self.assertIsInstance(row["sectors"], list)  # some sites are in multiple faction sectors
+        nipton = next(row for row in catalog["sites"] if row["name"] == "Nipton")
+        self.assertEqual({sector["faction"] for sector in nipton["sectors"]}, {1, 2})
+        self.assertFalse({"tick", "holders", "owner", "garrison"} & catalog.keys())
+        self.assertEqual(map_server.catalog()["catalog_hash"], catalog["catalog_hash"])
+        self.assertEqual(len({f["color"] for f in catalog["factions"]}), len(catalog["factions"]))
+
+    def test_http_catalog_state_and_read_only_method_contract(self) -> None:
+        import json
+        import tempfile
+        import threading
+        from http.server import HTTPServer
+        from pathlib import Path
+        from urllib.error import HTTPError
+        from urllib.request import Request, urlopen
+        import map_server
+
+        with tempfile.TemporaryDirectory() as d:
+            server = HTTPServer(("127.0.0.1", 0), map_server.make_handler(Path(d)))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            base = f"http://127.0.0.1:{server.server_port}"
+            try:
+                with urlopen(base + "/catalog") as response:
+                    catalog = json.loads(response.read())
+                    self.assertEqual(response.headers["Content-Type"], "application/json")
+                self.assertEqual(catalog["schema_version"], 1)
+                with urlopen(base + "/state") as response:
+                    self.assertEqual(json.loads(response.read()), {"alive": False})
+                with self.assertRaises(HTTPError) as head_denied:
+                    urlopen(Request(base + "/catalog", method="HEAD"))
+                self.assertEqual(head_denied.exception.code, 405)
+                head_denied.exception.close()
+                with self.assertRaises(HTTPError) as denied:
+                    urlopen(Request(base + "/state", data=b"", method="POST"))
+                self.assertEqual(denied.exception.code, 405)
+                self.assertEqual(denied.exception.headers["Allow"], "GET")
+                denied.exception.close()
+                with self.assertRaises(HTTPError) as missing:
+                    urlopen(base + "/no-such-route")
+                self.assertEqual(missing.exception.code, 404)
+                missing.exception.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=2)
 
 
 class TestOldestSave(unittest.TestCase):

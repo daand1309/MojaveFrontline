@@ -35,6 +35,13 @@ class TestSites(unittest.TestCase):
                               f"non-reciprocal edge: {region['name']} -> {regions[neighbour]['name']}")
         original = json.loads((ROOT / "research/geography/regions.json").read_text())
         self.assertEqual([r["name"] for r in regions[:base_count]], [r["name"] for r in original])
+        by_name = {r["name"]: r for r in regions}
+        for name in ("Lucky 38", "Gomorrah", "The Tops", "Ultra-Luxe"):
+            self.assertIn(6, by_name[name]["near"])
+        for name in ("Atomic Wrangler", "Silver Rush", "King's School of Impersonation"):
+            self.assertIn(35, by_name[name]["near"])
+        self.assertTrue({54, 55, 56, 57}.issubset(set(regions[6]["near"])))
+        self.assertTrue({58, 59, 60}.issubset(set(regions[35]["near"])))
 
     def test_update_never_restarts_a_running_war(self):
         src = (ROOT / "runtime/Data/NVSE/user_defined_functions/mf/war_tick.txt").read_text()

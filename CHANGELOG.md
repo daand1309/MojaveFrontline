@@ -1,10 +1,21 @@
 # CHANGELOG
 
+## 2026-12-12 — generator verification and physical-map audit fixes
+- Implemented a non-mutating `tools/gen_runtime.py --check`; it now reports missing or stale generated scripts and exits nonzero, instead of overwriting files.
+- The shared site map adds reciprocal links between The Strip (site 6) and the four casino sites, and between Freeside's East Gate (site 35) and its three appended sites. This changes adjacency/routes/attack options after script reinstall; regression tests now assert those links. Not validated in-game.
+- Audited discrepancy remains open: the Python strategic engine charges the 20% occupation cost, while the generated game runtime carries the 14-day lock but not that cost.
+
+## 2026-12-12 — read-only live-map catalog foundation
+- Added a stable, versioned `/catalog` endpoint for physical sites, strategic regions, faction colors, and reference command metadata; `/state` remains site-indexed and unchanged.
+- Added a read-only map UI that distinguishes game snapshot values from provisional/reference metadata. Malformed partial snapshot records are skipped.
+- Map server defaults to port 8766 to avoid the dashboard's 8765 default; override with `MF_MAP_PORT` or the optional port argument. The supplied launcher attachment targets another checkout; direct invocation is documented in `PROJECT_STATUS.md`.
+- Focused and full Python tests pass; generated runtime remains in sync. Not compiled or validated in game.
+
 ## 2026-12-12 — physical-site to strategic-region crosswalk
 - Added a versioned JSON catalog assigning all 61 physical site names to the 10 strategic regions.
 - Each strategic region has one named anchor; other assignments are provisional pending authored boundary data.
 - Added a Python validation adapter and coverage/anchor tests. No ownership, runtime snapshot, or simulation-state behavior changed.
-- Haiku design review recommends exposing this as static map catalog metadata, keeping `/state` site-indexed and unchanged, and never merging game state with a reference simulation.
+- Implemented the design recommendation as static map catalog metadata: `/state` remains site-indexed and live snapshot state is not merged with reference-model metadata.
 
 ## 2026-12-12 — occupation balance (reference simulation)
 - Increased the post-capture re-assault lock from 7 to 14 in-game days.

@@ -16,8 +16,9 @@ from .geography import load_regions
 
 CROSSWALK_PATH = Path(__file__).resolve().parents[1] / "research/geography/site_strategic_regions.json"
 _CROSSWALK = json.loads(CROSSWALK_PATH.read_text())
-if _CROSSWALK.get("schema_version") != 1:
-    raise ValueError(f"unsupported site/strategic crosswalk schema: {_CROSSWALK.get('schema_version')!r}")
+CROSSWALK_SCHEMA_VERSION = _CROSSWALK.get("schema_version")
+if CROSSWALK_SCHEMA_VERSION != 1:
+    raise ValueError(f"unsupported site/strategic crosswalk schema: {CROSSWALK_SCHEMA_VERSION!r}")
 
 STRATEGIC_REGION_ANCHORS = {
     row["id"]: row["anchor_site"] for row in _CROSSWALK["regions"]

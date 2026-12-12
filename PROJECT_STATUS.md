@@ -1,6 +1,6 @@
 # PROJECT STATUS — MOJAVE FRONTLINES
 
-**Updated:** 2026-12-11 · **Branch:** `manager/claude-sonnet-development` · Full audit and backlog: `reports/AUDIT_2026-12-11.md`
+**Updated:** 2026-12-12 · **Branch:** `manager/claude-sonnet-development` · Latest audit and backlog: `reports/AUDIT_2026-12-12.md`
 
 Evidence levels used everywhere: planned · designed · Python-tested · generated · headless-tested (`tests/obscript.py`) · compiled in game (mf_load.log) · seen in game · user-confirmed.
 
@@ -13,6 +13,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 ## Added this session (Python/headless only)
 - `sim/geography.py`: shared physical-map adapter for the 54 authored sites plus 7 appended Strip/Freeside sites. Runtime generation and the command simulation now see the same 61-site inventory, indices, and reciprocal adjacency; all 61 sites are assigned to NCR command regions.
 - `research/geography/site_strategic_regions.json` + `sim/site_regions.py`: versioned, validated, name-keyed mapping from all 61 physical sites to the 10 strategic regions. Each region has a named anchor; the remaining 51 assignments are explicitly provisional because no authored strategic-region boundaries exist. This does not unify ownership or simulation state.
+- `tools/map_server.py`: read-only `/catalog` serves stable, versioned physical-site/faction/command/strategic-region metadata; `/state` retains the site-indexed game snapshot contract. Browser tooltips label game values as debug snapshots and command/region data as reference metadata. Python-tested only, not checked against a running save. Defaults to port 8766 (`MF_MAP_PORT` or second CLI argument overrides it) to avoid `tools/dashboard.py`'s 8765 default. The supplied launcher attachment points to another checkout; no in-repository launcher was found.
 - `sim/sites.py`: type and starting development level for all 61 places (mod interpretation, not canon).
 - Save migration: the `_MF_Ver` bump no longer restarts the war. Only a save with no version initialises. Not yet tried on a copied save in game.
 
@@ -35,4 +36,4 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) and have 17 pooled guards at their doors (mesh-fitted, unseen in game). Headless only.
 
 ## Not built (see backlog)
-The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. The site-to-strategic-region crosswalk exists but its provisional assignments need review against authored boundaries. Live-map catalog exposure and read-only unified-state presentation are still design work; the map launcher currently points at a different checkout. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.
+The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. The 2026-12-12 audit (`reports/AUDIT_2026-12-12.md`) records the model-parity, occupation-cost, supply, succession, bounds, faction-projection, construction-balance, quest-validation, and save-migration gaps; these are not implied complete by the passing Python tests. The site-to-strategic-region crosswalk exists but its provisional assignments need review against authored boundaries. The live-map static catalog is exposed, but no authoritative cross-model state adapter exists, the external launcher attachment points at a different checkout, and in-game/browser validation is outstanding. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.
