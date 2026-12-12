@@ -31,6 +31,9 @@ longer wait: one tick per 6 game hours, four missed ticks caught up one per call
 17 tests pass. Original occupation lock (28 ticks / 7 days) in `sim/`: 50 seeds x 180 days went from ~93 to ~65 conquests.
 Dashboard served the starting map and five emblems. `ln_mf_war.txt` and `ln_mf_ui.txt`: **not yet run in game.**
 
+## 2026-12-12 — validated site-to-strategic-region crosswalk (Python only)
+`python3 -m unittest discover -s tests -q`: **107 passed**. `python3 tools/gen_runtime.py --check`: **61 places, 212 files match**. The versioned JSON catalog covers all 61 named physical sites, gives each strategic region one named anchor, and flags 51 non-anchor assignments provisional. No ownership, simulation-state, or game snapshot behavior was changed; assignments still need review against authored strategic boundaries.
+
 ## 2026-12-12 — occupation delay and cost retuning (reference simulation)
 `python3 -m unittest discover -s tests -q`: **102 passed**. 50 seeds × 180 days with a 14-day re-assault lock and an additional occupation cost of 20% of the committed force: median **45 conquests** (range 38–50), down from median 65 with the 7-day lock alone. Median final NCR and Legion holdings were each 3 of 10 regions. This is Python-only balance evidence; generated runtime scripts carry the 14-day lock, but the game runtime has not yet been tuned to reproduce the reference kernel's strength cost.
 

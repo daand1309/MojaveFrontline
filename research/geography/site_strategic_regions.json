@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "description": "Physical-site to strategic-region crosswalk. Anchors are explicit correspondences; other assignments are provisional because strategic boundary polygons are not authored.",
+  "regions": [
+    {
+      "id": "south_corridor",
+      "anchor_site": "Primm"
+    },
+    {
+      "id": "se_nipton",
+      "anchor_site": "Nipton"
+    },
+    {
+      "id": "e_searchlight",
+      "anchor_site": "Camp Searchlight"
+    },
+    {
+      "id": "forlorn",
+      "anchor_site": "Camp Forlorn Hope"
+    },
+    {
+      "id": "novac",
+      "anchor_site": "Novac"
+    },
+    {
+      "id": "vegas_west",
+      "anchor_site": "Camp McCarran"
+    },
+    {
+      "id": "vegas_core",
+      "anchor_site": "The Strip"
+    },
+    {
+      "id": "nw_redrock",
+      "anchor_site": "Red Rock Canyon"
+    },
+    {
+      "id": "ne_nellis",
+      "anchor_site": "Nellis Air Force Base"
+    },
+    {
+      "id": "dam",
+      "anchor_site": "Hoover Dam"
+    }
+  ],
+  "assignments": [
+    {
+      "site": "Primm",
+      "region": "south_corridor",
+      "basis": "anchor"
+    },
+    {
+      "site": "Nipton",
+      "region": "se_nipton",
+      "basis": "anchor"
+    },
+    {
+      "site": "Camp Searchlight",
+      "region": "e_searchlight",
+      "basis": "anchor"
+    },
+    {
+      "site": "Camp Forlorn Hope",
+      "region": "forlorn",
+      "basis": "anchor"
+    },
+    {
+      "site": "Novac",
+      "region": "novac",
+      "basis": "anchor"
+    },
+    {
+      "site": "Camp McCarran",
+      "region": "vegas_west",
+      "basis": "anchor"
+    },
+    {
+      "site": "The Strip",
+      "region": "vegas_core",
+      "basis": "anchor"
+    },
+    {
+      "site": "Red Rock Canyon",
+      "region": "nw_redrock",
+      "basis": "anchor"
+    },
+    {
+      "site": "Nellis Air Force Base",
+      "region": "ne_nellis",
+      "basis": "anchor"
+    },
+    {
+      "site": "Hoover Dam",
+      "region": "dam",
+      "basis": "anchor"
+    },
+    {
+      "site": "Ranger Station Foxtrot",
+      "region": "nw_redrock",
+      "basis": "provisional"
+    },
+    {
+      "site": "NCR Sharecropper Farms",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Aerotech Office Park",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Camp Golf",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ranger Station Alpha",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "188 Trading Post",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "Boulder City",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ranger Station Delta",
+      "region": "forlorn",
+      "basis": "provisional"
+    },
+    {
+      "site": "HELIOS One",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "El Dorado Substation",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "Sloan",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ranger Station Charlie",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ranger Station Echo",
+      "region": "e_searchlight",
+      "basis": "provisional"
+    },
+    {
+      "site": "Mojave Outpost",
+      "region": "se_nipton",
+      "basis": "provisional"
+    },
+    {
+      "site": "Bitter Springs",
+      "region": "ne_nellis",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ranger Station Bravo",
+      "region": "ne_nellis",
+      "basis": "provisional"
+    },
+    {
+      "site": "Crimson Caravan Company",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "The Fort",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "Legate's Camp",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "Nelson",
+      "region": "forlorn",
+      "basis": "provisional"
+    },
+    {
+      "site": "Techatticup Mine",
+      "region": "forlorn",
+      "basis": "provisional"
+    },
+    {
+      "site": "Legion Raid Camp",
+      "region": "e_searchlight",
+      "basis": "provisional"
+    },
+    {
+      "site": "Cottonwood Cove",
+      "region": "e_searchlight",
+      "basis": "provisional"
+    },
+    {
+      "site": "Jacobstown",
+      "region": "nw_redrock",
+      "basis": "provisional"
+    },
+    {
+      "site": "Westside South Entrance",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Freeside's East Gate",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Goodsprings",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Red Rock Drug Lab",
+      "region": "nw_redrock",
+      "basis": "provisional"
+    },
+    {
+      "site": "Vault 19",
+      "region": "nw_redrock",
+      "basis": "provisional"
+    },
+    {
+      "site": "NCR Correctional Facility",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Powder Ganger Camp North",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Powder Ganger Camp South",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Powder Ganger Camp East",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Powder Ganger Camp West",
+      "region": "south_corridor",
+      "basis": "provisional"
+    },
+    {
+      "site": "Nellis Hangars",
+      "region": "ne_nellis",
+      "basis": "provisional"
+    },
+    {
+      "site": "Nellis Array",
+      "region": "ne_nellis",
+      "basis": "provisional"
+    },
+    {
+      "site": "Hidden Valley",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "South Vegas Ruins East Entrance",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Allied Technologies Offices",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Follower's Outpost",
+      "region": "vegas_west",
+      "basis": "provisional"
+    },
+    {
+      "site": "Remnants Bunker",
+      "region": "nw_redrock",
+      "basis": "provisional"
+    },
+    {
+      "site": "REPCONN Test Site",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "Black Mountain",
+      "region": "novac",
+      "basis": "provisional"
+    },
+    {
+      "site": "Camp Guardian",
+      "region": "dam",
+      "basis": "provisional"
+    },
+    {
+      "site": "Lucky 38",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Gomorrah",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "The Tops",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Ultra-Luxe",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Atomic Wrangler",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "Silver Rush",
+      "region": "vegas_core",
+      "basis": "provisional"
+    },
+    {
+      "site": "King's School of Impersonation",
+      "region": "vegas_core",
+      "basis": "provisional"
+    }
+  ]
+}

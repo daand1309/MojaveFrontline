@@ -14,4 +14,4 @@
 | T-010 | BACKLOG | - | Mojave route atlas from ESM cells and navmeshes | `research/geography/` |
 | T-011 | BACKLOG | - | Quest-usage audit of named commanders (D-012) | `sim/data.py` |
 | T-012 | COMPLETE (Python-tested; in-game unverified) | manager | Share the 61-site physical map between command simulation and runtime generator; keep appended indices stable; assign new sites to command regions | `sim/geography.py`, `sim/command.py`, `tools/gen_runtime.py`, `tests/test_sites.py` |
-| T-013 | BACKLOG | - | Define and validate the site-to-strategic-region crosswalk and state adapter; do not merge model semantics implicitly | `sim/` |
+| T-013 | PARTIAL (crosswalk complete; state adapter remains backlog) | manager | Define and validate the site-to-strategic-region crosswalk and later state adapter; do not merge model semantics implicitly | `research/geography/site_strategic_regions.json`, `sim/site_regions.py`, `tests/test_site_regions.py` |

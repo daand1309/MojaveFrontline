@@ -36,7 +36,7 @@ Do not conflate these authored units:
 - **Strategic region**: one of the 10 abstract areas in `sim/data.py`, used by `sim/engine.py`.
 - **Network**: authored links/routes for supply or another capability; not equivalent to physical adjacency.
 
-The site map and command assignment currently cover the same 61 sites. There is not yet a validated site-to-strategic-region crosswalk, shared doctrine adapter, or state adapter joining the command model, strategic engine, and runtime. Python simulations are reference models; they do not write to the game save. Do not describe these models as one authoritative simulation until those adapters exist and are tested.
+The site map and command assignment currently cover the same 61 sites. `sim/site_regions.py` now provides a validated, name-keyed crosswalk from those sites to the 10 strategic regions. Each strategic region has an explicit named site anchor; the other 51 assignments are flagged provisional because the source map has no authored region boundaries. This is geography only: it does not transfer site ownership, adjacency, or simulation state. Shared doctrine and state adapters joining the command model, strategic engine, and runtime remain absent. Python simulations are reference models; they do not write to the game save. Do not describe these models as one authoritative simulation until the state adapters exist and are tested.
 
 ## 4. Authoritative state
 

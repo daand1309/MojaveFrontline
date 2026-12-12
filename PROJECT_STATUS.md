@@ -11,7 +11,8 @@ War runs (ticks, report, F7/F10/F11); MCM page (Raids, Quiet, etc.).
 Soldiers and rings at companies, indoor captains, Legion decani, officer hunters, checkpoints.
 
 ## Added this session (Python/headless only)
-- `sim/geography.py`: shared physical-map adapter for the 54 authored sites plus 7 appended Strip/Freeside sites. Runtime generation and the command simulation now see the same 61-site inventory, indices, and reciprocal adjacency; all 61 sites are assigned to NCR command regions. This does not yet connect the 10 strategic regions in `sim/data.py` or unify simulation state.
+- `sim/geography.py`: shared physical-map adapter for the 54 authored sites plus 7 appended Strip/Freeside sites. Runtime generation and the command simulation now see the same 61-site inventory, indices, and reciprocal adjacency; all 61 sites are assigned to NCR command regions.
+- `research/geography/site_strategic_regions.json` + `sim/site_regions.py`: versioned, validated, name-keyed mapping from all 61 physical sites to the 10 strategic regions. Each region has a named anchor; the remaining 51 assignments are explicitly provisional because no authored strategic-region boundaries exist. This does not unify ownership or simulation state.
 - `sim/sites.py`: type and starting development level for all 61 places (mod interpretation, not canon).
 - Save migration: the `_MF_Ver` bump no longer restarts the war. Only a save with no version initialises. Not yet tried on a copied save in game.
 
@@ -34,4 +35,4 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) and have 17 pooled guards at their doors (mesh-fitted, unseen in game). Headless only.
 
 ## Not built (see backlog)
-The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, site-to-strategic-region crosswalk, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.
+The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. The site-to-strategic-region crosswalk exists but its provisional assignments need review against authored boundaries. Live-map catalog exposure and read-only unified-state presentation are still design work; the map launcher currently points at a different checkout. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.

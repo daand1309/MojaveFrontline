@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — physical-site to strategic-region crosswalk
+- Added a versioned JSON catalog assigning all 61 physical site names to the 10 strategic regions.
+- Each strategic region has one named anchor; other assignments are provisional pending authored boundary data.
+- Added a Python validation adapter and coverage/anchor tests. No ownership, runtime snapshot, or simulation-state behavior changed.
+- Haiku design review recommends exposing this as static map catalog metadata, keeping `/state` site-indexed and unchanged, and never merging game state with a reference simulation.
+
 ## 2026-12-12 — occupation balance (reference simulation)
 - Increased the post-capture re-assault lock from 7 to 14 in-game days.
 - Added a 20% committed-strength cost when an operation captures a region.

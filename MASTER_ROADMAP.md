@@ -22,7 +22,7 @@ Phase 7 — Final integration          [backlog]
 - [ ] Risk register reviewed.
 
 ## Phase 1 — Core foundation (superseded definition of done)
-This earlier checklist is retained as historical context; use the directive's Phase 1 acceptance requirements and `MASTER_ARCHITECTURE.md` for current scope. Implemented foundations include a Python faction registry, versioned runtime aux-variable state, 6-hour callback probe, and shared 61-site map adapter. Still missing: authoritative doctrine/module/project schemas, state adapters across engine/command/runtime, damage/history model, quest-observation model, migrations with rollback protection, and full save migration validation.
+This earlier checklist is retained as historical context; use the directive's Phase 1 acceptance requirements and `MASTER_ARCHITECTURE.md` for current scope. Implemented foundations include a Python faction registry, versioned runtime aux-variable state, 6-hour callback probe, shared 61-site map adapter, and a validated but partly provisional site-to-strategic-region crosswalk. Still missing: authoritative doctrine/module/project schemas, state adapters across engine/command/runtime, damage/history model, quest-observation model, migrations with rollback protection, and full save migration validation.
 
 ## Phase 2 — Prototype (definition of done)
 NCR, Legion + one local (Great Khans) across 4 connected regions (Primm corridor, Nipton,
