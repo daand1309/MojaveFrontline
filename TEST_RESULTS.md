@@ -242,3 +242,11 @@ two self-contained vanilla bases (Casino Guard 14EFEF, Kings Gang Member 118392)
 standing routine. They are pooled like the garrisons; the pool looks at a worldspace only while the player is in it.
 Lucky 38 has no guards: no usable securitron base was found. Door facing uses a "side with walkable ground" guess.
 Unverified: spawning and distance checks in those worldspaces, that the guards look right, 50-seed balance not rerun (no war change).
+
+### Intel system for the NCR and Legion (generated scripts, headless; not the game)
+Commanders price targets and threats from scouted garrisons (NCR 35%, Legion 60% per tick for hostile places beside their ground,
+assumed 20 where never seen) instead of the true numbers. 20 seeds x 180 days: NCR 19.2 places (14-24), Legion 8.7 (7-11),
+Khans 4.9, NCR supplies 4.2, NCR morale 22. The same 20 seeds with perfect scouting (100%): NCR 18.9, Legion 8.8, NCR supplies 24.0,
+morale 26.2. So fog costs the NCR supplies (it reinforces and attacks on bad numbers) without changing the map. NCR supplies near
+the floor are the thing to watch. Tests: tests/test_runtime.py TestIntel. One older test (families, seed 2) needed 120 days
+because the extra random draws changed its sequence. Not run in the game.

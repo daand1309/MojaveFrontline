@@ -562,7 +562,7 @@ class TestStripAndFreeside(unittest.TestCase):
 
 class TestFamilies(unittest.TestCase):
     def test_each_family_acts_as_itself_and_stays_bounded(self) -> None:
-        game = Game(seed=2).play(60)
+        game = Game(seed=2).play(120)
         for text in ("Omertas smugglers skim", "Van Graff arms contract", "Chairmen security reinforces", "the Kings patrol Freeside"):
             self.assertGreater(game.said(text), 0, text)
         for i, r in enumerate(g.REGIONS[g.BASE_PLACES:], g.BASE_PLACES):
@@ -625,3 +625,31 @@ class TestOldestSave(unittest.TestCase):
         self.assertIn("if fVer == 1", head)                   # reset to 0 before the new-campaign branch reads it
         self.assertLess(head.index("if fVer == 1"), len(head))
         self.assertIn('AuxVarSetFlt "_MF_Ver" 0 0 player', head)
+
+
+class TestIntel(unittest.TestCase):
+    def test_scouts_record_only_hostile_places_beside_their_own_ground(self) -> None:
+        from sim.command import ENEMIES
+        owner = [r["owner"] for r in g.REGIONS]
+        war = Game(3)
+        self.assertFalse(any(war.aux.get(f"_MF_I{f}K{j}") for f in (g.NCR, g.LEGION) for j in range(len(owner))))   # nothing known at the start
+        for _ in range(8):
+            war.step()
+        seen = [(f, j) for f in (g.NCR, g.LEGION) for j in range(len(owner)) if war.aux.get(f"_MF_I{f}K{j}")]
+        self.assertTrue({f for f, _ in seen} == {g.NCR, g.LEGION})
+        for f, j in seen:
+            self.assertGreaterEqual(war.aux[f"_MF_I{f}K{j}"], 1)
+            self.assertGreater(war.aux[f"_MF_I{f}T{j}"], 0)
+        # the first tick can only record places that were hostile and next to the army on the starting map
+        first = Game(3)
+        first.step()
+        for f in (g.NCR, g.LEGION):
+            for j in range(len(owner)):
+                if first.aux.get(f"_MF_I{f}K{j}"):
+                    self.assertIn(owner[j], ENEMIES[f])
+                    self.assertTrue(any(owner[n] == f for n in g.REGIONS[j]["near"]))
+
+    def test_commanders_price_unscouted_targets_at_the_prior(self) -> None:
+        text = g.SCRIPTS["user_defined_functions/mf/scout_0.txt"]()
+        self.assertIn(f"to {g.PRIOR}", text)
+        self.assertNotIn("set fC to g", text)                  # a target is priced from k (believed), never from g (true)

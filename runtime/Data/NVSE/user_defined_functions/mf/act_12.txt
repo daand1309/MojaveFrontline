@@ -11,6 +11,12 @@ float fGar22
 float fGar29
 float fGar30
 float fGar32
+float k3
+float k4
+float k22
+float k29
+float k30
+float k32
 ref rP0
 ref rP4
 ref rP5
@@ -62,6 +68,30 @@ set fGar22 to AuxVarGetFlt "_MF_G22" 0 player
 set fGar29 to AuxVarGetFlt "_MF_G29" 0 player
 set fGar30 to AuxVarGetFlt "_MF_G30" 0 player
 set fGar32 to AuxVarGetFlt "_MF_G32" 0 player
+set k3 to AuxVarGetFlt "_MF_I2K3" 0 player
+if k3 == 0
+  set k3 to 20
+endif
+set k4 to AuxVarGetFlt "_MF_I2K4" 0 player
+if k4 == 0
+  set k4 to 20
+endif
+set k22 to AuxVarGetFlt "_MF_I2K22" 0 player
+if k22 == 0
+  set k22 to 20
+endif
+set k29 to AuxVarGetFlt "_MF_I2K29" 0 player
+if k29 == 0
+  set k29 to 20
+endif
+set k30 to AuxVarGetFlt "_MF_I2K30" 0 player
+if k30 == 0
+  set k30 to 20
+endif
+set k32 to AuxVarGetFlt "_MF_I2K32" 0 player
+if k32 == 0
+  set k32 to 20
+endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 2 0 player
 if GetRandomPercent * 2 > 183
@@ -182,39 +212,39 @@ if o29 == 2 || o30 == 2 || (fAct == 2 && (fPlace == 27))
   if fAct == 1
     set fNear29 to 0
     if o3 == 1
-      if fGar3 > fNear29
-        set fNear29 to fGar3
+      if k3 > fNear29
+        set fNear29 to k3
       endif
     endif
     if o4 == 1
-      if fGar4 > fNear29
-        set fNear29 to fGar4
+      if k4 > fNear29
+        set fNear29 to k4
       endif
     endif
     if o30 == 1
-      if fGar30 > fNear29
-        set fNear29 to fGar30
+      if k30 > fNear29
+        set fNear29 to k30
       endif
     endif
     set fNear30 to 0
     if o3 == 1
-      if fGar3 > fNear30
-        set fNear30 to fGar3
+      if k3 > fNear30
+        set fNear30 to k3
       endif
     endif
     if o22 == 1
-      if fGar22 > fNear30
-        set fNear30 to fGar22
+      if k22 > fNear30
+        set fNear30 to k22
       endif
     endif
     if o29 == 1
-      if fGar29 > fNear30
-        set fNear30 to fGar29
+      if k29 > fNear30
+        set fNear30 to k29
       endif
     endif
     if o32 == 1
-      if fGar32 > fNear30
-        set fNear30 to fGar32
+      if k32 > fNear30
+        set fNear30 to k32
       endif
     endif
     if fMuddle == 1

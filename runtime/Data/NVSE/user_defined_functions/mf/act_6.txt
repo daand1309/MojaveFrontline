@@ -15,6 +15,14 @@ float fGar22
 float fGar29
 float fGar30
 float fGar32
+float k3
+float k4
+float k16
+float k17
+float k22
+float k29
+float k30
+float k32
 ref rP0
 ref rP3
 ref rP4
@@ -67,6 +75,38 @@ set fGar22 to AuxVarGetFlt "_MF_G22" 0 player
 set fGar29 to AuxVarGetFlt "_MF_G29" 0 player
 set fGar30 to AuxVarGetFlt "_MF_G30" 0 player
 set fGar32 to AuxVarGetFlt "_MF_G32" 0 player
+set k3 to AuxVarGetFlt "_MF_I1K3" 0 player
+if k3 == 0
+  set k3 to 20
+endif
+set k4 to AuxVarGetFlt "_MF_I1K4" 0 player
+if k4 == 0
+  set k4 to 20
+endif
+set k16 to AuxVarGetFlt "_MF_I1K16" 0 player
+if k16 == 0
+  set k16 to 20
+endif
+set k17 to AuxVarGetFlt "_MF_I1K17" 0 player
+if k17 == 0
+  set k17 to 20
+endif
+set k22 to AuxVarGetFlt "_MF_I1K22" 0 player
+if k22 == 0
+  set k22 to 20
+endif
+set k29 to AuxVarGetFlt "_MF_I1K29" 0 player
+if k29 == 0
+  set k29 to 20
+endif
+set k30 to AuxVarGetFlt "_MF_I1K30" 0 player
+if k30 == 0
+  set k30 to 20
+endif
+set k32 to AuxVarGetFlt "_MF_I1K32" 0 player
+if k32 == 0
+  set k32 to 20
+endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 142
@@ -221,60 +261,60 @@ if o3 == 1 || o29 == 1 || o30 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
   if fAct == 1
     set fNear3 to 0
     if o16 == 2 || o16 == 4 || o16 == 7 || o16 == 8
-      if fGar16 > fNear3
-        set fNear3 to fGar16
+      if k16 > fNear3
+        set fNear3 to k16
       endif
     endif
     if o17 == 2 || o17 == 4 || o17 == 7 || o17 == 8
-      if fGar17 > fNear3
-        set fNear3 to fGar17
+      if k17 > fNear3
+        set fNear3 to k17
       endif
     endif
     if o29 == 2 || o29 == 4 || o29 == 7 || o29 == 8
-      if fGar29 > fNear3
-        set fNear3 to fGar29
+      if k29 > fNear3
+        set fNear3 to k29
       endif
     endif
     if o30 == 2 || o30 == 4 || o30 == 7 || o30 == 8
-      if fGar30 > fNear3
-        set fNear3 to fGar30
+      if k30 > fNear3
+        set fNear3 to k30
       endif
     endif
     set fNear29 to 0
     if o3 == 2 || o3 == 4 || o3 == 7 || o3 == 8
-      if fGar3 > fNear29
-        set fNear29 to fGar3
+      if k3 > fNear29
+        set fNear29 to k3
       endif
     endif
     if o4 == 2 || o4 == 4 || o4 == 7 || o4 == 8
-      if fGar4 > fNear29
-        set fNear29 to fGar4
+      if k4 > fNear29
+        set fNear29 to k4
       endif
     endif
     if o30 == 2 || o30 == 4 || o30 == 7 || o30 == 8
-      if fGar30 > fNear29
-        set fNear29 to fGar30
+      if k30 > fNear29
+        set fNear29 to k30
       endif
     endif
     set fNear30 to 0
     if o3 == 2 || o3 == 4 || o3 == 7 || o3 == 8
-      if fGar3 > fNear30
-        set fNear30 to fGar3
+      if k3 > fNear30
+        set fNear30 to k3
       endif
     endif
     if o22 == 2 || o22 == 4 || o22 == 7 || o22 == 8
-      if fGar22 > fNear30
-        set fNear30 to fGar22
+      if k22 > fNear30
+        set fNear30 to k22
       endif
     endif
     if o29 == 2 || o29 == 4 || o29 == 7 || o29 == 8
-      if fGar29 > fNear30
-        set fNear30 to fGar29
+      if k29 > fNear30
+        set fNear30 to k29
       endif
     endif
     if o32 == 2 || o32 == 4 || o32 == 7 || o32 == 8
-      if fGar32 > fNear30
-        set fNear30 to fGar32
+      if k32 > fNear30
+        set fNear30 to k32
       endif
     endif
     if fMuddle == 1

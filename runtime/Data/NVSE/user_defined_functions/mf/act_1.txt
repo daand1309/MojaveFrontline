@@ -15,6 +15,14 @@ float fGar15
 float fGar16
 float fGar17
 float fGar28
+float k3
+float k9
+float k13
+float k14
+float k15
+float k16
+float k17
+float k28
 ref rP0
 ref rP1
 ref rP2
@@ -71,6 +79,38 @@ set fGar15 to AuxVarGetFlt "_MF_G15" 0 player
 set fGar16 to AuxVarGetFlt "_MF_G16" 0 player
 set fGar17 to AuxVarGetFlt "_MF_G17" 0 player
 set fGar28 to AuxVarGetFlt "_MF_G28" 0 player
+set k3 to AuxVarGetFlt "_MF_I1K3" 0 player
+if k3 == 0
+  set k3 to 20
+endif
+set k9 to AuxVarGetFlt "_MF_I1K9" 0 player
+if k9 == 0
+  set k9 to 20
+endif
+set k13 to AuxVarGetFlt "_MF_I1K13" 0 player
+if k13 == 0
+  set k13 to 20
+endif
+set k14 to AuxVarGetFlt "_MF_I1K14" 0 player
+if k14 == 0
+  set k14 to 20
+endif
+set k15 to AuxVarGetFlt "_MF_I1K15" 0 player
+if k15 == 0
+  set k15 to 20
+endif
+set k16 to AuxVarGetFlt "_MF_I1K16" 0 player
+if k16 == 0
+  set k16 to 20
+endif
+set k17 to AuxVarGetFlt "_MF_I1K17" 0 player
+if k17 == 0
+  set k17 to 20
+endif
+set k28 to AuxVarGetFlt "_MF_I1K28" 0 player
+if k28 == 0
+  set k28 to 20
+endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 137
@@ -229,60 +269,60 @@ if o16 == 1 || o17 == 1 || o14 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 
   if fAct == 1
     set fNear16 to 0
     if o3 == 2 || o3 == 4 || o3 == 7 || o3 == 8
-      if fGar3 > fNear16
-        set fNear16 to fGar3
+      if k3 > fNear16
+        set fNear16 to k3
       endif
     endif
     if o9 == 2 || o9 == 4 || o9 == 7 || o9 == 8
-      if fGar9 > fNear16
-        set fNear16 to fGar9
+      if k9 > fNear16
+        set fNear16 to k9
       endif
     endif
     if o14 == 2 || o14 == 4 || o14 == 7 || o14 == 8
-      if fGar14 > fNear16
-        set fNear16 to fGar14
+      if k14 > fNear16
+        set fNear16 to k14
       endif
     endif
     if o15 == 2 || o15 == 4 || o15 == 7 || o15 == 8
-      if fGar15 > fNear16
-        set fNear16 to fGar15
+      if k15 > fNear16
+        set fNear16 to k15
       endif
     endif
     if o17 == 2 || o17 == 4 || o17 == 7 || o17 == 8
-      if fGar17 > fNear16
-        set fNear16 to fGar17
+      if k17 > fNear16
+        set fNear16 to k17
       endif
     endif
     set fNear17 to 0
     if o3 == 2 || o3 == 4 || o3 == 7 || o3 == 8
-      if fGar3 > fNear17
-        set fNear17 to fGar3
+      if k3 > fNear17
+        set fNear17 to k3
       endif
     endif
     if o9 == 2 || o9 == 4 || o9 == 7 || o9 == 8
-      if fGar9 > fNear17
-        set fNear17 to fGar9
+      if k9 > fNear17
+        set fNear17 to k9
       endif
     endif
     if o16 == 2 || o16 == 4 || o16 == 7 || o16 == 8
-      if fGar16 > fNear17
-        set fNear17 to fGar16
+      if k16 > fNear17
+        set fNear17 to k16
       endif
     endif
     set fNear14 to 0
     if o13 == 2 || o13 == 4 || o13 == 7 || o13 == 8
-      if fGar13 > fNear14
-        set fNear14 to fGar13
+      if k13 > fNear14
+        set fNear14 to k13
       endif
     endif
     if o15 == 2 || o15 == 4 || o15 == 7 || o15 == 8
-      if fGar15 > fNear14
-        set fNear14 to fGar15
+      if k15 > fNear14
+        set fNear14 to k15
       endif
     endif
     if o16 == 2 || o16 == 4 || o16 == 7 || o16 == 8
-      if fGar16 > fNear14
-        set fNear14 to fGar16
+      if k16 > fNear14
+        set fNear14 to k16
       endif
     endif
     if fMuddle == 1

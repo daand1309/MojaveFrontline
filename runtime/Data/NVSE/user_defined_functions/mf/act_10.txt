@@ -17,6 +17,15 @@ float fGar41
 float fGar42
 float fGar43
 float fGar51
+float k0
+float k1
+float k23
+float k39
+float k40
+float k41
+float k42
+float k43
+float k51
 ref rP0
 ref rP4
 ref rP6
@@ -71,6 +80,42 @@ set fGar41 to AuxVarGetFlt "_MF_G41" 0 player
 set fGar42 to AuxVarGetFlt "_MF_G42" 0 player
 set fGar43 to AuxVarGetFlt "_MF_G43" 0 player
 set fGar51 to AuxVarGetFlt "_MF_G51" 0 player
+set k0 to AuxVarGetFlt "_MF_I1K0" 0 player
+if k0 == 0
+  set k0 to 20
+endif
+set k1 to AuxVarGetFlt "_MF_I1K1" 0 player
+if k1 == 0
+  set k1 to 20
+endif
+set k23 to AuxVarGetFlt "_MF_I1K23" 0 player
+if k23 == 0
+  set k23 to 20
+endif
+set k39 to AuxVarGetFlt "_MF_I1K39" 0 player
+if k39 == 0
+  set k39 to 20
+endif
+set k40 to AuxVarGetFlt "_MF_I1K40" 0 player
+if k40 == 0
+  set k40 to 20
+endif
+set k41 to AuxVarGetFlt "_MF_I1K41" 0 player
+if k41 == 0
+  set k41 to 20
+endif
+set k42 to AuxVarGetFlt "_MF_I1K42" 0 player
+if k42 == 0
+  set k42 to 20
+endif
+set k43 to AuxVarGetFlt "_MF_I1K43" 0 player
+if k43 == 0
+  set k43 to 20
+endif
+set k51 to AuxVarGetFlt "_MF_I1K51" 0 player
+if k51 == 0
+  set k51 to 20
+endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 143
@@ -225,85 +270,85 @@ if o0 == 1 || o39 == 1 || o41 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
   if fAct == 1
     set fNear0 to 0
     if o1 == 2 || o1 == 4 || o1 == 7 || o1 == 8
-      if fGar1 > fNear0
-        set fNear0 to fGar1
+      if k1 > fNear0
+        set fNear0 to k1
       endif
     endif
     if o23 == 2 || o23 == 4 || o23 == 7 || o23 == 8
-      if fGar23 > fNear0
-        set fNear0 to fGar23
+      if k23 > fNear0
+        set fNear0 to k23
       endif
     endif
     if o39 == 2 || o39 == 4 || o39 == 7 || o39 == 8
-      if fGar39 > fNear0
-        set fNear0 to fGar39
+      if k39 > fNear0
+        set fNear0 to k39
       endif
     endif
     if o41 == 2 || o41 == 4 || o41 == 7 || o41 == 8
-      if fGar41 > fNear0
-        set fNear0 to fGar41
+      if k41 > fNear0
+        set fNear0 to k41
       endif
     endif
     if o43 == 2 || o43 == 4 || o43 == 7 || o43 == 8
-      if fGar43 > fNear0
-        set fNear0 to fGar43
+      if k43 > fNear0
+        set fNear0 to k43
       endif
     endif
     set fNear39 to 0
     if o0 == 2 || o0 == 4 || o0 == 7 || o0 == 8
-      if fGar0 > fNear39
-        set fNear39 to fGar0
+      if k0 > fNear39
+        set fNear39 to k0
       endif
     endif
     if o40 == 2 || o40 == 4 || o40 == 7 || o40 == 8
-      if fGar40 > fNear39
-        set fNear39 to fGar40
+      if k40 > fNear39
+        set fNear39 to k40
       endif
     endif
     if o41 == 2 || o41 == 4 || o41 == 7 || o41 == 8
-      if fGar41 > fNear39
-        set fNear39 to fGar41
+      if k41 > fNear39
+        set fNear39 to k41
       endif
     endif
     if o42 == 2 || o42 == 4 || o42 == 7 || o42 == 8
-      if fGar42 > fNear39
-        set fNear39 to fGar42
+      if k42 > fNear39
+        set fNear39 to k42
       endif
     endif
     if o43 == 2 || o43 == 4 || o43 == 7 || o43 == 8
-      if fGar43 > fNear39
-        set fNear39 to fGar43
+      if k43 > fNear39
+        set fNear39 to k43
       endif
     endif
     if o51 == 2 || o51 == 4 || o51 == 7 || o51 == 8
-      if fGar51 > fNear39
-        set fNear39 to fGar51
+      if k51 > fNear39
+        set fNear39 to k51
       endif
     endif
     set fNear41 to 0
     if o0 == 2 || o0 == 4 || o0 == 7 || o0 == 8
-      if fGar0 > fNear41
-        set fNear41 to fGar0
+      if k0 > fNear41
+        set fNear41 to k0
       endif
     endif
     if o23 == 2 || o23 == 4 || o23 == 7 || o23 == 8
-      if fGar23 > fNear41
-        set fNear41 to fGar23
+      if k23 > fNear41
+        set fNear41 to k23
       endif
     endif
     if o39 == 2 || o39 == 4 || o39 == 7 || o39 == 8
-      if fGar39 > fNear41
-        set fNear41 to fGar39
+      if k39 > fNear41
+        set fNear41 to k39
       endif
     endif
     if o42 == 2 || o42 == 4 || o42 == 7 || o42 == 8
-      if fGar42 > fNear41
-        set fNear41 to fGar42
+      if k42 > fNear41
+        set fNear41 to k42
       endif
     endif
     if o43 == 2 || o43 == 4 || o43 == 7 || o43 == 8
-      if fGar43 > fNear41
-        set fNear41 to fGar43
+      if k43 > fNear41
+        set fNear41 to k43
       endif
     endif
     if fMuddle == 1

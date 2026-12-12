@@ -106,3 +106,12 @@ that does not come back is replaced after 4 days. Needs a living leader, skirmis
 When the player is more than 5000 units away, one of our own officers on that staff also dies: an NCR platoon
 lieutenant, or a Legion decanus (Cassius, Titus, Marius, Brutus). Never a character from the game itself; a test
 checks it. The same person comes back after 3 days. No hunter squad is seen yet.
+
+## Intel (NCR and Legion)
+
+Commanders no longer read the enemy's garrisons. Each war tick, for every hostile place that borders an army's own ground,
+its scouts see the place with a chance (NCR 35%, Legion 60% per tick) and record the real garrison and the tick
+(`_MF_I<army>K<place>`, `_MF_I<army>T<place>`). Colonels and captains price targets and measure threats from that record,
+which goes stale, and assume 20 men at a place that has never been seen. Fights and raids use the real numbers, so a
+commander who attacks on old news can walk into a reinforced garrison. Not done: Vulpes's frumentarii seeing the NCR's road
+from inside, scouts that can be caught, intel that spreads between regions, or minor factions (they decide by odds, not by report).

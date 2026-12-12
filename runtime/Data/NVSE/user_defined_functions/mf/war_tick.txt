@@ -81,6 +81,19 @@ ref rbuild_9
 ref rbuild_10
 ref rbuild_11
 ref rbuild_12
+ref rintel_0
+ref rintel_1
+ref rintel_2
+ref rintel_3
+ref rintel_4
+ref rintel_5
+ref rintel_6
+ref rintel_7
+ref rintel_8
+ref rintel_9
+ref rintel_10
+ref rintel_11
+ref rintel_12
 ref rcourier
 ref rroutes
 ref rsites
@@ -212,6 +225,19 @@ let rbuild_9 := CompileScript "mf\build_9.txt"
 let rbuild_10 := CompileScript "mf\build_10.txt"
 let rbuild_11 := CompileScript "mf\build_11.txt"
 let rbuild_12 := CompileScript "mf\build_12.txt"
+let rintel_0 := CompileScript "mf\intel_0.txt"
+let rintel_1 := CompileScript "mf\intel_1.txt"
+let rintel_2 := CompileScript "mf\intel_2.txt"
+let rintel_3 := CompileScript "mf\intel_3.txt"
+let rintel_4 := CompileScript "mf\intel_4.txt"
+let rintel_5 := CompileScript "mf\intel_5.txt"
+let rintel_6 := CompileScript "mf\intel_6.txt"
+let rintel_7 := CompileScript "mf\intel_7.txt"
+let rintel_8 := CompileScript "mf\intel_8.txt"
+let rintel_9 := CompileScript "mf\intel_9.txt"
+let rintel_10 := CompileScript "mf\intel_10.txt"
+let rintel_11 := CompileScript "mf\intel_11.txt"
+let rintel_12 := CompileScript "mf\intel_12.txt"
 let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rsites := CompileScript "mf\sites.txt"
@@ -392,6 +418,19 @@ if fNow >= fNext
   call rbuild_10
   call rbuild_11
   call rbuild_12
+  call rintel_0
+  call rintel_1
+  call rintel_2
+  call rintel_3
+  call rintel_4
+  call rintel_5
+  call rintel_6
+  call rintel_7
+  call rintel_8
+  call rintel_9
+  call rintel_10
+  call rintel_11
+  call rintel_12
   call rhunt_0
   call rhunt_1
   call rhunt_2

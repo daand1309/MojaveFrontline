@@ -271,7 +271,7 @@ SUPPLY_CAP, ATTACK_SUPPLIES, FORTIFY_SUPPLIES = 300, 40, 20
 MORALE_LOW = 35          # below this no offensive is ordered
 POOL_CAP, WAIT_CAP = {NCR: 80, LEGION: 160}, 60      # recruits ready; men the gate can hold while they wait for the road
 MORALE_FLOOR = 20        # an army that is beaten and starved still stands where it is
-PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build") for n in range(len(chunks()))]
+PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build", "intel") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
          + ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
@@ -392,7 +392,7 @@ def discover() -> list[str]:
 def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
-    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build") for n in count]
+    parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build", "intel") for n in count]
     parts += ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
@@ -445,6 +445,7 @@ def war_main() -> str:
     L += [f"  call rtick_{n}" for n in count]
     L += [f"  call rstrike_{n}" for n in count]
     L += [f"  call rbuild_{n}" for n in count]
+    L += [f"  call rintel_{n}" for n in count]               # what the scouts saw this tick, before the commanders read it
     L += [f"  call r{p}" for p in HUNT_PARTS]
     L += ["  call rcmd_hq"]
     L += ["endif",
@@ -1024,6 +1025,38 @@ def readings(places: list[int], kinds: str = "og") -> tuple[list[str], list[str]
             [f'set {v}{i} to {aux(f"_MF_{keys[v]}{i}")}' for v in kinds for i in places])
 
 
+# Intel: a commander does not read the enemy's garrisons. A scout who sees a hostile place that borders the army's own
+# ground (SCOUT_ODDS percent per war tick) records its real garrison and the tick; the commander prices targets and threats
+# from that record, which goes stale, and from PRIOR where nothing has been seen. Fights use the real numbers.
+PRIOR, SCOUT_ODDS = 20, {NCR: 35, LEGION: 60}      # NCR rangers and scouts are few and spread thin; the Legion's explorers are many
+
+
+def guesses(faction: int, places: list[int]) -> tuple[list[str], list[str]]:
+    """k{j}: the garrison the commander believes is at j (last scouted, else PRIOR)."""
+    L = []
+    for j in places:
+        L += [f'set k{j} to {aux(f"_MF_I{faction}K{j}")}', *when(f"k{j} == 0", [f"set k{j} to {PRIOR}"])]
+    return [f"float k{j}" for j in places], L
+
+
+def intel_chunk(slots) -> str:
+    """What each army's scouts see: hostile places that border its own ground (not the main host waiting for the Dam)."""
+    needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
+    L = ['set fTick to ' + aux("_MF_Tick")]
+    L += [f'set o{i} to {aux(f"_MF_O{i}")}' for i in needed]
+    for i in slots:
+        L += [f"; {REGIONS[i]['name']}"]
+        for f, odds in SCOUT_ODDS.items():
+            hostile = " || ".join(f"o{i} == {e}" for e in sorted(ENEMIES[f] - {0}))
+            beside = " || ".join(f"o{n} == {f}" for n in REGIONS[i]["near"])
+            if not beside or not hostile:
+                continue
+            L += when(f"({hostile}) && ({beside})", when(f"GetRandomPercent < {odds}", [
+                f'set fG to {aux(f"_MF_G{i}")}', *when("fG < 1", ["set fG to 1"]),
+                put(f"_MF_I{f}K{i}", "fG"), put(f"_MF_I{f}T{i}", "fTick")]))
+    return function(["float fTick", "float fG"] + [f"float o{i}" for i in needed], L)
+
+
 def threats(faction: int, own: list[int]) -> list[str]:
     """h{i}: the biggest enemy garrison next to each of these places."""
     L = []
@@ -1033,7 +1066,7 @@ def threats(faction: int, own: list[int]) -> list[str]:
             if REGIONS[n]["name"] in MAIN_HOST:        # it is waiting for the Dam: no reason to pile men against it
                 continue
             hostile = " || ".join(f"o{n} == {e}" for e in sorted(ENEMIES[faction] - {0}))
-            L += when(hostile, when(f"g{n} > h{i}", [f"set h{i} to g{n}"]))
+            L += when(hostile, when(f"k{n} > h{i}", [f"set h{i} to k{n}"]))
     return L
 
 
@@ -1221,6 +1254,8 @@ def scout(unit: int) -> str:
     wanted = sorted(set(own) | set(around))
     second = sorted({m for n in wanted for m in REGIONS[n]["near"]} - set(wanted))
     variables, L = readings(sorted(wanted + second))
+    seen, believed = guesses(faction, sorted(wanted + second))
+    variables, L = variables + seen, L + believed
     variables += ["float fTick", "float fSpare", "float fExp", "float fShort", "float fTgt", "float fCost", "float fC",
                   "float fOk", "float fZ", "float fW", "float fBestW", "float fRoad", "float fWorks",
                   *(f"float h{i}" for i in own)]
@@ -1245,7 +1280,7 @@ def scout(unit: int) -> str:
                     body += when(f"o{i} == {faction}", ["set fOk to 1"])
         hunted = faction == LEGION and j in dict(ROUTES[NCR])
         weight = 0.1 if j in lifeline else 0.5 if j in onroute or hunted else 1
-        price = [f'set fZ to {aux(f"_MF_Z{j}")}', f"set fC to g{j} * (1 + fZ * 0.18)",
+        price = [f'set fZ to {aux(f"_MF_Z{j}")}', f"set fC to k{j} * (1 + fZ * 0.18)",
                  f"set fW to fC * {weight}",                       # reopen our road; the Legion also cuts the NCR's
                  *when("fW < fBestW", ["set fBestW to fW", "set fCost to fC", f"set fTgt to {j}",
                                        f"set fRoad to {1 if j in lifeline else 0}"])]
@@ -1365,6 +1400,8 @@ def act(unit: int) -> str:
     faction, k, _, captain, own = UNITS[unit]
     around = sorted({n for i in own for n in REGIONS[i]["near"]} - set(own))
     variables, reads = readings(sorted(own + around))
+    seen, believed = guesses(faction, sorted(own + around))
+    variables, reads = variables + seen, reads + believed
     refs, compiles, apply = calls(reach(k))
     variables += refs + [f"float h{i}" for i in own]
     variables += [f"float {v}" for v in ("fTick", "fAct", "fPlace", "fShort", "fMine", "fBotch", "fForce", "fSpare",
@@ -1862,7 +1899,7 @@ SCRIPTS = {
 for _n, _slots in enumerate(chunks()):
     for _kind, _build in (("tick", tick_chunk), ("draw", draw_chunk), ("init", init_chunk), ("place", place_chunk),
                           ("supply", supply_chunk), ("strike", strike_chunk),
-                          ("raid", raid_chunk), ("build", build_chunk)):
+                          ("raid", raid_chunk), ("build", build_chunk), ("intel", intel_chunk)):
         SCRIPTS[f"user_defined_functions/mf/{_kind}_{_n}.txt"] = lambda b=_build, s=_slots: b(s)
 
 if __name__ == "__main__":

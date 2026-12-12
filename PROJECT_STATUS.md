@@ -27,6 +27,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - Soldiers live offscreen: how many of a place's men appear equals its war garrison share (`_MF_G`), so raids, assaults and captures kill them while you are away; soldiers killed while a place is loaded are taken off its garrison when it is cleared. Which individuals die is by order, not tracked per person. Named officers stay persistent and are killed offscreen by the hunters. Headless text-tested only.
 
+- Intel: NCR and Legion commanders act on scouted garrisons, not true ones (headless only; see COMMAND_AI.md).
 - Minor factions in the war: Khans, Powder Gangers, Fiends attack; Boomers shell, Black Mountain raids, Followers mend; the rest defend only (see TEST_RESULTS.md). Headless only.
 
 - The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) and have 17 pooled guards at their doors (mesh-fitted, unseen in game). Headless only.

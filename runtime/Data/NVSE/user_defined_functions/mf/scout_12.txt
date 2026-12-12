@@ -25,6 +25,19 @@ float fGar30
 float fGar31
 float fGar32
 float fGar51
+float k2
+float k3
+float k4
+float k16
+float k17
+float k18
+float k21
+float k22
+float k29
+float k30
+float k31
+float k32
+float k51
 float fTick
 float fExtraMen
 float fWorstAt
@@ -69,6 +82,58 @@ set fGar30 to AuxVarGetFlt "_MF_G30" 0 player
 set fGar31 to AuxVarGetFlt "_MF_G31" 0 player
 set fGar32 to AuxVarGetFlt "_MF_G32" 0 player
 set fGar51 to AuxVarGetFlt "_MF_G51" 0 player
+set k2 to AuxVarGetFlt "_MF_I2K2" 0 player
+if k2 == 0
+  set k2 to 20
+endif
+set k3 to AuxVarGetFlt "_MF_I2K3" 0 player
+if k3 == 0
+  set k3 to 20
+endif
+set k4 to AuxVarGetFlt "_MF_I2K4" 0 player
+if k4 == 0
+  set k4 to 20
+endif
+set k16 to AuxVarGetFlt "_MF_I2K16" 0 player
+if k16 == 0
+  set k16 to 20
+endif
+set k17 to AuxVarGetFlt "_MF_I2K17" 0 player
+if k17 == 0
+  set k17 to 20
+endif
+set k18 to AuxVarGetFlt "_MF_I2K18" 0 player
+if k18 == 0
+  set k18 to 20
+endif
+set k21 to AuxVarGetFlt "_MF_I2K21" 0 player
+if k21 == 0
+  set k21 to 20
+endif
+set k22 to AuxVarGetFlt "_MF_I2K22" 0 player
+if k22 == 0
+  set k22 to 20
+endif
+set k29 to AuxVarGetFlt "_MF_I2K29" 0 player
+if k29 == 0
+  set k29 to 20
+endif
+set k30 to AuxVarGetFlt "_MF_I2K30" 0 player
+if k30 == 0
+  set k30 to 20
+endif
+set k31 to AuxVarGetFlt "_MF_I2K31" 0 player
+if k31 == 0
+  set k31 to 20
+endif
+set k32 to AuxVarGetFlt "_MF_I2K32" 0 player
+if k32 == 0
+  set k32 to 20
+endif
+set k51 to AuxVarGetFlt "_MF_I2K51" 0 player
+if k51 == 0
+  set k51 to 20
+endif
 set fExtraMen to 0
 set fWorstAt to -1
 set fShort to -999
@@ -78,39 +143,39 @@ set fLightest to 99999
 set fRoad to 0
 set fNear29 to 0
 if o3 == 1
-  if fGar3 > fNear29
-    set fNear29 to fGar3
+  if k3 > fNear29
+    set fNear29 to k3
   endif
 endif
 if o4 == 1
-  if fGar4 > fNear29
-    set fNear29 to fGar4
+  if k4 > fNear29
+    set fNear29 to k4
   endif
 endif
 if o30 == 1
-  if fGar30 > fNear29
-    set fNear29 to fGar30
+  if k30 > fNear29
+    set fNear29 to k30
   endif
 endif
 set fNear30 to 0
 if o3 == 1
-  if fGar3 > fNear30
-    set fNear30 to fGar3
+  if k3 > fNear30
+    set fNear30 to k3
   endif
 endif
 if o22 == 1
-  if fGar22 > fNear30
-    set fNear30 to fGar22
+  if k22 > fNear30
+    set fNear30 to k22
   endif
 endif
 if o29 == 1
-  if fGar29 > fNear30
-    set fNear30 to fGar29
+  if k29 > fNear30
+    set fNear30 to k29
   endif
 endif
 if o32 == 1
-  if fGar32 > fNear30
-    set fNear30 to fGar32
+  if k32 > fNear30
+    set fNear30 to k32
   endif
 endif
 if o29 == 2
@@ -142,7 +207,7 @@ if o3 == 0 || o3 == 1
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L3" 0 player
     set fZ to AuxVarGetFlt "_MF_Z3" 0 player
-    set fC to fGar3 * (1 + fZ * 0.18)
+    set fC to k3 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh
@@ -160,7 +225,7 @@ if o4 == 0 || o4 == 1
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L4" 0 player
     set fZ to AuxVarGetFlt "_MF_Z4" 0 player
-    set fC to fGar4 * (1 + fZ * 0.18)
+    set fC to k4 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh
@@ -178,7 +243,7 @@ if o22 == 0 || o22 == 1
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L22" 0 player
     set fZ to AuxVarGetFlt "_MF_Z22" 0 player
-    set fC to fGar22 * (1 + fZ * 0.18)
+    set fC to k22 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh
@@ -193,7 +258,7 @@ if o29 == 0 || o29 == 1
   set fOk to 1
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L29" 0 player
     set fZ to AuxVarGetFlt "_MF_Z29" 0 player
-    set fC to fGar29 * (1 + fZ * 0.18)
+    set fC to k29 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh
@@ -208,7 +273,7 @@ if o30 == 0 || o30 == 1
   set fOk to 1
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L30" 0 player
     set fZ to AuxVarGetFlt "_MF_Z30" 0 player
-    set fC to fGar30 * (1 + fZ * 0.18)
+    set fC to k30 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh
@@ -226,7 +291,7 @@ if o32 == 0 || o32 == 1
   endif
   if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L32" 0 player
     set fZ to AuxVarGetFlt "_MF_Z32" 0 player
-    set fC to fGar32 * (1 + fZ * 0.18)
+    set fC to k32 * (1 + fZ * 0.18)
     set fWeigh to fC * 0.5
     if fWeigh < fLightest
       set fLightest to fWeigh

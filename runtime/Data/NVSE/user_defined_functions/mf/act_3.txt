@@ -23,6 +23,18 @@ float fGar47
 float fGar48
 float fGar49
 float fGar50
+float k5
+float k7
+float k10
+float k11
+float k12
+float k33
+float k34
+float k37
+float k47
+float k48
+float k49
+float k50
 ref rP1
 ref rP2
 ref rP3
@@ -95,6 +107,54 @@ set fGar47 to AuxVarGetFlt "_MF_G47" 0 player
 set fGar48 to AuxVarGetFlt "_MF_G48" 0 player
 set fGar49 to AuxVarGetFlt "_MF_G49" 0 player
 set fGar50 to AuxVarGetFlt "_MF_G50" 0 player
+set k5 to AuxVarGetFlt "_MF_I1K5" 0 player
+if k5 == 0
+  set k5 to 20
+endif
+set k7 to AuxVarGetFlt "_MF_I1K7" 0 player
+if k7 == 0
+  set k7 to 20
+endif
+set k10 to AuxVarGetFlt "_MF_I1K10" 0 player
+if k10 == 0
+  set k10 to 20
+endif
+set k11 to AuxVarGetFlt "_MF_I1K11" 0 player
+if k11 == 0
+  set k11 to 20
+endif
+set k12 to AuxVarGetFlt "_MF_I1K12" 0 player
+if k12 == 0
+  set k12 to 20
+endif
+set k33 to AuxVarGetFlt "_MF_I1K33" 0 player
+if k33 == 0
+  set k33 to 20
+endif
+set k34 to AuxVarGetFlt "_MF_I1K34" 0 player
+if k34 == 0
+  set k34 to 20
+endif
+set k37 to AuxVarGetFlt "_MF_I1K37" 0 player
+if k37 == 0
+  set k37 to 20
+endif
+set k47 to AuxVarGetFlt "_MF_I1K47" 0 player
+if k47 == 0
+  set k47 to 20
+endif
+set k48 to AuxVarGetFlt "_MF_I1K48" 0 player
+if k48 == 0
+  set k48 to 20
+endif
+set k49 to AuxVarGetFlt "_MF_I1K49" 0 player
+if k49 == 0
+  set k49 to 20
+endif
+set k50 to AuxVarGetFlt "_MF_I1K50" 0 player
+if k50 == 0
+  set k50 to 20
+endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
 if GetRandomPercent * 2 > 128
@@ -261,70 +321,70 @@ if o5 == 1 || o12 == 1 || o10 == 1 || (fAct == 2 && (fPlace == 23 || fPlace == 1
   if fAct == 1
     set fNear5 to 0
     if o11 == 2 || o11 == 4 || o11 == 7 || o11 == 8
-      if fGar11 > fNear5
-        set fNear5 to fGar11
+      if k11 > fNear5
+        set fNear5 to k11
       endif
     endif
     if o12 == 2 || o12 == 4 || o12 == 7 || o12 == 8
-      if fGar12 > fNear5
-        set fNear5 to fGar12
+      if k12 > fNear5
+        set fNear5 to k12
       endif
     endif
     if o47 == 2 || o47 == 4 || o47 == 7 || o47 == 8
-      if fGar47 > fNear5
-        set fNear5 to fGar47
+      if k47 > fNear5
+        set fNear5 to k47
       endif
     endif
     if o48 == 2 || o48 == 4 || o48 == 7 || o48 == 8
-      if fGar48 > fNear5
-        set fNear5 to fGar48
+      if k48 > fNear5
+        set fNear5 to k48
       endif
     endif
     set fNear12 to 0
     if o5 == 2 || o5 == 4 || o5 == 7 || o5 == 8
-      if fGar5 > fNear12
-        set fNear12 to fGar5
+      if k5 > fNear12
+        set fNear12 to k5
       endif
     endif
     if o11 == 2 || o11 == 4 || o11 == 7 || o11 == 8
-      if fGar11 > fNear12
-        set fNear12 to fGar11
+      if k11 > fNear12
+        set fNear12 to k11
       endif
     endif
     if o48 == 2 || o48 == 4 || o48 == 7 || o48 == 8
-      if fGar48 > fNear12
-        set fNear12 to fGar48
+      if k48 > fNear12
+        set fNear12 to k48
       endif
     endif
     if o49 == 2 || o49 == 4 || o49 == 7 || o49 == 8
-      if fGar49 > fNear12
-        set fNear12 to fGar49
+      if k49 > fNear12
+        set fNear12 to k49
       endif
     endif
     set fNear10 to 0
     if o7 == 2 || o7 == 4 || o7 == 7 || o7 == 8
-      if fGar7 > fNear10
-        set fNear10 to fGar7
+      if k7 > fNear10
+        set fNear10 to k7
       endif
     endif
     if o33 == 2 || o33 == 4 || o33 == 7 || o33 == 8
-      if fGar33 > fNear10
-        set fNear10 to fGar33
+      if k33 > fNear10
+        set fNear10 to k33
       endif
     endif
     if o34 == 2 || o34 == 4 || o34 == 7 || o34 == 8
-      if fGar34 > fNear10
-        set fNear10 to fGar34
+      if k34 > fNear10
+        set fNear10 to k34
       endif
     endif
     if o37 == 2 || o37 == 4 || o37 == 7 || o37 == 8
-      if fGar37 > fNear10
-        set fNear10 to fGar37
+      if k37 > fNear10
+        set fNear10 to k37
       endif
     endif
     if o50 == 2 || o50 == 4 || o50 == 7 || o50 == 8
-      if fGar50 > fNear10
-        set fNear10 to fGar50
+      if k50 > fNear10
+        set fNear10 to k50
       endif
     endif
     if fMuddle == 1
