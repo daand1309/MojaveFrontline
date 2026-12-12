@@ -1298,8 +1298,9 @@ def scout(unit: int) -> str:
 # but does his duty; the NCR's officers want power, and the Legion's branches fight each other for Caesar's favour.
 TRAITS = {"Colonel Moore": (60, 55, 55), "Colonel Hsu": (20, 90, 25), "Colonel Everett": (80, 35, 40),
           "Colonel Gatlin": (65, 40, 45), "Aurelius of Phoenix": (80, 60, 75), "Dead Sea": (75, 65, 75)}
-FREE_SCALE = {NCR: 200, LEGION: 400}      # chance (percent) at a council: ambition * (100 - loyalty) / scale
-RIVAL_ODDS, RIVAL_TAKE, PAMPER_BELOW, PAMPER_COST, PAMPER_GAIN, PAMPER_EVERY = 8, 2, 30, 5, 10, 8
+FREE_SCALE = {NCR: 300, LEGION: 400}      # chance (percent) at a council: ambition * (100 - loyalty) * (100 - duty) / (scale * 50)
+RIVAL_ODDS, RIVAL_TAKE, PAMPER_BELOW, PAMPER_COST, PAMPER_GAIN, PAMPER_EVERY = 8, 2, 30, 5, 15, 4
+FAVOUR_FADE = 25      # percent chance a branch's favour moves a point towards nothing each tick
 
 
 def loy(k: int) -> list[str]:
@@ -1362,7 +1363,7 @@ def decide(k: int) -> str:
             if f == faction and r != k:
                 own_call += when(f'{aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")} > fLag', [f'set fLag to {aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")}'])
     own_call += when(f'{aux(f"_MF_Sup{faction}")} >= {ATTACK_SUPPLIES} && {aux(f"_MF_Mor{faction}")} >= {MORALE_LOW} && '
-                     f"fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent < {amb} * (100 - fLoy) / {FREE_SCALE[faction]} + fLag",
+                     f"fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent * {FREE_SCALE[faction] * 50} < {amb} * (100 - fLoy) * {100 - TRAITS[colonel][1]} + fLag * {FREE_SCALE[faction] * 50}",
                      ["set fAct to 2", "set fOwn to 1", "set fCo to fSCo", "set fPlace to fSPlace"])
     L += own_call
     # no order to dig in that the stores cannot pay for
@@ -1614,10 +1615,10 @@ def loyalty() -> str:
             *when("fNow > fOld", ["set fLoy to fLoy + 2 * (fNow - fOld)", "set fFav to fFav + 10 * (fNow - fOld)"])])
         L += [put(f"_MF_LoyHeld{k}", "(fNow + 1)"),
               f"if fLoy > {base}", "  set fLoy to fLoy - 1", f"elseif fLoy < {base}", "  set fLoy to fLoy + 1", "endif",
-              "if fFav > 0", "  set fFav to fFav - 1", "elseif fFav < 0", "  set fFav to fFav + 1", "endif",
+              f"if GetRandomPercent < {FAVOUR_FADE}", "  if fFav > 0", "    set fFav to fFav - 1", "  elseif fFav < 0", "    set fFav to fFav + 1", "  endif", "endif",
               "if fFav > 50", "  set fFav to 50", "endif", "if fFav < -50", "  set fFav to -50", "endif"]
         if faction == NCR:
-            L += when(f'{aux(f"_MF_Sup{NCR}")} < {ATTACK_SUPPLIES}', ["set fLoy to fLoy - 2"])
+            L += when(f'{aux(f"_MF_Sup{NCR}")} < 5', ["set fLoy to fLoy - 1"])
         L += ["if fLoy < 1", "  set fLoy to 1", "endif", "if fLoy > 100", "  set fLoy to 100", "endif",
               put(f"_MF_Loy{k}", "fLoy"), put(f"_MF_Fav{k}", "fFav")]
     ncr = [k for k, (f, *_) in enumerate(COMMANDS) if f == NCR]

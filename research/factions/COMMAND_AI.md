@@ -122,15 +122,15 @@ Mod design, not game data. Each colonel has ambition, duty and a starting loyalt
 `tools/gen_runtime.py`): Moore 60/55/55, Hsu 20/90/25, Everett 80/35/40, Gatlin 65/40/45, Aurelius 80/60/75, Dead Sea 75/65/75.
 
 - **Freelance attack:** at a council, a colonel who is strong enough for his best target attacks without the leader's leave
-  with a chance of ambition x (100 - loyalty) / 200 percent (Legion / 400, plus how far he trails the other branch in
-  Caesar's favour). It still needs stores and morale, and never happens at standstill.
+  with a chance of ambition x (100 - loyalty) x (100 - duty) / 15,000 percent (Legion / 20,000, plus how far he trails the other
+  branch in Caesar's favour). It still needs stores and morale, and never happens at standstill.
 - **Order lapses:** a leader's directive is let lapse with a chance of (100 - loyalty) x (100 - duty) / 250 percent. Hsu
   despises Oliver (loyalty 25) but duty 90 keeps it near 3%; Everett's is about 15%.
-- **Loyalty moves:** -4 for each place the region loses, +2 for each it gains, a pull of 1 a tick back to the base, and -2 a
-  tick while the NCR's stores are below the attack minimum.
-- **Keeping them happy:** every 2 days, if the least loyal NCR colonel is below 30 and the NCR has 5 supplies to spare, Oliver
-  pays 5 supplies for +10 loyalty.
-- **Legion favour:** each branch gains favour for places won and loses it for places lost, fading a point a tick. A branch
+- **Loyalty moves:** -4 for each place the region loses, +2 for each it gains, a pull of 1 a tick back to the base, and -1 a
+  tick while the NCR's stores are almost empty (under 5).
+- **Keeping them happy:** every day, if the least loyal NCR colonel is below 30 and the NCR has 5 supplies to spare, Oliver
+  pays 5 supplies for +15 loyalty.
+- **Legion favour:** each branch gains favour for places won and loses it for places lost, fading a point in a quarter of ticks. A branch
   that trails by more than 5 takes 2 men from the leading branch's biggest post (8% a tick).
 
 Not built: Lanius, Vulpes and the Praetorian as branches of their own (the engine has two Legion regions, so the rivalry is

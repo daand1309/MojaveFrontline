@@ -258,3 +258,13 @@ attacks ignored the no-supplies rule. 30 seeds x 180 days after: NCR 18.7 places
 supplies 16.5, morale 27.3, Legion men left 974. In 8 campaigns: Gatlin and Everett attacked on their own 14-15 times each, Moore
 and Hsu twice, Everett let 8 orders lapse; Oliver bought goodwill about 40 times a campaign. In seeds where the NCR is starved all
 four colonels sit at loyalty 1. The Legion's rivalry fired twice in 8 campaigns (two regions only). Not run in the game.
+
+### Five campaigns, officers' minds, two tuning rounds (generated scripts, headless; seeds 101-105, then 201-205)
+Round 1 (seeds 101-105) showed all four NCR colonels at loyalty 1 by the end (resentment -2 a tick while stores were under the attack
+minimum, Oliver's goodwill too slow), Hsu freelancing 1-3 times despite duty 90, and the Legion's rivalry never firing (favour faded
+a point every tick). Changes: resentment -1 only when stores are under 5; Oliver pays every day and gives +15; favour fades in a quarter
+of ticks; the freelance chance now includes duty. Round 2 (seeds 201-205): loyalty ends at its base (Moore ~54, Hsu ~21-25, Everett
+~31-40, Gatlin ~44), Hsu never freelanced, Everett 2-3 and Gatlin 1-2 times, the Legion branches took men from each other 1-3 times
+in three campaigns, NCR 18-24 places, Legion 7-9. 30 seeds x 180 days: NCR 18.8 places (15-22), Legion 8.1 (4-11), Khans 5.7, NCR
+supplies 17.8, morale 27.8, Legion men left 946. The NCR is still starved and at the morale floor in about half the campaigns; the Legion
+sometimes sits at morale 20 with 900-1,200 men it cannot use. Not run in the game. A test that depended on seed 2's luck now forces its case.

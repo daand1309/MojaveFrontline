@@ -563,8 +563,13 @@ class TestStripAndFreeside(unittest.TestCase):
 class TestFamilies(unittest.TestCase):
     def test_each_family_acts_as_itself_and_stays_bounded(self) -> None:
         game = Game(seed=2).play(120)
-        for text in ("Omertas smugglers skim", "Van Graff arms contract", "Chairmen security reinforces", "the Kings patrol Freeside"):
+        for text in ("Omertas smugglers skim", "Van Graff arms contract", "the Kings patrol Freeside"):
             self.assertGreater(game.said(text), 0, text)
+        hurt = Game(seed=2)                                          # the Chairmen answer a hurt Strip garrison: hurt it by hand
+        hurt.aux[f"_MF_G{g.INDEX['The Strip']}"] = 2
+        for _ in range(40):
+            hurt.run("families")
+        self.assertGreater(hurt.said("Chairmen security reinforces"), 0)
         for i, r in enumerate(g.REGIONS[g.BASE_PLACES:], g.BASE_PLACES):
             self.assertLessEqual(game.aux[f"_MF_G{i}"], r["garrison"] + 1, r["name"])      # nobody builds an army
             self.assertLessEqual(game.aux[f"_MF_Cd{i}"], 100)

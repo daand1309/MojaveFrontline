@@ -64,10 +64,12 @@ if fLoy > 55
 elseif fLoy < 55
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -75,8 +77,8 @@ endif
 if fFav < -50
   set fFav to -50
 endif
-if AuxVarGetFlt "_MF_Sup1" 0 player < 40
-  set fLoy to fLoy - 2
+if AuxVarGetFlt "_MF_Sup1" 0 player < 5
+  set fLoy to fLoy - 1
 endif
 if fLoy < 1
   set fLoy to 1
@@ -138,10 +140,12 @@ if fLoy > 25
 elseif fLoy < 25
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -149,8 +153,8 @@ endif
 if fFav < -50
   set fFav to -50
 endif
-if AuxVarGetFlt "_MF_Sup1" 0 player < 40
-  set fLoy to fLoy - 2
+if AuxVarGetFlt "_MF_Sup1" 0 player < 5
+  set fLoy to fLoy - 1
 endif
 if fLoy < 1
   set fLoy to 1
@@ -212,10 +216,12 @@ if fLoy > 40
 elseif fLoy < 40
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -223,8 +229,8 @@ endif
 if fFav < -50
   set fFav to -50
 endif
-if AuxVarGetFlt "_MF_Sup1" 0 player < 40
-  set fLoy to fLoy - 2
+if AuxVarGetFlt "_MF_Sup1" 0 player < 5
+  set fLoy to fLoy - 1
 endif
 if fLoy < 1
   set fLoy to 1
@@ -277,10 +283,12 @@ if fLoy > 45
 elseif fLoy < 45
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -288,8 +296,8 @@ endif
 if fFav < -50
   set fFav to -50
 endif
-if AuxVarGetFlt "_MF_Sup1" 0 player < 40
-  set fLoy to fLoy - 2
+if AuxVarGetFlt "_MF_Sup1" 0 player < 5
+  set fLoy to fLoy - 1
 endif
 if fLoy < 1
   set fLoy to 1
@@ -333,10 +341,12 @@ if fLoy > 75
 elseif fLoy < 75
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -383,10 +393,12 @@ if fLoy > 75
 elseif fLoy < 75
   set fLoy to fLoy + 1
 endif
-if fFav > 0
-  set fFav to fFav - 1
-elseif fFav < 0
-  set fFav to fFav + 1
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
 endif
 if fFav > 50
   set fFav to 50
@@ -437,23 +449,23 @@ if fTick >= AuxVarGetFlt "_MF_Pamper" 0 player
     set fMin to fLoy
     set fWho to 3
   endif
-  AuxVarSetFlt "_MF_Pamper" (fTick + 8) 0 player
+  AuxVarSetFlt "_MF_Pamper" (fTick + 4) 0 player
   if fWho >= 0 && fMin < 30 && AuxVarGetFlt "_MF_Sup1" 0 player >= 45
     AuxVarSetFlt "_MF_Sup1" (AuxVarGetFlt "_MF_Sup1" 0 player - 5) 0 player
     if fWho == 0
-      AuxVarSetFlt "_MF_Loy0" (fMin + 10) 0 player
+      AuxVarSetFlt "_MF_Loy0" (fMin + 15) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver buys Colonel Moore's goodwill with supplies%r" fTick
     endif
     if fWho == 1
-      AuxVarSetFlt "_MF_Loy1" (fMin + 10) 0 player
+      AuxVarSetFlt "_MF_Loy1" (fMin + 15) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver buys Colonel Hsu's goodwill with supplies%r" fTick
     endif
     if fWho == 2
-      AuxVarSetFlt "_MF_Loy2" (fMin + 10) 0 player
+      AuxVarSetFlt "_MF_Loy2" (fMin + 15) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver buys Colonel Everett's goodwill with supplies%r" fTick
     endif
     if fWho == 3
-      AuxVarSetFlt "_MF_Loy3" (fMin + 10) 0 player
+      AuxVarSetFlt "_MF_Loy3" (fMin + 15) 0 player
       WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver buys Colonel Gatlin's goodwill with supplies%r" fTick
     endif
   endif

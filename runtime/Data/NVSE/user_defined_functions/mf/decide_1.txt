@@ -165,7 +165,7 @@ if fE >= 0 && fD >= fC * 1.1
   set fSCo to 2
   set fSPlace to fE
 endif
-if AuxVarGetFlt "_MF_Sup1" 0 player >= 40 && AuxVarGetFlt "_MF_Mor1" 0 player >= 35 && fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent < 20 * (100 - fLoy) / 200 + fLag
+if AuxVarGetFlt "_MF_Sup1" 0 player >= 40 && AuxVarGetFlt "_MF_Mor1" 0 player >= 35 && fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent * 15000 < 20 * (100 - fLoy) * 10 + fLag * 15000
   set fAct to 2
   set fOwn to 1
   set fCo to fSCo
