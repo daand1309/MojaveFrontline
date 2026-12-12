@@ -82,12 +82,12 @@ if MenuMode 1013
         SetMCMFloat 1 1 "_value" 0
       endif
       if AuxVarGetFlt "*_MF_Want" 0 player == 1
-        SetMCMString 1 2 "_textOff" "Opens when you leave"
-        SetMCMString 1 2 "_textOn" "Opens when you leave"
+        SetMCMString 1 2 "_textOff" "Show report when menu closes"
+        SetMCMString 1 2 "_textOn" "Show report when menu closes"
         SetMCMFloat 1 2 "_value" 0
       else
-        SetMCMString 1 2 "_textOff" "Show"
-        SetMCMString 1 2 "_textOn" "Show"
+        SetMCMString 1 2 "_textOff" "Show report"
+        SetMCMString 1 2 "_textOn" "Show report"
         SetMCMFloat 1 2 "_value" 0
       endif
       if AuxVarGetFlt "_MF_Quiet" 0 player == 1

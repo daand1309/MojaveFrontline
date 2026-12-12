@@ -345,6 +345,8 @@ class TestMenu(unittest.TestCase):
         self.assertIn('"Automatic (quests)"', text)
         self.assertIn('"Forced: standstill"', text)
         self.assertIn('"War news notifications"', text)
+        self.assertIn('"Show report when menu closes"', text)
+        self.assertIn('"Show report"', text)
         self.assertIn('"Hotkeys (read-only)"', text)
         self.assertIn('F7 preview, F8 chain, F10 report, F11 test', text)
         self.assertIn('SetMCMFloat 1 7 "_enable" 0', text)

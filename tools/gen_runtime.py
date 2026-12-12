@@ -327,7 +327,7 @@ def menu() -> str:
     draw += when("fState == 0", item(1, "Automatic (quests)"))
     for n, label in enumerate(PHASES, 1):
         draw += when(f"fState == {n}", item(1, f"Forced: {label}"))
-    draw += when(f"{aux(want)} == 1", item(2, "Opens when you leave"), item(2, "Show"))
+    draw += when(f"{aux(want)} == 1", item(2, "Show report when menu closes"), item(2, "Show report"))
     draw += when(f"{aux(quiet)} == 1", item(3, "OFF"), item(3, "ON"))
     draw += [f"set fState to {aux(raids)}"]
     for n, label in enumerate(RAIDS):
