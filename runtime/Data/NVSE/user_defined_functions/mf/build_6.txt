@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L30" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv30" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs30" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Techatticup Mine is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Techatticup Mine is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L31" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv31" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs31" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Legion Raid Camp is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Legion Raid Camp is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L32" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv32" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs32" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Cottonwood Cove is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Cottonwood Cove is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L33" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv33" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs33" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Jacobstown is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Jacobstown is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L34" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv34" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs34" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Westside South Entrance is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Westside South Entrance is built up%r" fTick
       endif
     endif
   else

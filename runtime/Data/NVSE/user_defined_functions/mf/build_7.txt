@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L35" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv35" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs35" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Freeside's East Gate is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Freeside's East Gate is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L36" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv36" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs36" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Goodsprings is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Goodsprings is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L37" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv37" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs37" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Red Rock Drug Lab is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Red Rock Drug Lab is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L38" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv38" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs38" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Vault 19 is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Vault 19 is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L39" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv39" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs39" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "NCR Correctional Facility is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: NCR Correctional Facility is built up%r" fTick
       endif
     endif
   else

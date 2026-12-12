@@ -143,19 +143,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj30" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Techatticup Mine"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Techatticup Mine%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Techatticup Mine"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Techatticup Mine%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Techatticup Mine"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Techatticup Mine%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 30 1%r" fTick iAtk
   else
@@ -254,19 +248,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj31" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Legion Raid Camp"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Legion Raid Camp%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Legion Raid Camp"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Legion Raid Camp%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Legion Raid Camp"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Legion Raid Camp%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 31 1%r" fTick iAtk
   else
@@ -356,19 +344,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj32" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Cottonwood Cove"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Cottonwood Cove%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Cottonwood Cove"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Cottonwood Cove%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Cottonwood Cove"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Cottonwood Cove%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 32 1%r" fTick iAtk
   else
@@ -458,19 +440,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj33" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Jacobstown"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Jacobstown%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Jacobstown"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Jacobstown%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Jacobstown"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Jacobstown%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 33 1%r" fTick iAtk
   else
@@ -569,19 +545,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj34" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Westside South Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Westside South Entrance%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Westside South Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Westside South Entrance%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Westside South Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Westside South Entrance%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 34 1%r" fTick iAtk
   else

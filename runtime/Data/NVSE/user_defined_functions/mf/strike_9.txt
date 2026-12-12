@@ -125,9 +125,6 @@ if o45 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Nellis Array%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Nellis Array"
-        endif
       endif
     endif
   endif
@@ -185,9 +182,6 @@ if o46 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Hidden Valley%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Hidden Valley"
-        endif
       endif
     endif
   endif
@@ -248,9 +242,6 @@ if o47 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at South Vegas Ruins East Entrance%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at South Vegas Ruins East Entrance"
-        endif
       endif
     endif
   endif
@@ -311,9 +302,6 @@ if o48 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Allied Technologies Offices%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Allied Technologies Offices"
-        endif
       endif
     endif
   endif
@@ -371,9 +359,6 @@ if o49 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Follower's Outpost%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Follower's Outpost"
-        endif
       endif
     endif
   endif

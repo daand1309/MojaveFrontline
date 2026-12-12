@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L40" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv40" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs40" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Powder Ganger Camp North is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Ganger Camp North is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L41" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv41" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs41" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Powder Ganger Camp South is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Ganger Camp South is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L42" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv42" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs42" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Powder Ganger Camp East is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Ganger Camp East is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L43" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv43" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs43" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Powder Ganger Camp West is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Ganger Camp West is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L44" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv44" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs44" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Nellis Hangars is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Nellis Hangars is built up%r" fTick
       endif
     endif
   else

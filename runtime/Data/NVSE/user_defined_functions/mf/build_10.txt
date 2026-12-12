@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L50" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv50" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs50" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Remnants Bunker is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Remnants Bunker is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L51" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv51" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs51" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "REPCONN Test Site is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: REPCONN Test Site is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L52" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv52" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs52" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Black Mountain is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Black Mountain is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L53" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv53" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs53" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Camp Guardian is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Camp Guardian is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L54" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv54" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs54" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Lucky 38 is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Lucky 38 is built up%r" fTick
       endif
     endif
   else

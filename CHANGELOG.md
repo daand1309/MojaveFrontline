@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — route runtime feedback away from transient notifications
+- Removed routine `MessageExAlt` calls from generated scripts. Startup, phase transitions, captures, orders, F7/F8/F10 details, loader outcomes, and officer-plugin warnings now go to durable files; F10's deliberate summary modal remains.
+- Replaced the MCM's misleading notification toggle with a disabled `War event logs` reference, and documented the log files.
+- Regenerated and deployed all 212 NVSE runtime files to the game install after confirming Fallout New Vegas was closed; installed hashes match the generated source.
+- All 112 tests pass and `python tools/gen_runtime.py --check` reports 212 generated files in sync. New runtime still needs an in-game restart/load pass; no claims of visual verification yet.
+
 ## 2026-12-12 — generator verification and physical-map audit fixes
 - Implemented a non-mutating `tools/gen_runtime.py --check`; it now reports missing or stale generated scripts and exits nonzero, instead of overwriting files.
 - The shared site map adds reciprocal links between The Strip (site 6) and the four casino sites, and between Freeside's East Gate (site 35) and its three appended sites. This changes adjacency/routes/attack options after script reinstall; regression tests now assert those links. Not validated in-game.

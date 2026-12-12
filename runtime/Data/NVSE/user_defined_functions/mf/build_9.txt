@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L45" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv45" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs45" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Nellis Array is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Nellis Array is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L46" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv46" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs46" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Hidden Valley is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Hidden Valley is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L47" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv47" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs47" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "South Vegas Ruins East Entrance is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: South Vegas Ruins East Entrance is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L48" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv48" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs48" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Allied Technologies Offices is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Allied Technologies Offices is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L49" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv49" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs49" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Follower's Outpost is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Follower's Outpost is built up%r" fTick
       endif
     endif
   else

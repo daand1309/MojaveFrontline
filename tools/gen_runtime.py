@@ -277,14 +277,7 @@ def renamed(name: str) -> str:
 
 def function(variables: list[str], body: list[str], params: str = "") -> str:
     text = "\n".join([HEADER, *variables, "", "begin function {%s}" % params, *body, "end"]) + "\n"
-    return RENAMED.sub(lambda m: renamed(m[0]), NEWS.sub(quietable, text))
-
-
-NEWS = re.compile(r"^( *)(MessageExAlt 6 .*)$", re.M)       # war news; failures and menu replies use other times
-
-
-def quietable(m) -> str:
-    return f'{m[1]}if {aux("_MF_Quiet")} == 0\n{m[1]}  {m[2]}\n{m[1]}endif'
+    return RENAMED.sub(lambda m: renamed(m[0]), text)
 
 
 # The page in the Mod Configuration Menu. Protocol read from MCM 1.5's own scripts: choosing a mod clears
@@ -292,12 +285,12 @@ def quietable(m) -> str:
 MCM = "The Mod Configuration Menu.esp"
 MENU_ENTRY = "000C00"       # the MISC item in our plugin that stands for us in MCM's list
 RAIDS = ["Normal", "Heavy", "Off"]      # stored as 0, 1, 2 so that an old save means Normal
-MENU_ROWS = ["Force phase (test)", "War report", "War news notifications", "Raids, gangs and rangers", "NCR", "Legion", "Hotkeys (read-only)"]
+MENU_ROWS = ["Force phase (test)", "War report", "War event logs", "Raids, gangs and rangers", "NCR", "Legion", "Hotkeys (read-only)"]
 
 
 def menu() -> str:
     variables = ["ref rEntry", "ref rCall", "float fDraw", "float fPick", "float fState", "float fMor"]
-    want, quiet, raids = "*_MF_Want", "_MF_Quiet", "_MF_Raids"
+    want, raids = "*_MF_Want", "_MF_Raids"
 
     def item(row: int, label: str) -> list[str]:
         return [f'SetMCMString 1 {row} "_textOff" "{label}"', f'SetMCMString 1 {row} "_textOn" "{label}"',
@@ -306,13 +299,12 @@ def menu() -> str:
     build = []
     for row, title in enumerate(MENU_ROWS, 1):
         build += [f'SetMCMString 1 {row} "_title" "{title}"', f'SetMCMFloat 1 {row} "_type" 4',
-                  f'SetMCMFloat 1 {row} "_enable" 1']
+                  f'SetMCMFloat 1 {row} "_enable" {0 if row == 3 else 1}']
     build += ['SetMCMFloat 0 0 "_Reset" 0', "set fDraw to 1"]
 
     pick = ['set fPick to GetMCMFloat 0 0 "_ActiveOption"', 'SetMCMFloat 0 0 "_NewValue" 0', "set fDraw to 1",
             *when("fPick == 1", ['let rCall := CompileScript "mf\\war_phase.txt"', "call rCall 0"]),
             *when("fPick == 2", [put(want, 1)]),
-            *when("fPick == 3", [f"set fState to 1 - {aux(quiet)}", put(quiet, "fState")]),
             *when("fPick == 4", [f"set fState to {aux(raids)} + 1", *when("fState > 2", ["set fState to 0"]),
                                  put(raids, "fState")])]
 
@@ -328,8 +320,8 @@ def menu() -> str:
     for n, label in enumerate(PHASES, 1):
         draw += when(f"fState == {n}", item(1, f"Forced: {label}"))
     draw += when(f"{aux(want)} == 1", item(2, "Show report when menu closes"), item(2, "Show report"))
-    draw += when(f"{aux(quiet)} == 1", item(3, "OFF"), item(3, "ON"))
-    draw += [f"set fState to {aux(raids)}"]
+    draw += [*item(3, "Events: mf_ops.log + mf_war.log"), 'SetMCMFloat 1 3 "_enable" 0',
+             f"set fState to {aux(raids)}"]
     for n, label in enumerate(RAIDS):
         draw += when(f"fState == {n}", item(4, label))
     draw += [*status(5, NCR), *status(6, LEGION),
@@ -367,8 +359,7 @@ def discover() -> list[str]:
     i = INDEX[RUIN]
     found = [put("_MF_Ruin", 1), put(f"_MF_L{i}", 0), f'set fVer to {aux(f"_MF_Mor{NCR}")} - {RUIN_SHOCK}',
              "if fVer < 20", "  set fVer to 20", "endif", put(f"_MF_Mor{NCR}", "fVer"), put("*_MF_Dirty", 1),
-             f'WriteStringToFile "mf_ops.log" 1 "word reaches the NCR: {RUIN} is destroyed%r"',
-             f'MessageExAlt 10 "{RUIN} has been destroyed. The NCR had not heard."']
+             f'WriteStringToFile "mf_ops.log" 1 "word reaches the NCR: {RUIN} is destroyed%r"']
     return when(f'{aux("_MF_Ruin")} == 0',
                 [f'set rRuin to GetFormFromMod "FalloutNV.esm" "{REGIONS[i]["marker"]}"',
                  *when(f"player.GetDistance rRuin < {RUIN_RANGE}", found)])
@@ -397,10 +388,6 @@ def war_main() -> str:
           f'  AuxVarSetFlt "_MF_Ver" {VERSION} 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player',
           "endif",
-          'if AuxVarGetFlt "_MF_QuietSet" 0 player == 0',            # once per save: war news goes to the MCM page, not the screen corner
-          '  AuxVarSetFlt "_MF_QuietSet" 1 0 player',
-          '  AuxVarSetFlt "_MF_Quiet" 1 0 player',
-          "endif",
           "if fVer == 0",
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
           '  AuxVarSetFlt "_MF_Tick" 0 0 player']
@@ -413,7 +400,7 @@ def war_main() -> str:
           "endif",
           'if AuxVarGetFlt "*_MF_Hello" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Hello" 0 0 player',
-          f'  MessageExAlt 4 "Mojave Frontlines is running: {len(REGIONS)} places. F10: war report"',
+          f'  WriteStringToFile "mf_ui.log" 1 "Mojave Frontlines ready: {len(REGIONS)} places. F10: war report%r"',
           "endif",
           *discover(),
           "set fNow to GameDaysPassed * 24",
@@ -501,9 +488,8 @@ def tick_chunk(slots) -> str:
                   *("    " + x for x in site_hit(i)),
                   f"    set fG to {base}"]
             for f in FREE:
-                short, emblem, _ = FACTIONS[f]
-                prefix = ICON.format(emblem) + "|" if emblem else ""
-                L += [f"    if iAtk == {f}", f'      MessageExAlt 6 "{prefix}{short} takes {name}"', "    endif"]
+                short = FACTIONS[f][0]
+                L += [f"    if iAtk == {f}", "      " + ops_line(f"{short} takes {name}"), "    endif"]
             L += [f'    WriteStringToFile "mf_war.log" 1 "%g %g {i} 1%r" fTick iAtk',
                   "  else",
                   f"    set fG to fG - {FAILED_ATTACK}",
@@ -609,8 +595,7 @@ def strike_chunk(slots) -> str:
                 f'WriteStringToFile "mf_ops.log" 1 "tick %g: Legion raiders strike {name}%r" fTick',
                 *when(f"GetRandomPercent < {TERROR_ODDS}",
                       ["set fHorror to fHorror + 1",
-                       f'WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at {name}%r" fTick',
-                       f'MessageExAlt 6 "The Legion leaves crosses at {name}"'])]
+                       f'WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at {name}%r" fTick'])]
         beaten = ["set fLoss to fLoss + fHit",
                   f'WriteStringToFile "mf_ops.log" 1 "tick %g: the raid on {name} is driven off%r" fTick']
         body += when("fHit == 1", [*hurt, *when(DEFENCE, beaten, bled)])
@@ -686,8 +671,8 @@ def raid_chunk(slots) -> str:
 
 def courier() -> str:
     """War phase and faction strength, read from the courier's quests and from dead leaders."""
-    variables = ["float fPhase", "float fForce", "float fLead", "float fCnt", "ref rOff"]
-    L = ["set fPhase to 0"]
+    variables = ["float fPhase", "float fForce", "float fLead", "float fCnt", "float fTick", "ref rOff"]
+    L = [f'set fTick to {aux("_MF_Tick")}', "set fPhase to 0"]
     for quest, phase in PHASE_QUESTS:
         L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{quest}"',     # editor ids do not resolve at load
               "if GetQuestCompleted rOff", f"  set fPhase to {phase}", "endif"]
@@ -696,7 +681,7 @@ def courier() -> str:
           'if fPhase != AuxVarGetFlt "_MF_Phase" 0 player',
           '  AuxVarSetFlt "_MF_Phase" fPhase 0 player']
     for n, label in enumerate(PHASES):
-        L += [f"  if fPhase == {n}", f'    MessageExAlt 6 "Mojave Frontlines: {label}"', "  endif"]
+        L += [f"  if fPhase == {n}", f'    WriteStringToFile "mf_ops.log" 1 "tick %g: war phase {label}%r" fTick', "  endif"]
     L.append("endif")
     for n, chance in enumerate(CHANCE):
         L += [f"if fPhase == {n}", f'  AuxVarSetFlt "*_MF_Chance" {chance} 0 player', "endif"]
@@ -725,9 +710,9 @@ def force_phase() -> str:
          "if fForce > 3", "  set fForce to 0", "endif",
          'AuxVarSetFlt "*_MF_Force" fForce 0 player',
          'AuxVarSetFlt "*_MF_Dirty" 1 0 player',
-         "if fForce == 0", '  MessageExAlt 4 "War phase follows your quests"', "endif"]
+         'if fForce == 0', '  WriteStringToFile "mf_ui.log" 1 "War phase follows your quests%r"', "endif"]
     for n, label in enumerate(PHASES):
-        L += [f"if fForce == {n + 1}", f'  MessageExAlt 4 "War phase forced: {label}"', "endif"]
+        L += [f"if fForce == {n + 1}", f'  WriteStringToFile "mf_ui.log" 1 "War phase forced: {label}%r"', "endif"]
     return function(["int iKey", "float fForce"], L, "iKey")
 
 
@@ -759,7 +744,7 @@ def checkpoint_preview() -> str:
     L += ['set fStyle to AuxVarGetFlt "_MF_Style" 0 player + 1',
           f"if fStyle > {len(STYLES)}", "  set fStyle to 0", "endif",
           'AuxVarSetFlt "_MF_Style" fStyle 0 player',
-          "if fStyle == 0", '  MessageExAlt 4 "Checkpoint removed"', "endif",
+          'if fStyle == 0', '  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview props removed%r"', "endif",
           "set fAng to player.GetAngle Z", "set fHeadingSin to dSin fAng", "set fHeadingCos to dCos fAng"]
     for s, (label, extra) in enumerate(STYLES, 1):
         L.append(f"if fStyle == {s}")
@@ -777,7 +762,7 @@ def checkpoint_preview() -> str:
                   f'  AuxVarSetRef "_MF_Prop{n}" rProp 0 player',
                   "  set fX to rProp.GetPos X", "  set fY to rProp.GetPos Y", "  set fPosZ to rProp.GetPos Z",
                   f'  WriteStringToFile "mf_checkpoints.txt" 1 "  prop {form} {right} {forward}: %g %g %g%r" fX fY fPosZ']
-        L += [f'  MessageExAlt 4 "Checkpoint preview: {label}"',
+        L += [f'  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview: {label}%r"',
               "  set fX to player.GetPos X", "  set fY to player.GetPos Y", "  set fPosZ to player.GetPos Z",
               f'  WriteStringToFile "mf_checkpoints.txt" 1 "{label}: x %g y %g z %g angle %g%r" fX fY fPosZ fAng',
               "endif"]
@@ -824,7 +809,7 @@ def build_chunk(slots) -> str:
                   *when("fPj > 0", when("fQ > 0.8", [
                       "set fPj to fPj - 1", put(f"_MF_Pj{i}", "fPj"),
                       *when("fPj == 0", [put(f"_MF_Dv{i}", "(fDv + 1)"), put(f"_MF_Hs{i}", f"(fTick)"),
-                                         f'MessageExAlt 6 "{name} is built up"'])]),
+                                         ops_line(f"{name} is built up")])]),
                        [*when(f"fCd < {REPAIR_BELOW} && fSup >= {BUILD_RESERVE}", [
                            put(f"_MF_Cd{i}", f"(fCd + {REPAIR_GAIN})"), "set fCost to " + str(REPAIR_COST)]),
                         *when(f"fCd >= {REPAIR_BELOW} && fDv < {top} && fQ > 0.8 && fSup >= {BUILD_RESERVE + BUILD_COST} "
@@ -969,8 +954,7 @@ def hunt(part: int) -> str:
                          [put(mark, f"(fTick + {OFFICER_GONE})"), *dies,
                           f'set fMor to {aux(f"_MF_Mor{foe}")} - {OFFICER_MORALE}',
                           *when(f"fMor < {MORALE_FLOOR}", [f"set fMor to {MORALE_FLOOR}"]), put(f"_MF_Mor{foe}", "fMor"),
-                          ops_line(f"{team_name} kills an officer on the staff of {who}"),
-                          f'MessageExAlt 6 "{team_name.capitalize()} kills an officer on the staff of {who}"'])
+                          ops_line(f"{team_name} kills an officer on the staff of {who}")])
         teams += when(f"fTick >= {aux(ready)}",
                       ["set fChance to GetRandomPercent",
                        *when(f"fChance < {HUNT_ODDS}", kill),
@@ -999,8 +983,7 @@ def delay(faction: int, officer: str, task: str) -> list[str]:
         return L
     L += [f"set rOff to {officer_form(officer)}"]
     L += when("GetDeadCount rOff > 0",
-              [f"set fT to fT + {STALL}", ops_line(f"{officer} is dead: {task} waits for a stand-in"),
-               f'MessageExAlt 8 "{officer} is dead: {task} waits for a stand-in"'])
+              [f"set fT to fT + {STALL}", ops_line(f"{officer} is dead: {task} waits for a stand-in")])
     return L
 
 
@@ -1395,8 +1378,7 @@ def pass_down(k: int) -> str:
     directive = []
     for act, word in ACTIONS.items():
         text = f"{leader} orders {colonel} to {word}"
-        shout = [f'MessageExAlt 6 "{text}"'] if faction == NCR and act != 3 else []
-        directive += when(f"fAct == {act}", [ops_line(text), *shout])
+        directive += when(f"fAct == {act}", [ops_line(text)])
     directive += [put("*_MF_Say", "(fPlace + 1)")]
     directive += when(f"fAct != 3 && {faction} == {NCR}", [put("*_MF_Pop", 1)], [put("*_MF_Pop", 0)])
     directive += [*say, *delay(faction, colonel, "the directive"), put(f"_MF_S{k}St", 2),
@@ -1534,18 +1516,16 @@ def place_chunk(slots) -> str:
         L += [f"; {name}"]
         if i in dict(ROUTES[NCR]):
             L += when(f"fBt == {i + 1}", ["set fRoad to 1"])
-        L += when(f"fSay == {i + 1}", [put("*_MF_Say", 0), ops_line(f"objective {name}"),
-                                       *when(f'{aux("*_MF_Pop")} == 1', [f'MessageExAlt 6 "Objective: {name}"'])])
-        taken, held = [], []                      # only the messages need the place's name
+        L += when(f"fSay == {i + 1}", [put("*_MF_Say", 0), ops_line(f"objective {name}")])
+        taken, held = [], []                      # capture outcomes go to the operations log
         for f in CHAIN:
-            short, emblem, _ = FACTIONS[f]
-            taken += when(f"fFac == {f}", [f'MessageExAlt 6 "{ICON.format(emblem)}|{short} takes {name}"'])
-            held += when(f"fFac == {f}", [f'MessageExAlt 6 "{short} is thrown back at {name}"'])
+            short = FACTIONS[f][0]
+            taken += when(f"fFac == {f}", [ops_line(f"{short} takes {name}")])
+            held += when(f"fFac == {f}", [ops_line(f"{short} is thrown back at {name}")])
         win = ["set fWin to 1", "set fLostD to fG", put(f"_MF_O{i}", "fFac"), put(f"_MF_L{i}", f"(fTick + {OCCUPATION_TICKS})"), *site_hit(i),
                "set fG to fMen * (70 + GetRandomPercent / 5) / 100", *when("fG < 1", ["set fG to 1"]),
                put(f"_MF_G{i}", "fG"), "set fLostA to fMen - fG", *when("fZ > 0", [put(f"_MF_Z{i}", "(fZ - 1)")]),
-               *taken,
-               ops_line(f"{name} is taken"), f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 1%r" fTick fFac']
+               *taken, f'WriteStringToFile "mf_war.log" 1 "%g %g {i} 1%r" fTick fFac']
         lose = ["set fFail to 1", "set fLostD to fG", "set fG to fG * (75 + GetRandomPercent * 3 / 20) / 100",
                 *when("fG < 4", ["set fG to 4"]), "set fLostD to fLostD - fG",
                 put(f"_MF_G{i}", "fG"), "set fT to fMen * (50 + GetRandomPercent / 5) / 100",
@@ -1680,7 +1660,9 @@ def place_officers(part: int) -> str:
     L = []
     if part == 0:
         L += [f'set rBase to GetFormFromMod "{PLUGIN}" "000800"',
-              "if rBase == 0", f'  MessageExAlt 8 "Mojave Frontlines: enable {PLUGIN} for the new officers"', "endif"]
+              'if rBase == 0 && AuxVarGetFlt "_MF_OfficerPluginWarned" 0 player == 0',
+              f'  WriteStringToFile "mf_load.log" 1 "WARNING: enable {PLUGIN} for the new officers%r"',
+              '  AuxVarSetFlt "_MF_OfficerPluginWarned" 1 0 player', "endif"]
     for n in range(part * OFFICER_CHUNK, min((part + 1) * OFFICER_CHUNK, len(NEW_OFFICERS))):
         name, post = NEW_OFFICERS[n]
         slot = sum(p == post for _, p in NEW_OFFICERS[:n])      # rows of four beside the marker
@@ -1894,8 +1876,8 @@ def report() -> str:
              + " ".join(f"c{f}" for f in FACTIONS))
     for f in CHAIN:
         L += [f'set f{key} to AuxVarGetFlt "_MF_{key}{f}" 0 player' for key in keys]
-        L.append(f'MessageExAlt 12 "{FACTIONS[f][0]}: %g men at home, %g waiting, %g recruits%r'
-                 f'supplies %g, morale %g, places cut off %g, fallen %g" ' + " ".join(f"f{k}" for k in keys))
+        L.append(f'WriteStringToFile "mf_ui.log" 1 "{FACTIONS[f][0]}: %g men at home, %g waiting, %g recruits%r'
+                 f'supplies %g, morale %g, places cut off %g, fallen %g%r" ' + " ".join(f"f{k}" for k in keys))
     return function(variables, L, "iKey")
 
 
@@ -1910,7 +1892,7 @@ def chain() -> str:
             if name in GONE:
                 L += when(f'fTick < {aux(f"_MF_Gone{GONE[name]}")}', ["set fVac to fVac + 1"])
         text += " commands " + ", ".join(f"{c} ({REGIONS[INDEX[ps[0]]]['name']})" for c, ps in units)
-        L += [f'MessageExAlt 12 "{text}, officers short: %g" fVac']
+        L += [f'WriteStringToFile "mf_ui.log" 1 "{text}, officers short: %g%r" fVac']
     return function(["float fTick", "float fVac"], L)
 
 
@@ -1924,12 +1906,11 @@ def loader(name: str, files: list[str], register: list[str]):
         for k, group in enumerate(groups):          # a failed group is logged: files 20k to 20k+19 of the list
             L += ["if " + " && ".join(f"r{n}" for n in group), "  set iGood to iGood + 1", "else",
                   f'  WriteStringToFile "mf_load.log" 1 "  file group {k} failed%r"', "endif"]
-        L.append(f'MessageExAlt 10 "{name} loader: %g of {len(groups)} groups compiled" iGood')
+        L.append(f'WriteStringToFile "mf_load.log" 1 "{name} loader: %g of {len(groups)} groups compiled%r" iGood')
         L.append(f"if iGood == {len(groups)}")
         L += [f"  {line}" for line in register]
         L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else"]
-        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
-              f'  MessageExAlt 10 "Mojave Frontlines: the {name} script failed to load"', "endif"]
+        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"', "endif"]
         return "\n".join(L) + "\n"
     return build
 

@@ -94,9 +94,6 @@ if o60 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at King's School of Impersonation%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at King's School of Impersonation"
-        endif
       endif
     endif
   endif

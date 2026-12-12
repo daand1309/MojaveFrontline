@@ -45,24 +45,15 @@ if GetRandomPercent * 250 < (100 - fLoy) * 65
 else
   if fAct == 1
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to defend%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Everett to defend"
-    endif
   endif
   if fAct == 2
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Everett to attack"
-    endif
   endif
   if fAct == 3
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to fortify%r" fTick
   endif
   if fAct == 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to raid%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Everett to raid"
-    endif
   endif
   AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
   if fAct != 3 && 1 == 1
@@ -99,7 +90,6 @@ else
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the directive waits for a stand-in%r" fTick
-    MessageExAlt 8 "Colonel Everett is dead: the directive waits for a stand-in"
   endif
   AuxVarSetFlt "_MF_S2St" 2 0 player
   AuxVarSetFlt "_MF_S2Due" (fTick + fT) 0 player
@@ -141,7 +131,6 @@ if fCo == 0
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Acosta is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Captain Acosta is dead: the order waits for a stand-in"
   endif
 endif
 if fCo == 1
@@ -180,7 +169,6 @@ if fCo == 1
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Berryman is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Captain Berryman is dead: the order waits for a stand-in"
   endif
 endif
 if fCo == 2
@@ -219,7 +207,6 @@ if fCo == 2
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Caffrey is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Captain Caffrey is dead: the order waits for a stand-in"
   endif
 endif
 AuxVarSetFlt "_MF_S2St" 3 0 player

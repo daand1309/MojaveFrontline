@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L5" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv5" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs5" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Camp McCarran is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Camp McCarran is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L6" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv6" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs6" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Strip is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: The Strip is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L7" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv7" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs7" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Red Rock Canyon is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Red Rock Canyon is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L8" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv8" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs8" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Nellis Air Force Base is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Nellis Air Force Base is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L9" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv9" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs9" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Hoover Dam is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Hoover Dam is built up%r" fTick
       endif
     endif
   else

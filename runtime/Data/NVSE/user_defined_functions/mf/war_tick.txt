@@ -300,10 +300,6 @@ if fVer != 0 && fVer != 7
   AuxVarSetFlt "_MF_Ver" 7 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif
-if AuxVarGetFlt "_MF_QuietSet" 0 player == 0
-  AuxVarSetFlt "_MF_QuietSet" 1 0 player
-  AuxVarSetFlt "_MF_Quiet" 1 0 player
-endif
 if fVer == 0
   AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player
   AuxVarSetFlt "_MF_Tick" 0 0 player
@@ -334,7 +330,7 @@ if fVer == 0
 endif
 if AuxVarGetFlt "*_MF_Hello" 0 player == 1
   AuxVarSetFlt "*_MF_Hello" 0 0 player
-  MessageExAlt 4 "Mojave Frontlines is running: 61 places. F10: war report"
+  WriteStringToFile "mf_ui.log" 1 "Mojave Frontlines ready: 61 places. F10: war report%r"
 endif
 if AuxVarGetFlt "_MF_Ruin" 0 player == 0
   set rRuin to GetFormFromMod "FalloutNV.esm" "0CDF13"
@@ -348,7 +344,6 @@ if AuxVarGetFlt "_MF_Ruin" 0 player == 0
     AuxVarSetFlt "_MF_Mor1" fVer 0 player
     AuxVarSetFlt "*_MF_Dirty" 1 0 player
     WriteStringToFile "mf_ops.log" 1 "word reaches the NCR: Nipton is destroyed%r"
-    MessageExAlt 10 "Nipton has been destroyed. The NCR had not heard."
   endif
 endif
 set fNow to GameDaysPassed * 24

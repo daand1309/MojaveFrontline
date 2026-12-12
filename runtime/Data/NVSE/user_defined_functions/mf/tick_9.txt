@@ -153,19 +153,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj47" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes South Vegas Ruins East Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes South Vegas Ruins East Entrance%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes South Vegas Ruins East Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes South Vegas Ruins East Entrance%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes South Vegas Ruins East Entrance"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes South Vegas Ruins East Entrance%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 47 1%r" fTick iAtk
   else
@@ -264,19 +258,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj48" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Allied Technologies Offices"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Allied Technologies Offices%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Allied Technologies Offices"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Allied Technologies Offices%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Allied Technologies Offices"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Allied Technologies Offices%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 48 1%r" fTick iAtk
   else

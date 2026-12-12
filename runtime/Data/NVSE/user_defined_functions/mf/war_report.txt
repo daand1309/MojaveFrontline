@@ -55,7 +55,7 @@ set fSup to AuxVarGetFlt "_MF_Sup1" 0 player
 set fMor to AuxVarGetFlt "_MF_Mor1" 0 player
 set fCut to AuxVarGetFlt "_MF_Cut1" 0 player
 set fDead to AuxVarGetFlt "_MF_Dead1" 0 player
-MessageExAlt 12 "NCR: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g" fMan fWait fPool fSup fMor fCut fDead
+WriteStringToFile "mf_ui.log" 1 "NCR: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g%r" fMan fWait fPool fSup fMor fCut fDead
 set fMan to AuxVarGetFlt "_MF_Man2" 0 player
 set fWait to AuxVarGetFlt "_MF_Wait2" 0 player
 set fPool to AuxVarGetFlt "_MF_Pool2" 0 player
@@ -63,5 +63,5 @@ set fSup to AuxVarGetFlt "_MF_Sup2" 0 player
 set fMor to AuxVarGetFlt "_MF_Mor2" 0 player
 set fCut to AuxVarGetFlt "_MF_Cut2" 0 player
 set fDead to AuxVarGetFlt "_MF_Dead2" 0 player
-MessageExAlt 12 "Legion: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g" fMan fWait fPool fSup fMor fCut fDead
+WriteStringToFile "mf_ui.log" 1 "Legion: %g men at home, %g waiting, %g recruits%rsupplies %g, morale %g, places cut off %g, fallen %g%r" fMan fWait fPool fSup fMor fCut fDead
 end

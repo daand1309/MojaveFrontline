@@ -152,9 +152,6 @@ if o5 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Camp McCarran%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Camp McCarran"
-        endif
       endif
     endif
   endif
@@ -240,9 +237,6 @@ if o6 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at The Strip%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at The Strip"
-        endif
       endif
     endif
   endif
@@ -313,9 +307,6 @@ if o7 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Red Rock Canyon%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Red Rock Canyon"
-        endif
       endif
     endif
   endif
@@ -373,9 +364,6 @@ if o8 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Nellis Air Force Base%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Nellis Air Force Base"
-        endif
       endif
     endif
   endif
@@ -444,9 +432,6 @@ if o9 == 1 && fP > 0 && fChance > 0
       if GetRandomPercent < 25
         set fHorror to fHorror + 1
         WriteStringToFile "mf_ops.log" 1 "tick %g: the Legion leaves crosses at Hoover Dam%r" fTick
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Legion leaves crosses at Hoover Dam"
-        endif
       endif
     endif
   endif

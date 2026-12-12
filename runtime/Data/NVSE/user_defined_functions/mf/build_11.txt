@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L55" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv55" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs55" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Gomorrah is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Gomorrah is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L56" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv56" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs56" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "The Tops is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: The Tops is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L57" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv57" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs57" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Ultra-Luxe is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Ultra-Luxe is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L58" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv58" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs58" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Atomic Wrangler is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Atomic Wrangler is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L59" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv59" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs59" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Silver Rush is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Silver Rush is built up%r" fTick
       endif
     endif
   else

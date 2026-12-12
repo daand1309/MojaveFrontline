@@ -17,7 +17,7 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone3" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "NCR: Colonel Moore commands Captain Finch (Hoover Dam), Captain Gorman (Boulder City), Captain Gilles (Bitter Springs), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Moore commands Captain Finch (Hoover Dam), Captain Gorman (Boulder City), Captain Gilles (Bitter Springs), officers short: %g%r" fVac
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone4" 0 player
   set fVac to fVac + 1
@@ -28,7 +28,7 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone6" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "NCR: Colonel Hsu commands Captain Abbott (Camp McCarran), Captain Heffernan (NCR Sharecropper Farms), Captain Jinx (188 Trading Post), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Hsu commands Captain Abbott (Camp McCarran), Captain Heffernan (NCR Sharecropper Farms), Captain Jinx (188 Trading Post), officers short: %g%r" fVac
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone7" 0 player
   set fVac to fVac + 1
@@ -42,7 +42,7 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone10" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "NCR: Colonel Everett commands Captain Acosta (Camp Forlorn Hope), Captain Berryman (HELIOS One), Captain Caffrey (Camp Searchlight), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Everett commands Captain Acosta (Camp Forlorn Hope), Captain Berryman (HELIOS One), Captain Caffrey (Camp Searchlight), officers short: %g%r" fVac
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone11" 0 player
   set fVac to fVac + 1
@@ -53,7 +53,7 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone13" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "NCR: Colonel Gatlin commands Captain Conley (Mojave Outpost), Captain Devlin (Primm), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Gatlin commands Captain Conley (Mojave Outpost), Captain Devlin (Primm), officers short: %g%r" fVac
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone14" 0 player
   set fVac to fVac + 1
@@ -61,7 +61,7 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone15" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "Legion: Aurelius of Phoenix commands Decanus Severus (Cottonwood Cove), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "Legion: Aurelius of Phoenix commands Decanus Severus (Cottonwood Cove), officers short: %g%r" fVac
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
   set fVac to fVac + 1
@@ -69,5 +69,5 @@ endif
 if fTick < AuxVarGetFlt "_MF_Gone17" 0 player
   set fVac to fVac + 1
 endif
-MessageExAlt 12 "Legion: Dead Sea commands the Nelson decanus (Nelson), officers short: %g" fVac
+WriteStringToFile "mf_ui.log" 1 "Legion: Dead Sea commands the Nelson decanus (Nelson), officers short: %g%r" fVac
 end

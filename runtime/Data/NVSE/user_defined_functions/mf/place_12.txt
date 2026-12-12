@@ -36,11 +36,6 @@ set fRoad to 0
 if fSay == 61
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective King's School of Impersonation%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: King's School of Impersonation"
-    endif
-  endif
 endif
 if fBt == 61
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -76,16 +71,11 @@ if fBt == 61
           AuxVarSetFlt "_MF_Z60" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes King's School of Impersonation"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes King's School of Impersonation%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes King's School of Impersonation"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes King's School of Impersonation%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: King's School of Impersonation is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 60 1%r" fTick fFac
       else
         set fFail to 1
@@ -100,14 +90,10 @@ if fBt == 61
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at King's School of Impersonation"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at King's School of Impersonation%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at King's School of Impersonation"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at King's School of Impersonation%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on King's School of Impersonation failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 60 0%r" fTick fFac

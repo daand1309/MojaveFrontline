@@ -78,7 +78,7 @@ if fStyle > 4
 endif
 AuxVarSetFlt "_MF_Style" fStyle 0 player
 if fStyle == 0
-  MessageExAlt 4 "Checkpoint removed"
+  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview props removed%r"
 endif
 set fAng to player.GetAngle Z
 set fHeadingSin to dSin fAng
@@ -234,7 +234,7 @@ if fStyle == 1
   set fY to rProp.GetPos Y
   set fPosZ to rProp.GetPos Z
   WriteStringToFile "mf_checkpoints.txt" 1 "  prop 1384B4 750 720: %g %g %g%r" fX fY fPosZ
-  MessageExAlt 4 "Checkpoint preview: NCR"
+  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview: NCR%r"
   set fX to player.GetPos X
   set fY to player.GetPos Y
   set fPosZ to player.GetPos Z
@@ -391,7 +391,7 @@ if fStyle == 2
   set fY to rProp.GetPos Y
   set fPosZ to rProp.GetPos Z
   WriteStringToFile "mf_checkpoints.txt" 1 "  prop 128F26 760 760: %g %g %g%r" fX fY fPosZ
-  MessageExAlt 4 "Checkpoint preview: Legion"
+  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview: Legion%r"
   set fX to player.GetPos X
   set fY to player.GetPos Y
   set fPosZ to player.GetPos Z
@@ -533,7 +533,7 @@ if fStyle == 3
   set fY to rProp.GetPos Y
   set fPosZ to rProp.GetPos Z
   WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0E8688 800 760: %g %g %g%r" fX fY fPosZ
-  MessageExAlt 4 "Checkpoint preview: Great Khans"
+  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview: Great Khans%r"
   set fX to player.GetPos X
   set fY to player.GetPos Y
   set fPosZ to player.GetPos Z
@@ -630,7 +630,7 @@ if fStyle == 4
   set fY to rProp.GetPos Y
   set fPosZ to rProp.GetPos Z
   WriteStringToFile "mf_checkpoints.txt" 1 "  prop 0F2174 300 580: %g %g %g%r" fX fY fPosZ
-  MessageExAlt 4 "Checkpoint preview: neutral"
+  WriteStringToFile "mf_checkpoints.txt" 1 "Checkpoint preview: neutral%r"
   set fX to player.GetPos X
   set fY to player.GetPos Y
   set fPosZ to player.GetPos Z

@@ -334,17 +334,21 @@ class TestWhatTheGameRefused(unittest.TestCase):
 
 
 class TestMenu(unittest.TestCase):
-    def test_first_run_hint_is_not_silenced_by_the_news_preference(self) -> None:
+    def test_first_run_hint_is_logged_without_a_transient_notification(self) -> None:
         text = g.war_main()
-        hint = f'MessageExAlt 4 "Mojave Frontlines is running: {len(g.REGIONS)} places. F10: war report"'
+        hint = f'WriteStringToFile "mf_ui.log" 1 "Mojave Frontlines ready: {len(g.REGIONS)} places. F10: war report%r"'
         self.assertIn(hint, text)
+        self.assertNotIn("MessageExAlt", text)
 
     def test_mcm_labels_test_override_and_disables_read_only_hotkeys_row(self) -> None:
         text = g.menu()
         self.assertIn('"Force phase (test)"', text)
         self.assertIn('"Automatic (quests)"', text)
         self.assertIn('"Forced: standstill"', text)
-        self.assertIn('"War news notifications"', text)
+        self.assertIn('"War event logs"', text)
+        self.assertIn('Events: mf_ops.log + mf_war.log', text)
+        self.assertIn('SetMCMFloat 1 3 "_enable" 0', text)
+        self.assertNotIn("if fPick == 3", text)
         self.assertIn('"Show report when menu closes"', text)
         self.assertIn('"Show report"', text)
         self.assertIn('"Hotkeys (read-only)"', text)
@@ -352,17 +356,14 @@ class TestMenu(unittest.TestCase):
         self.assertIn('SetMCMFloat 1 7 "_enable" 0', text)
         self.assertNotIn("if fPick == 7", text)
 
-    def test_raid_setting_off_stops_raids_and_news_can_be_silenced(self) -> None:
+    def test_raid_setting_off_stops_raids_and_runtime_uses_no_transient_messages(self) -> None:
         game = Game(seed=3)
         game.aux["_MF_Raids"] = 2
         for _ in range(30):
             game.step()
         self.assertFalse([line for line in game.log if "raiders strike" in line or "harass" in line])
         for name, build in g.SCRIPTS.items():
-            lines = build().split("\n")
-            for before, line in zip(lines, lines[1:]):
-                if line.strip().startswith("MessageExAlt 6 "):
-                    self.assertIn("_MF_Quiet", before, name)
+            self.assertNotIn("MessageExAlt", build(), name)
 
 
 class TestOfficerHunters(unittest.TestCase):
@@ -545,7 +546,7 @@ class TestSoldierPool(unittest.TestCase):
 class TestChainOfCommand(unittest.TestCase):
     def test_f8_lists_every_command_and_counts_vacancies(self) -> None:
         text = g.chain()
-        self.assertEqual(text.count("MessageExAlt 12"), len(g.COMMANDS))
+        self.assertEqual(text.count('WriteStringToFile "mf_ui.log"'), len(g.COMMANDS))
         for _, colonel, units in g.COMMANDS:
             self.assertIn(colonel, text)
             self.assertTrue(all(c in text for c, _ in units))
@@ -593,7 +594,11 @@ class TestStripAndFreeside(unittest.TestCase):
         self.assertEqual(game.aux[f"_MF_O{g.BASE_PLACES + 1}"], 14)
         self.assertEqual(game.aux["_MF_SiteInit"], 2)
 
-    def test_report_fits_the_message_limit(self) -> None:
+    def test_report_keeps_only_the_intentional_modal_and_logs_details(self) -> None:
+        text = g.report()
+        self.assertEqual(text.count("MessageBoxEx"), 1)
+        self.assertNotIn("MessageExAlt", text)
+        self.assertIn('WriteStringToFile "mf_ui.log"', text)
         self.assertLessEqual(len(g.FACTIONS) + 1, 20)  # fPhase plus one count per faction in one MessageBoxEx
 
 

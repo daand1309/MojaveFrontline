@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L15" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv15" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs15" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "188 Trading Post is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: 188 Trading Post is built up%r" fTick
       endif
     endif
   else
@@ -73,9 +71,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L16" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv16" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs16" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Boulder City is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Boulder City is built up%r" fTick
       endif
     endif
   else
@@ -117,9 +113,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L17" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv17" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs17" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "Ranger Station Delta is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Station Delta is built up%r" fTick
       endif
     endif
   else
@@ -161,9 +155,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L18" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv18" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs18" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "HELIOS One is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: HELIOS One is built up%r" fTick
       endif
     endif
   else
@@ -205,9 +197,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L19" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv19" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs19" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "El Dorado Substation is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: El Dorado Substation is built up%r" fTick
       endif
     endif
   else

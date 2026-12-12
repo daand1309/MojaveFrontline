@@ -149,7 +149,6 @@ if fAct > 0
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the report waits for a stand-in%r" fTick
-    MessageExAlt 8 "Dead Sea is dead: the report waits for a stand-in"
   endif
   AuxVarSetFlt "_MF_S5Due" (fTick + fT) 0 player
   if fAct == 2 && fOwn == 0

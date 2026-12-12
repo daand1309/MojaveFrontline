@@ -29,9 +29,7 @@ if (fO == 1 || fO == 2) && AuxVarGetFlt "_MF_L60" 0 player <= fTick
       if fPj == 0
         AuxVarSetFlt "_MF_Dv60" (fDv + 1) 0 player
         AuxVarSetFlt "_MF_Hs60" (fTick) 0 player
-        if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-          MessageExAlt 6 "King's School of Impersonation is built up"
-        endif
+        WriteStringToFile "mf_ops.log" 1 "tick %g: King's School of Impersonation is built up%r" fTick
       endif
     endif
   else

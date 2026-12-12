@@ -43,24 +43,15 @@ if GetRandomPercent * 250 < (100 - fLoy) * 60
 else
   if fAct == 1
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to defend%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Gatlin to defend"
-    endif
   endif
   if fAct == 2
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to attack%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Gatlin to attack"
-    endif
   endif
   if fAct == 3
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to fortify%r" fTick
   endif
   if fAct == 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Gatlin to raid%r" fTick
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "General Oliver orders Colonel Gatlin to raid"
-    endif
   endif
   AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
   if fAct != 3 && 1 == 1
@@ -97,7 +88,6 @@ else
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Gatlin is dead: the directive waits for a stand-in%r" fTick
-    MessageExAlt 8 "Colonel Gatlin is dead: the directive waits for a stand-in"
   endif
   AuxVarSetFlt "_MF_S3St" 2 0 player
   AuxVarSetFlt "_MF_S3Due" (fTick + fT) 0 player
@@ -139,7 +129,6 @@ if fCo == 0
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Conley is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Captain Conley is dead: the order waits for a stand-in"
   endif
 endif
 if fCo == 1
@@ -178,7 +167,6 @@ if fCo == 1
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Devlin is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Captain Devlin is dead: the order waits for a stand-in"
   endif
 endif
 AuxVarSetFlt "_MF_S3St" 3 0 player

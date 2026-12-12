@@ -3,9 +3,11 @@ float fPhase
 float fForce
 float fLead
 float fCnt
+float fTick
 ref rOff
 
 begin function {}
+set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set fPhase to 0
 set rOff to GetFormFromMod "FalloutNV.esm" "0842DD"
 if GetQuestCompleted rOff
@@ -22,19 +24,13 @@ endif
 if fPhase != AuxVarGetFlt "_MF_Phase" 0 player
   AuxVarSetFlt "_MF_Phase" fPhase 0 player
   if fPhase == 0
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Mojave Frontlines: standstill"
-    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: war phase standstill%r" fTick
   endif
   if fPhase == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Mojave Frontlines: skirmishes"
-    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: war phase skirmishes%r" fTick
   endif
   if fPhase == 2
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Mojave Frontlines: open war"
-    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: war phase open war%r" fTick
   endif
 endif
 if fPhase == 0

@@ -4,10 +4,12 @@ The load, persistence and timer probes passed on 2026-12-10 (`TEST_RESULTS.md`).
 `tools/gen_runtime.py`; edit that, not the `.txt` files. Copy `runtime/Data` over the game's `Data` (xNVSE and
 JIP LN required).
 
-- Every 6 game hours one war tick; a capture shows a pop-up with the faction emblem.
+- Every 6 game hours one war tick. War events, objectives, and orders are written to `mf_ops.log`; structured capture outcomes are in `mf_war.log`. Routine events do not use top-left transient notifications.
 - Debug: all 10 region map markers are revealed and renamed `[owner] name`. **This reveals locations**, so use a
   test save.
-- F10: war report.
+- F10: war report. The summary is a deliberate modal; detailed faction resources are appended to `mf_ui.log`.
+- F8 chain-of-command and F11 phase feedback are appended to `mf_ui.log`; loader status/errors go to `mf_load.log`.
+- F7 checkpoint preview details go to `mf_checkpoints.txt`.
 - Browser view: `python3 tools/dashboard.py`, then http://127.0.0.1:8765.
 
 This is a simpler rule set than `sim/`: no supply, morale or commanders, and the game's random numbers.

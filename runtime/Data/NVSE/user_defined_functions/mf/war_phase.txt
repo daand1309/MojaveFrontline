@@ -10,15 +10,15 @@ endif
 AuxVarSetFlt "*_MF_Force" fForce 0 player
 AuxVarSetFlt "*_MF_Dirty" 1 0 player
 if fForce == 0
-  MessageExAlt 4 "War phase follows your quests"
+  WriteStringToFile "mf_ui.log" 1 "War phase follows your quests%r"
 endif
 if fForce == 1
-  MessageExAlt 4 "War phase forced: standstill"
+  WriteStringToFile "mf_ui.log" 1 "War phase forced: standstill%r"
 endif
 if fForce == 2
-  MessageExAlt 4 "War phase forced: skirmishes"
+  WriteStringToFile "mf_ui.log" 1 "War phase forced: skirmishes%r"
 endif
 if fForce == 3
-  MessageExAlt 4 "War phase forced: open war"
+  WriteStringToFile "mf_ui.log" 1 "War phase forced: open war%r"
 endif
 end

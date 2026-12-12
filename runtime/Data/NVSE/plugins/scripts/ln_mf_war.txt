@@ -435,7 +435,7 @@ if r180 && r181 && r182 && r183 && r184 && r185 && r186 && r187 && r188 && r189 
 else
   WriteStringToFile "mf_load.log" 1 "  file group 9 failed%r"
 endif
-MessageExAlt 10 "war loader: %g of 10 groups compiled" iGood
+WriteStringToFile "mf_load.log" 1 "war loader: %g of 10 groups compiled%r" iGood
 if iGood == 10
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
   AuxVarSetFlt "*_MF_Hello" 1 0 player
@@ -444,5 +444,4 @@ if iGood == 10
   WriteStringToFile "mf_load.log" 1 "war loaded%r"
 else
   WriteStringToFile "mf_load.log" 1 "war FAILED to compile%r"
-  MessageExAlt 10 "Mojave Frontlines: the war script failed to load"
 endif

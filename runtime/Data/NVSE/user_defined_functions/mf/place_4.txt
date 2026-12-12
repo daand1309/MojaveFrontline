@@ -39,11 +39,6 @@ endif
 if fSay == 21
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Sloan%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: Sloan"
-    endif
-  endif
 endif
 if fBt == 21
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -79,16 +74,11 @@ if fBt == 21
           AuxVarSetFlt "_MF_Z20" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Sloan"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes Sloan%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Sloan"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes Sloan%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: Sloan is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 20 1%r" fTick fFac
       else
         set fFail to 1
@@ -103,14 +93,10 @@ if fBt == 21
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at Sloan"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at Sloan%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at Sloan"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at Sloan%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Sloan failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 20 0%r" fTick fFac
@@ -147,11 +133,6 @@ endif
 if fSay == 22
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Ranger Station Charlie%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: Ranger Station Charlie"
-    endif
-  endif
 endif
 if fBt == 22
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -187,16 +168,11 @@ if fBt == 22
           AuxVarSetFlt "_MF_Z21" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Ranger Station Charlie"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes Ranger Station Charlie%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Ranger Station Charlie"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes Ranger Station Charlie%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Station Charlie is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 21 1%r" fTick fFac
       else
         set fFail to 1
@@ -211,14 +187,10 @@ if fBt == 22
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at Ranger Station Charlie"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at Ranger Station Charlie%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at Ranger Station Charlie"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at Ranger Station Charlie%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Ranger Station Charlie failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 21 0%r" fTick fFac
@@ -255,11 +227,6 @@ endif
 if fSay == 23
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Ranger Station Echo%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: Ranger Station Echo"
-    endif
-  endif
 endif
 if fBt == 23
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -295,16 +262,11 @@ if fBt == 23
           AuxVarSetFlt "_MF_Z22" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Ranger Station Echo"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes Ranger Station Echo%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Ranger Station Echo"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes Ranger Station Echo%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: Ranger Station Echo is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 22 1%r" fTick fFac
       else
         set fFail to 1
@@ -319,14 +281,10 @@ if fBt == 23
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at Ranger Station Echo"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at Ranger Station Echo%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at Ranger Station Echo"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at Ranger Station Echo%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Ranger Station Echo failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 22 0%r" fTick fFac
@@ -363,11 +321,6 @@ endif
 if fSay == 24
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Mojave Outpost%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: Mojave Outpost"
-    endif
-  endif
 endif
 if fBt == 24
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -403,16 +356,11 @@ if fBt == 24
           AuxVarSetFlt "_MF_Z23" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Mojave Outpost"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes Mojave Outpost%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Mojave Outpost"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes Mojave Outpost%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: Mojave Outpost is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 23 1%r" fTick fFac
       else
         set fFail to 1
@@ -427,14 +375,10 @@ if fBt == 24
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at Mojave Outpost"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at Mojave Outpost%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at Mojave Outpost"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at Mojave Outpost%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Mojave Outpost failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 23 0%r" fTick fFac
@@ -471,11 +415,6 @@ endif
 if fSay == 25
   AuxVarSetFlt "*_MF_Say" 0 0 player
   WriteStringToFile "mf_ops.log" 1 "tick %g: objective Bitter Springs%r" fTick
-  if AuxVarGetFlt "*_MF_Pop" 0 player == 1
-    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-      MessageExAlt 6 "Objective: Bitter Springs"
-    endif
-  endif
 endif
 if fBt == 25
   AuxVarSetFlt "*_MF_Bt" 0 0 player
@@ -511,16 +450,11 @@ if fBt == 25
           AuxVarSetFlt "_MF_Z24" (fZ - 1) 0 player
         endif
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_ncr.dds|NCR takes Bitter Springs"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR takes Bitter Springs%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds|Legion takes Bitter Springs"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion takes Bitter Springs%r" fTick
         endif
-        WriteStringToFile "mf_ops.log" 1 "tick %g: Bitter Springs is taken%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 24 1%r" fTick fFac
       else
         set fFail to 1
@@ -535,14 +469,10 @@ if fBt == 25
         AuxVarSetFlt "*_MF_Back" fT 0 player
         set fLostA to fMen - fT
         if fFac == 1
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "NCR is thrown back at Bitter Springs"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: NCR is thrown back at Bitter Springs%r" fTick
         endif
         if fFac == 2
-          if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-            MessageExAlt 6 "Legion is thrown back at Bitter Springs"
-          endif
+          WriteStringToFile "mf_ops.log" 1 "tick %g: Legion is thrown back at Bitter Springs%r" fTick
         endif
         WriteStringToFile "mf_ops.log" 1 "tick %g: the assault on Bitter Springs failed%r" fTick
         WriteStringToFile "mf_war.log" 1 "%g %g 24 0%r" fTick fFac

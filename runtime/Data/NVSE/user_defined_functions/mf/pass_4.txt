@@ -82,7 +82,6 @@ else
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix is dead: the directive waits for a stand-in%r" fTick
-    MessageExAlt 8 "Aurelius of Phoenix is dead: the directive waits for a stand-in"
   endif
   AuxVarSetFlt "_MF_S4St" 2 0 player
   AuxVarSetFlt "_MF_S4Due" (fTick + fT) 0 player
@@ -129,7 +128,6 @@ if fCo == 0
   if GetDeadCount rOff > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: Decanus Severus is dead: the order waits for a stand-in%r" fTick
-    MessageExAlt 8 "Decanus Severus is dead: the order waits for a stand-in"
   endif
 endif
 AuxVarSetFlt "_MF_S4St" 3 0 player

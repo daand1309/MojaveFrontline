@@ -8,11 +8,10 @@ if r0
 else
   WriteStringToFile "mf_load.log" 1 "  file group 0 failed%r"
 endif
-MessageExAlt 10 "checkpoint loader: %g of 1 groups compiled" iGood
+WriteStringToFile "mf_load.log" 1 "checkpoint loader: %g of 1 groups compiled%r" iGood
 if iGood == 1
   SetOnKeyDownEventHandler r0 1 65
   WriteStringToFile "mf_load.log" 1 "checkpoint loaded%r"
 else
   WriteStringToFile "mf_load.log" 1 "checkpoint FAILED to compile%r"
-  MessageExAlt 10 "Mojave Frontlines: the checkpoint script failed to load"
 endif

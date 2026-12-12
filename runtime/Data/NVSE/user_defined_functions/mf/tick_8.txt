@@ -146,19 +146,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj40" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp North"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Powder Ganger Camp North%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp North"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Powder Ganger Camp North%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Powder Ganger Camp North"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Powder Ganger Camp North%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 40 1%r" fTick iAtk
   else
@@ -266,19 +260,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj41" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp South"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Powder Ganger Camp South%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp South"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Powder Ganger Camp South%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Powder Ganger Camp South"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Powder Ganger Camp South%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 41 1%r" fTick iAtk
   else
@@ -368,19 +356,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj42" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp East"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Powder Ganger Camp East%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp East"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Powder Ganger Camp East%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Powder Ganger Camp East"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Powder Ganger Camp East%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 42 1%r" fTick iAtk
   else
@@ -488,19 +470,13 @@ if iAtk > 0
     AuxVarSetFlt "_MF_Pj43" 0 0 player
     set fG to 16
     if iAtk == 4
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_great_khans.dds|Khans takes Powder Ganger Camp West"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Khans takes Powder Ganger Camp West%r" fTick
     endif
     if iAtk == 7
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "interface\icons\pipboyimages\reputations\reputations_powder_ganger.dds|Powder Gangers takes Powder Ganger Camp West"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Powder Gangers takes Powder Ganger Camp West%r" fTick
     endif
     if iAtk == 8
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-        MessageExAlt 6 "Fiends takes Powder Ganger Camp West"
-      endif
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Fiends takes Powder Ganger Camp West%r" fTick
     endif
     WriteStringToFile "mf_war.log" 1 "%g %g 43 1%r" fTick iAtk
   else

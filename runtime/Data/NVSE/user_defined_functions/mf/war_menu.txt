@@ -17,9 +17,9 @@ if MenuMode 1013
       SetMCMString 1 2 "_title" "War report"
       SetMCMFloat 1 2 "_type" 4
       SetMCMFloat 1 2 "_enable" 1
-      SetMCMString 1 3 "_title" "War news notifications"
+      SetMCMString 1 3 "_title" "War event logs"
       SetMCMFloat 1 3 "_type" 4
-      SetMCMFloat 1 3 "_enable" 1
+      SetMCMFloat 1 3 "_enable" 0
       SetMCMString 1 4 "_title" "Raids, gangs and rangers"
       SetMCMFloat 1 4 "_type" 4
       SetMCMFloat 1 4 "_enable" 1
@@ -45,10 +45,6 @@ if MenuMode 1013
         endif
         if fPick == 2
           AuxVarSetFlt "*_MF_Want" 1 0 player
-        endif
-        if fPick == 3
-          set fState to 1 - AuxVarGetFlt "_MF_Quiet" 0 player
-          AuxVarSetFlt "_MF_Quiet" fState 0 player
         endif
         if fPick == 4
           set fState to AuxVarGetFlt "_MF_Raids" 0 player + 1
@@ -90,15 +86,10 @@ if MenuMode 1013
         SetMCMString 1 2 "_textOn" "Show report"
         SetMCMFloat 1 2 "_value" 0
       endif
-      if AuxVarGetFlt "_MF_Quiet" 0 player == 1
-        SetMCMString 1 3 "_textOff" "OFF"
-        SetMCMString 1 3 "_textOn" "OFF"
-        SetMCMFloat 1 3 "_value" 0
-      else
-        SetMCMString 1 3 "_textOff" "ON"
-        SetMCMString 1 3 "_textOn" "ON"
-        SetMCMFloat 1 3 "_value" 0
-      endif
+      SetMCMString 1 3 "_textOff" "Events: mf_ops.log + mf_war.log"
+      SetMCMString 1 3 "_textOn" "Events: mf_ops.log + mf_war.log"
+      SetMCMFloat 1 3 "_value" 0
+      SetMCMFloat 1 3 "_enable" 0
       set fState to AuxVarGetFlt "_MF_Raids" 0 player
       if fState == 0
         SetMCMString 1 4 "_textOff" "Normal"

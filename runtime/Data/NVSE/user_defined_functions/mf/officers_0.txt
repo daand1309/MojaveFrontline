@@ -9,8 +9,9 @@ float fPosZ
 
 begin function {}
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000800"
-if rBase == 0
-  MessageExAlt 8 "Mojave Frontlines: enable MojaveFrontlines.esp for the new officers"
+if rBase == 0 && AuxVarGetFlt "_MF_OfficerPluginWarned" 0 player == 0
+  WriteStringToFile "mf_load.log" 1 "WARNING: enable MojaveFrontlines.esp for the new officers%r"
+  AuxVarSetFlt "_MF_OfficerPluginWarned" 1 0 player
 endif
 set rBase to GetFormFromMod "MojaveFrontlines.esp" "000800"
 if rBase && AuxVarGetFlt "_MF_Npc0" 0 player < 9 && GetDeadCount rBase == 0
