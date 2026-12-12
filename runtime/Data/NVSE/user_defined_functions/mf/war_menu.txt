@@ -11,13 +11,13 @@ if MenuMode 1013
   set rEntry to GetFormFromMod "MojaveFrontlines.esp" "000C00"
   if GetMCMFloat 0 0 "_ActiveMod" == GetSourceModIndex rEntry
     if GetMCMFloat 0 0 "_Reset"
-      SetMCMString 1 1 "_title" "War phase"
+      SetMCMString 1 1 "_title" "Force phase (test)"
       SetMCMFloat 1 1 "_type" 4
       SetMCMFloat 1 1 "_enable" 1
       SetMCMString 1 2 "_title" "War report"
       SetMCMFloat 1 2 "_type" 4
       SetMCMFloat 1 2 "_enable" 1
-      SetMCMString 1 3 "_title" "War messages"
+      SetMCMString 1 3 "_title" "War news notifications"
       SetMCMFloat 1 3 "_type" 4
       SetMCMFloat 1 3 "_enable" 1
       SetMCMString 1 4 "_title" "Raids, gangs and rangers"
@@ -29,7 +29,7 @@ if MenuMode 1013
       SetMCMString 1 6 "_title" "Legion"
       SetMCMFloat 1 6 "_type" 4
       SetMCMFloat 1 6 "_enable" 1
-      SetMCMString 1 7 "_title" "Keys"
+      SetMCMString 1 7 "_title" "Hotkeys (read-only)"
       SetMCMFloat 1 7 "_type" 4
       SetMCMFloat 1 7 "_enable" 1
       SetMCMFloat 0 0 "_Reset" 0
@@ -62,23 +62,23 @@ if MenuMode 1013
     if fDraw == 1
       set fState to AuxVarGetFlt "*_MF_Force" 0 player
       if fState == 0
-        SetMCMString 1 1 "_textOff" "Follows your quests"
-        SetMCMString 1 1 "_textOn" "Follows your quests"
+        SetMCMString 1 1 "_textOff" "Automatic (quests)"
+        SetMCMString 1 1 "_textOn" "Automatic (quests)"
         SetMCMFloat 1 1 "_value" 0
       endif
       if fState == 1
-        SetMCMString 1 1 "_textOff" "standstill"
-        SetMCMString 1 1 "_textOn" "standstill"
+        SetMCMString 1 1 "_textOff" "Forced: standstill"
+        SetMCMString 1 1 "_textOn" "Forced: standstill"
         SetMCMFloat 1 1 "_value" 0
       endif
       if fState == 2
-        SetMCMString 1 1 "_textOff" "skirmishes"
-        SetMCMString 1 1 "_textOn" "skirmishes"
+        SetMCMString 1 1 "_textOff" "Forced: skirmishes"
+        SetMCMString 1 1 "_textOn" "Forced: skirmishes"
         SetMCMFloat 1 1 "_value" 0
       endif
       if fState == 3
-        SetMCMString 1 1 "_textOff" "open war"
-        SetMCMString 1 1 "_textOn" "open war"
+        SetMCMString 1 1 "_textOff" "Forced: open war"
+        SetMCMString 1 1 "_textOn" "Forced: open war"
         SetMCMFloat 1 1 "_value" 0
       endif
       if AuxVarGetFlt "*_MF_Want" 0 player == 1
@@ -131,9 +131,10 @@ if MenuMode 1013
       SetMCMString 1 6 "_textOn" (sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)
       SetMCMFloat 1 6 "_value" 0
       SetMCMFloat 1 6 "_enable" 0
-      SetMCMString 1 7 "_textOff" "F8 chain of command, F10 report"
-      SetMCMString 1 7 "_textOn" "F8 chain of command, F10 report"
+      SetMCMString 1 7 "_textOff" "F7 preview, F8 chain, F10 report, F11 test"
+      SetMCMString 1 7 "_textOn" "F7 preview, F8 chain, F10 report, F11 test"
       SetMCMFloat 1 7 "_value" 0
+      SetMCMFloat 1 7 "_enable" 0
     endif
   endif
 else

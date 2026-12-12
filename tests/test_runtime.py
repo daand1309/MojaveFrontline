@@ -334,6 +334,22 @@ class TestWhatTheGameRefused(unittest.TestCase):
 
 
 class TestMenu(unittest.TestCase):
+    def test_first_run_hint_is_not_silenced_by_the_news_preference(self) -> None:
+        text = g.war_main()
+        hint = f'MessageExAlt 4 "Mojave Frontlines is running: {len(g.REGIONS)} places. F10: war report"'
+        self.assertIn(hint, text)
+
+    def test_mcm_labels_test_override_and_disables_read_only_hotkeys_row(self) -> None:
+        text = g.menu()
+        self.assertIn('"Force phase (test)"', text)
+        self.assertIn('"Automatic (quests)"', text)
+        self.assertIn('"Forced: standstill"', text)
+        self.assertIn('"War news notifications"', text)
+        self.assertIn('"Hotkeys (read-only)"', text)
+        self.assertIn('F7 preview, F8 chain, F10 report, F11 test', text)
+        self.assertIn('SetMCMFloat 1 7 "_enable" 0', text)
+        self.assertNotIn("if fPick == 7", text)
+
     def test_raid_setting_off_stops_raids_and_news_can_be_silenced(self) -> None:
         game = Game(seed=3)
         game.aux["_MF_Raids"] = 2

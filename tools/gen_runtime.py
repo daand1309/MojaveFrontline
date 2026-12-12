@@ -292,7 +292,7 @@ def quietable(m) -> str:
 MCM = "The Mod Configuration Menu.esp"
 MENU_ENTRY = "000C00"       # the MISC item in our plugin that stands for us in MCM's list
 RAIDS = ["Normal", "Heavy", "Off"]      # stored as 0, 1, 2 so that an old save means Normal
-MENU_ROWS = ["War phase", "War report", "War messages", "Raids, gangs and rangers", "NCR", "Legion", "Keys"]
+MENU_ROWS = ["Force phase (test)", "War report", "War news notifications", "Raids, gangs and rangers", "NCR", "Legion", "Hotkeys (read-only)"]
 
 
 def menu() -> str:
@@ -324,14 +324,17 @@ def menu() -> str:
                       f'SetMCMFloat 1 {row} "_value" 0', f'SetMCMFloat 1 {row} "_enable" 0']
 
     draw = [f'set fState to {aux("*_MF_Force")}']
-    for n, label in enumerate(["Follows your quests", *PHASES]):
-        draw += when(f"fState == {n}", item(1, label))
+    draw += when("fState == 0", item(1, "Automatic (quests)"))
+    for n, label in enumerate(PHASES, 1):
+        draw += when(f"fState == {n}", item(1, f"Forced: {label}"))
     draw += when(f"{aux(want)} == 1", item(2, "Opens when you leave"), item(2, "Show"))
     draw += when(f"{aux(quiet)} == 1", item(3, "OFF"), item(3, "ON"))
     draw += [f"set fState to {aux(raids)}"]
     for n, label in enumerate(RAIDS):
         draw += when(f"fState == {n}", item(4, label))
-    draw += [*status(5, NCR), *status(6, LEGION), *item(7, "F8 chain of command, F10 report")]
+    draw += [*status(5, NCR), *status(6, LEGION),
+             *item(7, "F7 preview, F8 chain, F10 report, F11 test"),
+             'SetMCMFloat 1 7 "_enable" 0']
 
     page = [*when('GetMCMFloat 0 0 "_Reset"', build, when('GetMCMFloat 0 0 "_NewValue"', pick)),
             *when("fDraw == 1", draw)]
@@ -410,7 +413,7 @@ def war_main() -> str:
           "endif",
           'if AuxVarGetFlt "*_MF_Hello" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Hello" 0 0 player',
-          f'  MessageExAlt 6 "Mojave Frontlines is running: {len(REGIONS)} places. F10: war report"',
+          f'  MessageExAlt 4 "Mojave Frontlines is running: {len(REGIONS)} places. F10: war report"',
           "endif",
           *discover(),
           "set fNow to GameDaysPassed * 24",
