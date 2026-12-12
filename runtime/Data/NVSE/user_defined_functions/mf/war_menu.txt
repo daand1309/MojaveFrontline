@@ -4,6 +4,7 @@ ref rCall
 float fDraw
 float fPick
 float fState
+float fMor
 
 begin function {}
 if MenuMode 1013
@@ -22,6 +23,15 @@ if MenuMode 1013
       SetMCMString 1 4 "_title" "Raids, gangs and rangers"
       SetMCMFloat 1 4 "_type" 4
       SetMCMFloat 1 4 "_enable" 1
+      SetMCMString 1 5 "_title" "NCR"
+      SetMCMFloat 1 5 "_type" 4
+      SetMCMFloat 1 5 "_enable" 1
+      SetMCMString 1 6 "_title" "Legion"
+      SetMCMFloat 1 6 "_type" 4
+      SetMCMFloat 1 6 "_enable" 1
+      SetMCMString 1 7 "_title" "Keys"
+      SetMCMFloat 1 7 "_type" 4
+      SetMCMFloat 1 7 "_enable" 1
       SetMCMFloat 0 0 "_Reset" 0
       set fDraw to 1
     else
@@ -105,6 +115,25 @@ if MenuMode 1013
         SetMCMString 1 4 "_textOn" "Off"
         SetMCMFloat 1 4 "_value" 0
       endif
+      set fState to AuxVarGetFlt "*_MF_C1" 0 player
+      set fDraw to AuxVarGetFlt "_MF_Man1" 0 player
+      set fPick to AuxVarGetFlt "_MF_Sup1" 0 player
+      set fMor to AuxVarGetFlt "_MF_Mor1" 0 player
+      SetMCMString 1 5 "_textOff" (sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)
+      SetMCMString 1 5 "_textOn" (sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)
+      SetMCMFloat 1 5 "_value" 0
+      SetMCMFloat 1 5 "_enable" 0
+      set fState to AuxVarGetFlt "*_MF_C2" 0 player
+      set fDraw to AuxVarGetFlt "_MF_Man2" 0 player
+      set fPick to AuxVarGetFlt "_MF_Sup2" 0 player
+      set fMor to AuxVarGetFlt "_MF_Mor2" 0 player
+      SetMCMString 1 6 "_textOff" (sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)
+      SetMCMString 1 6 "_textOn" (sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)
+      SetMCMFloat 1 6 "_value" 0
+      SetMCMFloat 1 6 "_enable" 0
+      SetMCMString 1 7 "_textOff" "F8 chain of command, F10 report"
+      SetMCMString 1 7 "_textOn" "F8 chain of command, F10 report"
+      SetMCMFloat 1 7 "_value" 0
     endif
   endif
 else

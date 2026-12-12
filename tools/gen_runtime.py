@@ -310,11 +310,11 @@ def quietable(m) -> str:
 MCM = "The Mod Configuration Menu.esp"
 MENU_ENTRY = "000C00"       # the MISC item in our plugin that stands for us in MCM's list
 RAIDS = ["Normal", "Heavy", "Off"]      # stored as 0, 1, 2 so that an old save means Normal
-MENU_ROWS = ["War phase", "War report", "War messages", "Raids, gangs and rangers"]
+MENU_ROWS = ["War phase", "War report", "War messages", "Raids, gangs and rangers", "NCR", "Legion", "Keys"]
 
 
 def menu() -> str:
-    variables = ["ref rEntry", "ref rCall", "float fDraw", "float fPick", "float fState"]
+    variables = ["ref rEntry", "ref rCall", "float fDraw", "float fPick", "float fState", "float fMor"]
     want, quiet, raids = "*_MF_Want", "_MF_Quiet", "_MF_Raids"
 
     def item(row: int, label: str) -> list[str]:
@@ -334,6 +334,13 @@ def menu() -> str:
             *when("fPick == 4", [f"set fState to {aux(raids)} + 1", *when("fState > 2", ["set fState to 0"]),
                                  put(raids, "fState")])]
 
+    def status(row: int, f: int) -> list[str]:        # read-only line: places held, men, supplies, morale
+        got = [f'set fState to {aux(f"*_MF_C{f}")}', f'set fDraw to {aux(f"_MF_Man{f}")}',
+               f'set fPick to {aux(f"_MF_Sup{f}")}', f'set fMor to {aux(f"_MF_Mor{f}")}']
+        text = '(sv_Construct "%g places, %g men, %g supplies, morale %g" fState fDraw fPick fMor)'
+        return got + [f'SetMCMString 1 {row} "_textOff" {text}', f'SetMCMString 1 {row} "_textOn" {text}',
+                      f'SetMCMFloat 1 {row} "_value" 0', f'SetMCMFloat 1 {row} "_enable" 0']
+
     draw = [f'set fState to {aux("*_MF_Force")}']
     for n, label in enumerate(["Follows your quests", *PHASES]):
         draw += when(f"fState == {n}", item(1, label))
@@ -342,6 +349,7 @@ def menu() -> str:
     draw += [f"set fState to {aux(raids)}"]
     for n, label in enumerate(RAIDS):
         draw += when(f"fState == {n}", item(4, label))
+    draw += [*status(5, NCR), *status(6, LEGION), *item(7, "F8 chain of command, F10 report")]
 
     page = [*when('GetMCMFloat 0 0 "_Reset"', build, when('GetMCMFloat 0 0 "_NewValue"', pick)),
             *when("fDraw == 1", draw)]
@@ -398,6 +406,10 @@ def war_main() -> str:
           '  AuxVarSetFlt "_MF_PrevVer" fVer 0 player',          # shortcut: additive keys only; a key whose meaning changes needs a real step here
           f'  AuxVarSetFlt "_MF_Ver" {VERSION} 0 player',
           '  AuxVarSetFlt "*_MF_Dirty" 1 0 player',
+          "endif",
+          'if AuxVarGetFlt "_MF_QuietSet" 0 player == 0',            # once per save: war news goes to the MCM page, not the screen corner
+          '  AuxVarSetFlt "_MF_QuietSet" 1 0 player',
+          '  AuxVarSetFlt "_MF_Quiet" 1 0 player',
           "endif",
           "if fVer == 0",
           '  AuxVarSetFlt "_MF_Next" (GameDaysPassed * 24 + 6) 0 player',
