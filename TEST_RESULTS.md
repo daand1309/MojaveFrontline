@@ -250,3 +250,11 @@ Khans 4.9, NCR supplies 4.2, NCR morale 22. The same 20 seeds with perfect scout
 morale 26.2. So fog costs the NCR supplies (it reinforces and attacks on bad numbers) without changing the map. NCR supplies near
 the floor are the thing to watch. Tests: tests/test_runtime.py TestIntel. One older test (families, seed 2) needed 120 days
 because the extra random draws changed its sequence. Not run in the game.
+
+### Officers' own minds (generated scripts, headless; not the game)
+Freelance attacks, lapsing orders, loyalty, Oliver buying goodwill, Legion favour and rivalry. Two bugs found by the tests and
+fixed: the freelance check overwrote the real order (the Legion then barely attacked and was crushed to 3 places), and freelance
+attacks ignored the no-supplies rule. 30 seeds x 180 days after: NCR 18.7 places (14-25), Legion 8.4 (2-11), Khans 5.4, NCR
+supplies 16.5, morale 27.3, Legion men left 974. In 8 campaigns: Gatlin and Everett attacked on their own 14-15 times each, Moore
+and Hsu twice, Everett let 8 orders lapse; Oliver bought goodwill about 40 times a campaign. In seeds where the NCR is starved all
+four colonels sit at loyalty 1. The Legion's rivalry fired twice in 8 campaigns (two regions only). Not run in the game.

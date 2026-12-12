@@ -12,6 +12,7 @@ float fHeld
 float fAct
 float fCo
 float fPlace
+float fLoy
 ref rOff
 ref rA6
 ref rA7
@@ -34,66 +35,75 @@ set fCo to AuxVarGetFlt "_MF_S2Co" 0 player
 set fPlace to AuxVarGetFlt "_MF_S2Place" 0 player
 if fStage > 0 && fTick >= AuxVarGetFlt "_MF_S2Due" 0 player
 if fStage == 1
-if fAct == 1
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to defend%r" fTick
-  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-    MessageExAlt 6 "General Oliver orders Colonel Everett to defend"
-  endif
+set fLoy to AuxVarGetFlt "_MF_Loy2" 0 player
+if fLoy == 0
+  set fLoy to 40
 endif
-if fAct == 2
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack%r" fTick
-  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-    MessageExAlt 6 "General Oliver orders Colonel Everett to attack"
-  endif
-endif
-if fAct == 3
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to fortify%r" fTick
-endif
-if fAct == 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to raid%r" fTick
-  if AuxVarGetFlt "_MF_Quiet" 0 player == 0
-    MessageExAlt 6 "General Oliver orders Colonel Everett to raid"
-  endif
-endif
-AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
-if fAct != 3 && 1 == 1
-  AuxVarSetFlt "*_MF_Pop" 1 0 player
+if GetRandomPercent * 250 < (100 - fLoy) * 65
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett lets General Oliver's order lapse%r" fTick
+  AuxVarSetFlt "_MF_S2St" 0 0 player
 else
-  AuxVarSetFlt "*_MF_Pop" 0 0 player
+  if fAct == 1
+    WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to defend%r" fTick
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "General Oliver orders Colonel Everett to defend"
+    endif
+  endif
+  if fAct == 2
+    WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to attack%r" fTick
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "General Oliver orders Colonel Everett to attack"
+    endif
+  endif
+  if fAct == 3
+    WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to fortify%r" fTick
+  endif
+  if fAct == 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: General Oliver orders Colonel Everett to raid%r" fTick
+    if AuxVarGetFlt "_MF_Quiet" 0 player == 0
+      MessageExAlt 6 "General Oliver orders Colonel Everett to raid"
+    endif
+  endif
+  AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
+  if fAct != 3 && 1 == 1
+    AuxVarSetFlt "*_MF_Pop" 1 0 player
+  else
+    AuxVarSetFlt "*_MF_Pop" 0 0 player
+  endif
+  call rP0
+  call rP3
+  call rP4
+  call rP5
+  call rP6
+  call rP10
+  set fT to 2
+  set fHeld to AuxVarGetFlt "*_MF_C1" 0 player
+  if fHeld >= 12
+    set fT to fT + 1
+  endif
+  if fHeld >= 24
+    set fT to fT + 1
+  endif
+  if fHeld >= 36
+    set fT to fT + 1
+  endif
+  if GetRandomPercent * 7 / 5 > 29
+    set fT to fT + 2 + GetRandomPercent / 34
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett sits on the directive%r" fTick
+  endif
+  if fTick < AuxVarGetFlt "_MF_Gone7" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is short an officer: the directive is slow%r" fTick
+  endif
+  set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
+  if GetDeadCount rOff > 0
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the directive waits for a stand-in%r" fTick
+    MessageExAlt 8 "Colonel Everett is dead: the directive waits for a stand-in"
+  endif
+  AuxVarSetFlt "_MF_S2St" 2 0 player
+  AuxVarSetFlt "_MF_S2Due" (fTick + fT) 0 player
 endif
-call rP0
-call rP3
-call rP4
-call rP5
-call rP6
-call rP10
-set fT to 2
-set fHeld to AuxVarGetFlt "*_MF_C1" 0 player
-if fHeld >= 12
-  set fT to fT + 1
-endif
-if fHeld >= 24
-  set fT to fT + 1
-endif
-if fHeld >= 36
-  set fT to fT + 1
-endif
-if GetRandomPercent * 7 / 5 > 29
-  set fT to fT + 2 + GetRandomPercent / 34
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett sits on the directive%r" fTick
-endif
-if fTick < AuxVarGetFlt "_MF_Gone7" 0 player
-  set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is short an officer: the directive is slow%r" fTick
-endif
-set rOff to GetFormFromMod "MojaveFrontlines.esp" "00084F"
-if GetDeadCount rOff > 0
-  set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Everett is dead: the directive waits for a stand-in%r" fTick
-  MessageExAlt 8 "Colonel Everett is dead: the directive waits for a stand-in"
-endif
-AuxVarSetFlt "_MF_S2St" 2 0 player
-AuxVarSetFlt "_MF_S2Due" (fTick + fT) 0 player
 elseif fStage == 2
 if fCo == 0
   if fAct == 1

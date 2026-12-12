@@ -120,6 +120,7 @@ class Game:
             self.run(f"intel_{n}")
         for name in g.HUNT_PARTS:
             self.run(name)
+        self.run("loyalty")
         self.run("cmd_hq")
         for f in g.FACTIONS:
             self.aux[f"*_MF_C{f}"] = len(self.held(f))

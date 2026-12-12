@@ -462,7 +462,7 @@ class TestConstruction(unittest.TestCase):
             level = game.aux[f"_MF_Dv{i}"]
             self.assertLessEqual(level, g.SITE_TYPES[kind], r["name"])
             grown += level > start
-            if r["owner"] not in (g.NCR, g.LEGION):
+            if r["owner"] not in (g.NCR, g.LEGION) and game.aux[f"_MF_O{i}"] not in (g.NCR, g.LEGION):
                 self.assertEqual(level, start, r["name"])     # nobody else builds yet
         self.assertGreater(grown, 0)
 
@@ -653,3 +653,31 @@ class TestIntel(unittest.TestCase):
         text = g.SCRIPTS["user_defined_functions/mf/scout_0.txt"]()
         self.assertIn(f"to {g.PRIOR}", text)
         self.assertNotIn("set fC to g", text)                  # a target is priced from k (believed), never from g (true)
+
+
+class TestOfficerMinds(unittest.TestCase):
+    def test_hsu_obeys_and_despises_everett_defies(self) -> None:
+        hsu, everett = g.TRAITS["Colonel Hsu"], g.TRAITS["Colonel Everett"]
+        lapse = lambda t: (100 - t[2]) * (100 - t[1]) / 250         # percent a directive lapses, as generated
+        self.assertLess(hsu[2], everett[2] + 1)                      # Hsu likes Oliver least
+        self.assertLess(lapse(hsu), lapse(everett))                  # but his duty keeps him obeying
+        self.assertLess(hsu[0] * (100 - hsu[2]), everett[0] * (100 - everett[2]))   # and he rarely freelances
+
+    def test_losing_ground_costs_loyalty_and_the_leader_can_buy_it_back(self) -> None:
+        war = Game(seed=3)
+        k = next(n for n, c in enumerate(g.COMMANDS) if c[1] == "Colonel Everett")
+        war.aux["_MF_Tick"] = 1
+        war.run("loyalty")                                           # first look: records what the region holds
+        before = war.aux[f"_MF_Loy{k}"]
+        places = {i for _, kk, _, _, pl in g.UNITS if kk == k for i in pl}
+        lost = next(i for i in places if war.aux[f"_MF_O{i}"] == g.NCR)
+        war.aux[f"_MF_O{lost}"] = g.LEGION
+        war.aux["_MF_Tick"] = 2
+        war.run("loyalty")
+        self.assertLess(war.aux[f"_MF_Loy{k}"], before)
+        war.aux[f"_MF_Loy{k}"] = 10
+        war.aux["_MF_Sup1"] = 100
+        war.aux["_MF_Tick"] = 50
+        war.run("loyalty")
+        self.assertGreater(war.aux[f"_MF_Loy{k}"], 10)               # Oliver pays for his goodwill
+        self.assertEqual(war.aux["_MF_Sup1"], 95)

@@ -10,6 +10,7 @@ float fHeld
 float fAct
 float fCo
 float fPlace
+float fLoy
 ref rOff
 ref rA12
 
@@ -26,60 +27,69 @@ set fCo to AuxVarGetFlt "_MF_S5Co" 0 player
 set fPlace to AuxVarGetFlt "_MF_S5Place" 0 player
 if fStage > 0 && fTick >= AuxVarGetFlt "_MF_S5Due" 0 player
 if fStage == 1
-if fAct == 1
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to defend%r" fTick
+set fLoy to AuxVarGetFlt "_MF_Loy5" 0 player
+if fLoy == 0
+  set fLoy to 75
 endif
-if fAct == 2
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to attack%r" fTick
-endif
-if fAct == 3
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to fortify%r" fTick
-endif
-if fAct == 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to raid%r" fTick
-endif
-AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
-if fAct != 3 && 2 == 1
-  AuxVarSetFlt "*_MF_Pop" 1 0 player
+if GetRandomPercent * 250 < (100 - fLoy) * 35
+  WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea lets Caesar's order lapse%r" fTick
+  AuxVarSetFlt "_MF_S5St" 0 0 player
 else
-  AuxVarSetFlt "*_MF_Pop" 0 0 player
+  if fAct == 1
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to defend%r" fTick
+  endif
+  if fAct == 2
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to attack%r" fTick
+  endif
+  if fAct == 3
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to fortify%r" fTick
+  endif
+  if fAct == 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Caesar orders Dead Sea to raid%r" fTick
+  endif
+  AuxVarSetFlt "*_MF_Say" (fPlace + 1) 0 player
+  if fAct != 3 && 2 == 1
+    AuxVarSetFlt "*_MF_Pop" 1 0 player
+  else
+    AuxVarSetFlt "*_MF_Pop" 0 0 player
+  endif
+  call rP0
+  call rP4
+  call rP5
+  call rP6
+  set fT to 1
+  set fHeld to AuxVarGetFlt "*_MF_C2" 0 player
+  if fHeld >= 12
+    set fT to fT + 1
+  endif
+  if fHeld >= 24
+    set fT to fT + 1
+  endif
+  if fHeld >= 36
+    set fT to fT + 1
+  endif
+  set fT to fT + 2
+  if GetRandomPercent < 12
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the directive, another is sent%r" fTick
+  endif
+  if GetRandomPercent * 7 / 5 > 94
+    set fT to fT + 2 + GetRandomPercent / 34
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sits on the directive%r" fTick
+  endif
+  if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is short an officer: the directive is slow%r" fTick
+  endif
+  set rOff to GetFormFromMod "FalloutNV.esm" "11F90F"
+  if GetDeadCount rOff > 0
+    set fT to fT + 4
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the directive waits for a stand-in%r" fTick
+    MessageExAlt 8 "Dead Sea is dead: the directive waits for a stand-in"
+  endif
+  AuxVarSetFlt "_MF_S5St" 2 0 player
+  AuxVarSetFlt "_MF_S5Due" (fTick + fT) 0 player
 endif
-call rP0
-call rP4
-call rP5
-call rP6
-set fT to 1
-set fHeld to AuxVarGetFlt "*_MF_C2" 0 player
-if fHeld >= 12
-  set fT to fT + 1
-endif
-if fHeld >= 24
-  set fT to fT + 1
-endif
-if fHeld >= 36
-  set fT to fT + 1
-endif
-set fT to fT + 2
-if GetRandomPercent < 12
-  set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the directive, another is sent%r" fTick
-endif
-if GetRandomPercent * 7 / 5 > 94
-  set fT to fT + 2 + GetRandomPercent / 34
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sits on the directive%r" fTick
-endif
-if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
-  set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is short an officer: the directive is slow%r" fTick
-endif
-set rOff to GetFormFromMod "FalloutNV.esm" "11F90F"
-if GetDeadCount rOff > 0
-  set fT to fT + 4
-  WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the directive waits for a stand-in%r" fTick
-  MessageExAlt 8 "Dead Sea is dead: the directive waits for a stand-in"
-endif
-AuxVarSetFlt "_MF_S5St" 2 0 player
-AuxVarSetFlt "_MF_S5Due" (fTick + fT) 0 player
 elseif fStage == 2
 if fCo == 0
   if fAct == 1

@@ -274,7 +274,7 @@ MORALE_FLOOR = 20        # an army that is beaten and starved still stands where
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build", "intel") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
+         + ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
 
 
 def cap(f: int) -> int:
@@ -393,7 +393,7 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build", "intel") for n in count]
-    parts += ["courier", "routes", "sites", "families", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+    parts += ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
@@ -447,7 +447,7 @@ def war_main() -> str:
     L += [f"  call rbuild_{n}" for n in count]
     L += [f"  call rintel_{n}" for n in count]               # what the scouts saw this tick, before the commanders read it
     L += [f"  call r{p}" for p in HUNT_PARTS]
-    L += ["  call rcmd_hq"]
+    L += ["  call rloyalty", "  call rcmd_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
@@ -1293,6 +1293,20 @@ def scout(unit: int) -> str:
     return function(variables, L)
 
 
+# The officers' own minds (mod design, not game data): ambition, duty, starting loyalty to the leader, 0-100. An ambitious
+# colonel who is not loyal sometimes attacks without waiting for the leader; a loyal or dutiful one obeys. Hsu despises Oliver
+# but does his duty; the NCR's officers want power, and the Legion's branches fight each other for Caesar's favour.
+TRAITS = {"Colonel Moore": (60, 55, 55), "Colonel Hsu": (20, 90, 25), "Colonel Everett": (80, 35, 40),
+          "Colonel Gatlin": (65, 40, 45), "Aurelius of Phoenix": (80, 60, 75), "Dead Sea": (75, 65, 75)}
+FREE_SCALE = {NCR: 200, LEGION: 400}      # chance (percent) at a council: ambition * (100 - loyalty) / scale
+RIVAL_ODDS, RIVAL_TAKE, PAMPER_BELOW, PAMPER_COST, PAMPER_GAIN, PAMPER_EVERY = 8, 2, 30, 5, 10, 8
+
+
+def loy(k: int) -> list[str]:
+    """fLoy: this colonel's loyalty to the leader (first read starts from the officer's base)."""
+    return [f'set fLoy to {aux(f"_MF_Loy{k}")}', *when("fLoy == 0", [f"set fLoy to {TRAITS[COMMANDS[k][1]][2]}"])]
+
+
 def decide(k: int) -> str:
     """The leader's directive for one region, from the report as it was when it left the colonel."""
     faction, colonel, _ = COMMANDS[k]
@@ -1333,6 +1347,24 @@ def decide(k: int) -> str:
         for u, c in mine:
             L += [f'set fE to {aux(f"*_MF_R{u}T")}']
             L += when("fAct == 0 && fWar == 1 && fE >= 0", ["set fAct to 4", f"set fCo to {c}", "set fPlace to fE"])
+    # an ambitious colonel who is strong enough attacks without waiting for the leader's leave
+    amb = TRAITS[colonel][0]
+    own_call = ["set fOwn to 0", *loy(k), "set fSelf to 0", "set fLag to 0"]
+    for u, c in mine:
+        own_call += [f'set fE to {aux(f"*_MF_R{u}T")}', f'set fD to {aux(f"*_MF_R{u}S")} + {aux(f"_MF_Pool{faction}")}' + (" / 2" if faction != LEGION else ""),
+                     f'set fC to {aux(f"*_MF_R{u}C")}']
+        if faction == LEGION:
+            own_call += when(f'{aux(f"_MF_Pool{faction}")} < {WAVE_MEN}', ["set fD to 0"])
+        own_call += when(f"fE >= 0 && fD >= fC * {WAVE if faction == LEGION else DOCTRINE[faction]['odds']}",
+                         ["set fSelf to 1", f"set fSCo to {c}", "set fSPlace to fE"])
+    if faction == LEGION:                       # the branch that trails the others in Caesar's eyes is hungrier
+        for r, (f, *_) in enumerate(COMMANDS):
+            if f == faction and r != k:
+                own_call += when(f'{aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")} > fLag', [f'set fLag to {aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")}'])
+    own_call += when(f'{aux(f"_MF_Sup{faction}")} >= {ATTACK_SUPPLIES} && {aux(f"_MF_Mor{faction}")} >= {MORALE_LOW} && '
+                     f"fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent < {amb} * (100 - fLoy) / {FREE_SCALE[faction]} + fLag",
+                     ["set fAct to 2", "set fOwn to 1", "set fCo to fSCo", "set fPlace to fSPlace"])
+    L += own_call
     # no order to dig in that the stores cannot pay for
     L += when(f'fAct == 0 && fCo >= 0 && {aux(f"_MF_Pool{faction}")} >= {FORT_COST} && '
               f'{aux(f"_MF_Sup{faction}")} >= {FORTIFY_SUPPLIES + ATTACK_SUPPLIES}', ["set fAct to 3"])
@@ -1340,11 +1372,12 @@ def decide(k: int) -> str:
             put(f"_MF_S{k}Short", "fShort"), *delay(faction, colonel, "the report"),
             put(f"_MF_S{k}Due", "(fTick + fT)"),
             # only an offensive goes up the chain; looking after their own ground is the colonel's call
-            *when("fAct == 2", [put(f"_MF_S{k}St", 1)],
+            *when("fAct == 2 && fOwn == 0", [put(f"_MF_S{k}St", 1)],
                   [put(f"_MF_S{k}St", 2), ops_line(f"{colonel} acts without waiting for {ORG[faction][0]}")])]
+    L += when("fOwn == 1", [ops_line(f"{colonel} attacks on his own, without {ORG[faction][0]}'s leave")])
     L += when("fAct > 0", send)
     return function([f"float {v}" for v in ("fTick", "fShort", "fCo", "fPlace", "fAct", "fFree", "fWar", "fBest", "fE", "fD",
-                                            "fC", "fT", "fHeld")] + ["ref rOff"], L)
+                                            "fC", "fT", "fHeld", "fOwn", "fLoy", "fSelf", "fLag", "fSCo", "fSPlace")] + ["ref rOff"], L)
 
 
 def calls(places: list[int], kind: str = "place") -> tuple[list[str], list[str], list[str]]:
@@ -1367,7 +1400,7 @@ def pass_down(k: int) -> str:
     leader = ORG[faction][0]
     mine = [(u, c, captain) for u, (_, kk, c, captain, _) in enumerate(UNITS) if kk == k]
     variables, compiles, say = calls(reach(k))
-    variables += [f"float {v}" for v in ("fTick", "fStage", "fT", "fHeld", "fAct", "fCo", "fPlace")]
+    variables += [f"float {v}" for v in ("fTick", "fStage", "fT", "fHeld", "fAct", "fCo", "fPlace", "fLoy")]
     variables += ["ref rOff", *(f"ref rA{u}" for u, *_ in mine)]
     L = compiles + [f'let rA{u} := CompileScript "mf\\act_{u}.txt"' for u, *_ in mine]
     L += [f'set fTick to {aux("_MF_Tick")}', f'set fStage to {aux(f"_MF_S{k}St")}',
@@ -1391,7 +1424,11 @@ def pass_down(k: int) -> str:
         execute += when(f"fCo == {c}", [f"call rA{u}"])
     order += [put(f"_MF_S{k}St", 3), put(f"_MF_S{k}Due", "(fTick + fT)")]
     L += [f'if fStage > 0 && fTick >= {aux(f"_MF_S{k}Due")}',
-          "if fStage == 1", *directive, "elseif fStage == 2", *order, "else", *execute, "endif", "endif"]
+          "if fStage == 1", *loy(k),
+          # a colonel who is neither loyal nor dutiful sometimes lets the leader's order lapse
+          *when(f"GetRandomPercent * 250 < (100 - fLoy) * {100 - TRAITS[colonel][1]}",
+                [ops_line(f"{colonel} lets {leader}'s order lapse"), put(f"_MF_S{k}St", 0)], directive),
+          "elseif fStage == 2", *order, "else", *execute, "endif", "endif"]
     return function(variables, L)
 
 
@@ -1558,6 +1595,60 @@ def place_chunk(slots) -> str:
     return function([f"float {v}" for v in ("fTick", "fSay", "fBt", "fFx", "fFac", "fMen", "fO", "fG", "fZ", "fAtk",
                                             "fDef", "fM", "fT", "fWin", "fFail", "fBuilt", "fUnsent", "fFoe",
                                             "fLostA", "fLostD", "fRoad")], L)
+
+
+def loyalty() -> str:
+    """Once a war tick: how each colonel feels about the leader, and (Legion) who stands highest with Caesar.
+    Losing ground costs loyalty, winning gains it, grudges fade, and an NCR whose stores are empty breeds resentment.
+    The NCR leader can buy goodwill with supplies; the Legion's lagging branch takes men from the leading one."""
+    L = [f'set fTick to {aux("_MF_Tick")}']
+    for k, (faction, colonel, _) in enumerate(COMMANDS):
+        amb, duty, base = TRAITS[colonel]
+        places = sorted({i for _, kk, _, _, pl in UNITS if kk == k for i in pl})
+        L += [f"; {colonel}", *loy(k), f'set fFav to {aux(f"_MF_Fav{k}")}', "set fNow to 0",
+              *(line for i in places for line in when(f'{aux(f"_MF_O{i}")} == {faction}', ["set fNow to fNow + 1"])),
+              f'set fOld to {aux(f"_MF_LoyHeld{k}")}']
+        L += when("fOld > 0", [
+            "set fOld to fOld - 1",
+            *when("fNow < fOld", ["set fLoy to fLoy - 4 * (fOld - fNow)", "set fFav to fFav - 3 * (fOld - fNow)"]),
+            *when("fNow > fOld", ["set fLoy to fLoy + 2 * (fNow - fOld)", "set fFav to fFav + 10 * (fNow - fOld)"])])
+        L += [put(f"_MF_LoyHeld{k}", "(fNow + 1)"),
+              f"if fLoy > {base}", "  set fLoy to fLoy - 1", f"elseif fLoy < {base}", "  set fLoy to fLoy + 1", "endif",
+              "if fFav > 0", "  set fFav to fFav - 1", "elseif fFav < 0", "  set fFav to fFav + 1", "endif",
+              "if fFav > 50", "  set fFav to 50", "endif", "if fFav < -50", "  set fFav to -50", "endif"]
+        if faction == NCR:
+            L += when(f'{aux(f"_MF_Sup{NCR}")} < {ATTACK_SUPPLIES}', ["set fLoy to fLoy - 2"])
+        L += ["if fLoy < 1", "  set fLoy to 1", "endif", "if fLoy > 100", "  set fLoy to 100", "endif",
+              put(f"_MF_Loy{k}", "fLoy"), put(f"_MF_Fav{k}", "fFav")]
+    ncr = [k for k, (f, *_) in enumerate(COMMANDS) if f == NCR]
+    pamper = ["set fMin to 101", "set fWho to -1"]
+    for k in ncr:
+        pamper += [*loy(k), *when("fLoy < fMin", ["set fMin to fLoy", f"set fWho to {k}"])]
+    treat = [put("_MF_Pamper", f"(fTick + {PAMPER_EVERY})"), *when(
+        f'fWho >= 0 && fMin < {PAMPER_BELOW} && {aux(f"_MF_Sup{NCR}")} >= {ATTACK_SUPPLIES + PAMPER_COST}',
+        [add(f"_MF_Sup{NCR}", -PAMPER_COST),
+         *(line for k in ncr for line in when(f"fWho == {k}", [
+             put(f"_MF_Loy{k}", f"(fMin + {PAMPER_GAIN})"),
+             ops_line(f"{ORG[NCR][0]} buys {COMMANDS[k][1]}'s goodwill with supplies")]))])]
+    L += when(f'fTick >= {aux("_MF_Pamper")}', pamper + treat)
+    legion = [k for k, (f, *_) in enumerate(COMMANDS) if f == LEGION]
+    for k in legion:                              # a branch that trails takes men from the one Caesar favours
+        for r in legion:
+            if r == k:
+                continue
+            theirs = sorted({i for _, kk, _, _, pl in UNITS if kk == r for i in pl})
+            mine = sorted({i for _, kk, _, _, pl in UNITS if kk == k for i in pl})
+            steal = ["set fBest to -1", "set fAt to -1", "set fTo to -1"]
+            for i in theirs:
+                steal += when(f'{aux(f"_MF_O{i}")} == {LEGION} && {aux(f"_MF_G{i}")} > fBest', [f'set fBest to {aux(f"_MF_G{i}")}', f"set fAt to {i}"])
+            for i in mine:
+                steal += when(f'fTo < 0 && {aux(f"_MF_O{i}")} == {LEGION}', [f"set fTo to {i}"])
+            move = [line for i in theirs for line in when(f"fAt == {i}", [add(f"_MF_G{i}", -RIVAL_TAKE)])]
+            move += [line for i in mine for line in when(f"fTo == {i}", [add(f"_MF_G{i}", RIVAL_TAKE)])]
+            move += [ops_line(f"{COMMANDS[k][1]}'s men take recruits meant for {COMMANDS[r][1]}'s post")]
+            L += when(f'{aux(f"_MF_Fav{k}")} + 5 < {aux(f"_MF_Fav{r}")} && GetRandomPercent < {RIVAL_ODDS}',
+                      [*steal, *when(f"fAt >= 0 && fTo >= 0 && fBest >= {HOLD + RIVAL_TAKE}", move)])
+    return function([f"float {v}" for v in ("fTick", "fLoy", "fFav", "fNow", "fOld", "fMin", "fWho", "fBest", "fAt", "fTo")], L)
 
 
 def cmd_hq() -> str:
@@ -1876,6 +1967,7 @@ SCRIPTS = {
     "user_defined_functions/mf/war_menu.txt": menu,
     "plugins/scripts/ln_mf_menu.txt": menu_loader,
     "user_defined_functions/mf/courier.txt": courier,
+    "user_defined_functions/mf/loyalty.txt": loyalty,
     "user_defined_functions/mf/cmd_hq.txt": cmd_hq,
     "user_defined_functions/mf/routes.txt": routes,
     "user_defined_functions/mf/sites.txt": sites,

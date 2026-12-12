@@ -98,6 +98,7 @@ ref rcourier
 ref rroutes
 ref rsites
 ref rfamilies
+ref rloyalty
 ref rcmd_hq
 ref rforts_0
 ref rforts_1
@@ -242,6 +243,7 @@ let rcourier := CompileScript "mf\courier.txt"
 let rroutes := CompileScript "mf\routes.txt"
 let rsites := CompileScript "mf\sites.txt"
 let rfamilies := CompileScript "mf\families.txt"
+let rloyalty := CompileScript "mf\loyalty.txt"
 let rcmd_hq := CompileScript "mf\cmd_hq.txt"
 let rforts_0 := CompileScript "mf\forts_0.txt"
 let rforts_1 := CompileScript "mf\forts_1.txt"
@@ -435,6 +437,7 @@ if fNow >= fNext
   call rhunt_1
   call rhunt_2
   call rhunt_3
+  call rloyalty
   call rcmd_hq
 endif
 if AuxVarGetFlt "*_MF_Dirty" 0 player == 1
