@@ -2,6 +2,7 @@
 float fTick
 float fG
 float o4
+float o6
 float o7
 float o10
 float o18
@@ -27,6 +28,7 @@ float o56
 begin function {}
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
+set o6 to AuxVarGetFlt "_MF_O6" 0 player
 set o7 to AuxVarGetFlt "_MF_O7" 0 player
 set o10 to AuxVarGetFlt "_MF_O10" 0 player
 set o18 to AuxVarGetFlt "_MF_O18" 0 player
@@ -133,7 +135,7 @@ if (o53 == 1) && (o24 == 2 || o25 == 2 || o27 == 2)
   endif
 endif
 ; Lucky 38
-if (o54 == 2 || o54 == 4 || o54 == 7 || o54 == 8) && (o55 == 1 || o56 == 1)
+if (o54 == 2 || o54 == 4 || o54 == 7 || o54 == 8) && (o55 == 1 || o56 == 1 || o6 == 1)
   if GetRandomPercent < 35
     set fG to AuxVarGetFlt "_MF_G54" 0 player
     if fG < 1
@@ -143,7 +145,7 @@ if (o54 == 2 || o54 == 4 || o54 == 7 || o54 == 8) && (o55 == 1 || o56 == 1)
     AuxVarSetFlt "_MF_I1T54" fTick 0 player
   endif
 endif
-if (o54 == 1) && (o55 == 2 || o56 == 2)
+if (o54 == 1) && (o55 == 2 || o56 == 2 || o6 == 2)
   if GetRandomPercent < 60
     set fG to AuxVarGetFlt "_MF_G54" 0 player
     if fG < 1

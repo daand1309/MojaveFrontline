@@ -27,9 +27,20 @@ The decompilation is a **specification source**. We do not call reconstructed fu
 Hard rule: **L4 and L3 never mutate state.** They read a snapshot. All mutation flows through L2
 APIs so that every change is (a) validated, (b) logged, (c) idempotent on reload.
 
-## 3. Authoritative state
+## 3. Data layers and current adapters
 
-Single source of truth: one versioned set of `_MF...` aux variables owned by the player reference (D-011).
+Do not conflate these authored units:
+
+- **Site**: one physical place in the 61-site map. The 54 original rows are in `research/geography/regions.json`; `sim/geography.py` appends the seven Strip/Freeside places without changing original indices. It is now consumed by both `sim/command.py` and `tools/gen_runtime.py`.
+- **Sector**: a company-sized set of sites in the command model (`sim/command.py`).
+- **Strategic region**: one of the 10 abstract areas in `sim/data.py`, used by `sim/engine.py`.
+- **Network**: authored links/routes for supply or another capability; not equivalent to physical adjacency.
+
+The site map and command assignment currently cover the same 61 sites. There is not yet a validated site-to-strategic-region crosswalk, shared doctrine adapter, or state adapter joining the command model, strategic engine, and runtime. Python simulations are reference models; they do not write to the game save. Do not describe these models as one authoritative simulation until those adapters exist and are tested.
+
+## 4. Authoritative state
+
+For the **game runtime**, the source of truth is one versioned set of `_MF...` aux variables owned by the player reference (D-011). Python models remain separate reference simulations until a tested adapter is implemented.
 
 ```
 World  { version, day, tick, seed, rngState, flags }
@@ -44,7 +55,7 @@ Event  { seq, day, type, actors[], region, payload, importance }
 Constraints: regions ≤ 200, factions ≤ 32, live commanders ≤ 120, events ring-buffered to 256,
 operations live ≤ 32. This bounds save size and per-tick cost.
 
-## 4. Tick model
+## 5. Tick model
 
 - **Macro tick**: every 6 in-game hours (a `SetGameMainLoopCallback` that compares `GameDaysPassed`), one simulation step.
 - **Region reconciliation**: on cell change into a region, read state, apply phase, then hand
@@ -54,26 +65,26 @@ operations live ≤ 32. This bounds save size and per-tick cost.
 - Determinism: all randomness through one LCG seeded from `world.seed`, state saved, so reload
   reproduces the same future.
 
-## 5. Control model
+## 6. Control model
 
 Per region: `control[faction] : int 0..100`. Owner = faction with control ≥ 50 and strictly
 greatest. Contested if two factions both ≥ 30. Conquest requires winning an operation; the reference
 simulation then spends 20% of committed strength securing the site and locks it against re-assault for
 14 in-game days. A patrol passing through never flips control. Runtime parity must be validated separately.
 
-## 6. Persistence
+## 7. Persistence
 
 - State serialised to indexed aux variables (floats, strings, refs), written to the xNVSE co-save.
 - Version field + migration function per schema bump. Refuse to load a newer version.
 - Event log stores `seq` monotonic; replay guards compare `lastAppliedSeq`.
 - Checkpoints: JSON snapshots in `checkpoints/` for the reference sim.
 
-## 7. Failure policy
+## 8. Failure policy
 
 Every state mutation returns a result code. Invalid region/faction/commander → no-op + log, never
 throw. Missing form → mark faction `FORM_MISSING`, exclude from sim, surface in diagnostics.
 
-## 8. What we explicitly do not do
+## 9. What we explicitly do not do
 
 - No unlimited actor spawning; no battles spawned in the player's view.
 - No per-frame scripts; no global actor scans per tick.

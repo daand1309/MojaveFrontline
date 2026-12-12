@@ -12,12 +12,9 @@ State is plain dicts and lists so it can be saved and later ported to the game s
 from __future__ import annotations
 
 import argparse
-import json
-from pathlib import Path
 
 from .core import Rng
-
-MAP = Path(__file__).resolve().parents[1] / "research/geography/regions.json"
+from .geography import load_regions
 NCR, LEGION = 1, 2
 # who a faction fights; the Strip, the Boomers, the Followers and the like are left alone. 0 = unclaimed
 ENEMIES = {NCR: {0, 2, 4, 7, 8}, LEGION: {0, 1}}
@@ -61,9 +58,10 @@ REGION = {"Colonel Moore": "Dam and Lake", "Colonel Hsu": "The Strip and North",
           "Colonel Everett": "Colorado Front", "Colonel Gatlin": "Southern Road"}
 BEYOND = {
     "Colonel Moore": ["Nellis Air Force Base", "Nellis Hangars", "Nellis Array", "Camp Guardian"],
-    "Colonel Hsu": ["The Strip", "Westside South Entrance", "Jacobstown", "Red Rock Canyon", "Red Rock Drug Lab",
-                    "Allied Technologies Offices", "Remnants Bunker", "South Vegas Ruins East Entrance",
-                    "Follower's Outpost", "Vault 19"],
+    "Colonel Hsu": ["The Strip", "Lucky 38", "Gomorrah", "The Tops", "Ultra-Luxe", "Atomic Wrangler",
+                    "Silver Rush", "King's School of Impersonation", "Westside South Entrance", "Jacobstown",
+                    "Red Rock Canyon", "Red Rock Drug Lab", "Allied Technologies Offices", "Remnants Bunker",
+                    "South Vegas Ruins East Entrance", "Follower's Outpost", "Vault 19"],
     "Colonel Everett": ["REPCONN Test Site", "Black Mountain", "Hidden Valley"],
     "Colonel Gatlin": ["Goodsprings", "Powder Ganger Camp North", "Powder Ganger Camp East",
                        "Powder Ganger Camp West"],
@@ -83,7 +81,7 @@ class War:
 
     @classmethod
     def new(cls, seed: int = 1) -> "War":
-        regions = json.loads(MAP.read_text())
+        regions, _base_count = load_regions()
         rng = Rng(seed ^ 0x9E3779B9)
         places = {r["name"]: {"owner": r["owner"], "men": r["garrison"], "base": r["garrison"], "fort": r["fort"]}
                   for r in regions}

@@ -247,6 +247,9 @@ if fRd == 55
       if AuxVarGetFlt "_MF_Wp56" 0 player == 1
         set fEye to 1
       endif
+      if AuxVarGetFlt "_MF_Wp6" 0 player == 1
+        set fEye to 1
+      endif
       set fZ to AuxVarGetFlt "_MF_Z54" 0 player
       if GetRandomPercent < 20 + fZ * 15 + fKp * 15 + fEye * 20
         AuxVarSetFlt "*_MF_Back" (fMen - fHurt) 0 player

@@ -13,6 +13,7 @@ float p4
 float p7
 float p8
 float o4
+float o6
 float o7
 float o10
 float o18
@@ -49,6 +50,7 @@ set p4 to AuxVarGetFlt "*_MF_P4" 0 player
 set p7 to AuxVarGetFlt "*_MF_P7" 0 player
 set p8 to AuxVarGetFlt "*_MF_P8" 0 player
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
+set o6 to AuxVarGetFlt "_MF_O6" 0 player
 set o7 to AuxVarGetFlt "_MF_O7" 0 player
 set o10 to AuxVarGetFlt "_MF_O10" 0 player
 set o18 to AuxVarGetFlt "_MF_O18" 0 player

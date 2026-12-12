@@ -11,7 +11,8 @@ War runs (ticks, report, F7/F10/F11); MCM page (Raids, Quiet, etc.).
 Soldiers and rings at companies, indoor captains, Legion decani, officer hunters, checkpoints.
 
 ## Added this session (Python/headless only)
-- `sim/sites.py`: type and starting development level for all 54 places (mod interpretation, not canon).
+- `sim/geography.py`: shared physical-map adapter for the 54 authored sites plus 7 appended Strip/Freeside sites. Runtime generation and the command simulation now see the same 61-site inventory, indices, and reciprocal adjacency; all 61 sites are assigned to NCR command regions. This does not yet connect the 10 strategic regions in `sim/data.py` or unify simulation state.
+- `sim/sites.py`: type and starting development level for all 61 places (mod interpretation, not canon).
 - Save migration: the `_MF_Ver` bump no longer restarts the war. Only a save with no version initialises. Not yet tried on a copied save in game.
 
 - NCR and Legion raise development levels with surplus supplies (`build_N`); 20-seed check shows no change to who holds what.
@@ -33,4 +34,4 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) and have 17 pooled guards at their doors (mesh-fitted, unseen in game). Headless only.
 
 ## Not built (see backlog)
-Faction registry, doctrine model, construction projects and resources, damage/condition/history per site, quest observer, alliances, heavy units, minor-faction infrastructure, networks, civilians, UI beyond the report.
+The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, site-to-strategic-region crosswalk, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.

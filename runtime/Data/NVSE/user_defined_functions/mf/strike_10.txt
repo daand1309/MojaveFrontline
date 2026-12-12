@@ -14,6 +14,7 @@ float fKp
 float fEye
 float fHorror
 float o4
+float o6
 float o7
 float o10
 float o18
@@ -68,6 +69,7 @@ if GetDeadCount rOff > 0
   set fVul to 0
 endif
 set o4 to AuxVarGetFlt "_MF_O4" 0 player
+set o6 to AuxVarGetFlt "_MF_O6" 0 player
 set o7 to AuxVarGetFlt "_MF_O7" 0 player
 set o10 to AuxVarGetFlt "_MF_O10" 0 player
 set o18 to AuxVarGetFlt "_MF_O18" 0 player
@@ -347,7 +349,7 @@ endif
 ; Lucky 38
 if o54 == 1 && fP > 0 && fChance > 0
   set fHit to 0
-  if o55 == 2 || o56 == 2
+  if o55 == 2 || o56 == 2 || o6 == 2
     if GetRandomPercent < fChance * 1
       set fHit to 1
     endif
@@ -361,6 +363,9 @@ if o54 == 1 && fP > 0 && fChance > 0
       set fEye to 1
     endif
     if AuxVarGetFlt "_MF_Wp56" 0 player == 1
+      set fEye to 1
+    endif
+    if AuxVarGetFlt "_MF_Wp6" 0 player == 1
       set fEye to 1
     endif
     set fZ to AuxVarGetFlt "_MF_Z54" 0 player

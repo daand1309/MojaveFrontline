@@ -15,33 +15,13 @@ sys.path.insert(0, str(ROOT))
 
 from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
+from sim.geography import load_regions         # noqa: E402
 from sim.sites import SITES, SITE_TYPES        # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from army_group import CASINO_POSTS, LEGION_DECANI, NEW_OFFICERS, OFFICERS, PATROLS, PLUGIN, SOLDIERS     # noqa: E402
 
 OUT = ROOT / "runtime/Data/NVSE"
-REGIONS = json.loads((ROOT / "research/geography/regions.json").read_text())
-BASE_PLACES = len(REGIONS)        # places 0-53 are in every save; later ones are appended, never inserted
-# The Strip and Freeside: each casino and Freeside's powers as a place of its own. Markers are the casinos' outside doors
-# (found in FalloutNV.esm; they sit in the TheStripWorldNew and FreesideWorld worldspaces, not WastelandNV).
-# name, marker, fort, garrison, holder, neighbours
-STRIP = [("Lucky 38", "13BB17", 5, 24, 3, ["Gomorrah", "The Tops"]),
-         ("Gomorrah", "13BB1D", 3, 20, 14, ["Lucky 38", "The Tops", "Ultra-Luxe"]),
-         ("The Tops", "13BADC", 3, 20, 16, ["Lucky 38", "Gomorrah", "Ultra-Luxe"]),
-         ("Ultra-Luxe", "13BABD", 3, 16, 15, ["Gomorrah", "The Tops"]),
-         ("Atomic Wrangler", "112780", 1, 12, 6, ["Silver Rush", "King's School of Impersonation", "Freeside's East Gate"]),
-         ("Silver Rush", "111510", 2, 12, 18, ["Atomic Wrangler", "Freeside's East Gate"]),
-         ("King's School of Impersonation", "11150F", 2, 16, 17, ["Atomic Wrangler", "Freeside's East Gate"])]
-for _n, (_name, _marker, _fort, _garrison, _holder, _near) in enumerate(STRIP):
-    _strip = REGIONS[6]
-    REGIONS.append({"name": _name, "marker": _marker, "u": round(_strip["u"] + 0.002 * (_n % 4), 4),
-                    "v": round(_strip["v"] + 0.002 * (_n // 4), 4), "fort": _fort, "garrison": _garrison,
-                    "owner": _holder, "hq": 0, "cp": False, "near": _near, "ground": [0, 0, 40]})
-_by_name = {_r["name"]: _i for _i, _r in enumerate(REGIONS)}
-for _r in REGIONS[BASE_PLACES:]:
-    _r["near"] = [_by_name[_x] for _x in _r["near"]]
-REGIONS[6]["near"] = REGIONS[6]["near"] + [_by_name[n] for n in ("Lucky 38", "Gomorrah", "The Tops", "Ultra-Luxe")]
-REGIONS[35]["near"] = REGIONS[35]["near"] + [_by_name[n] for n in ("Atomic Wrangler", "Silver Rush", "King's School of Impersonation")]
+REGIONS, BASE_PLACES = load_regions()
 FORTS = json.loads((ROOT / "research/geography/forts.json").read_text())     # tools/forts.py
 POSTS = json.loads((ROOT / "research/geography/posts.json").read_text())     # tools/forts.py
 WAYPOINTS = json.loads((ROOT / "research/geography/patrols.json").read_text())   # tools/forts.py

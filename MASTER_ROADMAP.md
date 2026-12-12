@@ -1,13 +1,15 @@
 # MASTER ROADMAP
 
-Phase 0 — Reconnaissance            [in progress]
-Phase 1 — Core foundation           [next]
-Phase 2 — Playable warfare prototype
-Phase 3 — Command and Nemesis
-Phase 4 — Full Mojave war
-Phase 5 — World transformation
-Phase 6 — Intelligence UI
-Phase 7 — Final integration
+Status against the 2026-12-12 overhaul directive: Phase 0 audit is documented but still has open validation items. Phase 1 has partial Python/runtime foundations; it is not complete. The phase names below are the earlier project roadmap and are superseded by the directive's implementation phases for planning.
+
+Phase 0 — Reconnaissance            [audit documented; validation open]
+Phase 1 — Core foundation           [in progress]
+Phase 2 — Playable warfare prototype [partial; not a complete vertical slice]
+Phase 3 — Command and Nemesis        [backlog]
+Phase 4 — Full Mojave war            [backlog]
+Phase 5 — World transformation       [backlog]
+Phase 6 — Intelligence UI            [partial]
+Phase 7 — Final integration          [backlog]
 
 ## Phase 0 exit criteria
 - [x] Engine control model documented (6 layers, addresses).
@@ -19,12 +21,8 @@ Phase 7 — Final integration
 - [ ] Architecture v0.1 reviewed and frozen.
 - [ ] Risk register reviewed.
 
-## Phase 1 — Core foundation (definition of done)
-1. Aux-variable state store with save/load round-trip proven in game (probe in `runtime/`).
-2. Tick scheduler with 6h cadence and a debug terminal (holotape or terminal) to dump state.
-3. Faction + region registries populated from the dataset.
-4. Event ledger with bounded ring buffer and reload idempotence.
-5. Diagnostics: `MF_Doctor` prints version, counts, last tick, errors.
+## Phase 1 — Core foundation (superseded definition of done)
+This earlier checklist is retained as historical context; use the directive's Phase 1 acceptance requirements and `MASTER_ARCHITECTURE.md` for current scope. Implemented foundations include a Python faction registry, versioned runtime aux-variable state, 6-hour callback probe, and shared 61-site map adapter. Still missing: authoritative doctrine/module/project schemas, state adapters across engine/command/runtime, damage/history model, quest-observation model, migrations with rollback protection, and full save migration validation.
 
 ## Phase 2 — Prototype (definition of done)
 NCR, Legion + one local (Great Khans) across 4 connected regions (Primm corridor, Nipton,

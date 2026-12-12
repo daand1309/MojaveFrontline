@@ -1,6 +1,7 @@
 """Site types and starting development: the one table the Python simulation and the generated scripts share.
 
-A *site* is one physical place (a row of research/geography/regions.json). A development level (0-5) says how
+A *site* is one physical place in the shared map adapter (the 54 authored rows in
+research/geography/regions.json plus seven appended Strip/Freeside places). A development level (0-5) says how
 built-up it is; fortification (0-5, `fort` in regions.json) is a separate track. Which levels a place can reach
 depends on its type. Starting levels are the mod's reading of the place at the start of the game
 (mod interpretation, not canon). Only the NCR and the Legion build in this version; see PROJECT_STATUS.md.
@@ -41,7 +42,7 @@ SITES = {
     "Allied Technologies Offices": ("research_facility", 1), "Follower's Outpost": ("civilian_settlement", 3),
     "Remnants Bunker": ("hidden_bunker", 2), "REPCONN Test Site": ("research_facility", 2),
     "Black Mountain": ("natural_stronghold", 3), "Camp Guardian": ("ruined_building", 0),
-    # appended later (tools/gen_runtime.py STRIP): the Strip's casinos and Freeside's powers
+    # appended later by sim/geography.py: the Strip's casinos and Freeside's powers
     "Lucky 38": ("casino_headquarters", 5), "Gomorrah": ("casino_headquarters", 4), "The Tops": ("casino_headquarters", 4),
     "Ultra-Luxe": ("casino_headquarters", 4), "Atomic Wrangler": ("trading_settlement", 2),
     "Silver Rush": ("specialist_installation", 2), "King's School of Impersonation": ("fortified_community", 2),
