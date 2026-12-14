@@ -414,6 +414,68 @@ if fLoy > 100
 endif
 AuxVarSetFlt "_MF_Loy5" fLoy 0 player
 AuxVarSetFlt "_MF_Fav5" fFav 0 player
+; Legate Lanius
+set fLoy to AuxVarGetFlt "_MF_Loy6" 0 player
+if fLoy == 0
+  set fLoy to 80
+endif
+set fFav to AuxVarGetFlt "_MF_Fav6" 0 player
+set fNow to 0
+if AuxVarGetFlt "_MF_O27" 0 player == 2
+  set fNow to fNow + 1
+endif
+if AuxVarGetFlt "_MF_O28" 0 player == 2
+  set fNow to fNow + 1
+endif
+set fOld to AuxVarGetFlt "_MF_LoyHeld6" 0 player
+if fOld > 0
+  set fOld to fOld - 1
+  if fNow < fOld
+    set fLoy to fLoy - 4 * (fOld - fNow)
+    set fFav to fFav - 3 * (fOld - fNow)
+  endif
+  if fNow > fOld
+    set fLoy to fLoy + 2 * (fNow - fOld)
+    set fFav to fFav + 10 * (fNow - fOld)
+  endif
+endif
+AuxVarSetFlt "_MF_LoyHeld6" (fNow + 1) 0 player
+if fLoy > 80
+  set fLoy to fLoy - 1
+elseif fLoy < 80
+  set fLoy to fLoy + 1
+endif
+if GetRandomPercent < 25
+  if fFav > 0
+    set fFav to fFav - 1
+  elseif fFav < 0
+    set fFav to fFav + 1
+  endif
+endif
+if fFav > 50
+  set fFav to 50
+endif
+if fFav < -50
+  set fFav to -50
+endif
+if fLoy < 1
+  set fLoy to 1
+endif
+if fLoy > 100
+  set fLoy to 100
+endif
+AuxVarSetFlt "_MF_Loy6" fLoy 0 player
+AuxVarSetFlt "_MF_Fav6" fFav 0 player
+if GetRandomPercent < 25
+  set fFav to AuxVarGetFlt "_MF_FavV" 0 player
+  if fFav > 0
+    set fFav to fFav - 1
+  endif
+AuxVarSetFlt "_MF_FavV" fFav 0 player
+endif
+if AuxVarGetFlt "_MF_FavV" 0 player > 50
+AuxVarSetFlt "_MF_FavV" 50 0 player
+endif
 if fTick >= AuxVarGetFlt "_MF_Pamper" 0 player
   set fMin to 101
   set fWho to -1
@@ -510,6 +572,46 @@ if AuxVarGetFlt "_MF_Fav4" 0 player + 5 < AuxVarGetFlt "_MF_Fav5" 0 player && Ge
     WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix's men take recruits meant for Dead Sea's post%r" fTick
   endif
 endif
+if AuxVarGetFlt "_MF_Fav4" 0 player + 5 < AuxVarGetFlt "_MF_Fav6" 0 player && GetRandomPercent < 8
+  set fBest to -1
+  set fAt to -1
+  set fTo to -1
+  if AuxVarGetFlt "_MF_O27" 0 player == 2 && AuxVarGetFlt "_MF_G27" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G27" 0 player
+    set fAt to 27
+  endif
+  if AuxVarGetFlt "_MF_O28" 0 player == 2 && AuxVarGetFlt "_MF_G28" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G28" 0 player
+    set fAt to 28
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O1" 0 player == 2
+    set fTo to 1
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O31" 0 player == 2
+    set fTo to 31
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O32" 0 player == 2
+    set fTo to 32
+  endif
+  if fAt >= 0 && fTo >= 0 && fBest >= 10
+    if fAt == 27
+      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player - 2) 0 player
+    endif
+    if fAt == 28
+      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player - 2) 0 player
+    endif
+    if fTo == 1
+      AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player + 2) 0 player
+    endif
+    if fTo == 31
+      AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player + 2) 0 player
+    endif
+    if fTo == 32
+      AuxVarSetFlt "_MF_G32" (AuxVarGetFlt "_MF_G32" 0 player + 2) 0 player
+    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Aurelius of Phoenix's men take recruits meant for Legate Lanius's post%r" fTick
+  endif
+endif
 if AuxVarGetFlt "_MF_Fav5" 0 player + 5 < AuxVarGetFlt "_MF_Fav4" 0 player && GetRandomPercent < 8
   set fBest to -1
   set fAt to -1
@@ -549,6 +651,115 @@ if AuxVarGetFlt "_MF_Fav5" 0 player + 5 < AuxVarGetFlt "_MF_Fav4" 0 player && Ge
       AuxVarSetFlt "_MF_G30" (AuxVarGetFlt "_MF_G30" 0 player + 2) 0 player
     endif
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea's men take recruits meant for Aurelius of Phoenix's post%r" fTick
+  endif
+endif
+if AuxVarGetFlt "_MF_Fav5" 0 player + 5 < AuxVarGetFlt "_MF_Fav6" 0 player && GetRandomPercent < 8
+  set fBest to -1
+  set fAt to -1
+  set fTo to -1
+  if AuxVarGetFlt "_MF_O27" 0 player == 2 && AuxVarGetFlt "_MF_G27" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G27" 0 player
+    set fAt to 27
+  endif
+  if AuxVarGetFlt "_MF_O28" 0 player == 2 && AuxVarGetFlt "_MF_G28" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G28" 0 player
+    set fAt to 28
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O29" 0 player == 2
+    set fTo to 29
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O30" 0 player == 2
+    set fTo to 30
+  endif
+  if fAt >= 0 && fTo >= 0 && fBest >= 10
+    if fAt == 27
+      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player - 2) 0 player
+    endif
+    if fAt == 28
+      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player - 2) 0 player
+    endif
+    if fTo == 29
+      AuxVarSetFlt "_MF_G29" (AuxVarGetFlt "_MF_G29" 0 player + 2) 0 player
+    endif
+    if fTo == 30
+      AuxVarSetFlt "_MF_G30" (AuxVarGetFlt "_MF_G30" 0 player + 2) 0 player
+    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea's men take recruits meant for Legate Lanius's post%r" fTick
+  endif
+endif
+if AuxVarGetFlt "_MF_Fav6" 0 player + 5 < AuxVarGetFlt "_MF_Fav4" 0 player && GetRandomPercent < 8
+  set fBest to -1
+  set fAt to -1
+  set fTo to -1
+  if AuxVarGetFlt "_MF_O1" 0 player == 2 && AuxVarGetFlt "_MF_G1" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G1" 0 player
+    set fAt to 1
+  endif
+  if AuxVarGetFlt "_MF_O31" 0 player == 2 && AuxVarGetFlt "_MF_G31" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G31" 0 player
+    set fAt to 31
+  endif
+  if AuxVarGetFlt "_MF_O32" 0 player == 2 && AuxVarGetFlt "_MF_G32" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G32" 0 player
+    set fAt to 32
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O27" 0 player == 2
+    set fTo to 27
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O28" 0 player == 2
+    set fTo to 28
+  endif
+  if fAt >= 0 && fTo >= 0 && fBest >= 10
+    if fAt == 1
+      AuxVarSetFlt "_MF_G1" (AuxVarGetFlt "_MF_G1" 0 player - 2) 0 player
+    endif
+    if fAt == 31
+      AuxVarSetFlt "_MF_G31" (AuxVarGetFlt "_MF_G31" 0 player - 2) 0 player
+    endif
+    if fAt == 32
+      AuxVarSetFlt "_MF_G32" (AuxVarGetFlt "_MF_G32" 0 player - 2) 0 player
+    endif
+    if fTo == 27
+      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + 2) 0 player
+    endif
+    if fTo == 28
+      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + 2) 0 player
+    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius's men take recruits meant for Aurelius of Phoenix's post%r" fTick
+  endif
+endif
+if AuxVarGetFlt "_MF_Fav6" 0 player + 5 < AuxVarGetFlt "_MF_Fav5" 0 player && GetRandomPercent < 8
+  set fBest to -1
+  set fAt to -1
+  set fTo to -1
+  if AuxVarGetFlt "_MF_O29" 0 player == 2 && AuxVarGetFlt "_MF_G29" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G29" 0 player
+    set fAt to 29
+  endif
+  if AuxVarGetFlt "_MF_O30" 0 player == 2 && AuxVarGetFlt "_MF_G30" 0 player > fBest
+    set fBest to AuxVarGetFlt "_MF_G30" 0 player
+    set fAt to 30
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O27" 0 player == 2
+    set fTo to 27
+  endif
+  if fTo < 0 && AuxVarGetFlt "_MF_O28" 0 player == 2
+    set fTo to 28
+  endif
+  if fAt >= 0 && fTo >= 0 && fBest >= 10
+    if fAt == 29
+      AuxVarSetFlt "_MF_G29" (AuxVarGetFlt "_MF_G29" 0 player - 2) 0 player
+    endif
+    if fAt == 30
+      AuxVarSetFlt "_MF_G30" (AuxVarGetFlt "_MF_G30" 0 player - 2) 0 player
+    endif
+    if fTo == 27
+      AuxVarSetFlt "_MF_G27" (AuxVarGetFlt "_MF_G27" 0 player + 2) 0 player
+    endif
+    if fTo == 28
+      AuxVarSetFlt "_MF_G28" (AuxVarGetFlt "_MF_G28" 0 player + 2) 0 player
+    endif
+    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius's men take recruits meant for Dead Sea's post%r" fTick
   endif
 endif
 end

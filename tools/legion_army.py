@@ -25,7 +25,7 @@ def bands() -> list:
     """The Mojave detachment: (band, commander, band leader, [(place, men at the start)])."""
     out = []
     for faction, colonel, units in g.COMMANDS:
-        if faction == g.LEGION:
+        if faction == g.LEGION and colonel != "Legate Lanius":      # the main host has its own section
             for leader, places in units:
                 men = [(p, 0 if p == g.RUIN else g.MAIN_HOST.get(p, GARRISON[p])) for p in places]
                 out.append((f"{colonel.split(' of ')[0]}'s band", colonel, leader, men))

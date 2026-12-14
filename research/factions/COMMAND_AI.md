@@ -135,3 +135,8 @@ Mod design, not game data. Each colonel has ambition, duty and a starting loyalt
 
 Not built: Lanius, Vulpes and the Praetorian as branches of their own (the engine has two Legion regions, so the rivalry is
 thin), officers who defect or are replaced, promotions, and any of this for the minor factions.
+
+**Lanius and Vulpes:** Legate Lanius is a third Legion command (the main host at The Fort and the Legate's Camp). It prices no
+target but an HQ, so it only ever goes for Hoover Dam, and only when the story lets that battle begin. Vulpes is not a command:
+while he lives his frumentarii report the NCR's road places from inside (40% a tick), and each report raises their standing with
+Caesar, which the field branches try to match.

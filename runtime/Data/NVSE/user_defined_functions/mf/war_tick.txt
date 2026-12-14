@@ -325,6 +325,7 @@ if fVer == 0
   AuxVarSetFlt "_MF_S3St" 0 0 player
   AuxVarSetFlt "_MF_S4St" 0 0 player
   AuxVarSetFlt "_MF_S5St" 0 0 player
+  AuxVarSetFlt "_MF_S6St" 0 0 player
   AuxVarSetFlt "_MF_Ver" 7 0 player
   AuxVarSetFlt "*_MF_Dirty" 1 0 player
 endif

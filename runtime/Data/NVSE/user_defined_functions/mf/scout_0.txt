@@ -218,81 +218,6 @@ if o9 == 0 || o9 == 2 || o9 == 4 || o9 == 7 || o9 == 8
     endif
   endif
 endif
-; Boulder City
-if o16 == 0 || o16 == 2 || o16 == 4 || o16 == 7 || o16 == 8
-  set fOk to 0
-  if o9 == 1
-    set fOk to 1
-  endif
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L16" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z16" 0 player
-    set fC to k16 * (1 + fZ * 0.18)
-    set fWeigh to fC * 0.5
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 16
-      set fRoad to 0
-    endif
-  endif
-endif
-; Ranger Station Delta
-if o17 == 0 || o17 == 2 || o17 == 4 || o17 == 7 || o17 == 8
-  set fOk to 0
-  if o9 == 1
-    set fOk to 1
-  endif
-  if o28 == 1
-    set fOk to 1
-  endif
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L17" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z17" 0 player
-    set fC to k17 * (1 + fZ * 0.18)
-    set fWeigh to fC * 1
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 17
-      set fRoad to 0
-    endif
-  endif
-endif
-; Bitter Springs
-if o24 == 0 || o24 == 2 || o24 == 4 || o24 == 7 || o24 == 8
-  set fOk to 0
-  if o27 == 1
-    set fOk to 1
-  endif
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L24" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z24" 0 player
-    set fC to k24 * (1 + fZ * 0.18)
-    set fWeigh to fC * 0.5
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 24
-      set fRoad to 0
-    endif
-  endif
-endif
-; Ranger Station Bravo
-if o25 == 0 || o25 == 2 || o25 == 4 || o25 == 7 || o25 == 8
-  set fOk to 0
-  if o27 == 1
-    set fOk to 1
-  endif
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L25" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z25" 0 player
-    set fC to k25 * (1 + fZ * 0.18)
-    set fWeigh to fC * 0.5
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 25
-      set fRoad to 0
-    endif
-  endif
-endif
 ; The Fort
 if o27 == 0 || o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
   set fOk to 1
@@ -304,39 +229,6 @@ if o27 == 0 || o27 == 2 || o27 == 4 || o27 == 7 || o27 == 8
       set fLightest to fWeigh
       set fPrice to fC
       set fTargetAt to 27
-      set fRoad to 0
-    endif
-  endif
-endif
-; Legate's Camp
-if o28 == 0 || o28 == 2 || o28 == 4 || o28 == 7 || o28 == 8
-  set fOk to 1
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L28" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z28" 0 player
-    set fC to k28 * (1 + fZ * 0.18)
-    set fWeigh to fC * 1
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 28
-      set fRoad to 0
-    endif
-  endif
-endif
-; Camp Guardian
-if o53 == 0 || o53 == 2 || o53 == 4 || o53 == 7 || o53 == 8
-  set fOk to 0
-  if o27 == 1
-    set fOk to 1
-  endif
-  if fOk == 1 && fTick >= AuxVarGetFlt "_MF_L53" 0 player
-    set fZ to AuxVarGetFlt "_MF_Z53" 0 player
-    set fC to k53 * (1 + fZ * 0.18)
-    set fWeigh to fC * 1
-    if fWeigh < fLightest
-      set fLightest to fWeigh
-      set fPrice to fC
-      set fTargetAt to 53
       set fRoad to 0
     endif
   endif

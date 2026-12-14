@@ -60,6 +60,9 @@ endif
 if AuxVarGetFlt "_MF_S5St" 0 player > 0 && AuxVarGetFlt "_MF_S5Act" 0 player == 2
   set fFree to 0
 endif
+if AuxVarGetFlt "_MF_S6St" 0 player > 0 && AuxVarGetFlt "_MF_S6Act" 0 player == 2
+  set fFree to 0
+endif
 if fAct == 0 && fFree == 1
   set fE to AuxVarGetFlt "*_MF_R11T" 0 player
   set fD to AuxVarGetFlt "*_MF_R11S" 0 player
@@ -101,8 +104,14 @@ if fE >= 0 && fD >= fC * 2.0
   set fSCo to 0
   set fSPlace to fE
 endif
+if AuxVarGetFlt "_MF_FavV" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player > fLag
+  set fLag to AuxVarGetFlt "_MF_FavV" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player
+endif
 if AuxVarGetFlt "_MF_Fav5" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player > fLag
   set fLag to AuxVarGetFlt "_MF_Fav5" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player
+endif
+if AuxVarGetFlt "_MF_Fav6" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player > fLag
+  set fLag to AuxVarGetFlt "_MF_Fav6" 0 player - AuxVarGetFlt "_MF_Fav4" 0 player
 endif
 if AuxVarGetFlt "_MF_Sup2" 0 player >= 40 && AuxVarGetFlt "_MF_Mor2" 0 player >= 35 && fAct != 2 && fWar == 1 && fSelf == 1 && GetRandomPercent * 20000 < 80 * (100 - fLoy) * 40 + fLag * 20000
   set fAct to 2

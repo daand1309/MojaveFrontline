@@ -33,18 +33,21 @@ ref rS9
 ref rS10
 ref rS11
 ref rS12
+ref rS13
 ref rD0
 ref rD1
 ref rD2
 ref rD3
 ref rD4
 ref rD5
+ref rD6
 ref rM0
 ref rM1
 ref rM2
 ref rM3
 ref rM4
 ref rM5
+ref rM6
 
 begin function {}
 let rS0 := CompileScript "mf\scout_0.txt"
@@ -60,6 +63,7 @@ let rS9 := CompileScript "mf\scout_9.txt"
 let rS10 := CompileScript "mf\scout_10.txt"
 let rS11 := CompileScript "mf\scout_11.txt"
 let rS12 := CompileScript "mf\scout_12.txt"
+let rS13 := CompileScript "mf\scout_13.txt"
 let rD0 := CompileScript "mf\decide_0.txt"
 let rM0 := CompileScript "mf\pass_0.txt"
 let rD1 := CompileScript "mf\decide_1.txt"
@@ -72,6 +76,8 @@ let rD4 := CompileScript "mf\decide_4.txt"
 let rM4 := CompileScript "mf\pass_4.txt"
 let rD5 := CompileScript "mf\decide_5.txt"
 let rM5 := CompileScript "mf\pass_5.txt"
+let rD6 := CompileScript "mf\decide_6.txt"
+let rM6 := CompileScript "mf\pass_6.txt"
 set fTick to AuxVarGetFlt "_MF_Tick" 0 player
 call rM0
 call rM1
@@ -79,6 +85,7 @@ call rM2
 call rM3
 call rM4
 call rM5
+call rM6
 set fBurn to AuxVarGetFlt "*_MF_Burn" 0 player
 set fTerror to AuxVarGetFlt "*_MF_Terror" 0 player
 set fWon to AuxVarGetFlt "*_MF_Won2" 0 player
@@ -398,6 +405,10 @@ if fTick >= AuxVarGetFlt "_MF_Next2" 0 player
   if AuxVarGetFlt "_MF_S5St" 0 player == 0
     call rS12
     call rD5
+  endif
+  if AuxVarGetFlt "_MF_S6St" 0 player == 0
+    call rS13
+    call rD6
   endif
 endif
 end

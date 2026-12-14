@@ -287,7 +287,11 @@ class TestLegion(unittest.TestCase):
     def test_the_main_host_waits_at_the_fort(self) -> None:
         war = Game(1).play(30)
         self.assertEqual(war.aux[f"_MF_G{g.INDEX['The Fort']}"], g.MAIN_HOST["The Fort"])
-        self.assertFalse([u for u in g.UNITS if u[0] == g.LEGION and g.INDEX["The Fort"] in u[4]])
+        host = [u for u in g.UNITS if u[0] == g.LEGION and g.INDEX["The Fort"] in u[4]]
+        self.assertEqual([u[3] for u in host], ["the Fort's decanus"])          # Lanius's host is a command, but only for the Dam
+        scout = g.SCRIPTS[f"user_defined_functions/mf/scout_{g.UNITS.index(host[0])}.txt"]()
+        self.assertNotIn("; Bitter Springs", scout)                                   # it prices no target but an HQ
+        self.assertIn("; Hoover Dam", scout)
 
     def test_legion_orders_go_on_foot(self) -> None:
         war = Game(1).play(40)
@@ -396,7 +400,9 @@ class TestOfficerHunters(unittest.TestCase):
                 for key in g.victim(who):
                     if m := re.match(r"_MF_Officer(\d+)", key):
                         self.assertTrue(g.NEW_OFFICERS[int(m[1])][0].startswith("Lieutenant"), key)
-        self.assertTrue(all(g.victim(who) for who in g.COMMANDERS[g.LEGION]))
+        untouchable = {"Legate Lanius", "the Fort's decanus"}          # a quest character, and nobody in the game
+        self.assertTrue(all(g.victim(who) for who in g.COMMANDERS[g.LEGION] if who not in untouchable))
+        self.assertFalse(any(g.victim(who) for who in untouchable))
 
 
 class TestCovertWar(unittest.TestCase):
@@ -759,7 +765,8 @@ class TestIntel(unittest.TestCase):
             for j in range(len(owner)):
                 if first.aux.get(f"_MF_I{f}K{j}"):
                     self.assertIn(owner[j], ENEMIES[f])
-                    self.assertTrue(any(owner[n] == f for n in g.REGIONS[j]["near"]))
+                    agents = f == g.LEGION and j in dict(g.ROUTES[g.NCR])        # Vulpes's frumentarii see the NCR's road from inside
+                    self.assertTrue(agents or any(owner[n] == f for n in g.REGIONS[j]["near"]))
 
     def test_commanders_price_unscouted_targets_at_the_prior(self) -> None:
         text = g.SCRIPTS["user_defined_functions/mf/scout_0.txt"]()
@@ -793,3 +800,20 @@ class TestOfficerMinds(unittest.TestCase):
         war.run("loyalty")
         self.assertGreater(war.aux[f"_MF_Loy{k}"], 10)               # Oliver pays for his goodwill
         self.assertEqual(war.aux["_MF_Sup1"], 95)
+
+
+class TestLanius(unittest.TestCase):
+    def test_the_main_host_goes_for_the_dam_only_when_the_story_allows_it(self) -> None:
+        k = next(n for n, c in enumerate(g.COMMANDS) if c[1] == "Legate Lanius")
+        unit = next(u for u in g.UNITS if u[1] == k)
+        place = g.INDEX["Hoover Dam"]
+        for allowed in (0, 1):
+            war = Game(seed=1)
+            war.aux["*_MF_B1"] = allowed
+            war.aux["_MF_Tick"] = 40
+            war.run(f"scout_{g.UNITS.index(unit)}")
+            target = war.aux.get(f"*_MF_R{g.UNITS.index(unit)}T", -1)
+            self.assertEqual(target == place, allowed == 1, (allowed, target))
+
+    def test_vulpes_dead_blinds_the_frumentarii(self) -> None:
+        self.assertIn("GetDeadCount rOff", g.SCRIPTS["user_defined_functions/mf/intel_0.txt"]())

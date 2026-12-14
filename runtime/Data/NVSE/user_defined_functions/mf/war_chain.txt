@@ -70,4 +70,12 @@ if fTick < AuxVarGetFlt "_MF_Gone17" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "Legion: Dead Sea commands the Nelson decanus (Nelson), officers short: %g%r" fVac
+set fVac to 0
+if fTick < AuxVarGetFlt "_MF_Gone18" 0 player
+  set fVac to fVac + 1
+endif
+if fTick < AuxVarGetFlt "_MF_Gone19" 0 player
+  set fVac to fVac + 1
+endif
+WriteStringToFile "mf_ui.log" 1 "Legion: Legate Lanius commands the Fort's decanus (The Fort), officers short: %g%r" fVac
 end

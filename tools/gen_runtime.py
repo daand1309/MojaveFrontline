@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG, War     # noqa: E402
+from sim.command import DOCTRINE, ENEMIES, FORT_COST, FORT_MAX, HOLD, ORG as SIM_ORG, War     # noqa: E402
 from sim.core import OCCUPATION_TICKS          # noqa: E402
 from sim.geography import load_regions         # noqa: E402
 from sim.sites import SITES, SITE_TYPES        # noqa: E402
@@ -41,6 +41,10 @@ FACTIONS = {
 ATTACKERS = [f for f, v in FACTIONS.items() if v[2]]
 NCR = 1
 LEGION = 2
+# The game's chain of command is the prototype's plus Lanius's host across the river, which goes for the Dam only
+# (scout skips every other target), so the Python reference in sim/command.py is left as it was.
+ORG = {f: (leader, list(commands)) for f, (leader, commands) in SIM_ORG.items()}
+ORG[LEGION][1].append(("Legate Lanius", [("the Fort's decanus", ["The Fort", "Legate's Camp"])]))
 CHAIN = list(ORG)                          # NCR and Legion have a chain of command
 FREE = [f for f in ATTACKERS if f not in CHAIN]      # these pick on neighbours place by place
 # The Legion's guerrilla war. Percent per war tick, times the phase's attack chance (1 or 3).
@@ -215,9 +219,9 @@ WORKS_VERSION = 2      # raise when a layout changes, so saves rebuild it
 COMMANDS = [(f, colonel, units) for f, (_, commands) in ORG.items() for colonel, units in commands]
 UNITS = [(f, k, c, captain, [INDEX[p] for p in names])          # companies, numbered across all commands
          for k, (f, _, units) in enumerate(COMMANDS) for c, (captain, names) in enumerate(units)]
-SKILL = War.new(1).s["skill"]                                  # the same officers in every playthrough
+SKILL = {**War.new(1).s["skill"], "Legate Lanius": 90, "the Fort's decanus": 75}     # the same officers in every playthrough
 LEGION_OFFICERS = {"Caesar": "121FEF", "Dead Sea": "11F90F", "Aurelius of Phoenix": "12B512",
-                   "Decanus Severus": "12B513"}
+                   "Decanus Severus": "12B513", "Legate Lanius": "1300AA"}     # Lanius: the game's own record (research/factions/ORDER_OF_BATTLE.md)
 # Supply routes: (place, the place its convoys come from), listed outward from the source. A route place is
 # supplied only while every place back to the source is held; any other place needs a supplied route place beside it.
 ROUTES = {
@@ -886,7 +890,7 @@ def officer_form(name: str) -> str | None:
     """An officer's record. The war rules use short names ("Colonel Moore"); the army list has full ones."""
     if name in LEGION_OFFICERS:
         return f'GetFormFromMod "FalloutNV.esm" "{LEGION_OFFICERS[name]}"'
-    if name == "the Nelson decanus":
+    if name in ("the Nelson decanus", "the Fort's decanus"):
         return None                          # nobody in the game to die
     rank, *_, last = name.split()
     full = name if name in OFFICERS else next(n for n in OFFICERS if n.split()[0] == rank and n.split()[-1] == last)
@@ -996,6 +1000,7 @@ def readings(places: list[int], kinds: str = "og") -> tuple[list[str], list[str]
 # Intel: a commander does not read the enemy's garrisons. A scout who sees a hostile place that borders the army's own
 # ground (SCOUT_ODDS percent per war tick) records its real garrison and the tick; the commander prices targets and threats
 # from that record, which goes stale, and from PRIOR where nothing has been seen. Fights use the real numbers.
+FRUMENTARII_ODDS = 40      # percent per tick that Vulpes's agents, living among the NCR's roads, report a road place
 PRIOR, SCOUT_ODDS = 20, {NCR: 35, LEGION: 60}      # NCR rangers and scouts are few and spread thin; the Legion's explorers are many
 
 
@@ -1010,10 +1015,17 @@ def guesses(faction: int, places: list[int]) -> tuple[list[str], list[str]]:
 def intel_chunk(slots) -> str:
     """What each army's scouts see: hostile places that border its own ground (not the main host waiting for the Dam)."""
     needed = sorted(set(slots) | {n for i in slots for n in REGIONS[i]["near"]})
-    L = ['set fTick to ' + aux("_MF_Tick")]
+    road = dict(ROUTES[NCR])
+    L = ['set fTick to ' + aux("_MF_Tick"), "set fVul to 1"]
+    for form in VULPES:                                     # no Vulpes, no agents
+        L += [f'set rOff to GetFormFromMod "FalloutNV.esm" "{form}"', "if GetDeadCount rOff > 0", "  set fVul to 0", "endif"]
     L += [f'set o{i} to {aux(f"_MF_O{i}")}' for i in needed]
     for i in slots:
         L += [f"; {REGIONS[i]['name']}"]
+        if i in road:       # the frumentarii see the NCR's supply road from inside, whatever the front looks like
+            L += when(f"fVul == 1 && o{i} == {NCR} && GetRandomPercent < {FRUMENTARII_ODDS}", [
+                f'set fG to {aux(f"_MF_G{i}")}', *when("fG < 1", ["set fG to 1"]),
+                put(f"_MF_I{LEGION}K{i}", "fG"), put(f"_MF_I{LEGION}T{i}", "fTick"), add("_MF_FavV", 1)])
         for f, odds in SCOUT_ODDS.items():
             hostile = " || ".join(f"o{i} == {e}" for e in sorted(ENEMIES[f] - {0}))
             beside = " || ".join(f"o{n} == {f}" for n in REGIONS[i]["near"])
@@ -1022,7 +1034,7 @@ def intel_chunk(slots) -> str:
             L += when(f"({hostile}) && ({beside})", when(f"GetRandomPercent < {odds}", [
                 f'set fG to {aux(f"_MF_G{i}")}', *when("fG < 1", ["set fG to 1"]),
                 put(f"_MF_I{f}K{i}", "fG"), put(f"_MF_I{f}T{i}", "fTick")]))
-    return function(["float fTick", "float fG"] + [f"float o{i}" for i in needed], L)
+    return function(["float fTick", "float fG", "float fVul", "ref rOff"] + [f"float o{i}" for i in needed], L)
 
 
 def threats(faction: int, own: list[int]) -> list[str]:
@@ -1236,9 +1248,10 @@ def scout(unit: int) -> str:
         L += when(f"o{i} == {faction}",
                   [*when(f"g{i} > {hold(faction, i)}", [f"set fSpare to fSpare + g{i} - {hold(faction, i)}"]),
                    *when(f"{worry} > fShort", [f"set fShort to {worry}", f"set fExp to {i}"])])
+    waiting = bool({REGIONS[i]["name"] for i in own} & set(MAIN_HOST))
     for j in wanted:
         guard = protected(j)
-        if guard is None:
+        if guard is None or waiting and not REGIONS[j]["hq"]:        # Lanius's host goes for the Dam and nothing else
             continue
         hostile = " || ".join(f"o{j} == {e}" for e in sorted(ENEMIES[faction]))
         body = ["set fOk to 1"] if j in own else ["set fOk to 0"]
@@ -1265,7 +1278,7 @@ def scout(unit: int) -> str:
 # colonel who is not loyal sometimes attacks without waiting for the leader; a loyal or dutiful one obeys. Hsu despises Oliver
 # but does his duty; the NCR's officers want power, and the Legion's branches fight each other for Caesar's favour.
 TRAITS = {"Colonel Moore": (60, 55, 55), "Colonel Hsu": (20, 90, 25), "Colonel Everett": (80, 35, 40),
-          "Colonel Gatlin": (65, 40, 45), "Aurelius of Phoenix": (80, 60, 75), "Dead Sea": (75, 65, 75)}
+          "Colonel Gatlin": (65, 40, 45), "Aurelius of Phoenix": (80, 60, 75), "Dead Sea": (75, 65, 75), "Legate Lanius": (85, 70, 80)}
 FREE_SCALE = {NCR: 300, LEGION: 400}      # chance (percent) at a council: ambition * (100 - loyalty) * (100 - duty) / (scale * 50)
 RIVAL_ODDS, RIVAL_TAKE, PAMPER_BELOW, PAMPER_COST, PAMPER_GAIN, PAMPER_EVERY = 8, 2, 30, 5, 15, 4
 FAVOUR_FADE = 25      # percent chance a branch's favour moves a point towards nothing each tick
@@ -1327,6 +1340,7 @@ def decide(k: int) -> str:
         own_call += when(f"fE >= 0 && fD >= fC * {WAVE if faction == LEGION else DOCTRINE[faction]['odds']}",
                          ["set fSelf to 1", f"set fSCo to {c}", "set fSPlace to fE"])
     if faction == LEGION:                       # the branch that trails the others in Caesar's eyes is hungrier
+        own_call += when(f'{aux("_MF_FavV")} - {aux(f"_MF_Fav{k}")} > fLag', [f'set fLag to {aux("_MF_FavV")} - {aux(f"_MF_Fav{k}")}'])
         for r, (f, *_) in enumerate(COMMANDS):
             if f == faction and r != k:
                 own_call += when(f'{aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")} > fLag', [f'set fLag to {aux(f"_MF_Fav{r}")} - {aux(f"_MF_Fav{k}")}'])
@@ -1586,6 +1600,8 @@ def loyalty() -> str:
             L += when(f'{aux(f"_MF_Sup{NCR}")} < 5', ["set fLoy to fLoy - 1"])
         L += ["if fLoy < 1", "  set fLoy to 1", "endif", "if fLoy > 100", "  set fLoy to 100", "endif",
               put(f"_MF_Loy{k}", "fLoy"), put(f"_MF_Fav{k}", "fFav")]
+    L += [f"if GetRandomPercent < {FAVOUR_FADE}", f'  set fFav to {aux("_MF_FavV")}', "  if fFav > 0", "    set fFav to fFav - 1", "  endif",
+          put("_MF_FavV", "fFav"), "endif", f'if {aux("_MF_FavV")} > 50', put("_MF_FavV", 50), "endif"]
     ncr = [k for k, (f, *_) in enumerate(COMMANDS) if f == NCR]
     pamper = ["set fMin to 101", "set fWho to -1"]
     for k in ncr:
