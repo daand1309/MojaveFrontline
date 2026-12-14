@@ -40,6 +40,7 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 
 - Officers have ambition, duty and loyalty; Legate Lanius commands the main host (attacks on Hoover Dam only) and Vulpes's frumentarii scout the NCR road. Headless-tested; see COMMAND_AI.md.
 - Named successors replace dead colonels and captains (see COMMAND_AI.md). Headless only.
+- Enemy memory: companies remember Courier kills and reinforce (see COMMAND_AI.md). Headless only.
 - Capture cost: the game loses 10-30% of the attacking men when a place is taken; the reference model charges combat losses plus 20%. Deliberately left as is.
 
 ## Not built (see backlog)

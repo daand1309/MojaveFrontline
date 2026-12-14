@@ -100,6 +100,13 @@ ref rsites
 ref rfamilies
 ref rloyalty
 ref rcmd_hq
+ref rmemory_0
+ref rmemory_1
+ref rmemory_2
+ref rmemory_3
+ref rmemory_4
+ref rmemory_5
+ref rmemory_6
 ref rsuccession_0
 ref rsuccession_1
 ref rsuccession_2
@@ -252,6 +259,13 @@ let rsites := CompileScript "mf\sites.txt"
 let rfamilies := CompileScript "mf\families.txt"
 let rloyalty := CompileScript "mf\loyalty.txt"
 let rcmd_hq := CompileScript "mf\cmd_hq.txt"
+let rmemory_0 := CompileScript "mf\memory_0.txt"
+let rmemory_1 := CompileScript "mf\memory_1.txt"
+let rmemory_2 := CompileScript "mf\memory_2.txt"
+let rmemory_3 := CompileScript "mf\memory_3.txt"
+let rmemory_4 := CompileScript "mf\memory_4.txt"
+let rmemory_5 := CompileScript "mf\memory_5.txt"
+let rmemory_6 := CompileScript "mf\memory_6.txt"
 let rsuccession_0 := CompileScript "mf\succession_0.txt"
 let rsuccession_1 := CompileScript "mf\succession_1.txt"
 let rsuccession_2 := CompileScript "mf\succession_2.txt"
@@ -445,6 +459,13 @@ if fNow >= fNext
   call rhunt_1
   call rhunt_2
   call rhunt_3
+  call rmemory_0
+  call rmemory_1
+  call rmemory_2
+  call rmemory_3
+  call rmemory_4
+  call rmemory_5
+  call rmemory_6
   call rsuccession_0
   call rsuccession_1
   call rsuccession_2

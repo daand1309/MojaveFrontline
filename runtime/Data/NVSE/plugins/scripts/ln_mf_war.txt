@@ -204,6 +204,13 @@ ref r199
 ref r200
 ref r201
 ref r202
+ref r203
+ref r204
+ref r205
+ref r206
+ref r207
+ref r208
+ref r209
 set fDay to GameDaysPassed
 WriteStringToFile "mf_load.log" 1 "--- war: loading on game day %g%r" fDay
 let r0 := CompileScript "mf\war_tick.txt"
@@ -372,43 +379,50 @@ let r162 := CompileScript "mf\sites.txt"
 let r163 := CompileScript "mf\families.txt"
 let r164 := CompileScript "mf\loyalty.txt"
 let r165 := CompileScript "mf\cmd_hq.txt"
-let r166 := CompileScript "mf\succession_0.txt"
-let r167 := CompileScript "mf\succession_1.txt"
-let r168 := CompileScript "mf\succession_2.txt"
-let r169 := CompileScript "mf\succession_3.txt"
-let r170 := CompileScript "mf\succession_4.txt"
-let r171 := CompileScript "mf\succession_5.txt"
-let r172 := CompileScript "mf\succession_6.txt"
-let r173 := CompileScript "mf\forts_0.txt"
-let r174 := CompileScript "mf\forts_1.txt"
-let r175 := CompileScript "mf\forts_2.txt"
-let r176 := CompileScript "mf\forts_3.txt"
-let r177 := CompileScript "mf\works_0.txt"
-let r178 := CompileScript "mf\works_1.txt"
-let r179 := CompileScript "mf\works_2.txt"
-let r180 := CompileScript "mf\works_3.txt"
-let r181 := CompileScript "mf\works_4.txt"
-let r182 := CompileScript "mf\works_5.txt"
-let r183 := CompileScript "mf\works_6.txt"
-let r184 := CompileScript "mf\works_7.txt"
-let r185 := CompileScript "mf\works_8.txt"
-let r186 := CompileScript "mf\works_9.txt"
-let r187 := CompileScript "mf\works_10.txt"
-let r188 := CompileScript "mf\works_11.txt"
-let r189 := CompileScript "mf\works_12.txt"
-let r190 := CompileScript "mf\works_13.txt"
-let r191 := CompileScript "mf\works_14.txt"
-let r192 := CompileScript "mf\works_15.txt"
-let r193 := CompileScript "mf\works_16.txt"
-let r194 := CompileScript "mf\works_17.txt"
-let r195 := CompileScript "mf\recall_0.txt"
-let r196 := CompileScript "mf\recall_1.txt"
-let r197 := CompileScript "mf\recall_2.txt"
-let r198 := CompileScript "mf\recall_3.txt"
-let r199 := CompileScript "mf\officers_0.txt"
-let r200 := CompileScript "mf\officers_1.txt"
-let r201 := CompileScript "mf\officers_2.txt"
-let r202 := CompileScript "mf\officers_3.txt"
+let r166 := CompileScript "mf\memory_0.txt"
+let r167 := CompileScript "mf\memory_1.txt"
+let r168 := CompileScript "mf\memory_2.txt"
+let r169 := CompileScript "mf\memory_3.txt"
+let r170 := CompileScript "mf\memory_4.txt"
+let r171 := CompileScript "mf\memory_5.txt"
+let r172 := CompileScript "mf\memory_6.txt"
+let r173 := CompileScript "mf\succession_0.txt"
+let r174 := CompileScript "mf\succession_1.txt"
+let r175 := CompileScript "mf\succession_2.txt"
+let r176 := CompileScript "mf\succession_3.txt"
+let r177 := CompileScript "mf\succession_4.txt"
+let r178 := CompileScript "mf\succession_5.txt"
+let r179 := CompileScript "mf\succession_6.txt"
+let r180 := CompileScript "mf\forts_0.txt"
+let r181 := CompileScript "mf\forts_1.txt"
+let r182 := CompileScript "mf\forts_2.txt"
+let r183 := CompileScript "mf\forts_3.txt"
+let r184 := CompileScript "mf\works_0.txt"
+let r185 := CompileScript "mf\works_1.txt"
+let r186 := CompileScript "mf\works_2.txt"
+let r187 := CompileScript "mf\works_3.txt"
+let r188 := CompileScript "mf\works_4.txt"
+let r189 := CompileScript "mf\works_5.txt"
+let r190 := CompileScript "mf\works_6.txt"
+let r191 := CompileScript "mf\works_7.txt"
+let r192 := CompileScript "mf\works_8.txt"
+let r193 := CompileScript "mf\works_9.txt"
+let r194 := CompileScript "mf\works_10.txt"
+let r195 := CompileScript "mf\works_11.txt"
+let r196 := CompileScript "mf\works_12.txt"
+let r197 := CompileScript "mf\works_13.txt"
+let r198 := CompileScript "mf\works_14.txt"
+let r199 := CompileScript "mf\works_15.txt"
+let r200 := CompileScript "mf\works_16.txt"
+let r201 := CompileScript "mf\works_17.txt"
+let r202 := CompileScript "mf\recall_0.txt"
+let r203 := CompileScript "mf\recall_1.txt"
+let r204 := CompileScript "mf\recall_2.txt"
+let r205 := CompileScript "mf\recall_3.txt"
+let r206 := CompileScript "mf\officers_0.txt"
+let r207 := CompileScript "mf\officers_1.txt"
+let r208 := CompileScript "mf\officers_2.txt"
+let r209 := CompileScript "mf\officers_3.txt"
 set iGood to 0
 if r0 && r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && r13 && r14 && r15 && r16 && r17 && r18 && r19
   set iGood to iGood + 1
@@ -460,7 +474,7 @@ if r180 && r181 && r182 && r183 && r184 && r185 && r186 && r187 && r188 && r189 
 else
   WriteStringToFile "mf_load.log" 1 "  file group 9 failed%r"
 endif
-if r200 && r201 && r202
+if r200 && r201 && r202 && r203 && r204 && r205 && r206 && r207 && r208 && r209
   set iGood to iGood + 1
 else
   WriteStringToFile "mf_load.log" 1 "  file group 10 failed%r"

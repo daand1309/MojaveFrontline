@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-14 — enemy memory, first slice (directive 14)
+- A company remembers its soldiers and lieutenants the Courier killed (JIP `GetKiller`), calls recruits to the place, and keeps the count in the save and the F8 log.
+- Headless only: 126 tests pass. `GetKiller` and these scripts have not been compiled or run in game.
+
 ## 2026-12-14 — named successors (directive 13.2-13.3)
 - A dead colonel or captain is replaced by a named living officer after three days, with their own skill; F8's log and the operations log name them. Kept in the save.
 - Headless only: 122 tests pass. Not compiled or seen in game.

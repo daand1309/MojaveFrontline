@@ -151,3 +151,12 @@ save. An officer killed by the war's own hunter teams is only "short" for a whil
 
 Limits: the heir keeps the command's ambition and duty. Legate Lanius's and Dead Sea's stand-ins have no body in the game and
 cannot die. The heir's character in the world does not change rank, clothes or dialogue.
+
+## Enemy memory
+
+A company remembers its people the Courier killed. Soldiers are counted when their post is cleared, lieutenants at the next
+war tick; only the mod's own people count, and only kills by the Courier (not by a companion). At 5 dead (a lieutenant counts
+as 5) the company calls 10 recruits to the place where it last lost men, if the army has them. The total never fades and shows
+in the F8 log. The memory belongs to the company, so a successor inherits it.
+
+Not yet: rivals who change tactics, hunt the Courier or speak about it. Casino guards' employers have no company and forget.

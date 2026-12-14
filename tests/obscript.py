@@ -8,7 +8,7 @@ import re
 
 import gen_runtime as g
 
-TERM = re.compile(r'AuxVarGetFlt "([^"]+)" 0 player|GetRandomPercent|GetDeadCount (\w+)|GetQuestCompleted (\w+)')
+TERM = re.compile(r'AuxVarGetFlt "([^"]+)" 0 player|GetRandomPercent|GetDeadCount (\w+)|GetQuestCompleted (\w+)|(\w+)\.GetDead\b')
 SKIP = re.compile(r'(MessageExAlt|WriteStringToFile|r[MA]\.SetMapMarker|rM\.SetMapMarker)')
 
 
@@ -18,6 +18,8 @@ def expression(text: str) -> str:
             return f"aux.get({m[1]!r}, 0)"
         if m[2]:
             return f"(v.get({m[2]!r}) in dead)"
+        if m[4]:
+            return f"(v.get({m[4]!r}) in dead)"
         return "False" if m[3] else "rand()"
     return TERM.sub(term, text).replace("&&", " and ").replace("||", " or ")
 
@@ -28,7 +30,8 @@ def translate(source: str) -> str:
         line = raw.split(";")[0].strip() if '"' not in raw else raw.strip()
         if not line or line.startswith((";", "begin function")) or line == "end":
             continue
-        line = re.sub(r"player\.GetInWorldspace \w+", "1", re.sub(r"player\.GetDistance \w+", "9999", re.sub(r"\b\w+\.GetDead\b", "0", line)))
+        line = re.sub(r"== player\b", "== PLAYER", line)
+        line = re.sub(r"player\.GetInWorldspace \w+", "1", re.sub(r"player\.GetDistance \w+", "9999", line))
         word = line.split()[0]
         if word in ("float", "int", "ref"):
             out.append(f"v[{line.split()[1]!r}] = 0")
@@ -50,8 +53,10 @@ def translate(source: str) -> str:
             out.append(f"{pad}run(v[{m[1]!r}])")
         elif m := re.fullmatch(r'set (\w+) to GetFormFromMod "[^"]+" "(\w+)"', line):
             out.append(f"{pad}v[{m[1]!r}] = {m[2]!r}")
-        elif m := re.fullmatch(r"set (\w+) to AuxVarGetRef .+", line):
-            out.append(f"{pad}v[{m[1]!r}] = 0")             # no world in the headless war: nobody is placed
+        elif m := re.fullmatch(r'set (\w+) to AuxVarGetRef "([^"]+)" 0 player', line):
+            out.append(f"{pad}v[{m[1]!r}] = aux.get({m[2]!r}, 0)")     # nobody is placed unless a test says so
+        elif m := re.fullmatch(r"set (\w+) to (\w+)\.GetKiller", line):
+            out.append(f"{pad}v[{m[1]!r}] = killers.get(v.get({m[2]!r}), 0)")
         elif re.fullmatch(r"\w+\.(Kill|Resurrect)", line):
             out.append(f"{pad}pass")
         elif m := re.fullmatch(r"set (\w+) to (.+)", line):
@@ -76,7 +81,7 @@ def names_to_v(py: str) -> str:
     """Script variables become v[...]; quoted keys and Python words are left alone."""
     def one(m):
         word = m[0]
-        if word.startswith(("'", '"')) or word in ("and", "or", "not", "False", "rand", "dead", "in"):
+        if word.startswith(("'", '"')) or word in ("and", "or", "not", "False", "rand", "dead", "in", "PLAYER"):
             return word
         if word in ("aux", "v") or m.string[m.end():m.end() + 1] in ("(", "."):
             return word
@@ -86,7 +91,7 @@ def names_to_v(py: str) -> str:
 
 class Game:
     def __init__(self, seed: int = 1, phase: int = 2) -> None:
-        self.aux, self.log, self.dead = {}, [], set()
+        self.aux, self.log, self.dead, self.killers = {}, [], set(), {}
         self.random = random.Random(seed)
         self.code = {}
         self.aux["*_MF_Force"] = phase + 1
@@ -98,7 +103,7 @@ class Game:
         if name not in self.code:
             source = g.SCRIPTS[f"user_defined_functions/mf/{name}.txt"]()
             self.code[name] = compile(translate(source), name, "exec")
-        exec(self.code[name], {"v": {}, "aux": self.aux, "log": self.log, "dead": self.dead, "run": self.run,
+        exec(self.code[name], {"v": {}, "aux": self.aux, "log": self.log, "dead": self.dead, "run": self.run, "killers": self.killers, "PLAYER": "player",
                                "rand": lambda: self.random.randrange(100)})
 
     def step(self) -> None:
@@ -119,6 +124,8 @@ class Game:
         for n in range(len(g.chunks())):
             self.run(f"intel_{n}")
         for name in g.HUNT_PARTS:
+            self.run(name)
+        for name in g.MEMORY_PARTS:
             self.run(name)
         for name in g.SUCCESSION_PARTS:
             self.run(name)

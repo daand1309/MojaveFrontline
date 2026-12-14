@@ -258,10 +258,11 @@ MORALE_LOW = 35          # below this no offensive is ordered
 POOL_CAP, WAIT_CAP = {NCR: 80, LEGION: 160}, 60      # recruits ready; men the gate can hold while they wait for the road
 MORALE_FLOOR = 20        # an army that is beaten and starved still stands where it is
 SUCCESSION_PARTS = [f"succession_{k}" for k in range(len(COMMANDS))]
+MEMORY_PARTS = [f"memory_{k}" for k in range(len(COMMANDS))]
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build", "intel") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
+         + ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *MEMORY_PARTS, *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
 
 
 def cap(f: int) -> int:
@@ -374,7 +375,7 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build", "intel") for n in count]
-    parts += ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+    parts += ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *MEMORY_PARTS, *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
@@ -424,7 +425,7 @@ def war_main() -> str:
     L += [f"  call rbuild_{n}" for n in count]
     L += [f"  call rintel_{n}" for n in count]               # what the scouts saw this tick, before the commanders read it
     L += [f"  call r{p}" for p in HUNT_PARTS]
-    L += [*(f"  call r{p}" for p in SUCCESSION_PARTS), "  call rloyalty", "  call rcmd_hq"]
+    L += [*(f"  call r{p}" for p in (*MEMORY_PARTS, *SUCCESSION_PARTS)), "  call rloyalty", "  call rcmd_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
@@ -1029,6 +1030,42 @@ def succession(k: int) -> str:
                      *when("fHeir == 0 && fDied == 0", first),
                      *when(f"fHeir == 0 && fDied > 0 && fTick >= fDied + {OFFICER_GONE}", take)])]
     return function(["float fTick", "float fHeir", "float fDied", "float fAlive", "float fT", "ref rOff", "ref rVic"], L)
+
+
+# Enemy memory (directive 14): a company remembers its people the Courier killed. shortcut: only soldiers and officers this
+# mod placed count, a companion's kills do not, and the memory belongs to the company, so a successor inherits it.
+MEMORY_GRUDGE, MEMORY_MEN, MEMORY_OFFICER = 5, 10, 5      # dead before it acts; recruits it calls; what an officer counts
+
+
+def memory(k: int) -> str:
+    faction = COMMANDS[k][0]
+    L: list[str] = []
+    for u, (_, kk, _, captain, own) in enumerate(UNITS):
+        if kk != k:
+            continue
+        L += [f"; {captain}"]
+        for n, (name, post) in enumerate(NEW_OFFICERS):
+            if faction == NCR and name.startswith("Lieutenant") and INDEX[post] in own:
+                slew = f"_MF_Slew{faction}_{INDEX[post]}"
+                L += [f'set rVic to AuxVarGetRef "_MF_Officer{n}" 0 player',
+                      *when("rVic", when(f'rVic.GetDead && {aux(f"_MF_Counted{n}")} == 0', [
+                          put(f"_MF_Counted{n}", 1), "set rWho to rVic.GetKiller",
+                          *when("rWho == player", [add(slew, MEMORY_OFFICER)])]))]
+        L += [f'set fGrudge to {aux(f"_MF_Grudge{u}")}', f'set fAll to {aux(f"_MF_Courier{u}")}',
+              f'set fAt to {aux(f"_MF_GrudgeAt{u}")}']
+        for i in own:
+            slew = f"_MF_Slew{faction}_{i}"
+            L += [f"set fNew to {aux(slew)}",
+                  *when("fNew > 0", ["set fGrudge to fGrudge + fNew", "set fAll to fAll + fNew", f"set fAt to {i + 1}",
+                                     put(slew, 0)])]
+        for i in own:
+            L += when(f'fGrudge >= {MEMORY_GRUDGE} && fAt == {i + 1} && {aux(f"_MF_O{i}")} == {faction} && '
+                      f'{aux(f"_MF_Pool{faction}")} >= {MEMORY_MEN}',
+                      [add(f"_MF_Pool{faction}", -MEMORY_MEN), add(f"_MF_G{i}", MEMORY_MEN), "set fGrudge to 0",
+                       ops_line(f"{captain}'s company calls for men against the Courier at {REGIONS[i]['name']}")])
+        L += [put(f"_MF_Grudge{u}", "fGrudge"), put(f"_MF_Courier{u}", "fAll"), put(f"_MF_GrudgeAt{u}", "fAt")]
+    return function(["float fTick", "float fGrudge", "float fAll", "float fAt", "float fNew", "ref rVic", "ref rWho"],
+                    [f'set fTick to {aux("_MF_Tick")}', *L])
 
 
 def delay(faction: int, officer: str, task: str) -> list[str]:
@@ -1834,7 +1871,10 @@ def works_script(group: int) -> str:
             dead = []
             if pooled and row[0].startswith(PLUGIN):
                 dead = ["    if rProp.GetDead == 1", f'      set fG to AuxVarGetFlt "_MF_G{i}" 0 player',
-                        "      if fG > 1", f'        AuxVarSetFlt "_MF_G{i}" (fG - 1) 0 player', "      endif", "    endif"]
+                        "      if fG > 1", f'        AuxVarSetFlt "_MF_G{i}" (fG - 1) 0 player', "      endif",
+                        "      set rWho to rProp.GetKiller", "      if rWho == player",       # the company will remember this
+                        f'        AuxVarSetFlt "_MF_Slew{owner}_{i}" (AuxVarGetFlt "_MF_Slew{owner}_{i}" 0 player + 1) 0 player',
+                        "      endif", "    endif"]
             L += [f'  set rProp to AuxVarGetRef "{key}_{n}" 0 player',
                   "  if rProp", *dead, "    rProp.Disable", "    rProp.MarkForDelete",
                   f'    AuxVarErase "{key}_{n}" -1 player', "  endif"]
@@ -1857,7 +1897,7 @@ def works_script(group: int) -> str:
                 L += body
         L += ["  endif", f'  AuxVarSetFlt "{key}" fWant 0 player', "endif"]
     return function(["float fWant", "float fX", "float fY", "float fPosZ", "float fTurn", "float fAlive", "float fG",
-                     "ref rMarker", "ref rBase", "ref rProp"], L)
+                     "ref rMarker", "ref rBase", "ref rProp", "ref rWho"], L)
 
 
 RECALL_PER_FILE = 25
@@ -1976,10 +2016,14 @@ def chain() -> str:
                 L += when(f'fTick < {aux(f"_MF_Gone{GONE[name]}")}', ["set fVac to fVac + 1"])
         text += " commands " + ", ".join(f"{c} ({REGIONS[INDEX[ps[0]]]['name']})" for c, ps in units)
         L += [f'WriteStringToFile "mf_ui.log" 1 "{text}, officers short: %g%r" fVac']
+        for u, (_, kk, _, captain, _) in enumerate(UNITS):
+            if kk == k:
+                L += [f'set fDead to {aux(f"_MF_Courier{u}")}',
+                      *when("fDead > 0", [f'WriteStringToFile "mf_ui.log" 1 "  {captain}\'s company remembers the Courier: %g dead by their hand%r" fDead'])]
         for name in names:                                   # who stands in the dead officer's place now
             for m, (heir, _, _) in enumerate(heirs(name) if name in GONE and officer_form(name) else [], 1):
                 L += when(f'{aux(f"_MF_Heir{GONE[name]}")} == {m}', [f'WriteStringToFile "mf_ui.log" 1 "  {heir} has taken over from {name}%r"'])
-    return function(["float fTick", "float fVac"], L)
+    return function(["float fTick", "float fVac", "float fDead"], L)
 
 
 def loader(name: str, files: list[str], register: list[str]):
@@ -2029,6 +2073,7 @@ SCRIPTS = {
     "user_defined_functions/mf/sites.txt": sites,
     "user_defined_functions/mf/families.txt": families,
     **{f"user_defined_functions/mf/{p}.txt": (lambda k=k: succession(k)) for k, p in enumerate(SUCCESSION_PARTS)},
+    **{f"user_defined_functions/mf/{p}.txt": (lambda k=k: memory(k)) for k, p in enumerate(MEMORY_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: works_script(n)) for n, p in enumerate(WORK_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: recall(n)) for n, p in enumerate(RECALL_PARTS)},

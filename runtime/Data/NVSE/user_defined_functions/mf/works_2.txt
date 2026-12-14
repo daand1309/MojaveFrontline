@@ -9,6 +9,7 @@ float fG
 ref rMarker
 ref rBase
 ref rProp
+ref rWho
 
 begin function {}
 set fWant to 0

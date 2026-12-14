@@ -885,3 +885,57 @@ class TestSuccessors(unittest.TestCase):
         for name in g.SUCCESSION_PARTS:
             war.run(name)
         self.assertEqual(war.aux["_MF_Dead1"], 7)
+
+
+class TestEnemyMemory(unittest.TestCase):
+    def company(self, war: Game) -> tuple[int, int, str]:
+        """A company and a place it holds at the start."""
+        for u, (faction, _, _, captain, own) in enumerate(g.UNITS):
+            for i in own:
+                if faction == g.NCR and war.aux[f"_MF_O{i}"] == g.NCR:
+                    return u, i, captain
+        raise AssertionError("no company")
+
+    def run_memory(self, war: Game) -> None:
+        for name in g.MEMORY_PARTS:
+            war.run(name)
+
+    def test_a_company_that_loses_men_to_the_courier_calls_for_more_and_keeps_count(self) -> None:
+        war = Game(seed=1)
+        u, i, captain = self.company(war)
+        war.aux[f"_MF_Pool{g.NCR}"], before = 50, war.aux[f"_MF_G{i}"]
+        war.aux[f"_MF_Slew{g.NCR}_{i}"] = 3
+        self.run_memory(war)
+        self.assertEqual(war.aux[f"_MF_G{i}"], before)                       # three is not yet enough
+        war.aux[f"_MF_Slew{g.NCR}_{i}"] = 3
+        self.run_memory(war)
+        self.assertEqual(war.aux[f"_MF_G{i}"], before + g.MEMORY_MEN)
+        self.assertEqual(war.aux[f"_MF_Pool{g.NCR}"], 50 - g.MEMORY_MEN)
+        self.assertEqual(war.aux[f"_MF_Courier{u}"], 6)
+        self.assertEqual(war.said(f"{captain}'s company calls for men"), 1)
+        self.run_memory(war)
+        self.assertEqual(war.aux[f"_MF_G{i}"], before + g.MEMORY_MEN)        # once, until there are new dead
+
+    def test_with_no_recruits_the_grudge_waits(self) -> None:
+        war = Game(seed=1)
+        u, i, _ = self.company(war)
+        war.aux[f"_MF_Pool{g.NCR}"], war.aux[f"_MF_Slew{g.NCR}_{i}"] = 0, 9
+        self.run_memory(war)
+        self.assertEqual(war.aux[f"_MF_Grudge{u}"], 9)
+
+    def test_an_officer_counts_once_and_only_if_the_courier_killed_them(self) -> None:
+        n = next(n for n, (name, post) in enumerate(g.NEW_OFFICERS) if name.startswith("Lieutenant"))
+        for killer, expected in (("player", g.MEMORY_OFFICER), ("a raider", 0)):
+            war = Game(seed=1)
+            war.aux[f"_MF_Officer{n}"] = "ref"
+            war.dead.add("ref")
+            war.killers["ref"] = killer
+            self.run_memory(war)
+            self.run_memory(war)
+            self.assertEqual(sum(v for k, v in war.aux.items() if k.startswith("_MF_Courier")), expected, killer)
+
+    def test_cleared_soldiers_report_who_killed_them(self) -> None:
+        text = "".join(g.SCRIPTS[f"user_defined_functions/mf/{p}.txt"]() for p in g.WORK_PARTS)
+        self.assertIn("set rWho to rProp.GetKiller", text)
+        self.assertIn("if rWho == player", text)
+        self.assertIn(f'"_MF_Slew{g.LEGION}_', text)

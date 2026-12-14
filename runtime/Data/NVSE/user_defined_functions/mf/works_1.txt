@@ -9,6 +9,7 @@ float fG
 ref rMarker
 ref rBase
 ref rProp
+ref rWho
 
 begin function {}
 set fWant to 0
@@ -53,6 +54,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
       endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
+      endif
     endif
     rProp.Disable
     rProp.MarkForDelete
@@ -64,6 +69,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       set fG to AuxVarGetFlt "_MF_G0" 0 player
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
+      endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
       endif
     endif
     rProp.Disable
@@ -77,6 +86,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
       endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
+      endif
     endif
     rProp.Disable
     rProp.MarkForDelete
@@ -88,6 +101,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       set fG to AuxVarGetFlt "_MF_G0" 0 player
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
+      endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
       endif
     endif
     rProp.Disable
@@ -101,6 +118,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
       endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
+      endif
     endif
     rProp.Disable
     rProp.MarkForDelete
@@ -112,6 +133,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       set fG to AuxVarGetFlt "_MF_G0" 0 player
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
+      endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
       endif
     endif
     rProp.Disable
@@ -125,6 +150,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
       endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
+      endif
     endif
     rProp.Disable
     rProp.MarkForDelete
@@ -137,6 +166,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
       endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
+      endif
     endif
     rProp.Disable
     rProp.MarkForDelete
@@ -148,6 +181,10 @@ if AuxVarGetFlt "_MF_Work0Gn" 0 player != fWant
       set fG to AuxVarGetFlt "_MF_G0" 0 player
       if fG > 1
         AuxVarSetFlt "_MF_G0" (fG - 1) 0 player
+      endif
+      set rWho to rProp.GetKiller
+      if rWho == player
+        AuxVarSetFlt "_MF_Slew1_0" (AuxVarGetFlt "_MF_Slew1_0" 0 player + 1) 0 player
       endif
     endif
     rProp.Disable
