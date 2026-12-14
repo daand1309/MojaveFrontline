@@ -140,3 +140,14 @@ thin), officers who defect or are replaced, promotions, and any of this for the 
 target but an HQ, so it only ever goes for Hoover Dam, and only when the story lets that battle begin. Vulpes is not a command:
 while he lives his frumentarii report the NCR's road places from inside (40% a tick), and each report raises their standing with
 Caesar, which the field branches try to match.
+
+## Successors
+
+When a named officer of a command dies for good, orders stall for the usual 12 ticks (3 days) and then a named living officer
+takes the post: a colonel's goes to the most skilled living captain of that command; a captain's to the lieutenant or decanus
+this mod posted on their ground. The heir has their own skill (50-99, rolled once), and a new colonel starts without the old
+one's grudge. If the heir dies, the next in line follows; with nobody left the command stays stalled. Heirs are kept in the
+save. An officer killed by the war's own hunter teams is only "short" for a while, as before.
+
+Limits: the heir keeps the command's ambition and duty. Legate Lanius's and Dead Sea's stand-ins have no body in the game and
+cannot die. The heir's character in the world does not change rank, clothes or dialogue.

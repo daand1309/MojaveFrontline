@@ -149,7 +149,11 @@ if fAct > 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the report, another is sent%r" fTick
   endif
-  if GetRandomPercent * 7 / 5 > 90
+  set fSk to 90
+  if AuxVarGetFlt "_MF_Heir18" 0 player > 0
+    set fSk to AuxVarGetFlt "_MF_Skill18" 0 player
+  endif
+  if GetRandomPercent * 7 / 5 > fSk
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius sits on the report%r" fTick
   endif
@@ -159,8 +163,10 @@ if fAct > 0
   endif
   set rOff to GetFormFromMod "FalloutNV.esm" "1300AA"
   if GetDeadCount rOff > 0
-    set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius is dead: the report waits for a stand-in%r" fTick
+    if AuxVarGetFlt "_MF_Heir18" 0 player == 0
+      set fT to fT + 4
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius is dead: the report waits for a successor%r" fTick
+    endif
   endif
   AuxVarSetFlt "_MF_S6Due" (fTick + fT) 0 player
   if fAct == 2 && fOwn == 0

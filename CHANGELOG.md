@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-14 — named successors (directive 13.2-13.3)
+- A dead colonel or captain is replaced by a named living officer after three days, with their own skill; F8's log and the operations log name them. Kept in the save.
+- Headless only: 122 tests pass. Not compiled or seen in game.
+
 ## 2026-12-14 — audit fixes (`reports/AUDIT_2026-12-14.md`)
 - Legate Lanius's main host now takes no order but an attack, so it no longer spends the Legion's shared stores on itself.
 - A script group that fails to load now says so on screen (the only transient message), and every load is marked with the game day in `mf_load.log`.

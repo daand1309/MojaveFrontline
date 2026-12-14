@@ -18,6 +18,24 @@ if fTick < AuxVarGetFlt "_MF_Gone3" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Moore commands Captain Finch (Hoover Dam), Captain Gorman (Boulder City), Captain Gilles (Bitter Springs), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir0" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Captain Finch has taken over from Colonel Moore%r"
+endif
+if AuxVarGetFlt "_MF_Heir0" 0 player == 2
+  WriteStringToFile "mf_ui.log" 1 "  Captain Gorman has taken over from Colonel Moore%r"
+endif
+if AuxVarGetFlt "_MF_Heir0" 0 player == 3
+  WriteStringToFile "mf_ui.log" 1 "  Captain Gilles has taken over from Colonel Moore%r"
+endif
+if AuxVarGetFlt "_MF_Heir1" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Gaskin has taken over from Captain Finch%r"
+endif
+if AuxVarGetFlt "_MF_Heir2" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Danforth has taken over from Captain Gorman%r"
+endif
+if AuxVarGetFlt "_MF_Heir3" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Bradshaw has taken over from Captain Gilles%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone4" 0 player
   set fVac to fVac + 1
@@ -29,6 +47,18 @@ if fTick < AuxVarGetFlt "_MF_Gone6" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Hsu commands Captain Abbott (Camp McCarran), Captain Heffernan (NCR Sharecropper Farms), Captain Jinx (188 Trading Post), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir4" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Captain Abbott has taken over from Colonel Hsu%r"
+endif
+if AuxVarGetFlt "_MF_Heir4" 0 player == 2
+  WriteStringToFile "mf_ui.log" 1 "  Captain Heffernan has taken over from Colonel Hsu%r"
+endif
+if AuxVarGetFlt "_MF_Heir5" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Henley has taken over from Captain Abbott%r"
+endif
+if AuxVarGetFlt "_MF_Heir6" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Fairchild has taken over from Captain Heffernan%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone7" 0 player
   set fVac to fVac + 1
@@ -43,6 +73,24 @@ if fTick < AuxVarGetFlt "_MF_Gone10" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Everett commands Captain Acosta (Camp Forlorn Hope), Captain Berryman (HELIOS One), Captain Caffrey (Camp Searchlight), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir7" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Captain Acosta has taken over from Colonel Everett%r"
+endif
+if AuxVarGetFlt "_MF_Heir7" 0 player == 2
+  WriteStringToFile "mf_ui.log" 1 "  Captain Berryman has taken over from Colonel Everett%r"
+endif
+if AuxVarGetFlt "_MF_Heir7" 0 player == 3
+  WriteStringToFile "mf_ui.log" 1 "  Captain Caffrey has taken over from Colonel Everett%r"
+endif
+if AuxVarGetFlt "_MF_Heir8" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Balderas has taken over from Captain Acosta%r"
+endif
+if AuxVarGetFlt "_MF_Heir9" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Griffith has taken over from Captain Berryman%r"
+endif
+if AuxVarGetFlt "_MF_Heir10" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Donnelly has taken over from Captain Caffrey%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone11" 0 player
   set fVac to fVac + 1
@@ -54,6 +102,18 @@ if fTick < AuxVarGetFlt "_MF_Gone13" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "NCR: Colonel Gatlin commands Captain Conley (Mojave Outpost), Captain Devlin (Primm), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir11" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Captain Devlin has taken over from Colonel Gatlin%r"
+endif
+if AuxVarGetFlt "_MF_Heir11" 0 player == 2
+  WriteStringToFile "mf_ui.log" 1 "  Captain Conley has taken over from Colonel Gatlin%r"
+endif
+if AuxVarGetFlt "_MF_Heir12" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Bustos has taken over from Captain Conley%r"
+endif
+if AuxVarGetFlt "_MF_Heir13" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Lieutenant Horton has taken over from Captain Devlin%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone14" 0 player
   set fVac to fVac + 1
@@ -62,6 +122,15 @@ if fTick < AuxVarGetFlt "_MF_Gone15" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "Legion: Aurelius of Phoenix commands Decanus Severus (Cottonwood Cove), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir14" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Decanus Severus has taken over from Aurelius of Phoenix%r"
+endif
+if AuxVarGetFlt "_MF_Heir15" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  Decanus Cassius has taken over from Decanus Severus%r"
+endif
+if AuxVarGetFlt "_MF_Heir15" 0 player == 2
+  WriteStringToFile "mf_ui.log" 1 "  Decanus Titus has taken over from Decanus Severus%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone16" 0 player
   set fVac to fVac + 1
@@ -70,6 +139,9 @@ if fTick < AuxVarGetFlt "_MF_Gone17" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "Legion: Dead Sea commands the Nelson decanus (Nelson), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir16" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  the Nelson decanus has taken over from Dead Sea%r"
+endif
 set fVac to 0
 if fTick < AuxVarGetFlt "_MF_Gone18" 0 player
   set fVac to fVac + 1
@@ -78,4 +150,7 @@ if fTick < AuxVarGetFlt "_MF_Gone19" 0 player
   set fVac to fVac + 1
 endif
 WriteStringToFile "mf_ui.log" 1 "Legion: Legate Lanius commands the Fort's decanus (The Fort), officers short: %g%r" fVac
+if AuxVarGetFlt "_MF_Heir18" 0 player == 1
+  WriteStringToFile "mf_ui.log" 1 "  the Fort's decanus has taken over from Legate Lanius%r"
+endif
 end

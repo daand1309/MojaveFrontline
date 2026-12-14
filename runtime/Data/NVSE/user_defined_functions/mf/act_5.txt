@@ -166,7 +166,8 @@ if k52 == 0
 endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
-if GetRandomPercent * 2 > 129
+set fSk to 29
+if GetRandomPercent * 2 > 100 + fSk
   set fMuddle to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Jinx botches the order%r" fTick
 endif

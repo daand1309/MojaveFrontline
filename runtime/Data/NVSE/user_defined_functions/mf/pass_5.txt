@@ -73,7 +73,11 @@ else
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the directive, another is sent%r" fTick
   endif
-  if GetRandomPercent * 7 / 5 > 94
+  set fSk to 94
+  if AuxVarGetFlt "_MF_Heir16" 0 player > 0
+    set fSk to AuxVarGetFlt "_MF_Skill16" 0 player
+  endif
+  if GetRandomPercent * 7 / 5 > fSk
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea sits on the directive%r" fTick
   endif
@@ -83,8 +87,10 @@ else
   endif
   set rOff to GetFormFromMod "FalloutNV.esm" "11F90F"
   if GetDeadCount rOff > 0
-    set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the directive waits for a stand-in%r" fTick
+    if AuxVarGetFlt "_MF_Heir16" 0 player == 0
+      set fT to fT + 4
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Dead Sea is dead: the directive waits for a successor%r" fTick
+    endif
   endif
   AuxVarSetFlt "_MF_S5St" 2 0 player
   AuxVarSetFlt "_MF_S5Due" (fTick + fT) 0 player
@@ -119,7 +125,8 @@ if fCo == 0
     set fT to fT + 4
     WriteStringToFile "mf_ops.log" 1 "tick %g: a Legion runner never arrives with the order, another is sent%r" fTick
   endif
-  if GetRandomPercent * 7 / 5 > 83
+  set fSk to 83
+  if GetRandomPercent * 7 / 5 > fSk
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: the Nelson decanus sits on the order%r" fTick
   endif

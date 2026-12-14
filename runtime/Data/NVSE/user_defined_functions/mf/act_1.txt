@@ -113,7 +113,11 @@ if k28 == 0
 endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 1 0 player
-if GetRandomPercent * 2 > 137
+set fSk to 37
+if AuxVarGetFlt "_MF_Heir2" 0 player > 0
+  set fSk to AuxVarGetFlt "_MF_Skill2" 0 player
+endif
+if GetRandomPercent * 2 > 100 + fSk
   set fMuddle to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Captain Gorman botches the order%r" fTick
 endif

@@ -257,10 +257,11 @@ SUPPLY_CAP, ATTACK_SUPPLIES, FORTIFY_SUPPLIES = 300, 40, 20
 MORALE_LOW = 35          # below this no offensive is ordered
 POOL_CAP, WAIT_CAP = {NCR: 80, LEGION: 160}, 60      # recruits ready; men the gate can hold while they wait for the road
 MORALE_FLOOR = 20        # an army that is beaten and starved still stands where it is
+SUCCESSION_PARTS = [f"succession_{k}" for k in range(len(COMMANDS))]
 PARTS = ([f"{kind}_{n}" for kind in ("tick", "draw", "init", "place", "supply", "strike", "raid", "build", "intel") for n in range(len(chunks()))]
          + [f"{kind}_{n}" for kind in ("scout", "act") for n in range(len(UNITS))]
          + [f"{kind}_{n}" for kind in ("decide", "pass") for n in range(len(COMMANDS))]
-         + ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
+         + ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS])
 
 
 def cap(f: int) -> int:
@@ -373,7 +374,7 @@ def war_main() -> str:
     count = range(len(chunks()))
     # only what this script calls; patrol is optional, the war runs without it
     parts = [f"{kind}_{n}" for kind in ("tick", "draw", "init", "supply", "strike", "build", "intel") for n in count]
-    parts += ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
+    parts += ["courier", "routes", "sites", "families", "loyalty", "cmd_hq", *SUCCESSION_PARTS, *FORT_PARTS, *WORK_PARTS, *RECALL_PARTS, *OFFICER_PARTS, "patrol", *RING_PARTS,
               *HUNT_PARTS]
     variables = ["float fNow", "float fNext", "float fTick", "float fVer"] + [f"ref r{p}" for p in parts]
     variables += [f"float f{key}" for key in ("Man", "Wait", "Pool", "Sup", "Mor", "Cut", "Dead")] + ["ref rRuin"]
@@ -423,7 +424,7 @@ def war_main() -> str:
     L += [f"  call rbuild_{n}" for n in count]
     L += [f"  call rintel_{n}" for n in count]               # what the scouts saw this tick, before the commanders read it
     L += [f"  call r{p}" for p in HUNT_PARTS]
-    L += ["  call rloyalty", "  call rcmd_hq"]
+    L += [*(f"  call r{p}" for p in SUCCESSION_PARTS), "  call rloyalty", "  call rcmd_hq"]
     L += ["endif",
           'if AuxVarGetFlt "*_MF_Dirty" 0 player == 1',
           '  AuxVarSetFlt "*_MF_Dirty" 0 0 player',
@@ -969,6 +970,67 @@ def hunt(part: int) -> str:
     return function(["float fTick", "float fChance", "float fPick", "float fMor", "ref rOff", "ref rVic"], L)
 
 
+# Successors (directive 13.2-13.3). A dead officer's command goes to a named living officer after the usual wait: a colonel's
+# to the best of that command's captains, a captain's to the lieutenant or decanus this mod posted on his ground.
+# shortcut: the heir keeps the command's ambition and duty; give heirs their own when they need to behave differently.
+
+
+def heirs(officer: str) -> list[tuple[str, str, str]]:
+    """Who may take over from this officer, best first: (name, record or "", placed-reference key or "")."""
+    for _, colonel, units in COMMANDS:
+        if officer == colonel:
+            captains = sorted((c for c, _ in units if c != "Captain Jinx"), key=lambda c: -SKILL.get(c, 80))
+            return [(c, officer_form(c) or "", "") for c in captains]
+    named = []
+    for key in victim(officer):
+        if key.startswith("_MF_Officer"):
+            named.append((NEW_OFFICERS[int(key[len("_MF_Officer"):])][0], "", key))
+        else:
+            site = int(key[len("_MF_Work"):-len("Lg_0")])
+            named.append((next(n for n, p in LEGION_DECANI if p == REGIONS[site]["name"]), "", key))
+    return named
+
+
+def skill(officer: str) -> list[str]:
+    """Set fSk to the skill of whoever holds this post now."""
+    L = [f"set fSk to {SKILL.get(officer, 80)}"]
+    if officer in GONE and officer_form(officer):
+        L += when(f'{aux(f"_MF_Heir{GONE[officer]}")} > 0', [f'set fSk to {aux(f"_MF_Skill{GONE[officer]}")}'])
+    return L
+
+
+def succession(k: int) -> str:
+    faction, colonel, units = COMMANDS[k]
+    L = [f'set fTick to {aux("_MF_Tick")}']
+    for officer in (colonel, *(c for c, _ in units)):
+        if officer not in GONE or not officer_form(officer):
+            continue
+        n = GONE[officer]
+        dead, held = f"_MF_Fell{n}", f"_MF_Heir{n}"      # not _MF_Dead: that is each army's fallen
+        look, take = [f"set fHeir to {aux(held)}"], []
+        for m, (name, record, key) in enumerate(heirs(officer), 1):
+            alive = ["set fAlive to 1"]
+            if record:
+                alive += [f"set rOff to {record}", *when("GetDeadCount rOff > 0", ["set fAlive to 0"])]
+            if key:           # a hunter's kill is made good later (see hunt); only a real death passes the post on
+                alive += [f'set rVic to AuxVarGetRef "{key}" 0 player',
+                          *when("rVic", when(f"rVic.GetDead && {aux('_MF_Slain' + key[3:])} == 0", ["set fAlive to 0"]))]
+            look += when(f"fHeir == {m}", [*alive, *when("fAlive == 0", [
+                "set fHeir to 0", put(held, 0), put(dead, "fTick"), ops_line(f"{name}, who took over from {officer}, is dead")])])
+            promoted = ["set fHeir to " + str(m), put(held, m), "set fT to 50 + GetRandomPercent / 2", put(f"_MF_Skill{n}", "fT"),
+                        ops_line(f"{name} takes over from {officer}")]
+            if officer == colonel:      # a new man carries no old grudge
+                promoted += [put(f"_MF_Loy{k}", TRAITS[colonel][2]), put(f"_MF_Fav{k}", 0)]
+            take += when("fHeir == 0", [*alive, *when("fAlive == 1", promoted)])
+        first = [put(dead, "fTick"), ops_line(f"{officer} is dead")]
+        L += [f"; {officer}", f"set rOff to {officer_form(officer)}",
+              *when("GetDeadCount rOff > 0",
+                    [*look, f"set fDied to {aux(dead)}",
+                     *when("fHeir == 0 && fDied == 0", first),
+                     *when(f"fHeir == 0 && fDied > 0 && fTick >= fDied + {OFFICER_GONE}", take)])]
+    return function(["float fTick", "float fHeir", "float fDied", "float fAlive", "float fT", "ref rOff", "ref rVic"], L)
+
+
 def delay(faction: int, officer: str, task: str) -> list[str]:
     """Set fT to the war ticks one link of the chain takes (see War.delay in sim/command.py)."""
     L = [f"set fT to {DOCTRINE[faction]['hop']}", f'set fHeld to {aux(f"*_MF_C{faction}")}']
@@ -978,7 +1040,8 @@ def delay(faction: int, officer: str, task: str) -> list[str]:
         L += [f"set fT to fT + {RUNNER}",
               *when(f"GetRandomPercent < {RUNNER_CAUGHT}",
                     ["set fT to fT + 4", ops_line(f"a Legion runner never arrives with {task}, another is sent")])]
-    L += when(f"GetRandomPercent * 7 / 5 > {SKILL.get(officer, 80)}",
+    L += skill(officer)
+    L += when("GetRandomPercent * 7 / 5 > fSk",
               ["set fT to fT + 2 + GetRandomPercent / 34", ops_line(f"{officer} sits on {task}")])
     if officer in GONE:
         L += when(f'fTick < {aux(f"_MF_Gone{GONE[officer]}")}',
@@ -987,7 +1050,8 @@ def delay(faction: int, officer: str, task: str) -> list[str]:
         return L
     L += [f"set rOff to {officer_form(officer)}"]
     L += when("GetDeadCount rOff > 0",
-              [f"set fT to fT + {STALL}", ops_line(f"{officer} is dead: {task} waits for a stand-in")])
+              when(f'{aux(f"_MF_Heir{GONE[officer]}")} == 0' if officer in GONE else "1 == 1",
+                   [f"set fT to fT + {STALL}", ops_line(f"{officer} is dead: {task} waits for a successor")]))
     return L
 
 
@@ -1432,7 +1496,8 @@ def act(unit: int) -> str:
     L = compiles + [f'set fTick to {aux("_MF_Tick")}', f'set fAct to {aux(f"_MF_S{k}Act")}',
                     f'set fPlace to {aux(f"_MF_S{k}Place")}', f'set fShort to {aux(f"_MF_S{k}Short")}', *reads,
                     "set fBotch to 0", put("*_MF_Bf", faction)]
-    L += when(f"GetRandomPercent * 2 > {100 + SKILL[captain]}",
+    L += skill(captain)
+    L += when("GetRandomPercent * 2 > 100 + fSk",
               ["set fBotch to 1", ops_line(f"{captain} botches the order")])
 
     attack = ["set fForce to 0"]
@@ -1911,6 +1976,9 @@ def chain() -> str:
                 L += when(f'fTick < {aux(f"_MF_Gone{GONE[name]}")}', ["set fVac to fVac + 1"])
         text += " commands " + ", ".join(f"{c} ({REGIONS[INDEX[ps[0]]]['name']})" for c, ps in units)
         L += [f'WriteStringToFile "mf_ui.log" 1 "{text}, officers short: %g%r" fVac']
+        for name in names:                                   # who stands in the dead officer's place now
+            for m, (heir, _, _) in enumerate(heirs(name) if name in GONE and officer_form(name) else [], 1):
+                L += when(f'{aux(f"_MF_Heir{GONE[name]}")} == {m}', [f'WriteStringToFile "mf_ui.log" 1 "  {heir} has taken over from {name}%r"'])
     return function(["float fTick", "float fVac"], L)
 
 
@@ -1960,6 +2028,7 @@ SCRIPTS = {
     "user_defined_functions/mf/routes.txt": routes,
     "user_defined_functions/mf/sites.txt": sites,
     "user_defined_functions/mf/families.txt": families,
+    **{f"user_defined_functions/mf/{p}.txt": (lambda k=k: succession(k)) for k, p in enumerate(SUCCESSION_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: forts(n)) for n, p in enumerate(FORT_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: works_script(n)) for n, p in enumerate(WORK_PARTS)},
     **{f"user_defined_functions/mf/{p}.txt": (lambda n=n: recall(n)) for n, p in enumerate(RECALL_PARTS)},

@@ -193,7 +193,11 @@ if fAct > 0
   if fHeld >= 36
     set fT to fT + 1
   endif
-  if GetRandomPercent * 7 / 5 > 21
+  set fSk to 21
+  if AuxVarGetFlt "_MF_Heir4" 0 player > 0
+    set fSk to AuxVarGetFlt "_MF_Skill4" 0 player
+  endif
+  if GetRandomPercent * 7 / 5 > fSk
     set fT to fT + 2 + GetRandomPercent / 34
     WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Hsu sits on the report%r" fTick
   endif
@@ -203,8 +207,10 @@ if fAct > 0
   endif
   set rOff to GetFormFromMod "FalloutNV.esm" "0E8992"
   if GetDeadCount rOff > 0
-    set fT to fT + 4
-    WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Hsu is dead: the report waits for a stand-in%r" fTick
+    if AuxVarGetFlt "_MF_Heir4" 0 player == 0
+      set fT to fT + 4
+      WriteStringToFile "mf_ops.log" 1 "tick %g: Colonel Hsu is dead: the report waits for a successor%r" fTick
+    endif
   endif
   AuxVarSetFlt "_MF_S1Due" (fTick + fT) 0 player
   if fAct == 2 && fOwn == 0

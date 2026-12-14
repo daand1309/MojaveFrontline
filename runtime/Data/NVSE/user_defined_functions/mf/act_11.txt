@@ -127,7 +127,11 @@ if k32 == 0
 endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 2 0 player
-if GetRandomPercent * 2 > 190
+set fSk to 90
+if AuxVarGetFlt "_MF_Heir15" 0 player > 0
+  set fSk to AuxVarGetFlt "_MF_Skill15" 0 player
+endif
+if GetRandomPercent * 2 > 100 + fSk
   set fMuddle to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Decanus Severus botches the order%r" fTick
 endif

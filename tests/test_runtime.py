@@ -553,7 +553,8 @@ class TestSoldierPool(unittest.TestCase):
 class TestChainOfCommand(unittest.TestCase):
     def test_f8_lists_every_command_and_counts_vacancies(self) -> None:
         text = g.chain()
-        self.assertEqual(text.count('WriteStringToFile "mf_ui.log"'), len(g.COMMANDS))
+        self.assertEqual(text.count(", officers short:"), len(g.COMMANDS))
+        self.assertEqual(text.count("has taken over from"), sum(len(g.heirs(n)) for n in g.GONE if g.officer_form(n)))
         for _, colonel, units in g.COMMANDS:
             self.assertIn(colonel, text)
             self.assertTrue(all(c in text for c, _ in units))
@@ -830,3 +831,57 @@ class TestLoadNotice(unittest.TestCase):
         text = g.SCRIPTS["plugins/scripts/ln_mf_war.txt"]()
         self.assertIn("war: loading on game day", text)
         self.assertIn("war failed to load", text.split("else")[-1])
+
+
+def form(name: str) -> str:
+    return g.officer_form(name).split('"')[3]
+
+
+class TestSuccessors(unittest.TestCase):
+    def test_a_dead_captain_is_replaced_by_a_named_lieutenant_after_a_wait(self) -> None:
+        war = Game(seed=1)
+        war.dead = {form("Captain Gorman")}
+        war.play(1)
+        self.assertEqual(war.said("Captain Gorman is dead"), 1)
+        self.assertEqual(war.said("takes over from Captain Gorman"), 0)
+        war.play(30)
+        lieutenant = g.NEW_OFFICERS[13][0]
+        self.assertEqual(war.said(f"{lieutenant} takes over from Captain Gorman"), 1)     # once, and it sticks
+        g_ = g.GONE["Captain Gorman"]
+        self.assertGreater(war.aux[f"_MF_Skill{g_}"], 0)
+        before = war.said("Captain Gorman is dead")
+        war.play(10)
+        self.assertEqual(war.said("Captain Gorman is dead"), before)                      # no stall once replaced
+
+    def test_a_dead_colonel_is_replaced_by_the_best_living_captain(self) -> None:
+        war = Game(seed=1)
+        best, second = sorted(("Captain Abbott", "Captain Heffernan"), key=lambda n: -g.SKILL[n])
+        war.dead = {form("Colonel Hsu"), form(best)}
+        war.play(30)
+        self.assertEqual(war.said(f"{second} takes over from Colonel Hsu"), 1)
+        k = next(k for k, c in enumerate(g.COMMANDS) if c[1] == "Colonel Hsu")
+        self.assertIn(f"_MF_Loy{k}", war.aux)
+
+    def test_a_dead_successor_is_replaced_too(self) -> None:
+        war = Game(seed=1)
+        best, second = sorted(("Captain Abbott", "Captain Heffernan"), key=lambda n: -g.SKILL[n])
+        war.dead = {form("Colonel Hsu")}
+        war.play(30)
+        war.dead |= {form(best)}
+        war.play(30)
+        self.assertEqual(war.said(f"{second} takes over from Colonel Hsu"), 1)
+
+    def test_a_command_with_nobody_left_stays_stalled(self) -> None:
+        war = Game(seed=1)
+        war.dead = {form(n) for n in ("Colonel Hsu", "Captain Abbott", "Captain Heffernan")}
+        war.play(30)
+        self.assertEqual(war.said("takes over from Colonel Hsu"), 0)
+
+
+    def test_succession_leaves_the_armies_casualty_count_alone(self) -> None:
+        war = Game(seed=1)
+        war.dead = {form("Captain Gorman")}
+        war.aux["_MF_Dead1"] = 7
+        for name in g.SUCCESSION_PARTS:
+            war.run(name)
+        self.assertEqual(war.aux["_MF_Dead1"], 7)

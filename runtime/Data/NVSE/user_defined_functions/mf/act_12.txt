@@ -94,7 +94,8 @@ if k32 == 0
 endif
 set fMuddle to 0
 AuxVarSetFlt "*_MF_Bf" 2 0 player
-if GetRandomPercent * 2 > 183
+set fSk to 83
+if GetRandomPercent * 2 > 100 + fSk
   set fMuddle to 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: the Nelson decanus botches the order%r" fTick
 endif
