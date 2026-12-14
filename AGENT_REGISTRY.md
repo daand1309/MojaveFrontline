@@ -1,3 +1,6 @@
+> **Superseded (2026-12-14):** the user's later rule is "Use Claude exclusively", and no paid or metered resource
+> without approval. Do not dispatch the non-Claude agents or routes listed here.
+
 # AGENT REGISTRY
 
 Verified 2026-12-10 via `orchestrator_capabilities`. Cost classification: **not independently

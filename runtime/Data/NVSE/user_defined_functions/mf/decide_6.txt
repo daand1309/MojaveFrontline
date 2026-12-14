@@ -122,6 +122,9 @@ endif
 if fAct == 0 && fCo >= 0 && AuxVarGetFlt "_MF_Pool2" 0 player >= 10 && AuxVarGetFlt "_MF_Sup2" 0 player >= 60
   set fAct to 3
 endif
+if fAct != 2
+  set fAct to 0
+endif
 if fOwn == 1
   WriteStringToFile "mf_ops.log" 1 "tick %g: Legate Lanius attacks on his own, without Caesar's leave%r" fTick
 endif

@@ -1,11 +1,14 @@
 # PROJECT STATUS — MOJAVE FRONTLINES
 
-**Updated:** 2026-12-12 · **Branch:** `manager/claude-sonnet-development` · Latest audit and backlog: `reports/AUDIT_2026-12-12.md`
+**Updated:** 2026-12-14 · **Branch:** `manager/claude-sonnet-development` · Latest audit and backlog: `reports/AUDIT_2026-12-14.md`
 
 Evidence levels used everywhere: planned · designed · Python-tested · generated · headless-tested (`tests/obscript.py`) · compiled in game (mf_load.log) · seen in game · user-confirmed.
 
 ## Confirmed by the user in game
 War runs (ticks, report, F7/F10/F11); MCM page (Raids, Quiet, etc.).
+
+Game logs of 2026-12-12 (not a visual check): every script group compiled, the war reached tick 13 and an officer acted on
+his own. That installed build has intel and officer loyalty but not Lanius, Vulpes or the 2026-12-14 fixes.
 
 ## Installed, NOT yet seen in game
 Soldiers and rings at companies, indoor captains, Legion decani, officer hunters, checkpoints.
@@ -34,6 +37,9 @@ Soldiers and rings at companies, indoor captains, Legion decani, officer hunters
 - Minor factions in the war: Khans, Powder Gangers, Fiends attack; Boomers shell, Black Mountain raids, Followers mend; the rest defend only (see TEST_RESULTS.md). Headless only.
 
 - The Strip and Freeside: 7 places and 5 factions (Omertas, White Glove, Chairmen, Kings, Van Graffs) added; they act as themselves (skim, arms contracts, security, patronage, patrols) and have 17 pooled guards at their doors (mesh-fitted, unseen in game). Headless only.
+
+- Officers have ambition, duty and loyalty; Legate Lanius commands the main host (attacks on Hoover Dam only) and Vulpes's frumentarii scout the NCR road. Headless-tested; see COMMAND_AI.md.
+- Capture cost: the game loses 10-30% of the attacking men when a place is taken; the reference model charges combat losses plus 20%. Deliberately left as is.
 
 ## Not built (see backlog)
 The faction registry exists in `sim/registry.py`, but is not yet authoritative across the reference models and runtime. Doctrine schema/adapters, unified simulation state, quest observer, alliances, heavy units, minor-faction infrastructure, full networks, civilians, and UI beyond the report remain incomplete. The 2026-12-12 audit (`reports/AUDIT_2026-12-12.md`) records the model-parity, occupation-cost, supply, succession, bounds, faction-projection, construction-balance, quest-validation, and save-migration gaps; these are not implied complete by the passing Python tests. The site-to-strategic-region crosswalk exists but its provisional assignments need review against authored boundaries. The live-map static catalog is exposed, but no authoritative cross-model state adapter exists, the external launcher attachment points at a different checkout, and in-game/browser validation is outstanding. Construction/development and site condition have only the limited NCR/Legion runtime slice described above.

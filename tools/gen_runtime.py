@@ -1351,6 +1351,8 @@ def decide(k: int) -> str:
     # no order to dig in that the stores cannot pay for
     L += when(f'fAct == 0 && fCo >= 0 && {aux(f"_MF_Pool{faction}")} >= {FORT_COST} && '
               f'{aux(f"_MF_Sup{faction}")} >= {FORTIFY_SUPPLIES + ATTACK_SUPPLIES}', ["set fAct to 3"])
+    if all(REGIONS[i]["name"] in MAIN_HOST for _, kk, _, _, own in UNITS if kk == k for i in own):
+        L += when("fAct != 2", ["set fAct to 0"])      # the main host draws on the Legion's shared stores only to attack
     send = [put(f"_MF_S{k}Act", "fAct"), put(f"_MF_S{k}Co", "fCo"), put(f"_MF_S{k}Place", "fPlace"),
             put(f"_MF_S{k}Short", "fShort"), *delay(faction, colonel, "the report"),
             put(f"_MF_S{k}Due", "(fTick + fT)"),
@@ -1915,7 +1917,8 @@ def chain() -> str:
 def loader(name: str, files: list[str], register: list[str]):
     """A Script Runner file that compiles its function files; registers the first only if all compiled."""
     def build() -> str:
-        L = [HEADER, "int iGood"] + [f"ref r{n}" for n in range(len(files))]
+        L = [HEADER, "int iGood", "float fDay"] + [f"ref r{n}" for n in range(len(files))]
+        L += ["set fDay to GameDaysPassed", f'WriteStringToFile "mf_load.log" 1 "--- {name}: loading on game day %g%r" fDay']
         L += [f'let r{n} := CompileScript "mf\\{f}.txt"' for n, f in enumerate(files)]
         groups = [range(i, min(i + 20, len(files))) for i in range(0, len(files), 20)]    # a line has a length cap
         L.append("set iGood to 0")
@@ -1926,7 +1929,9 @@ def loader(name: str, files: list[str], register: list[str]):
         L.append(f"if iGood == {len(groups)}")
         L += [f"  {line}" for line in register]
         L += [f'  WriteStringToFile "mf_load.log" 1 "{name} loaded%r"', "else"]
-        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"', "endif"]
+        L += [f'  WriteStringToFile "mf_load.log" 1 "{name} FAILED to compile%r"',
+              f'  MessageExAlt 10 "Mojave Frontlines: {name} failed to load. See mf_load.log"',      # the one screen notice: silence looks like a working mod
+              "endif"]
         return "\n".join(L) + "\n"
     return build
 

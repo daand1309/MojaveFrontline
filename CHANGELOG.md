@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-14 — audit fixes (`reports/AUDIT_2026-12-14.md`)
+- Legate Lanius's main host now takes no order but an attack, so it no longer spends the Legion's shared stores on itself.
+- A script group that fails to load now says so on screen (the only transient message), and every load is marked with the game day in `mf_load.log`.
+- The reference model keeps every marching operation instead of only the newest 16.
+- Headless only: 117 tests pass. Not installed or seen in game.
+
+## 2026-12-13 — intelligence, officers, Lanius and Vulpes
+- NCR and Legion commanders act on scouted garrisons, not true ones.
+- Colonels have ambition, duty and loyalty: they may attack without leave, refuse or delay orders, and Legion branches compete for Caesar's favour.
+- Legate Lanius commands the main host and attacks only Hoover Dam; Vulpes's frumentarii report NCR road places.
+
 ## 2026-12-12 — route runtime feedback away from transient notifications
 - Removed routine `MessageExAlt` calls from generated scripts. Startup, phase transitions, captures, orders, F7/F8/F10 details, loader outcomes, and officer-plugin warnings now go to durable files; F10's deliberate summary modal remains.
 - Replaced the MCM's misleading notification toggle with a disabled `War event logs` reference, and documented the log files.

@@ -367,7 +367,8 @@ class TestMenu(unittest.TestCase):
             game.step()
         self.assertFalse([line for line in game.log if "raiders strike" in line or "harass" in line])
         for name, build in g.SCRIPTS.items():
-            self.assertNotIn("MessageExAlt", build(), name)
+            shown = [line for line in build().splitlines() if "MessageExAlt" in line and "failed to load" not in line]
+            self.assertFalse(shown, name)
 
 
 class TestOfficerHunters(unittest.TestCase):
@@ -817,3 +818,15 @@ class TestLanius(unittest.TestCase):
 
     def test_vulpes_dead_blinds_the_frumentarii(self) -> None:
         self.assertIn("GetDeadCount rOff", g.SCRIPTS["user_defined_functions/mf/intel_0.txt"]())
+
+    def test_the_main_host_takes_no_order_but_an_attack(self) -> None:
+        game = Game(seed=1).play(90)
+        orders = [line for line in game.log if "Lanius" in line or "the Fort's decanus" in line]
+        self.assertFalse([line for line in orders if "fortify" in line or "defend" in line or "men forward" in line])
+
+
+class TestLoadNotice(unittest.TestCase):
+    def test_a_failed_load_shows_on_screen_and_every_load_is_marked(self) -> None:
+        text = g.SCRIPTS["plugins/scripts/ln_mf_war.txt"]()
+        self.assertIn("war: loading on game day", text)
+        self.assertIn("war failed to load", text.split("else")[-1])

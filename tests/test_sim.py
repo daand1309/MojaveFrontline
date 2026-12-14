@@ -167,6 +167,14 @@ class TestRegressions(unittest.TestCase):
         w.tick(4)
         self.assertEqual(w.s["ops"][0]["status"], "marching")
 
+    def test_resolving_keeps_every_marching_operation(self) -> None:
+        w = new_world()
+        w.player_region = "se_nipton"                      # a watched battle keeps marching
+        op = w.launch("NCR", "LEGION", "se_nipton")
+        w.s["ops"] += [dict(op) for _ in range(19)]
+        w.tick(4)
+        self.assertEqual(sum(o["status"] == "marching" for o in w.s["ops"]), 20)
+
     def test_heir_inherits_post_and_chain_of_command(self) -> None:
         w = new_world()
         w._kill("ncr-polarli", w.rng(), "for test")

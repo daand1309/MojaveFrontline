@@ -69,3 +69,8 @@ succession now happens mostly among minor officers.
 ## D-013 — Only a region's owner can be assaulted
 Date 2026-12-10. The garrison belongs to the owner, so attacking anyone else charged one faction's losses to
 another's troops. Unowned and contested-but-unowned regions need their own operation type (backlog).
+
+## D-014 — The game keeps one capture loss, not a second occupation charge
+Date 2026-12-14. The generated scripts garrison a taken place with 70-90% of the attacking men, so a capture already costs
+10-30% (20% on average) plus a 14-day lock. The reference model's separate 20% charge is not copied on top of it. The two
+models still differ in battle losses; balance claims name the model they were measured in.

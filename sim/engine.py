@@ -261,7 +261,7 @@ class World:
 
         op["status"] = "done"
         if len(s["ops"]) > 16:
-            s["ops"] = [o for o in s["ops"] if o["status"] != "done"][-16:]
+            s["ops"] = [o for o in s["ops"] if o["status"] != "done"]
         self._flush(r)
 
     # --------------------------------------------------------------------- AI
